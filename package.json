@@ -25,12 +25,12 @@
     "validate:pins": "node scripts/validate-pins.mjs"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "@hector21/octoform": "0.5.0",
-    "cspell": "10.5.2",
-    "html-validate": "11.16.1",
+    "cspell": "10.7.0",
+    "html-validate": "11.27.0",
     "http-server": "14.1.1",
     "markdownlint-cli2": "0.24.2",
-    "playwright": "1.65.1"
+    "playwright": "1.65.2"
   }
 }
