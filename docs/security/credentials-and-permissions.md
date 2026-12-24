@@ -122,12 +122,9 @@ a personal access token can reach at all.
 
 ### Personal access token request review
 
-GitHub's fine-grained PAT governance endpoints are not implemented, and the
-capability register records them as `unsupported` with the reason. All eight of
-them — the request listing, both review routes, the grant listing, both update
-routes and the two repository listings — state that only GitHub Apps can use
-them. A personal access token cannot call any of them, so every one would
-refuse it whatever permissions it carried. Octoform does not use them with a GitHub App either.
+An organization can approve, deny and revoke the fine-grained tokens of its members.
+Octoform does not do it. Each review is a decision about one credential, not a state that a
+file can declare. GitHub also accepts those requests only from a GitHub App.
 
 ## Token lifecycle
 
