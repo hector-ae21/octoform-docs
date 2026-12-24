@@ -10,24 +10,26 @@ explicit commands. Start with a read-only command and narrow the account and
 repository set before introducing writes.
 
 ```text
-octoform audit      [--config <path>] [--owner <login>] [--repo <name>] [--fail-fast]
-octoform plan       [--config <path>] [--owner <login>] [--repo <name>] [--type <type>]
-                    [--concurrency <n>] [--fail-fast] [--format <text|json>]
-                    [--out <path>] [--expires-in <minutes>]
-octoform apply      [--config <path>] [--owner <login>] [--repo <name>] [--type <type>]
-                    [--concurrency <n>] [--fail-fast] [--yes]
-octoform apply      --plan <path> [--yes]
-octoform classify   [--config <path>] [--owner <login>] [--apply] [--fail-fast]
-octoform properties sync [--config <path>] [--owner <login>] [--fail-fast]
+octoform audit      [--config <path>] [--owner <login>]... [--repo <name>] [--strict] [--fail-fast]
+octoform plan       [--config <path>] [--owner <login>]... [--repo <name>] [--type <type>] [--strict]
+                    [--concurrency <n>] [--fail-fast] [--out <path>] [--expires-in <minutes>]
+octoform apply      [--config <path>] [--owner <login>]... [--repo <name>] [--type <type>] [--yes]
+                    [--allow-destructive] [--strict] [--concurrency <n>] [--fail-fast]
+octoform apply      --plan <path> [--yes] [--allow-destructive] [--concurrency <n>]
+octoform classify   [--config <path>] [--owner <login>]... [--apply] [--yes] [--strict] [--fail-fast]
+octoform properties sync [--config <path>] [--owner <login>]... [--yes] [--strict] [--fail-fast]
 octoform config validate [--config <path>]
 octoform config migrate  [--config <path>] [--write]
-octoform inspect config       [--config <path>] [--owner <login>] [--format <text|json>]
-octoform inspect capabilities [--config <path>] [--owner <login>] [--repo <name>] [--format <text|json>]
-octoform inspect members      [--config <path>] [--owner <login>] [--format <text|json>]
-octoform members invite  --user <login> [--role <role>] [--owner <login>] [--yes]
-octoform members remove  --user <login> [--owner <login>] [--yes]
-octoform members convert --user <login> [--owner <login>] [--yes]
+octoform inspect config       [--config <path>] [--owner <login>]...
+octoform inspect capabilities [--config <path>] [--owner <login>]... [--repo <name>] [--strict] [--fail-fast]
+octoform inspect members      [--config <path>] [--owner <login>]... [--strict] [--fail-fast]
+octoform members invite  --user <login> [--role <role>] [--config <path>] [--owner <login>] [--yes]
+                         [--strict] [--fail-fast]
+octoform members remove  --user <login> [--config <path>] [--owner <login>] [--yes] [--strict] [--fail-fast]
+octoform members convert --user <login> [--config <path>] [--owner <login>] [--yes] [--strict] [--fail-fast]
 ```
+
+Every command also takes `--format <text|json>`.
 
 ## Choose a command
 
@@ -35,9 +37,9 @@ octoform members convert --user <login> [--owner <login>] [--yes]
 | --- | --- | --- |
 | [`audit`](audit.md) | Inventory repositories and report compliance findings | Never |
 | [`plan`](plan.md) | Compare resolved policy with observed state, and optionally save the result | Never |
-| [`apply`](apply.md) | Show, confirm, and execute a plan | Yes |
-| [`classify`](classify.md) | Propose missing repository types | Only with `--apply` |
-| [`properties sync`](properties-sync.md) | Synchronize the organization type property and declared values | Yes |
+| [`apply`](apply.md) | Show, confirm, and execute a plan | Yes, after asking |
+| [`classify`](classify.md) | Propose missing repository types | Only with `--apply`, after asking |
+| [`properties sync`](properties-sync.md) | Synchronize the organization type property and declared values | Yes, after asking |
 | [`config validate`](config.md) | Load and report a configuration offline | Never |
 | [`config migrate`](config.md) | Convert a single-owner file to the multi-owner shape | Never |
 | [`inspect config`](inspect.md) | Print the fully resolved configuration for the selection | Never |
@@ -65,14 +67,15 @@ Organization membership is deliberately not declarative; see
 | `--user <login>` | `members invite`, `remove`, `convert` | The one person the command is about. Required. |
 | `--role <role>` | `members invite` | `admin`, `direct_member` or `billing_manager`. Defaults to `direct_member`. |
 | `--concurrency <n>` | `plan`, `apply` | Repositories worked on at once within an account. Defaults to `4`. |
-| `--fail-fast` | `audit`, `plan`, `apply`, `classify`, `properties sync` | [Stop at the first account that fails](#stopping-at-the-first-failure), instead of continuing through the rest. |
-| `--format <text\|json>` | `plan`, `inspect config`, `inspect capabilities`, `inspect members` | Output shape. Defaults to `text`. |
+| `--fail-fast` | All GitHub-facing commands | [Stop at the first account that fails](#stopping-at-the-first-failure), instead of continuing through the rest. |
+| `--format <text\|json>` | All | Output format. `json` writes [one document](execution-contract.md#json-output). Defaults to `text`. |
 | `--out <path>` | `plan` | Save the reviewed plan for a later `apply --plan`. |
 | `--expires-in <minutes>` | `plan --out` | How long the saved plan stays valid. Defaults to `60`. |
-| `--plan <path>` | `apply` | Apply exactly a previously saved plan. Cannot be combined with `--owner`, `--repo` or `--type`. |
-| `--strict` | `audit`, `plan`, `apply`, `classify`, `properties sync` | Fail the run when [`classify.property` is declared for a personal account](inspect.md#declarations-that-do-not-apply). |
+| `--plan <path>` | `apply` | Apply exactly a previously saved plan. Only `--yes`, `--allow-destructive`, `--concurrency` and `--format` can accompany it. |
+| `--strict` | All GitHub-facing commands | Fail the run when [`classify.property` is declared for a personal account](inspect.md#declarations-that-do-not-apply). |
 | `--write` | `config migrate` | Update the file in place instead of previewing. |
-| `--yes`, `-y` | `apply`, `members invite`, `members remove`, `members convert` | Skip interactive confirmation. |
+| `--yes`, `-y` | `apply`, `classify --apply`, `properties sync`, `members invite`, `members remove`, `members convert` | Write without asking. It does not authorize destructive changes. |
+| `--allow-destructive` | `apply` | [Authorize destructive changes](apply.md#destructive-changes). |
 | `--apply` | `classify` | Persist proposals instead of printing them only. |
 | `--help`, `-h` | All | Print usage and exit successfully. |
 
@@ -129,7 +132,7 @@ does not stop it.
 
 ## Usage errors
 
-Options unknown to the released CLI, missing option values, and invalid
-command or subcommand forms are usage errors. See the
+Unknown options, missing option values, and invalid command or subcommand forms are usage
+errors, and so is an option that the command does not use. See the
 [execution contract](execution-contract.md) for authentication, exit codes,
 failure categories, JSON output, and programmatic alternatives.

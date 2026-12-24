@@ -81,18 +81,36 @@ permission, and API manifests.
 
 ## Compatibility notes
 
-- Runtime: Node.js `20` or newer.
+- Runtime: Node.js `22` or newer.
 - Package format: ESM.
-- Machine-readable CLI output: `--format json` on `plan`, `inspect config`,
-  `inspect capabilities`, and `inspect members`. The remaining commands are
-  text-only.
+- Machine-readable CLI output: `--format json` on every command, with
+  `schemaVersion: 2` and [stable codes](codes.md).
 - Exit codes: six frozen classes, documented in the
   [execution contract](../commands/execution-contract.md#exit-codes).
-- REST API version header: `2022-11-28`, sent on every request.
+- REST API version header: `2026-03-10`, sent on every request.
 - GraphQL transport: used to read and write four repository settings, and to
   write `features.discussions`; requested only when a policy manages one of
   them.
 - Documentation line: `0.5`; latest verified application patch: `0.5.2`.
+
+## What changed in `0.6.0`
+
+These are the changes for programmatic callers. The
+[update procedure](../releases/updating.md#updating-to-060) covers the command line.
+
+- **Output.** `OutputEnvelope` is now `CliOutput`, and the types of each result are
+  exported. `ERROR_CODES`, `BLOCKED_CODES` and `WARNING_CODES` list the codes.
+- **Changes.** A blocked change always has `blockedCode`, and one with a warning
+  `warningCode`.
+- **Authorization.** `apply`, `classify` and `propertiesSync` take `yes`; `apply` takes
+  `allowDestructive` too, and returns `outcomes`, `declined` and `refused`.
+- **Client.** `createClient` takes `ClientOptions`. It repeats failed reads and waits out
+  short rate limits.
+- **Identity.** `authenticatedLogin` returns the bot account of a GitHub App.
+- **Structure built by hand.** `planRepo` blocks a file without `seedFiles`, and a team that
+  loses `admin` without `teamReach`.
+- **Deprecated.** Sixteen exports that served the internals of a plan. They still work, and
+  the [TypeDoc reference][typedoc] names what replaces each one.
 
 ## What changed in `0.5.2`
 

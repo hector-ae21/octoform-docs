@@ -17,7 +17,7 @@ node --version
 npm --version
 ```
 
-Octoform `0.5` requires Node.js 20 or newer. Use a supported Node.js release
+Octoform `0.6` requires Node.js 22 or newer. Use a supported Node.js release
 in local development and automation.
 
 ## Choose an invocation model

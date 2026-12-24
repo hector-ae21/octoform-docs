@@ -32,15 +32,17 @@ Grant what the policy declares and nothing else.
 | The policy manages | Repository permissions | Organization permissions |
 | --- | --- | --- |
 | Settings, security, rulesets, branch protection, collaborators | Administration | |
-| Renaming the default branch, creating branches, files | Contents | |
+| Default branch name, new branches, files | Contents, and Workflows if they contain workflow files | |
 | Labels and milestones | Issues | |
 | Custom property values | Custom properties | |
-| Actions settings | Administration, Actions | |
+| Actions settings | Administration, and Actions for the cache size and the OpenID Connect subject | |
 | Variables of a repository | Variables | |
-| Environments | Administration, Actions (read) | |
+| Environments | Administration, Actions (read) | Members (read) for team reviewers |
 | Variables of an environment | Environments | |
 | Access of teams to a repository | Administration | Members (read) |
-| The organization's settings and rulesets | | Administration |
+| The organization's profile, member policies, rulesets and Actions settings | | Administration |
+| Runner groups of the organization | | Self-hosted runners |
+| Variables of the organization | | Variables |
 | Teams, their members and organization roles | | Members, Custom organization roles (read) |
 | Custom property definitions | | Custom properties (admin) |
 

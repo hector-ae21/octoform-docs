@@ -30,8 +30,7 @@ operational information may appear in plans and logs.
 
 ## Credentials and permissions
 
-Choose between a personal access token and a token without a user behind it,
-then grant only the permission families required by the policy.
+Choose between a personal access token and a GitHub App, then grant only the permission families required by the policy.
 
 [Select a credential](credentials-and-permissions.md)
 

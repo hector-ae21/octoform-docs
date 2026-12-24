@@ -76,6 +76,12 @@ when operating those lines. Within a line, a notice such as
 `0.5.0`. Changes that would make the line-wide instructions incompatible
 require a new minor documentation version instead.
 
+## Moving from `0.5` to `0.6`
+
+Configuration files keep working. Node.js 22 is required, unattended runs need a flag to
+remove anything, and the JSON output has a new shape. The
+[update procedure](updating.md#updating-to-060) lists what to check.
+
 ## Moving from `0.5.1` to `0.5.2`
 
 Upgrade if a configuration gives an

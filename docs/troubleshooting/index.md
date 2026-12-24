@@ -16,7 +16,9 @@ affected change. Redact tokens and private repository names before sharing it.
 | Exit `2` with a message about the configuration | Invalid configuration, unreadable import, or invalid YAML | Run [`config validate`](../commands/config.md#config-validate); it names the file and the path |
 | Exit `2` naming `--repo` or `--type` | No selected account has that repository, or the configuration never mentions that type | Correct the selector |
 | Exit `3` before repository output | The token is missing, was refused, or lacks a scope | Check the token and its access |
-| Exit `3` from a command that writes, with a GitHub Actions or App token | The token has no user behind it | Use the token of a user; see [tokens without a user](../getting-started/authentication.md#tokens-without-a-user) |
+| Exit `4`, and nothing applied by `apply --yes` | The plan has a destructive change | Review it, then add [`--allow-destructive`](../commands/apply.md#destructive-changes) |
+| A scheduled `classify --apply` or `properties sync` exits `1` | It asks first, and nobody answered | Add `--yes` |
+| `members remove` refuses an owner with a GitHub App token | An App does not remove or convert owners | Use the token of a person |
 | New organization changes after upgrading to `0.5.1` | `0.5.0` ignored the `organization` block | Review them: they are what the file has been asking for |
 | New grants or property values after upgrading to `0.5.1` | `0.5.0` dropped inherited entries when a narrower layer declared its own | Review them; cancel one with `null` if it was never wanted |
 | Organization changes missing from a plan | The run was narrowed by `--repo` or `--type` | Plan without either option |

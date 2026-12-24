@@ -13,6 +13,67 @@ patch, but not to `0.5.0`.
 Earlier lines keep their own published documentation; the `0.4` and `0.3`
 entries below remain here as the patch index for those lines.
 
+## 0.6.0 — 2026-12-24
+
+**Applies from:** `0.6.0`  
+**Compatibility:** configuration files keep working. Node.js 22, the JSON output and
+unattended runs that remove something need attention — read **Before upgrading** first.
+
+GitHub Actions settings, complete environments, GitHub App tokens and a stable JSON
+output for every command.
+
+### Before upgrading
+
+- **Node.js 22 or newer is required.**
+- **`--yes` no longer authorizes destructive changes.** Add
+  [`--allow-destructive`](../commands/apply.md#destructive-changes) where they are meant.
+- **`classify --apply` and `properties sync` ask first.** Unattended runs need `--yes`.
+- **The JSON output has a new shape.** See
+  [how to move a script](updating.md#scripts-that-read-the-json-output).
+- **An environment without `reviewers` keeps the stored ones.** `reviewers: []` removes
+  them.
+- **An option a command does not use is an error**, and so is a list that names one entry
+  twice.
+
+The [update procedure](updating.md#updating-to-060) has the complete list.
+
+### Added
+
+- [Actions settings of a repository](../configuration/actions.md) and
+  [of an organization](../configuration/organization-actions.md): what may run, the workflow
+  token, forks, retention, the OpenID Connect subject, runner groups and variables.
+- [Environments](../configuration/environments.md): team reviewers, wait time, deployment
+  branches and tags, protection apps, variables and removal.
+- Every command works with the token of a [GitHub App](../automation/github-app.md).
+- `--format json` works with [every command](../commands/execution-contract.md#json-output),
+  with a stable [code](../reference/codes.md) on each error, warning and blocked change.
+- `apply` counts the changes by risk and marks the ones that matter.
+- Reads are repeated after a network failure, and a short rate limit is waited out. A
+  change is never sent twice.
+
+### Changed
+
+- A blocked change says why something could not be read.
+- A planned file shows its size and digest, and a saved plan is refused if the file changes.
+- A saved plan is written whole, and only its owner can read it.
+- Removing a team, a role or an `admin` grant is blocked when it would lock out the account
+  that runs Octoform, also when that account has the access through a team.
+- Requests use GitHub's REST API version `2026-03-10`.
+
+### Fixed
+
+- Text that comes from GitHub or from the configuration cannot act on the terminal.
+- An organization role held only through a team is no longer planned for revocation from
+  the person.
+- A label, environment or role that differs only in case is the same one, as on GitHub.
+- Rulesets, team access, files and branch protection wait for the property, team or branch
+  that the same run creates.
+- `permissions.json` states the permissions GitHub's own data lists. Tokens built from the
+  previous file were refused in some operations.
+
+The [0.6.0 application Release][release-060] contains the package evidence and
+[SHA-256 manifest][checksums-060].
+
 ## 0.5.2 — 2026-12-24
 
 **Applies from:** `0.5.2`  
@@ -166,7 +227,7 @@ Run `octoform plan` and read every change before the first apply. The
   reached, and names the owners it did not run.
 - [`audit`](../commands/audit.md) honors `--repo`.
 - `audit`, `plan`, `classify` without `--apply` and `inspect members` run with
-  [a token that has no user behind it](../getting-started/authentication.md#tokens-without-a-user),
+  [a token that has no user behind it](../getting-started/authentication.md#tokens-of-a-github-app),
   such as the one GitHub Actions provides.
 - A confirmation prompt whose input ends without an answer counts as a no
   instead of waiting forever.
@@ -476,6 +537,8 @@ line instead of silently changing the `0.5` contract.
 
 [checksums-032]: https://github.com/hector-ae21/octoform/releases/download/v0.3.2/SHA256SUMS
 [checksums-052]: https://github.com/hector-ae21/octoform/releases/download/v0.5.2/SHA256SUMS
+[checksums-060]: https://github.com/hector-ae21/octoform/releases/download/v0.6.0/SHA256SUMS
+[release-060]: https://github.com/hector-ae21/octoform/releases/tag/v0.6.0
 [release-052]: https://github.com/hector-ae21/octoform/releases/tag/v0.5.2
 [checksums-051]: https://github.com/hector-ae21/octoform/releases/download/v0.5.1/SHA256SUMS
 [release-051]: https://github.com/hector-ae21/octoform/releases/tag/v0.5.1

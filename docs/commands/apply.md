@@ -25,6 +25,32 @@ externally protected automation boundary, not initial use.
 Blocked changes are counted and reported but excluded from mutation. A change
 shown only as blocked cannot be made executable by confirmation.
 
+## Destructive changes
+
+A destructive change removes something that GitHub does not keep, such as a team, a label
+or a variable. Before the question, `apply` counts the changes by risk and lists the
+destructive ones together. Then it asks for more than a `y`:
+
+| Run | What authorizes them |
+| --- | --- |
+| Interactive | Typing the login of the account |
+| Interactive with `--allow-destructive` | The usual `y` |
+| Unattended with `--yes` | Only `--allow-destructive` beside it |
+
+With `--yes` alone, an account whose plan has a destructive change gets **no change at all**,
+and the run exits `4`. A saved plan that holds one applies nothing, for any account.
+
+```console
+octoform apply --plan plan.json --yes --allow-destructive
+```
+
+A change with a cost is treated in the same way. Nothing Octoform manages today has one.
+
+!!! warning "Changed in 0.6.0"
+
+    `--yes` used to authorize everything. Add `--allow-destructive` only to the jobs that
+    are meant to remove something.
+
 ## Applying a saved plan
 
 ```console
@@ -69,10 +95,9 @@ any other command.
 ### What applies with `--plan`
 
 The file decides the scope, so the whole file is applied, organization changes
-included. `--owner`, `--repo` and `--type` are refused with exit code `2`; to
-apply less, save a narrower plan. The configuration is read from the path the
-file recorded, not from `--config`. `--yes` and `--concurrency` work as usual,
-and `--strict` and `--fail-fast` have no effect.
+included. To apply less, save a narrower plan. The configuration is read from the
+path the file recorded. `--yes`, `--allow-destructive`, `--concurrency` and
+`--format` work as usual; any other option is refused with exit code `2`.
 
 !!! warning "Fixed in 0.5.1"
 
@@ -103,9 +128,10 @@ touched:
 
 1. Organization settings, in one request.
 2. Custom property definitions, one at a time, each read before it is written.
-3. Teams, team membership, and organization role assignments, ordered by their
+3. The organization's Actions settings, runner groups and variables.
+4. Teams, team membership, and organization role assignments, ordered by their
    dependencies rather than by the order the file happens to be written in.
-4. Organization rulesets, last of the owner-level work, because they reach
+5. Organization rulesets, last of the owner-level work, because they reach
    furthest.
 
 Repository property values that several repositories share come next, in
@@ -162,7 +188,7 @@ or automatic rollback across GitHub endpoints.
 | Declined at the prompt | `1` |
 | Configuration or selector error, or a saved plan that was refused | `2` |
 | Authentication or permission failure | `3` |
-| Nothing failed, but something was blocked or a repository could not be read | `4` |
+| Nothing failed, but something was blocked, a repository could not be read, or a destructive change was not authorized | `4` |
 | Any attempted change failed, or the run itself failed | `5` |
 
 A repository that could not be read is named and counted, and it is never taken

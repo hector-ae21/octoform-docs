@@ -11,6 +11,7 @@ description: Propose and optionally persist missing repository types with Octofo
 ```console
 octoform classify --config octoform.yml
 octoform classify --config octoform.yml --apply
+octoform classify --config octoform.yml --apply --yes
 ```
 
 ## Read-only proposal
@@ -29,8 +30,14 @@ organization custom property in which to store them.
 `--apply` writes proposed types to the organization custom property named by
 `classify.property`. It groups repositories by type to reduce API operations.
 The mode requires an organization, a configured property name, and write
-permission. It exits `2` on a personal account, or without a property name,
+permission. It shows what it would write and asks first; `--yes` skips the question. It
+exits `2` on a personal account, or without a property name,
 instead of pretending to save the proposals.
+
+!!! warning "Changed in 0.6.0"
+
+    Earlier versions wrote without asking. Add `--yes` to unattended runs. `--yes`
+    without `--apply` is a usage error.
 
 Run [`properties sync`](properties-sync.md) first for a new organization so
 the property and its allowed type values exist.
@@ -57,6 +64,7 @@ Both exit `4`.
 | Situation | Exit |
 | --- | --- |
 | Done, with or without proposals | `0` |
+| `--apply` was declined at the prompt | `1` |
 | `--apply` has nowhere to record types, or the configuration is invalid | `2` |
 | Authentication or permission failure | `3` |
 | Property values or a file needed by a rule could not be read | `4` |

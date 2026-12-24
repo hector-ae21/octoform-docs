@@ -14,8 +14,8 @@ operations GitHub reports as available.
 | Context | Preferred credential | Why |
 | --- | --- | --- |
 | First interactive plan | Fine-grained personal access token | Repository selection and permissions can be kept narrow |
-| Automation that only reads | GitHub App installation token, or the token GitHub Actions provides | Short-lived, and no user credential is stored |
-| Automation that writes | Fine-grained personal access token of a dedicated account | Octoform has to know which account it is running as |
+| Automation | [GitHub App](../automation/github-app.md) installation token | Lasts one hour, and does not depend on a person's account |
+| Automation of one repository | The token GitHub Actions provides | Nothing to store, but it cannot change repository settings |
 | Local use with GitHub CLI | `gh` credential exported as `GH_TOKEN`, when its access is appropriate | Octoform does not read the credential `gh` stores |
 
 Start with repository read access. Add write permissions only after a plan
@@ -44,26 +44,25 @@ To use the credential of the GitHub CLI, pass it for one shell session with
 Do not place a token in `octoform.yml`, a committed workflow, an example,
 command history, an issue, or copied plan output.
 
-## Tokens without a user
+## Tokens of a GitHub App
 
-The token GitHub Actions provides and a GitHub App installation token do not
-belong to a user account. Octoform needs to know which account it runs as before
-it writes, because several of its guards protect that account from locking
-itself out.
+The installation token of a GitHub App, and the token GitHub Actions provides, do not
+belong to a person. Octoform runs with them as the bot account of the App, such as
+`my-app[bot]`. Every command accepts them, within the permissions of the installation.
 
-| Command | With a token that has no user |
-| --- | --- |
-| `audit`, `plan`, `classify`, `inspect` | Runs. For a personal account, only its public repositories are visible |
-| `plan --out` | Refused with exit code `2`: there is no account to record |
-| `apply`, `classify --apply`, `properties sync`, `members` | Refused by GitHub with a `403`; exit code `3` |
+Four things are different from a personal token:
 
-A plan made this way also blocks every change that could take away somebody's
-`admin` access or empty an authoritative list, since that somebody could be the
-account that will apply it.
+- A saved plan records the bot account. A later token of the same App can apply it; a
+  token of another App cannot.
+- Of a personal account, Octoform sees the repositories the installation covers.
+- `members remove` and `members convert` refuse to touch an organization owner.
+- A bot cannot be on a team or hold an organization role. The guards that keep you from
+  locking yourself out protect the account that runs Octoform, so with an App they do not
+  protect any person. Review removals of people with care.
 
-!!! info "Available since 0.5.1"
+!!! info "Available since 0.6.0"
 
-    In `0.5.0` the read-only commands stopped with a `403` as well.
+    Before, these tokens could read, but not write or save a plan.
 
 ## Understand incomplete evidence
 

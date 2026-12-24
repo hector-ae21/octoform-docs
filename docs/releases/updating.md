@@ -9,6 +9,50 @@ Treat an Octoform update as a governance-tool change: review behavior first,
 validate configuration against the exact package, and observe a narrow scope
 before permitting mutation.
 
+## Updating to `0.6.0`
+
+Configuration files keep working. Automation can need changes: check this list before you
+update a workflow or a scheduled job.
+
+| If you | Then |
+| --- | --- |
+| Run Node.js 20 | Move to Node.js 22 or newer first. Octoform stops with exit `2` on an older version |
+| Use `apply --yes` and it can remove something | Add [`--allow-destructive`](../commands/apply.md#destructive-changes). Without it nothing is applied for that account, and the run exits `4` |
+| Run `classify --apply` or `properties sync` unattended | Add `--yes`. They ask first now, and exit `1` when nobody answers |
+| Read `--format json` | Change the script as shown below |
+| Pass an option that a command does not use | Remove it. It was ignored, and is now a usage error |
+| Declare an environment without `reviewers` to remove them | Write `reviewers: []`. Without the key the stored reviewers stay |
+| Name the same label, team member or other entry twice in one list | Remove the duplicate. The configuration does not load with it |
+| Declare a single `owner` | Nothing now. A note recommends [`config migrate`](../commands/config.md#config-migrate) |
+| Saved a plan with an earlier version | Plan again |
+
+You can also replace the personal token of your automation with a
+[GitHub App](../automation/github-app.md), which can now save and apply plans.
+
+### Scripts that read the JSON output
+
+| Version 1 | Version 2 |
+| --- | --- |
+| `data`, for one account | `owners[0].result` |
+| `data[]`, for several accounts | `owners[].result` |
+| `data.owner` or `data[].owner` | `owners[].owner` |
+| `data[].error`, a text | `owners[].error.message`, beside `owners[].error.code` |
+| No document when the run could not start | A document with `error` at the top |
+
+Check `schemaVersion` before reading the rest. The
+[execution contract](../commands/execution-contract.md#json-output) describes every field.
+
+### Programs that call the library
+
+- `OutputEnvelope` is now `CliOutput`.
+- `apply`, `classify` and `propertiesSync` take `yes`, and `apply` also
+  `allowDestructive`.
+- Sixteen exports that served the internals of a plan are deprecated. They still work, and
+  the editor shows the replacement of each one.
+- Code that builds a repository's `structure` by hand has to give `seedFiles` for each file
+  to seed and, when a team loses `admin`, `teamReach`. Without them those changes are
+  blocked.
+
 ## Updating to `0.5.2`
 
 **Who needs it.** Upgrade if a configuration declares an
@@ -24,7 +68,7 @@ these cases:
 | --- | --- | --- |
 | An authoritative team membership or role that names nobody | It is reported as blocked and the run exits `4`. `0.5.1` ignored it | Name who should stay, or remove `authoritative` |
 | An authoritative role that lists only `teams`, and that the account of the run holds directly today | The whole role is blocked and the run exits `4`. `0.5.1` planned to revoke it from that account | Add the account to `users` |
-| The same kind of role, planned with [a token without a user](../getting-started/authentication.md#tokens-without-a-user) | Revocations from teams are blocked, as those from users already were | Apply with the token of a user |
+| The same kind of role, planned with [a token without a user](../getting-started/authentication.md#tokens-of-a-github-app) | Revocations from teams are blocked, as those from users already were | Apply with the token of a user |
 | A [ruleset](../configuration/ruleset-rules.md#rules), a [protected branch](../configuration/branch-protection.md#what-an-update-keeps) or a [property definition](../configuration/custom-properties.md) with a value written at its default | A change that came back on every run is gone | Nothing |
 
 A scheduled job that treats exit `4` as a failure can start failing because of

@@ -115,11 +115,12 @@ the command line provides:
   is not exported. An application that applies a saved plan has to read GitHub
   again itself, as [UC-09](use-cases/apply-saved-plan.md) does.
 
-## Tokens without a user
+## Tokens of a GitHub App
 
-A GitHub Actions token acts for an installation and has no user behind it. With
-such a token the read-only use cases work on what it can see. Saving a plan,
-applying one, and every command that writes need a token with a login.
+The token of a GitHub App, and the one GitHub Actions provides, act for an installation.
+Octoform treats the bot account of the App as the actor, so every use case works with such
+a token, within its permissions. The one exception is removing or converting an
+organization owner, which needs a person.
 
 ## Where each goal is specified
 

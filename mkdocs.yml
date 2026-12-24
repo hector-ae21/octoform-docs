@@ -147,6 +147,7 @@ nav:
           - The organization block: configuration/organization.md
           - Custom properties: configuration/custom-properties.md
           - Organization rulesets: configuration/organization-rulesets.md
+          - Organization Actions settings: configuration/organization-actions.md
           - Teams and membership: configuration/teams.md
           - Organization roles: configuration/roles.md
           - Repository settings: configuration/repository-settings.md
@@ -172,6 +173,7 @@ nav:
           - Authentication and exit codes: commands/execution-contract.md
       - Audited evidence:
           - 0.3.1 behavior baseline: reference/v0.3.1-baseline.md
+          - Codes: reference/codes.md
           - GitHub API surface: reference/github-api-surface.md
   - Architecture:
       - Architecture overview: architecture/index.md
