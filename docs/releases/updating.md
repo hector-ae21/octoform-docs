@@ -9,6 +9,18 @@ Treat an Octoform update as a governance-tool change: review behavior first,
 validate configuration against the exact package, and observe a narrow scope
 before permitting mutation.
 
+## Updating to `0.7.0`
+
+From `0.6`, nothing in the configuration has to change. What is new is managed only when you
+declare it.
+
+| If you | Then |
+| --- | --- |
+| Saved a plan with an earlier version | Plan again |
+| Declare a secret scanning setting that your GitHub plan does not include | The change is reported as blocked and the run exits `4`. It was reported as applied and came back on the next run |
+| Want to manage secrets | Give the job the `OCTOFORM_SECRET_*` variables, and the token the [permission for secrets](../configuration/secrets.md#permissions) |
+| Want to manage webhooks of an organization | A classic token also needs [`admin:org_hook`](../configuration/webhooks.md#permissions) |
+
 ## Updating to `0.6.0`
 
 Configuration files keep working. Automation can need changes: check this list before you
