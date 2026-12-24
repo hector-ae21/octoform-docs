@@ -289,14 +289,14 @@ normal desired-state reconciliation.
 | Method | Path | Operation | Why it is never performed |
 | --- | --- | --- | --- |
 | DELETE | `/orgs/{org}` | `orgs/delete` | Organization deletion is never inferred from desired-state omission. |
-| GET | `/orgs/{org}/personal-access-token-requests` | `orgs/list-pat-grant-requests` | Every one of these states that only GitHub Apps can use it, and octoform authenticates with a personal access token. |
-| POST | `/orgs/{org}/personal-access-token-requests` | `orgs/review-pat-grant-requests-in-bulk` | Every one of these states that only GitHub Apps can use it, and octoform authenticates with a personal access token. |
-| POST | `/orgs/{org}/personal-access-token-requests/{pat_request_id}` | `orgs/review-pat-grant-request` | Every one of these states that only GitHub Apps can use it, and octoform authenticates with a personal access token. |
-| GET | `/orgs/{org}/personal-access-token-requests/{pat_request_id}/repositories` | `orgs/list-pat-grant-request-repositories` | Every one of these states that only GitHub Apps can use it, and octoform authenticates with a personal access token. |
-| GET | `/orgs/{org}/personal-access-tokens` | `orgs/list-pat-grants` | Every one of these states that only GitHub Apps can use it, and octoform authenticates with a personal access token. |
-| POST | `/orgs/{org}/personal-access-tokens` | `orgs/update-pat-accesses` | Every one of these states that only GitHub Apps can use it, and octoform authenticates with a personal access token. |
-| POST | `/orgs/{org}/personal-access-tokens/{pat_id}` | `orgs/update-pat-access` | Every one of these states that only GitHub Apps can use it, and octoform authenticates with a personal access token. |
-| GET | `/orgs/{org}/personal-access-tokens/{pat_id}/repositories` | `orgs/list-pat-grant-repositories` | Every one of these states that only GitHub Apps can use it, and octoform authenticates with a personal access token. |
+| GET | `/orgs/{org}/personal-access-token-requests` | `orgs/list-pat-grant-requests` | Reviewing the personal access tokens of other people is a decision about each credential, not desired state. |
+| POST | `/orgs/{org}/personal-access-token-requests` | `orgs/review-pat-grant-requests-in-bulk` | Reviewing the personal access tokens of other people is a decision about each credential, not desired state. |
+| POST | `/orgs/{org}/personal-access-token-requests/{pat_request_id}` | `orgs/review-pat-grant-request` | Reviewing the personal access tokens of other people is a decision about each credential, not desired state. |
+| GET | `/orgs/{org}/personal-access-token-requests/{pat_request_id}/repositories` | `orgs/list-pat-grant-request-repositories` | Reviewing the personal access tokens of other people is a decision about each credential, not desired state. |
+| GET | `/orgs/{org}/personal-access-tokens` | `orgs/list-pat-grants` | Reviewing the personal access tokens of other people is a decision about each credential, not desired state. |
+| POST | `/orgs/{org}/personal-access-tokens` | `orgs/update-pat-accesses` | Reviewing the personal access tokens of other people is a decision about each credential, not desired state. |
+| POST | `/orgs/{org}/personal-access-tokens/{pat_id}` | `orgs/update-pat-access` | Reviewing the personal access tokens of other people is a decision about each credential, not desired state. |
+| GET | `/orgs/{org}/personal-access-tokens/{pat_id}/repositories` | `orgs/list-pat-grant-repositories` | Reviewing the personal access tokens of other people is a decision about each credential, not desired state. |
 | DELETE | `/repos/{owner}/{repo}` | `repos/delete` | Repository deletion is never inferred from desired-state omission. |
 | POST | `/repos/{owner}/{repo}/transfer` | `repos/transfer` | Ownership transfer is outside normal reconciliation. |
 | mutation | — | `transferEnterpriseOrganization` | Deletion or ownership transfer is outside normal desired-state reconciliation. |
