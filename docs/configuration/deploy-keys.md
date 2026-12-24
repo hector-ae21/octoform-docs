@@ -39,6 +39,9 @@ Plans show the title and the fingerprint of the key, in the same form as GitHub:
 GitHub accepts a deploy key on one repository only. Declare it in the entry of that repository,
 not in `defaults` or in a type, or GitHub refuses it on the second one.
 
+An organization can turn deploy keys off for its repositories. GitHub says so only when it refuses
+one, and Octoform reports the change as blocked.
+
 !!! danger "Never write a private key"
 
     The configuration is refused when it loads, and the error does not repeat the key. But the

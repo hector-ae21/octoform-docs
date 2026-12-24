@@ -42,6 +42,9 @@ defaults:
 | `secret_scanning_delegated_alert_dismissal` | Dismissing an alert needs approval |
 | `secret_scanning_delegated_bypass` | Bypassing push protection needs approval |
 
+GitHub can accept one of these changes and leave the setting as it was, when the plan of the
+account does not include it. Octoform reads the answer and reports the change as blocked.
+
 `code_security` and `advanced_security` cannot be declared together: an account has one or the
 other. On a repository that is not public, turning either on can use paid licences. The plan marks
 it with the risk `cost`, and applying it needs the same authorization as a destructive change.
@@ -92,7 +95,8 @@ defaults:
 | `runner` | `type: standard`, or `type: labeled` with `label` | Where the analysis runs |
 
 The options need the default setup to be on, declared or stored. GitHub applies the change in the
-background, so a plan made right after can still show the old values.
+background, so a plan made right after can still show the old values. The languages appear when the
+first analysis ends.
 
 Analyzing less than before is `sensitive`: fewer languages, the `default` suite, or the `remote`
 model.

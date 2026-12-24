@@ -74,8 +74,8 @@ repos:
     pages: { mode: absent }
 ```
 
-The site stops being published. The branch and the workflow stay in the repository. If a wider
-layer sets other keys of `pages`, write them as `null`.
+The site stops being published. The branch, the workflow and the `github-pages` environment that
+GitHub creates for the site stay in the repository. If a wider layer sets other keys of `pages`, write them as `null`.
 
 ## Risk
 

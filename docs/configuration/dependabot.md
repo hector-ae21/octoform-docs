@@ -50,7 +50,8 @@ organization:
 | `secrets` | Mapping | [Secrets of the organization](secrets.md#secrets-of-an-organization) for Dependabot |
 
 `repositories` is complete: a repository that is not listed loses the access, and an update
-that needs it can fail. A name that matches no repository blocks the change. Leave the key
+that needs it can fail. A name that matches no repository blocks the change, and so does a public
+repository: Dependabot can already read it, and GitHub does not keep it in the list. Leave the key
 out to keep the stored list.
 
 GitHub offers no way to clear `default_level` once it is set. You can only change it to the

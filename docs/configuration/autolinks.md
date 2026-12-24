@@ -33,6 +33,9 @@ defaults:
 
 Without `alphanumeric`, a new autolink accepts letters, and one that exists keeps what it has.
 
+GitHub ignores case in prefixes, and refuses one that begins another, such as `TICKET-` and
+`TICKET-A`. Octoform refuses such a pair when the configuration loads.
+
 Octoform leaves the autolinks you do not name alone.
 
 ## How a change is made
