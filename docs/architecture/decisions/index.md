@@ -22,11 +22,12 @@ follows from it, good and bad, and where the evidence is.
 | [ADR-009](adr-009-graphql-only-where-needed.md) | Use GraphQL only where REST cannot serve | Five settings, one shared vocabulary |
 | [ADR-010](adr-010-no-rollback-command.md) | Offer no rollback command | The way back is a new plan |
 | [ADR-011](adr-011-no-ecosystem-special-cases.md) | Keep ecosystem knowledge out of the code | Types are defined by the configuration |
+| [ADR-012](adr-012-one-adapter-per-resource.md) | One adapter for each resource family | Reading, comparing and writing a resource live together |
 
 ## How these records were made
 
-They were written after the fact, from release `0.5.2`, its changelog and its
-public documents. Three things follow:
+ADR-001 to ADR-011 were written after the fact, from the released code, its changelog
+and its public documents. Three things follow:
 
 - **The date of a decision is not recorded.** Each record gives the first public
   release or document that shows it instead.

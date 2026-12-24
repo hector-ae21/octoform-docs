@@ -7,7 +7,7 @@ participant "cli.ts" as CLI
 participant "commands/\napply.ts" as Apply
 participant "commands/\nplan.ts" as Plan
 participant "commands/\nexecute.ts" as Execute
-participant "github/\napply.ts" as Applier
+participant "resources/\nengine.ts" as Engine
 participant "GitHub API" as GitHub
 
 Operator -> CLI : octoform apply [filters]
@@ -20,20 +20,20 @@ loop each selected account, in declaration order
   Plan -> GitHub : discover, then read\nthe account and each\nselected repository
   GitHub --> Plan : observed state, or\nunreadable evidence
   Plan --> Apply : changes, blocked,\nnot examined, skipped
-  Apply -> Operator : show what will be sent,\nand how many are blocked
+  Apply -> Operator : show what will be sent, by risk,\nand how many are blocked
 
   alt no executable change
     Apply --> CLI : nothing to apply
-  else confirmation declined
-    Operator --> Apply : any answer but y
+  else declined, or destructive changes not authorized
+    Operator --> Apply : any other answer
     Apply --> CLI : aborted; no mutation
   else confirmed, or --yes
-    Operator --> Apply : y
+    Operator --> Apply : y, or the login of the account\nwhen something is destructive
     Apply -> Execute : the displayed Change[]
-    Execute -> Applier : account, shared property\nvalues, repositories
-    Applier -> GitHub : ordered writes,\ngrouped by endpoint
-    GitHub --> Applier : success or API error
-    Applier --> Execute : results
+    Execute -> Engine : account, shared property\nvalues, repositories
+    Engine -> GitHub : ordered writes of each family,\ngrouped by endpoint
+    GitHub --> Engine : success or API error
+    Engine --> Execute : results
     Execute --> Apply : one outcome per change
     Apply -> Operator : outcomes
   end

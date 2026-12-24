@@ -11,7 +11,7 @@ confirmation and execution. Several accounts repeat it, one at a time.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML plan and apply sequence diagram" tabindex="0" markdown>
 
-![UML sequence diagram of an apply run across the CLI, the apply, plan and execute commands, the applier, and GitHub, from configuration loading to one outcome per change](../../assets/diagrams/plan-apply-sequence.svg)
+![UML sequence diagram of an apply run across the CLI, the apply, plan and execute commands, the resource engine, and GitHub, from configuration loading to one outcome per change](../../assets/diagrams/plan-apply-sequence.svg)
 
 </div>
 

@@ -30,13 +30,9 @@ everything else in it, and archiving comes last.
 
 - The order depends on what the run contains, not on how the file is written.
 - A failure is reported once, and its consequences as consequences.
-- Only the prerequisites that the planner records are guarded. An organization
-  ruleset is attempted after a failed property definition, a repository change after
-  a failed team, and a seed file after the branch it belongs on could not be
-  created. [Where the graph stops](../behavior/owner-reconciliation.md#where-the-graph-stops)
+- Only the prerequisites that the planner records are guarded. [Where the graph stops](../behavior/owner-reconciliation.md#where-the-graph-stops)
   lists them all.
-- A change that cannot even be planned before another one succeeds, such as classic
-  protection for a branch that does not exist yet, needs a second run.
+- A change that waits for a creation the plan blocked is blocked in the plan too.
 
 ## Evidence
 

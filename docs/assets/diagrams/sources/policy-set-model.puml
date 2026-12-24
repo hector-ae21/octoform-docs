@@ -49,7 +49,23 @@ class MilestonePolicy {
 
 class EnvironmentPolicy {
   name: string
+  mode: present | absent
   reviewers: login[]
+  team_reviewers: slug[]
+  prevent_self_review: boolean
+  wait_minutes: number
+  deploy_from: any | protected_branches | patterns
+  protection_apps: slug[]
+  variables: Map<name, value>
+}
+
+class ActionsPolicy {
+  enabled, allowed_actions, selected_actions
+  workflow_permissions, access_level
+  fork_pull_requests
+  retention_days, cache
+  oidc_subject
+  variables: Map<name, value>
 }
 
 class FilePolicy {
@@ -65,5 +81,6 @@ PolicySet "1" *-- "0..*" BranchProtectionPolicy : by branch
 PolicySet "1" *-- "0..*" LabelPolicy : by name
 PolicySet "1" *-- "0..*" MilestonePolicy : by title
 PolicySet "1" *-- "0..*" EnvironmentPolicy : by name
+PolicySet "1" *-- "0..1" ActionsPolicy
 PolicySet "1" *-- "0..*" FilePolicy : by path
 @enduml

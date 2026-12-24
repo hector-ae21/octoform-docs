@@ -47,7 +47,7 @@ work says what it was waiting for.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML sequence diagram of the order Octoform applies owner-level changes in" tabindex="0" markdown>
 
-![UML sequence diagram of apply order: organization settings, then property definitions, then teams and membership and roles ordered by dependency, then organization rulesets, then shared property values, then repositories](../../assets/diagrams/owner-apply-order.svg)
+![UML sequence diagram of apply order: organization settings, then property definitions, then Actions settings, then teams and membership and roles ordered by dependency, then organization rulesets, then shared property values, then repositories](../../assets/diagrams/owner-apply-order.svg)
 
 </div>
 
@@ -58,6 +58,7 @@ work says what it was waiting for.
 | Organization settings | First, so a lowered base permission is never briefly wider than the file asks for. One `PATCH` for every declared field. |
 | Property definitions | Before the rulesets that select on them and the values that answer them. Each is read before it is written, because the endpoint replaces. |
 | Teams, membership, roles | Ordered among themselves by the graph. |
+| Organization Actions settings | After the property definitions, because the workflow token can carry a property. |
 | Organization rulesets | Last of the owner-level work, because they reach furthest — including repositories no configuration names. |
 | Shared property values | The same value for several repositories travels in one request, up to 30 at a time, so those repositories share its outcome. |
 | Repositories | After every account change was attempted, several at a time. |
@@ -71,26 +72,25 @@ These are all the prerequisites a change can have, when the same run plans both:
 | A new child team | The creation of its parent |
 | Somebody joining a new team | The creation of the team |
 | A role granted to a new team | The creation of the team |
+| Access of a team to a repository | The creation or the new name of the team |
+| An organization ruleset that selects by property | The definition of the property |
+| A property value, or a property in the workflow token | The definition of the property |
+| A selection of actions or of repositories | The setting that allows a selection |
 | A ruleset, a missing branch, or a seed file | The default-branch rename |
+| Classic protection of a branch, or a seed file on it | The creation of the branch |
+| A pattern, app or variable of an environment | The creation of the environment |
 | Any change in an archived repository | Unarchiving it |
 | Archiving a repository | Every other change in it |
 
-Other dependencies are not guarded. The second change is attempted even when the
-first one failed:
+If planning blocks one of those creations, what waits for it is blocked in the plan too.
 
-- An organization ruleset, after a property definition it selects on.
-- A repository change, after an account change it relies on, such as access for a
-  team that could not be created.
-- A seed file on a branch, after `ensure_branches` was asked to create that branch.
-- An existing team that moves under a parent created in the same run. Here not even
-  the order is certain: teams without a prerequisite follow the order of the file.
+One order is not guarded: an existing team that moves under a parent created in the same
+run. GitHub can refuse the move, and it is then reported as failed. Plan again.
 
-GitHub then normally refuses the second request and it is reported as failed.
-Correct the first failure and plan again.
+!!! info "Changed in 0.6.0"
 
-Classic protection for a branch that does not exist yet is blocked in the plan,
-also when the same run would create the branch or rename another one to that name.
-It needs a second run.
+    Before, rulesets, property values, team access, files and branch protection did not
+    wait for what the same run created.
 
 ## Reading, and the shape of not knowing
 
@@ -128,6 +128,7 @@ because the file is asking for two contradictory things:
 | An authoritative team membership that does not name the account the run is authenticated as | It can be the last change that account is able to make to the team. |
 | An authoritative role that would be revoked from that account | It can be the permission needed to grant the role back. Add the account to `users`. |
 | Taking somebody out of an authoritative team, demoting a maintainer there, or revoking an authoritative role from a person or a team, when the token exposes no login | Octoform cannot tell whether it would be removing itself. |
+| Removing or lowering the `admin` access of a team, when the account of the run has `admin` only through it | The account could not put it back. |
 | Deleting a team when the configuration declares a team with it as `parent` | GitHub deletes children with their parent, so the file is asking for both. |
 | A team whose parents lead back to itself | Nothing could create it. |
 | A secret team with a parent, or with children | GitHub does not keep that shape. |
@@ -147,34 +148,31 @@ exception thrown partway through an apply.
 
 !!! warning "Child teams that the file does not declare"
 
-    The refusal looks only at the teams that name the deleted one as `parent` in
-    the configuration. GitHub deletes every other child team too, and the plan does
-    not name them. Look at the team on GitHub before you declare it absent.
+    GitHub deletes every child team with its parent. The plan refuses when the
+    configuration declares one of them, and warns with the names of the others.
 
 ## The account the run uses
 
-Several refusals protect the account behind the token from locking itself out.
-They cover these cases and no others:
+Several refusals protect the account behind the token from locking itself out:
 
-| Case | When the account is known | When the token exposes no login |
+| Case | When the account is known | When it is unknown |
 | --- | --- | --- |
 | Direct `admin` access to a repository | The account's own is not removed or lowered | Nobody's is |
+| A team with `admin` on a repository is removed or lowered | Blocked when the account has `admin` only through that team, or when that cannot be read | Blocked |
 | Authoritative team membership | Blocked unless a list names the account | Nobody is removed, and no maintainer is demoted |
+| Its change from maintainer to member | Blocked, unless the account owns the organization | Nobody is demoted |
 | Authoritative role that lists `users` | Blocked unless `users` names the account, whether or not it holds the role today | The role is revoked from no person and no team |
 | Authoritative role that lists only `teams` | Blocked when the account holds the role directly today | The role is revoked from no person and no team |
+| A role revoked from a team, or a team deleted | Blocked when the account has the role only through that team, unless it owns the organization | Blocked |
 | `members remove` and `members convert` | Refused for the account | Refused for every organization owner |
 
-The two member commands also refuse the only organization owner, whoever runs
-them.
+The two member commands also refuse the only organization owner, whoever runs them.
 
-These cases are planned like any other change, and the plan does not warn that the
-account is its own:
+With a [GitHub App](../../getting-started/authentication.md#tokens-of-a-github-app) the
+account is a bot. It cannot be on a team or hold a role, so the refusals about teams and
+roles do not apply, and no person is protected by them.
 
-- its direct access to a repository, when it is lower than `admin`;
-- its change from maintainer to member, when `members` names it;
-- the deletion of a team it belongs to;
-- a role or an access level that it has only through a team.
-
+The plan does not warn when the account loses direct access that is lower than `admin`.
 Look for that account in the plan before you confirm.
 
 ## Where the risk levels come from
@@ -195,7 +193,9 @@ These changes are `destructive`:
 - a deleted property definition, and every value repositories held for it;
 - somebody taken off a team, and therefore out of every repository it reached;
 - a person or a team whose access to a repository is revoked with `none`;
-- a deleted label or milestone.
+- a deleted label, milestone, environment, runner group or variable;
+- an environment that stops asking for approval, or opens to any branch;
+- a runner group whose workflow restriction is lifted.
 
 Not every removal is on that list. Revoking an organization role and clearing a
 property value are `sensitive`, so read both levels when you look for what a plan

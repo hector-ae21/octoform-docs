@@ -235,6 +235,7 @@ nav:
               - ADR-009 GraphQL only where needed: architecture/decisions/adr-009-graphql-only-where-needed.md
               - ADR-010 No rollback command: architecture/decisions/adr-010-no-rollback-command.md
               - ADR-011 No ecosystem special cases: architecture/decisions/adr-011-no-ecosystem-special-cases.md
+              - ADR-012 One adapter for each resource: architecture/decisions/adr-012-one-adapter-per-resource.md
           - Traceability matrix: architecture/verification/traceability-matrix.md
           - Risks and limits: architecture/verification/risks-and-limits.md
   - Security:

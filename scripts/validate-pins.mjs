@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 /**
- * Every place a documentation page names the exact application patch in a
+ * Every place a documentation page or example workflow names the exact application patch in a
  * form a reader can copy or follow.
  *
  * Prose about an earlier patch is legitimate and stays out of this: a page
@@ -57,13 +57,13 @@ export function validatePins({ pinned, pages }) {
   return { checked };
 }
 
-async function markdownFiles(directory) {
+async function filesEndingIn(directory, extension) {
   const entries = await readdir(directory, { withFileTypes: true });
   const files = [];
   for (const entry of entries) {
     const path = resolve(directory, entry.name);
-    if (entry.isDirectory()) files.push(...(await markdownFiles(path)));
-    else if (entry.name.endsWith('.md')) files.push(path);
+    if (entry.isDirectory()) files.push(...(await filesEndingIn(path, extension)));
+    else if (entry.name.endsWith(extension)) files.push(path);
   }
   return files;
 }
@@ -78,7 +78,12 @@ async function main() {
   const docs = resolve(root, 'docs');
   const changelog = resolve(docs, 'releases/changelog.md');
   const pages = new Map();
-  for (const file of await markdownFiles(docs)) {
+  const workflows = resolve(docs, 'examples/files/workflows');
+  const sources = [
+    ...(await filesEndingIn(docs, '.md')),
+    ...(await filesEndingIn(workflows, '.yml')),
+  ];
+  for (const file of sources) {
     // The changelog is the one page whose job is to name older patches.
     if (file === changelog) continue;
     pages.set(file.slice(root.length + 1).replaceAll('\\', '/'), await readFile(file, 'utf8'));

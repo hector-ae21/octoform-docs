@@ -41,4 +41,4 @@ is never repeated.
 - [`github-client.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/test/github-client.test.ts): "a policy managing none of them never asks GraphQL at all"
 - [`graphql.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/test/graphql.test.ts): "a partial response surfaces both halves instead of passing as success"; "a mutation is never retried, however transient the failure looks"
 - [`apply.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/test/apply.test.ts): "every GraphQL-only setting travels in a single mutation"
-- [`src/github/graphql.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/github/graphql.ts)
+- [`src/transports/graphql.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/transports/graphql.ts)

@@ -22,6 +22,7 @@ class OrganizationPolicy {
   rulesets: OrganizationRulesetPolicy[]
   teams: Map
   roles: Map
+  actions: OrganizationActionsPolicy
 }
 
 class PolicySet {
@@ -73,6 +74,7 @@ class Change {
   prerequisites: string[]
   from, to: unknown
   blocked, warning: string [0..1]
+  blockedCode, warningCode: code [0..1]
 }
 
 class AppliedChange {

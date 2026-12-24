@@ -16,6 +16,7 @@ runNpm('test:release');
 runNpm('validate:diagrams');
 runNpm('validate:examples');
 runNpm('validate:pins');
+runNpm('validate:workflows');
 runNpm('validate:secrets');
 run(mkdocs, ['build', '--strict']);
 runNpm('validate:ux');
