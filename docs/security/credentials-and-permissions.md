@@ -77,7 +77,7 @@ these are the ones Octoform can need:
 | Repository permission | What takes it |
 | --- | --- |
 | Metadata (read) | Every command: the repository, its collaborators and its property values |
-| Administration | Settings, security, rulesets, branch protection, environments, collaborators, team access, most Actions settings |
+| Administration | Settings, security, rulesets, branch protection, environments, collaborators, team access, autolinks, deploy keys, most Actions settings |
 | Contents | Reading branches and files, creating them, and renaming the default branch |
 | Workflows (write) | Creating a branch or a file that contains workflow files |
 | Issues or Pull requests | Labels and milestones. Either is enough |

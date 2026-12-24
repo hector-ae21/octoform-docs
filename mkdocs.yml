@@ -162,6 +162,8 @@ nav:
           - Secrets: configuration/secrets.md
           - Dependabot access: configuration/dependabot.md
           - Webhooks: configuration/webhooks.md
+          - Autolinks: configuration/autolinks.md
+          - Deploy keys: configuration/deploy-keys.md
           - Files: configuration/files.md
       - Command line:
           - Command overview: commands/index.md

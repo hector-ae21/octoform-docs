@@ -146,5 +146,7 @@ A change with a warning can be applied, and has a consequence to know first. It 
 | `rename.preserved` | The rename keeps what the old name is attached to. |
 | `workflow.affected` | Workflows of the repository stop working as they did. |
 | `change.irreversible` | Changing the configuration back does not undo it. |
+| `deploy-key.writes` | A deploy key that can write has the access of an admin member. Since `0.7.0`. |
+| `deploy-key.replaced` | A deploy key is removed and added again to change it. Since `0.7.0`. |
 | `webhook.plain-http` | A webhook delivers without encryption. Since `0.7.0`. |
 | `webhook.unverified-tls` | A webhook delivers without verifying the certificate of the receiver. Since `0.7.0`. |
