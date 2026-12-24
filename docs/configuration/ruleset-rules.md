@@ -65,6 +65,20 @@ Every key is optional, and only a declared one is compared. A rule Octoform
 does not model, and a rule the policy simply did not mention, both survive an
 update untouched. See [what an update keeps](#what-an-update-keeps).
 
+Octoform compares a declared key with what the update would leave stored. So a
+value written at its default is not a change:
+
+- `negate: false` or an empty `name` on a [pattern](#patterns);
+- a key of a rule the policy switches off, such as `required_approvals: 2`
+  beside `require_pull_request: false`;
+- a `copilot_code_review` that declares only one of its two fields, when the
+  other one is off.
+
+!!! warning "Fixed in 0.5.2"
+
+    `0.5.1` compared the value as it was written, so each of these planned the
+    same change on every run.
+
 ### Pull requests
 
 | Key | Type |
@@ -248,6 +262,18 @@ declared by name.
 Users, teams and apps are resolved to the ids GitHub's endpoints take before
 anything is sent. A name that resolves to nothing is a blocked line in the plan,
 naming the actor, rather than an exception thrown partway through an apply.
+
+The line lists every actor as the policy declares it, with the mode when it is
+not `always`. The reason says which one was not found:
+
+```text
+    rulesets.protect-main: (unset) -> branch: main; no deletion; bypass: user:release-bot, team:platform (pull_request), RepositoryRole 5 (pull_request)  [skipped: no team called "platform"]
+```
+
+!!! info "Changed in 0.5.2"
+
+    `0.5.1` printed only the kind of an actor it could not find, such as
+    `Team`.
 
 ## What an update keeps
 

@@ -147,14 +147,29 @@ line from a configuration file should not quietly take somebody's access away.
 
 `authoritative: true` asks for the other behavior, with two guards:
 
-- **The lists name nobody.** Nobody is removed. An authoritative membership
-  naming nobody would empty the team, which is what a half-rendered template
-  looks like, and never what anyone means by leaving a section blank. The plan
-  has no line for it, so an empty list looks like a team that already matches.
+- **The lists name nobody.** The membership is blocked and nobody is removed.
+  An authoritative membership naming nobody would empty the team, which is what
+  a half-rendered template looks like, and never what anyone means by leaving a
+  section blank. Name who should be on the team, or remove `authoritative`.
 - **The lists do not name the account the run is authenticated as.** Every
   change to that team's membership is blocked, whether or not the account is on
   the team today. Removing it can be the last change the account is able to
-  make to the team.
+  make to the team. Add the account to one of the lists to apply the rest.
+
+A blocked membership is listed under *not applied* with the reason, and the run
+exits `4`:
+
+```text
+1 not applied:
+
+  (example-org: the organisation itself)
+    organization.membership.platform-oncall: (unset) -> nobody  [skipped: an authoritative membership that names nobody would empty the team, which is not something a blank section should say]
+```
+
+!!! info "Changed in 0.5.2"
+
+    `0.5.1` ignored an authoritative membership that named nobody. The plan had
+    no line for it, and the run could exit `0`.
 
 When the token does not say which account it belongs to, additions still go
 ahead, and every removal and every demotion of a maintainer is blocked.

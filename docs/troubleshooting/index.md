@@ -32,7 +32,10 @@ affected change. Redact tokens and private repository names before sharing it.
 | Apply exits `5` after some successes | Independent endpoint group failed | Run a fresh plan and reconcile the remaining state |
 | Apply exits `4` and names a repository | The repository could not be read, so nothing was planned for it | Check the token's access to it and run again |
 | A repository is missing from the plan | It is archived or excluded | Look for it in the skipped line; declare `repo.archived: false` to unarchive it |
-| An authoritative team or role is not emptied | Its lists name nobody, which removes nobody | Name who should stay; see [the two guards](../configuration/teams.md#authoritative-and-its-two-guards) |
+| An authoritative team or role is blocked and its new value is `nobody` | Its lists name nobody | Name who should stay, or remove `authoritative`; see [the two guards](../configuration/teams.md#authoritative-and-its-two-guards) |
+| An authoritative role is blocked because it would be revoked from the account the run uses | Its lists leave that account out | Add the account to `users`; see [the guards for roles](../configuration/roles.md#authoritative-and-its-two-guards) |
+| A plan exits `4` after upgrading to `0.5.2` | `0.5.1` ignored an authoritative list that names nobody, and did not guard a role that lists only teams | Fix the blocked team or role as above |
+| A ruleset, a protected branch or a property definition is planned again on every run | `0.5.1` took some values written at their default for a difference | [Update to `0.5.2`](../releases/updating.md#updating-to-052) |
 | A branch's protection and its ruleset both blocked | One policy governs the branch through both mechanisms | Delete one of them; see [classic branch protection](../configuration/branch-protection.md#one-branch-one-mechanism) |
 | A team you have appears as a creation | The slug in the file is not the slug GitHub uses | Add the current slug to [`rename_from`](../configuration/teams.md#rename_from), not a second team |
 | Every property definition blocked at once | The definitions could not be read, and the write endpoint replaces | Grant organization custom-property read; the block is per-account, not per-property |
@@ -84,10 +87,14 @@ Several refusals are Octoform's decisions rather than GitHub's, and they exit
 - Removing or converting the **only remaining owner** of an organization.
 - Removing or converting **the account the run is authenticated as**.
 - Removing or lowering that account's own `admin` access to a repository.
+- An `authoritative` team membership or role that names nobody.
 - An `authoritative` team membership, or an `authoritative` role with `users`,
   that does not name the authenticated account.
-- Removing anybody from an authoritative list, or anybody's `admin` access, or
-  any owner, when the token does not say which account it belongs to.
+- An `authoritative` role with only `teams`, when the authenticated account is
+  among the users who hold it today.
+- Removing a person or a team from an authoritative list, or anybody's `admin`
+  access, or any owner, when the token does not say which account it belongs
+  to.
 - Deleting a team whose children the configuration declares should exist.
 
 Each is about leaving nobody able to undo the change. If you genuinely intend

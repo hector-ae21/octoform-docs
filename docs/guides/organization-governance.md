@@ -195,10 +195,15 @@ Not until the lists have been correct for several runs.
 
 `authoritative: true` on a [team membership](../configuration/teams.md#authoritative-and-its-two-guards)
 or a [role](../configuration/roles.md#authoritative-and-its-two-guards) is what
-asks for removal. Two guards protect you from the obvious mistakes: a list
-naming nobody removes nobody, and a list that leaves out the account you are
-authenticated as is blocked. Neither protects you from a list that is simply out
-of date, and the second does not cover a role that lists only teams.
+asks for removal. Two guards protect you from the obvious mistakes. Lists that
+name nobody are blocked, and so are lists that would take the team or the role
+away from the account you are authenticated as. Neither protects you from a list
+that is simply out of date.
+
+!!! warning "Fixed in 0.5.2"
+
+    `0.5.1` did not guard a role that lists only teams, and ignored lists that
+    name nobody without saying so.
 
 Turn it on one team at a time, and read every line that ends in `-> (unset)`
 before confirming: each one takes somebody off.

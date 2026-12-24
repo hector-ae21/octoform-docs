@@ -92,7 +92,21 @@ permission, and API manifests.
 - GraphQL transport: used to read and write four repository settings, and to
   write `features.discussions`; requested only when a policy manages one of
   them.
-- Documentation line: `0.5`; latest verified application patch: `0.5.1`.
+- Documentation line: `0.5`; latest verified application patch: `0.5.2`.
+
+## What changed in `0.5.2`
+
+`0.5.2` is a corrective release. No exported function changed its arguments and
+no exported type changed. These are the changes for programmatic callers:
+
+- **Blocked roles and memberships.** `planOrganization` can return a blocked
+  change for a whole role or a whole team membership, with the key
+  `organization.roles.<role>` or `organization.membership.<team>` and `to` set
+  to `nobody`. Before, these keys always ended in the name of a holder or a
+  member.
+- **Fewer changes.** `planRepo` and `planOrganization` no longer return a change
+  for some values declared at their default. The
+  [changelog](../releases/changelog.md#052-2026-12-24) lists them.
 
 ## What changed in `0.5.1`
 
@@ -161,4 +175,4 @@ The [0.3.1 behavior baseline](v0.3.1-baseline.md) remains the audited
 implementation evidence for the `0.3` line, which stays published. Consult the
 [changelog](../releases/changelog.md) for patch-level availability.
 
-[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v0.5.1/api.json
+[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v0.5.2/api.json

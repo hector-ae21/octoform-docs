@@ -258,6 +258,7 @@
   border: 0;
   border-radius: 0;
   box-shadow: none;
+  margin-inline: 0;
   max-width: 100%;
   overflow: visible;
 }
@@ -307,6 +308,14 @@
 .md-typeset table:not([class]) {
   border: 0.05rem solid var(--octo-border);
   border-radius: 0.45rem;
+}
+
+/* Material widens code blocks and tables past the text with negative margins.
+   Here both are bordered boxes, so they keep the edges of the text. */
+.md-typeset .md-typeset__scrollwrap,
+.md-typeset .admonition .md-typeset__scrollwrap,
+.md-typeset details .md-typeset__scrollwrap {
+  margin-inline: 0;
 }
 
 .md-typeset__table {

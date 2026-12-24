@@ -99,8 +99,8 @@ Nothing in this file removes anybody by omission.
   the line would only stop managing it.
 - `membership.authoritative: false` — the default — means the membership lists
   add people and never remove them. Setting it to `true` is what asks for
-  removal. Even then, lists that name nobody remove nobody, and lists that leave
-  out the account the run is authenticated as are blocked.
+  removal. Even then, the membership is blocked when the lists name nobody, or
+  leave out the account the run is authenticated as.
 
 Both revocations are reported as `destructive`. Taking somebody off a team
 takes them out of every repository that team reached.

@@ -33,6 +33,6 @@ the release line—not the exact package patch or editorial tag—and updates
 `latest` and `stable` only after successful verification and deployment.
 
 For example, publication tag `v0.5.25` can update the public `0.5`
-documentation while the build remains pinned to Octoform `0.5.0`.
+documentation while the build remains pinned to Octoform `0.5.2`.
 
 See [Releases](../../releases/index.md) for the reader-facing version contract.

@@ -13,6 +13,62 @@ patch, but not to `0.5.0`.
 Earlier lines keep their own published documentation; the `0.4` and `0.3`
 entries below remain here as the patch index for those lines.
 
+## 0.5.2 — 2026-12-24
+
+**Applies from:** `0.5.2`  
+**Compatibility:** existing configuration files keep working. A run that names
+nobody in an authoritative list exits `4` instead of ignoring it — read
+**Before upgrading** first.
+
+A corrective release for organizations. Upgrade if a configuration gives an
+organization role to teams with `authoritative: true`.
+
+### Before upgrading
+
+- **An authoritative list that names nobody is now blocked**, on a
+  [team](../configuration/teams.md#authoritative-and-its-two-guards) and on a
+  [role](../configuration/roles.md#authoritative-and-its-two-guards). A job
+  that exited `0` can exit `4`.
+- **An authoritative role that lists only `teams` can now be blocked.** Add the
+  account the run uses to `users` if it holds the role directly.
+- **A plan saved by `0.5.1` is
+  [refused](../commands/apply.md#applying-a-saved-plan).** Plan again with the
+  new version.
+
+The [update procedure](updating.md#updating-to-052) says who needs this release
+and how an unchanged plan can differ.
+
+### Fixed — authoritative teams and roles
+
+- An [authoritative role](../configuration/roles.md#authoritative-and-its-two-guards)
+  that lists only `teams` no longer revokes the role from the account the run
+  is authenticated as. When that account holds the role directly, the role is
+  reported as blocked. Add the account to `users` to apply the rest.
+- Correction to `0.5.1`: with the account behind the token unknown, an
+  authoritative role could still be revoked from teams. Those revocations are
+  now blocked, as the ones from users already were.
+- An authoritative role or team membership that names nobody is reported as
+  blocked, and the run exits `4`. It used to be ignored without a word.
+
+### Fixed — planning
+
+- A value declared at its default no longer plans a change on every run. On
+  [rulesets](../configuration/ruleset-rules.md#rules), that is a pattern rule
+  with `negate: false` or an empty `name`, a key of a rule that is switched
+  off, and a partly declared `copilot_code_review`.
+- The same goes for a
+  [classic branch protection](../configuration/branch-protection.md#what-an-update-keeps)
+  setting the write does not send, an empty `bypass_pull_request_allowances`,
+  and `values_editable_by: org_actors` on a
+  [custom property](../configuration/custom-properties.md) that stores no
+  editors.
+- A ruleset blocked over a
+  [bypass actor](../configuration/ruleset-rules.md#names-are-resolved-while-reading)
+  names the actors the policy declared instead of only their kinds.
+
+The [0.5.2 application Release][release-052] contains the package evidence and
+[SHA-256 manifest][checksums-052].
+
 ## 0.5.1 — 2026-12-24
 
 **Applies from:** `0.5.1`  
@@ -419,6 +475,8 @@ compatible within `0.5`, its guidance and selector entry move to the next minor
 line instead of silently changing the `0.5` contract.
 
 [checksums-032]: https://github.com/hector-ae21/octoform/releases/download/v0.3.2/SHA256SUMS
+[checksums-052]: https://github.com/hector-ae21/octoform/releases/download/v0.5.2/SHA256SUMS
+[release-052]: https://github.com/hector-ae21/octoform/releases/tag/v0.5.2
 [checksums-051]: https://github.com/hector-ae21/octoform/releases/download/v0.5.1/SHA256SUMS
 [release-051]: https://github.com/hector-ae21/octoform/releases/tag/v0.5.1
 [checksums-050]: https://github.com/hector-ae21/octoform/releases/download/v0.5.0/SHA256SUMS

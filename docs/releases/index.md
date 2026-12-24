@@ -2,7 +2,7 @@
 title: Releases
 description: Choose the correct Octoform documentation, understand compatibility, and trace immutable releases.
 application_line: "0.5"
-validated_application_version: "0.5.1"
+validated_application_version: "0.5.2"
 ---
 
 # Releases
@@ -65,7 +65,7 @@ deployment produced from the default branch.
 
 | Documentation | Compatible packages | Latest verified patch | Runtime |
 | --- | --- | --- | --- |
-| [`0.5`](versioning.md) | `0.5.x` subject to availability notices | [`0.5.1`](https://github.com/hector-ae21/octoform/releases/tag/v0.5.1) | Node.js 20 or newer |
+| [`0.5`](versioning.md) | `0.5.x` subject to availability notices | [`0.5.2`](https://github.com/hector-ae21/octoform/releases/tag/v0.5.2) | Node.js 20 or newer |
 | `0.4` (version selector) | `0.4.x`, no longer receiving documentation updates | [`0.4.1`](https://github.com/hector-ae21/octoform/releases/tag/v0.4.1) | Node.js 20 or newer |
 | `0.3` (version selector) | `0.3.x`, no longer receiving documentation updates | [`0.3.2`](https://github.com/hector-ae21/octoform/releases/tag/v0.3.2) | Node.js 20 or newer |
 
@@ -75,6 +75,20 @@ when operating those lines. Within a line, a notice such as
 **Available since 0.5.1** means that the surrounding behavior does not apply to
 `0.5.0`. Changes that would make the line-wide instructions incompatible
 require a new minor documentation version instead.
+
+## Moving from `0.5.1` to `0.5.2`
+
+Upgrade if a configuration gives an
+[organization role](../configuration/roles.md#authoritative-and-its-two-guards)
+to teams with `authoritative: true` and lists no users. `0.5.1` can revoke that
+role from the account the run uses.
+
+An unchanged configuration can plan something different: an authoritative list
+that names nobody is now blocked and the run exits `4`, and some changes that
+came back on every run are gone. The
+[update procedure](updating.md#updating-to-052) says what to check.
+
+Coming from `0.5.0`, read the next section too.
 
 ## Moving from `0.5.0` to `0.5.1`
 
@@ -120,7 +134,7 @@ run.
   records Octoform behavior changes and upgrade notes.
 - [npm package versions](https://www.npmjs.com/package/@hector21/octoform?activeTab=versions)
   identify immutable published application artifacts.
-- The [0.5.1 SHA-256 manifest][checksums] verifies the generated references
+- The [0.5.2 SHA-256 manifest][checksums] verifies the generated references
   attached to the latest application Release.
 
-[checksums]: https://github.com/hector-ae21/octoform/releases/download/v0.5.1/SHA256SUMS
+[checksums]: https://github.com/hector-ae21/octoform/releases/download/v0.5.2/SHA256SUMS
