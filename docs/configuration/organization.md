@@ -35,7 +35,7 @@ to every one of them, and each account's own block
 [combines with it key by key](document-composition.md#how-layers-combine).
 Declare it under the account when it is about one specific organization.
 
-The block has seven parts. This page covers the first two; each of the others has
+The block has ten parts. This page covers the first two; each of the others has
 its own page.
 
 | Key | What it declares |
@@ -47,6 +47,9 @@ its own page.
 | [`teams`](teams.md) | Teams, their nesting, and who is on them |
 | [`roles`](roles.md) | Who holds each organization role |
 | [`actions`](organization-actions.md) | How GitHub Actions works in the whole organization |
+| [`security`](organization-security.md) | Security configurations, immutable releases and push protection patterns |
+| [`dependabot`](dependabot.md#organizationdependabot) | The repositories Dependabot may read, and its secrets |
+| [`webhooks`](webhooks.md) | Webhooks that receive the events of the whole organization |
 
 ## It is planned, not commanded
 

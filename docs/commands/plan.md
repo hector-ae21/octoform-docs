@@ -94,7 +94,7 @@ object identity.
 | `normal` | Metadata | A description, a label color, a team's notification setting |
 | `sensitive` | It affects access, merge safety, or reaches beyond what the file names | `base_permission`, an organization ruleset, an organization role, any `access` grant, branch protection, making a repository private, turning off a security setting, a repository property value |
 | `destructive` | Another run cannot undo it | A deleted team, a deleted property definition, a revoked grant, a deleted label, making a repository public |
-| `cost` | It has a billing consequence | Nothing Octoform manages today |
+| `cost` | It can use paid licences | Turning on `code_security` or `advanced_security` where they are paid, in a repository or in a security configuration, or making a repository private while one is on |
 
 Risk is carried on every change in `--format json` and in a saved plan. `apply` counts the
 changes by risk, marks the sensitive and destructive ones, and asks for a separate

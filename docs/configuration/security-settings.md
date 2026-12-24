@@ -58,6 +58,10 @@ the direction that is hard to reverse in practice: releases published while it
 was on cannot be edited afterwards. When the account enforces immutable releases
 across its repositories, a change to it is blocked with that reason.
 
+To apply one set of settings to many repositories, an organization can also use
+[security configurations](organization-security.md#security-configurations). A setting that an
+enforced configuration holds cannot be changed in the repository.
+
 The secrets that Dependabot uses, and the private repositories it may read, are in
 [Dependabot access](dependabot.md).
 

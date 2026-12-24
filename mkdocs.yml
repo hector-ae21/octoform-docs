@@ -148,6 +148,7 @@ nav:
           - Custom properties: configuration/custom-properties.md
           - Organization rulesets: configuration/organization-rulesets.md
           - Organization Actions settings: configuration/organization-actions.md
+          - Organization security settings: configuration/organization-security.md
           - Teams and membership: configuration/teams.md
           - Organization roles: configuration/roles.md
           - Repository settings: configuration/repository-settings.md

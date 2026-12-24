@@ -31,6 +31,7 @@ defaults:
 | [Organization rulesets](organization-rulesets.md) | `organization.rulesets` and the repositories they select |
 | [Teams and membership](teams.md) | `organization.teams`, nesting, and who is on each one |
 | [Organization Actions settings](organization-actions.md) | `organization.actions`, runner groups, variables and secrets |
+| [Organization security settings](organization-security.md) | `organization.security`: security configurations, immutable releases, push protection patterns |
 | [Dependabot access](dependabot.md) | `organization.dependabot`, the repositories it may read and its secrets |
 | [Webhooks](webhooks.md) | `organization.webhooks` |
 | [Organization roles](roles.md) | `organization.roles`, granted to users and teams |
