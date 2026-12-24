@@ -53,6 +53,7 @@ defaults:
 | [Webhooks](webhooks.md) | `webhooks`: events, format and secret of each one |
 | [Autolinks](autolinks.md) | `autolinks`: references that link to another system |
 | [Deploy keys](deploy-keys.md) | `deploy_keys`: public keys that reach one repository |
+| [GitHub Pages](pages.md) | `pages`: how the site is built, its domain and HTTPS |
 | [Files](files.md) | Safe `create-if-missing` repository file seeding |
 
 Organization membership is the one area that is deliberately not declarative.
@@ -93,7 +94,7 @@ own word for it, and each one has to be written:
 | To remove | Write |
 | --- | --- |
 | A collaborator or team grant | `none` |
-| A label, milestone, team, property definition, environment, variable, secret, webhook, autolink or deploy key | `mode: absent` |
+| A label, milestone, team, property definition, environment, variable, secret, webhook, autolink, deploy key or Pages site | `mode: absent` |
 | A repository custom property value | `''` or `[]` |
 
 Deleting a line from the file never removes anything.

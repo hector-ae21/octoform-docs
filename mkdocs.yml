@@ -164,6 +164,7 @@ nav:
           - Webhooks: configuration/webhooks.md
           - Autolinks: configuration/autolinks.md
           - Deploy keys: configuration/deploy-keys.md
+          - GitHub Pages: configuration/pages.md
           - Files: configuration/files.md
       - Command line:
           - Command overview: commands/index.md

@@ -87,6 +87,7 @@ these are the ones Octoform can need:
 | Dependabot secrets | Dependabot secrets of a repository |
 | Environments | Variables and secrets of an environment |
 | Webhooks | Webhooks of a repository |
+| Pages | The GitHub Pages site. Writing also takes Administration |
 | Custom properties | Writing property values |
 
 | Organization permission | What takes it |
