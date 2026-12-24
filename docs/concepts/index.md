@@ -154,7 +154,7 @@ not a line anybody can delete by accident.
 not by recomputing it. So `apply` can never do something `octoform plan` did
 not just tell you it would do. That is the whole design in one sentence.
 
-Two additions in `0.5` follow the same rule rather than bending it. The
+Two parts of the design follow the same rule rather than bending it. The
 [organization block](../configuration/organization.md) is planned and confirmed
 exactly like a repository setting, because reach is a reason for *more*
 scrutiny, not for a separate path. And when one change waits for another, a

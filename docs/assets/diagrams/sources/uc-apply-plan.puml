@@ -23,8 +23,10 @@ state applyPlan as "UC-08 applyPlan()" {
   Presenting --> Confirming
   note on link
   <b>Octoform</b> asks for confirmation of exactly the displayed
-  operations, one account at a time, and treats any
-  answer other than y as a refusal
+  operations, one account at a time
+  • a plan that removes something needs the login of
+    the account, or --allow-destructive
+  • any other answer is a refusal
   end note
 
   Confirming --> Executing
@@ -47,7 +49,7 @@ state applyPlan as "UC-08 applyPlan()" {
 applyPlan --> CHANGES_APPLIED
 note on link
 every change was applied, exit 0 · something
-was blocked or not examined, exit 4 ·
+was blocked, not examined or not authorized, exit 4 ·
 an operation failed, exit 5
 end note
 

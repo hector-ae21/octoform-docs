@@ -56,7 +56,7 @@ heading that cannot be mistaken for a repository name:
 ```text
 2 change(s) across 0 repositories:
 
-  (example-org: the organisation itself)
+  (example-org: the organization itself)
     organization.profile.description: (unset) -> Platform engineering for the example estate
     organization.members.base_permission: write -> read
 ```
@@ -185,8 +185,8 @@ the reason, so a shared preset stays shareable:
 ```text
 1 not applied:
 
-  (example-personal: the organisation itself)
-    organization.members.base_permission: (unset) -> read  [skipped: "example-personal" is a personal account, which has none of the organisation settings]
+  (example-personal: the organization itself)
+    organization.members.base_permission: (unset) -> read  [skipped: "example-personal" is a personal account, which has none of the organization settings]
 ```
 
 The run exits `4`, as with any other blocked change.

@@ -1,6 +1,6 @@
 ---
 title: Use-case specifications
-description: The fifteen Octoform 0.5 use cases, each specified as a conversation with a primary actor, preconditions, and the states it can end on.
+description: The fifteen Octoform 0.6 use cases, each specified as a conversation with a primary actor, preconditions, and the states it can end on.
 ---
 
 # Use-case specifications
@@ -42,13 +42,13 @@ when a use case is withdrawn.
 
 `plan` and `apply` cover every declared setting. Five use cases write without
 going through that plan. UC-10 and UC-11 record repository types in one custom
-property, and do not ask for a confirmation. UC-13, UC-14 and UC-15 change who is
-in the organization, one person at a time, and do ask, unless `--yes` replaces the question. That is deliberate and is
-argued in each specification: an invitation is an act addressed to a person, not
-a state that a file describes.
+property. UC-13, UC-14 and UC-15 change who is in the organization, one person at a
+time. All of them show what they would write and ask, unless `--yes` replaces the
+question. That is deliberate and is argued in each specification: an invitation is an
+act addressed to a person, not a state that a file describes.
 
 Everything the organization itself *holds* — its profile, member policies,
-properties, rulesets, teams and roles — is planned like any other change, by
+Actions settings, properties, rulesets, teams and roles — is planned like any other change, by
 [`planChanges()`](plan-changes.md) and [`applyPlan()`](apply-plan.md).
 
 ## How to read a specification

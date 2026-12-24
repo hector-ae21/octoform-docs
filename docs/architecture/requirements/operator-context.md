@@ -1,6 +1,6 @@
 ---
 title: Operator context
-description: The states an Octoform 0.5 operator holds, and the use case that moves them between each one.
+description: The states an Octoform 0.6 operator holds, and the use case that moves them between each one.
 ---
 
 # Operator context
@@ -68,9 +68,9 @@ addressed to a person who is emailed about it, so it is confirmed one login at
 a time, at the prompt or with `--yes`, rather than reconciled from a file. See
 [`octoform members`](../../commands/members.md).
 
-Two other transitions write without a plan, and without asking:
-`syncProperties()`, and `classifyRepositories()` with `--apply`. Both write one
-custom property and nothing else.
+Two other transitions write without a plan: `syncProperties()`, and
+`classifyRepositories()` with `--apply`. Both write one custom property and nothing
+else, after the same kind of confirmation.
 
 Everything the organization *itself* holds — its profile, its member policies,
 its properties, rulesets, teams and roles — does go through

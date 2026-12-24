@@ -51,7 +51,7 @@ octoform inspect members --config octoform.yml --owner example-org
 ```
 
 ```text
-Organisation: example-org
+Organization: example-org
   owners: example-lead
   members: example-dev-a, example-dev-b
   outside collaborators: example-contractor

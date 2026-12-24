@@ -1,6 +1,6 @@
 ---
 title: Domain model
-description: Define every declared, observed, capability, planned, and applied concept in Octoform 0.5.
+description: Define every declared, observed, capability, planned, and applied concept in Octoform 0.6.
 ---
 
 # Domain model

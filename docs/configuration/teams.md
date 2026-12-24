@@ -114,6 +114,9 @@ membership:
 A login in both lists is a contradiction in the file, and the plan says so
 rather than picking whichever came last.
 
+GitHub reports an organization owner as a maintainer of every team they are on. An owner
+declared under `members` therefore plans no change.
+
 Promoting somebody to `maintainer` is reported as `sensitive`. Adding an
 ordinary member is `normal`.
 
@@ -162,7 +165,7 @@ exits `4`:
 ```text
 1 not applied:
 
-  (example-org: the organisation itself)
+  (example-org: the organization itself)
     organization.membership.platform-oncall: (unset) -> nobody  [skipped: an authoritative membership that names nobody would empty the team, which is not something a blank section should say]
 ```
 
@@ -171,8 +174,10 @@ exits `4`:
     `0.5.1` ignored an authoritative membership that named nobody. The plan had
     no line for it, and the run could exit `0`.
 
-When the token does not say which account it belongs to, additions still go
-ahead, and every removal and every demotion of a maintainer is blocked.
+Demoting that account from maintainer to member is blocked as well.
+
+The bot account of a [GitHub App](../getting-started/authentication.md#tokens-of-a-github-app)
+cannot be on a team, so these guards do not apply to it and the lists do not have to name it.
 
 None of this comes from GitHub. These are decisions taken here, because GitHub
 performs all of it happily.
@@ -197,6 +202,13 @@ GitHub deletes a parent's child teams along with it. So `mode: absent` on a
 team whose children the configuration declares should exist is a file asking
 for two contradictory things, and is refused rather than resolved — the plan
 names the children that would go with it.
+
+Child teams that the configuration does not declare go with it too. The plan warns and
+names them:
+
+```text
+GitHub deletes its child teams with it: example-team-a, example-team-b
+```
 
 Deleting a team is `destructive` and is not recoverable: the team, its
 children, and every repository grant they carried are gone. Recreating a team

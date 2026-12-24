@@ -34,16 +34,22 @@ description: Specification of the write use case that converges an organization 
 | --- | --- | --- |
 | 1 | Repository operator | Asks for the organization property schema to match the declared types |
 | 2 | Octoform | Reads the property definition the organization currently carries, so that the fields the configuration does not declare survive the write |
-| 3 | Octoform | Writes the allowed values, then the types declared for named repositories that differ from the recorded ones |
-| 4 | Repository operator | Receives the outcome of each write separately |
+| 3 | Octoform | Shows the allowed values and the repository types it would write, and asks for confirmation |
+| 4 | Repository operator | Confirms, declines, or has already confirmed with `--yes` |
+| 5 | Octoform | Writes the allowed values, then the types declared for named repositories that differ from the recorded ones, and reports each write separately |
 
-## It writes without asking
+## It asks before it writes
 
-The use case has no preview and no confirmation prompt. Its scope is one
+The use case shows what it would write and asks. `--yes` replaces the question, and an
+unattended run needs it. Its scope is one
 property: the allowed values come from the keys of `types`, and the recorded
 values from `repos.<name>.type`. A definition that could not be read is not
 written, because GitHub replaces the whole definition and the fields nobody read
 would be lost.
+
+!!! info "This changed in 0.6.0"
+
+    Earlier versions wrote without asking.
 
 ## Omission is not deletion
 
@@ -68,19 +74,21 @@ use case does not apply to a personal account at all.
 | --- | --- | --- |
 | `RequestingSync` | The operator has asked for convergence | Establish the selection and the account kind |
 | `Reconciling` | Declared values are being compared with the current schema | Consider only what the configuration declares |
+| `Confirming` | The writes are being shown | Write nothing unless the answer is `y` or the run says `--yes` |
 | `Writing` | Convergence is being attempted | Report each write separately, and leave undeclared repositories alone |
 
 ## Connection with the operator context
 
 - `CONFIGURATION_RESOLVED` → `syncProperties()` → `PROPERTY_SCHEMA_SYNCHRONIZED`
 - `CONFIGURATION_RESOLVED` → `syncProperties()` → `CONFIGURATION_RESOLVED` when
-  the account cannot support it or a write fails
+  the account cannot support it, the confirmation is declined or a write fails
 
 | Exit | Meaning |
 | --- | --- |
 | `0` | The definition and the declared values converged |
+| `1` | Declined at the prompt |
 | `2` | A personal account, no `classify.property`, or no `types` |
-| `3` | There is no token, it lacks a scope or a user, or GitHub refused it |
+| `3` | There is no token, it lacks a scope, or GitHub refused it |
 | `4` | The definitions or the recorded values could not be read |
 | `5` | A write failed, or the account could not be read |
 

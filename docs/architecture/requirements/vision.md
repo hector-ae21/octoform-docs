@@ -1,6 +1,6 @@
 ---
 title: Vision
-description: The problem Octoform 0.5 solves, who it serves, what it does and does not do, and the constraints it works under.
+description: The problem Octoform 0.6 solves, who it serves, what it does and does not do, and the constraints it works under.
 ---
 
 # Vision
@@ -19,7 +19,8 @@ what it should be like, and they do not compare the two.
 
 Octoform keeps the intention in reviewed YAML, compares it with what GitHub
 holds and shows the difference as a plan. It writes after somebody approves that
-plan, or without asking when the run says `--yes`.
+plan, or without asking when the run says `--yes`. Removing something needs its own
+authorization.
 
 | Statement | What it commits the product to |
 | --- | --- |
@@ -66,11 +67,11 @@ settings it can manage are listed in the
 | Overwrite files | A seed file is created when it is missing and never updated. |
 | Decide who belongs to an organization from a file | Membership is changed by a command, one person at a time. |
 | Run as a service | There is no server, database or schedule. A pipeline provides the schedule. |
-| Manage what it does not list | Secrets, GitHub Actions settings, webhooks and many other areas are outside this release. The [API surface](../../reference/github-api-surface.md) records each operation. |
+| Manage what it does not list | Secrets, webhooks, security products and many other areas are outside this release. The [API surface](../../reference/github-api-surface.md) records each operation. |
 
 ## Constraints
 
-- Node.js 20 or later. Versions 20, 22 and 24 are tested.
+- Node.js 22 or later. Versions 22, 24 and 26 are tested.
 - GitHub.com only: no setting selects another API address.
 - What a run can read and change is limited by its token and by GitHub's
   permissions.
@@ -80,5 +81,5 @@ settings it can manage are listed in the
 
 ## Sources
 
-[`README.md`](https://github.com/hector-ae21/octoform/blob/v0.5.2/README.md), [`CONTRIBUTING.md`](https://github.com/hector-ae21/octoform/blob/v0.5.2/CONTRIBUTING.md), [`.github/SECURITY.md`](https://github.com/hector-ae21/octoform/blob/v0.5.2/.github/SECURITY.md),
-[`package.json`](https://github.com/hector-ae21/octoform/blob/v0.5.2/package.json) and [`src/cli-contract.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/cli-contract.ts) at version `0.5.2`.
+[`README.md`](https://github.com/hector-ae21/octoform/blob/v0.6.0/README.md), [`CONTRIBUTING.md`](https://github.com/hector-ae21/octoform/blob/v0.6.0/CONTRIBUTING.md), [`.github/SECURITY.md`](https://github.com/hector-ae21/octoform/blob/v0.6.0/.github/SECURITY.md),
+[`package.json`](https://github.com/hector-ae21/octoform/blob/v0.6.0/package.json) and [`src/cli-contract.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/cli-contract.ts) at version `0.6.0`.

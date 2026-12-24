@@ -10,7 +10,7 @@ governance tool for GitHub repositories.
 
 The published site is available at
 <https://hector-ae21.github.io/octoform-docs/>. The site has one version per
-Octoform `MAJOR.MINOR` line, such as `0.5`. Publication tags share that
+Octoform `MAJOR.MINOR` line, such as `0.6`. Publication tags share that
 `MAJOR.MINOR`, while their patch number advances independently of the package.
 Every publication identifies the exact application patch it was validated
 against.

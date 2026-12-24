@@ -155,7 +155,7 @@ Declare the previous values and run again. Removing the entry from the file
 stops managing the branch; it does not remove the protection.
 
 To take protection off a branch, remove it in GitHub after review. Octoform
-`0.5` models the desired protection, not its deletion.
+Octoform models the desired protection, not its deletion.
 
 ## When to prefer a ruleset
 

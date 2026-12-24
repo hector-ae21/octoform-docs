@@ -53,7 +53,7 @@ finish without rewriting tracked sources.
 ## Versioning
 
 The published site has one version per Octoform `MAJOR.MINOR` line, such as
-`/0.5/`. Every merge to the default `v0.x` branch creates an immutable
+`/0.6/`. Every merge to the default `v0.x` branch creates an immutable
 publication tag and GitHub Release, and updates that line in place. The tag
 shares the line's `MAJOR.MINOR`; its patch advances independently of the npm
 package. Exact-patch, `latest`, and `stable` URLs are redirects. For an earlier

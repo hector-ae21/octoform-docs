@@ -141,7 +141,7 @@ Refused twice over on a fresh organization, since you are both the only owner
 and the account the run is authenticated as:
 
 ```text
-Refused: "<login>" is the only owner of this organisation, and an organisation with no owners cannot be administered by anybody; "<login>" is the account this run is authenticated as, and it could not put itself back.
+Refused: "<login>" is the only owner of this organization, and an organization with no owners cannot be administered by anybody; "<login>" is the account this run is authenticated as, and it could not put itself back.
 ```
 
 ### An authoritative membership that names nobody
@@ -211,7 +211,7 @@ organization:
       users: [example-operator]
 ```
 
-> no organisation role called "Sandbox release manager", and there is no
+> no organization role called "Sandbox release manager", and there is no
 > endpoint that creates one, so this is a name rather than a definition
 
 ### An organization ruleset selected two ways at once
@@ -240,7 +240,7 @@ organization:
         include: ['~ALL']
 ```
 
-> a merge queue rule is not among the rules an organisation ruleset can carry
+> a merge queue rule is not among the rules an organization ruleset can carry
 
 ## 7. Probe the personal-account boundary
 

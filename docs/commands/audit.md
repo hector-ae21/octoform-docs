@@ -1,6 +1,6 @@
 ---
 title: octoform audit
-description: Inventory repositories and report read-only compliance findings with Octoform 0.5.
+description: Inventory repositories and report read-only compliance findings with Octoform 0.6.
 ---
 
 # `octoform audit`

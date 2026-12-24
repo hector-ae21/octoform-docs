@@ -7,8 +7,8 @@ description: Why Octoform has no command that undoes an apply, and what to do in
 
 | Attribute | Value |
 | --- | --- |
-| Status | In force in `0.5.2` |
-| First public evidence | [`README.md`](https://github.com/hector-ae21/octoform/blob/v0.5.2/README.md), first in `0.5.0`, 2026-08-16 |
+| Status | In force in `0.6.0` |
+| First public evidence | [`README.md`](https://github.com/hector-ae21/octoform/blob/v0.6.0/README.md), first in `0.5.0`, 2026-08-16 |
 | Decision date | Not recorded |
 | Reason | Stated in the README |
 
@@ -39,8 +39,8 @@ file and apply again.
 
 ## Evidence
 
-- [`README.md`](https://github.com/hector-ae21/octoform/blob/v0.5.2/README.md)
-- [`collection-boundaries.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/test/collection-boundaries.test.ts): "a change that removes something is always destructive, whatever the family", for the collections of a repository
-- [`teams.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/test/teams.test.ts): "deleting a team is destructive, because its children go with it"
-- [`src/core/organization.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/core/organization.ts), for the revocation of a role
+- [`README.md`](https://github.com/hector-ae21/octoform/blob/v0.6.0/README.md)
+- [`collection-boundaries.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/test/collection-boundaries.test.ts): "a change that removes something is always destructive, whatever the family", for the collections of a repository
+- [`teams.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/test/teams.test.ts): "deleting a team is destructive, because its children go with it"
+- [`src/core/organization.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/core/organization.ts), for the revocation of a role
 - [Incidents and recovery](../../security/incidents-and-recovery.md)

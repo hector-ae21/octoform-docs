@@ -1,6 +1,6 @@
 ---
 title: Document composition
-description: Declare accounts, state the contract version, reuse named policies, compose imports, and exclude repositories in Octoform 0.5.
+description: Declare accounts, state the contract version, reuse named policies, compose imports, and exclude repositories in Octoform 0.6.
 ---
 
 # Document composition
@@ -75,7 +75,8 @@ owner: your-account
 ```
 
 A single-account file keeps its exact meaning: the same document produces the
-same plans it did before `owners` existed. Nothing has to be migrated.
+same plans it did before `owners` existed. Nothing has to be migrated during `0.x`.
+Every command prints one note about it on standard error.
 [`octoform config migrate`](../commands/config.md) converts one to the
 multi-account shape when you want it, previewing by default and preserving
 comments.
@@ -234,6 +235,17 @@ grants that came from the wider layers.
     instead of combining with it, so a repository that added one grant lost
     every grant it inherited. Inherited grants and values can therefore appear
     in the first `0.5.1` plan of a file nobody edited.
+
+### A list names each thing once
+
+Two entries of one list that name the same label, milestone, environment, ruleset,
+protected branch, file or person are refused when the file loads. The message has the
+path and the name. Two layers that name the same entry are not a duplicate: the narrower
+list replaces the wider one.
+
+!!! info "Changed in 0.6.0"
+
+    Such a file used to load, and could plan the same change twice.
 
 ### Empty is not null
 

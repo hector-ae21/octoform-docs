@@ -76,7 +76,7 @@ Two consequences follow, and both are visible in a plan:
 ```text
 1 not applied:
 
-  (example-org: the organisation itself)
+  (example-org: the organization itself)
     organization.properties.tier: (unreadable) -> single_select; description=How closely this repository is watched; default_value=bronze; allowed_values=bronze|silver|gold; values_editable_by=org_actors  [skipped: could not read the current custom property definitions, and writing one replaces every field of it]
 ```
 

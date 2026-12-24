@@ -1,6 +1,6 @@
 ---
 title: Glossary
-description: One precise definition for each term used by the Octoform 0.5 documentation.
+description: One precise definition for each term used by the Octoform 0.6 documentation.
 ---
 
 # Glossary
@@ -16,7 +16,7 @@ Each term has one meaning in these pages. Names in `code` are types of the
 | Owner | An account that the configuration declares, by login, in `owner` or `owners`. Also GitHub's word for an organization administrator; these pages then say *organization owner*. |
 | Owner kind | Whether an account is an organization or a personal account, as GitHub answers. |
 | Numeric identity | The number GitHub gives an account. It survives a rename, so a saved plan records it. |
-| Actor | In a saved plan, the login the token belongs to. In the requirements, a [role](actors-and-use-cases.md) that interacts with Octoform. |
+| Actor | In a plan, the login the token acts as: a person, or the bot account of a GitHub App. In the requirements, a [role](actors-and-use-cases.md) that interacts with Octoform. |
 | Selection | The accounts and repositories one run works on, after exclusions and after `--owner`, `--repo` and `--type`. |
 | Narrowed run | A run with `--repo` or `--type`. It leaves the changes to the organization itself out. |
 
@@ -60,12 +60,13 @@ Each term has one meaning in these pages. Names in `code` are types of the
 | Blocked | A change that is reported and not sent, with the reason: it could not be proven available or safe, or something it waits for failed. |
 | Warning | A known consequence of a change that can still be applied. |
 | Sensitive | A risk level: the change affects access, merge safety, or repositories beyond the one it names. Revoking an organization role and clearing a property value are sensitive. |
-| Destructive | A risk level: the change deletes a team, a property definition, a label or a milestone, takes somebody off a team, or revokes access to a repository. |
+| Destructive | A risk level: the change deletes something GitHub does not keep, takes somebody off a team, or revokes access to a repository. It needs [its own authorization](../../commands/apply.md#destructive-changes). |
 | Prerequisite | A change that has to succeed before another one is attempted. |
 | Not examined | A repository that could not be read, or whose type could not be. Nothing is planned for it. |
 | Skipped | An archived repository that the policy does not unarchive. |
+| Diagnostic code | A stable word, such as `plan.unwritable`, that names the kind of a problem. The sentence beside it can change between versions; the code does not. The [list of codes](../../reference/codes.md) has them all. |
 | Saved plan | The JSON file written by `plan --out`: the changes, plus what is needed to detect that something moved. Also called the plan artifact. It is not signed. |
-| Digest | A SHA-256 value computed from the configuration. It shows that the content changed, not who changed it. |
+| Digest | A SHA-256 value computed from the configuration or from a seed file. It shows that the content changed, not who changed it. |
 | Stale | Said of a saved plan that no longer matches its configuration, its actor, its version, its time window, or GitHub. |
 | Outcome | The end of an accepted change: `applied`, `failed` or `blocked`. |
 | Exit class | The number a command ends with, from `0` to `5`. The [execution contract](../../commands/execution-contract.md) defines each one. |
@@ -80,4 +81,6 @@ Each term has one meaning in these pages. Names in `code` are types of the
 | Invitation | A request to join that the person has not accepted yet. |
 | Custom property | A field the organization defines and each repository answers. The definition and the value are declared in different places. |
 | Ruleset | A named set of rules for branches, tags or pushes, on one repository or across the organization. |
+| Runner group | A named set of self-hosted runners, with the repositories and workflows that can use it. |
+| Variable | A value that is not secret and that workflows can read, on a repository, an environment or the organization. |
 | Base permission | What every member can do in every repository of the organization. |

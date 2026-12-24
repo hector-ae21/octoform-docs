@@ -62,7 +62,7 @@ repository's GraphQL node identity could not be read.
 
 ## Deployment consequences
 
-There is no Octoform server, database, or queue in `0.5`. The only thing that
+There is no Octoform server, database, or queue. The only thing that
 outlives the process is a plan the operator asked for with `plan --out`: a
 file, not a service, which a later `apply --plan` verifies before acting on.
 The [deployment view](deployment-view.md) shows where each element runs.

@@ -45,8 +45,8 @@ end note
 classifyRepositories -[#A78BFA]-> TYPES_PROPOSED
 note on link
 --apply wrote the values as an organization custom
-property, without a further prompt; exit 0, or 5
-when a write failed
+property, after a confirmation; exit 0, 1 when it
+was declined, or 5 when a write failed
 end note
 
 classifyRepositories -[#A78BFA]-> CONFIGURATION_RESOLVED

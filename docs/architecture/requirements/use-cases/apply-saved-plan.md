@@ -34,8 +34,8 @@ description: Specification of the use case that verifies a saved plan, reads Git
 | --- | --- | --- |
 | 1 | Change reviewer | Hands over a saved plan and asks for exactly the operations it records |
 | 2 | Octoform | Checks what the file claims, and refuses at the first check that does not hold |
-| 3 | Octoform | Shows the recorded changes and asks for confirmation |
-| 4 | Change reviewer | Authorizes the run, or declines |
+| 3 | Octoform | Shows the recorded changes, lists the destructive ones together, and asks for confirmation |
+| 4 | Change reviewer | Authorizes the run, or declines. [Confirmation](apply-plan.md#confirmation-is-scoped-to-the-run) follows the same rules as without a saved plan |
 | 5 | Octoform | Reads GitHub again for every account with recorded changes, and refuses the whole plan if one of them would no longer be sent unchanged |
 | 6 | Octoform | Performs exactly the recorded operations, one account at a time |
 | 7 | Change reviewer | Receives one outcome per change of the plan they approved |
@@ -70,6 +70,7 @@ accounts and repositories again and plans them again. That fresh plan is used
 only to compare. The run is refused, for every account, when a recorded change:
 
 - would now be sent with different content;
+- would now copy a seed file whose content changed after the review;
 - is no longer part of a plan, because GitHub already matches it or what it
   applied to is gone;
 - can no longer be applied, because it is now blocked;
@@ -110,7 +111,7 @@ new artifact.
 | --- | --- | --- |
 | `PresentingArtifact` | The plan file has been supplied | Read it without trusting it |
 | `Verifying` | The claims of the file are being checked | Refuse on the first that does not hold, and name it |
-| `Confirming` | The recorded changes are being shown | Treat anything but `y` as a refusal |
+| `Confirming` | The recorded changes are being shown | Ask for more when something is removed, and treat any other answer as a refusal |
 | `Rereading` | GitHub is being read again | Compare, and refuse the whole plan if one recorded change moved |
 | `Executing` | Recorded operations are being attempted | Perform exactly what is recorded, no more |
 
@@ -129,7 +130,7 @@ artifact is what makes it possible.
 | `1` | Declined at the prompt |
 | `2` | The plan was refused, and nothing was written. A token without a login is refused here, because the recorded actor does not match. |
 | `3` | There is no token, or GitHub refused it |
-| `4` | The plan holds blocked changes, or a change was not attempted because its prerequisite failed |
+| `4` | The plan holds blocked changes, a change was not attempted because its prerequisite failed, or a destructive change was not authorized, and then nothing was written for any account |
 | `5` | A change failed; or an account no longer exists or could not be read, and nothing was written |
 
 ## Vocabulary

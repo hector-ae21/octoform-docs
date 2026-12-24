@@ -20,7 +20,7 @@ the compatible `MAJOR.MINOR` line described by that revision.
 
 [Open the PlantUML source](../../assets/diagrams/sources/release-pipelines.puml)
 
-The full verification runs on every pull request, on Node.js 20, 22 and 24. A
+The full verification runs on every pull request, on Node.js 22, 24 and 26. A
 reviewed merge to the version branch then checks the release metadata and creates
 an annotated tag. The release workflow starts on that tag: it checks that the tag
 matches the package version, that the version was not published from another
@@ -44,7 +44,7 @@ independently within the documented Octoform `MAJOR.MINOR` line. Mike deploys
 the release line—not the exact package patch or editorial tag—and updates
 `latest` and `stable` only after successful verification and deployment.
 
-For example, publication tag `v0.5.25` can update the public `0.5`
-documentation while the build remains pinned to Octoform `0.5.2`.
+For example, publication tag `v0.6.4` can update the public `0.6`
+documentation while the build remains pinned to Octoform `0.6.0`.
 
 See [Releases](../../releases/index.md) for the reader-facing version contract.

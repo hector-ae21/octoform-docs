@@ -54,8 +54,9 @@ acting:
 Recording both digests is deliberate. The source digest catches an edited
 file; the structural digest catches a document that means something different.
 
-The content of the [seed files](../../../configuration/files.md) that a policy
-copies is not recorded or covered by a digest: the plan names their paths only.
+For each [seed file](../../../configuration/files.md) that a policy copies, the plan
+records the path, the size and a digest, not the content. A seed file that changes after
+the review makes the saved plan stale.
 
 The file is neither signed nor encrypted, and it holds no key. The digests show
 that the configuration changed since the plan was made. They do not prove who wrote the
@@ -83,9 +84,10 @@ anything the first did not describe.
 
 ## Handling
 
-The artifact carries no credential, and is created readable by its owner only
-where the platform supports file modes. A file that already exists at that path
-keeps the permissions it had, so prefer a new path. The artifact does name private repositories and
+The artifact carries no credential. It is written whole or not at all, and only its
+owner can read it where the platform supports file modes, also when it replaces a file
+that allowed more. Octoform refuses a path that holds anything but a regular file. The
+artifact does name private repositories and
 their settings, so it deserves the same care as the configuration: it is not
 a build log attachment.
 

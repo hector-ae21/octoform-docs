@@ -1,6 +1,6 @@
 ---
 title: Classification and audit
-description: Infer repository types and declare read-only compliance expectations in Octoform 0.5.
+description: Infer repository types and declare read-only compliance expectations in Octoform 0.6.
 ---
 
 # Classification and audit

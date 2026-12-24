@@ -22,7 +22,7 @@ An apply workflow should have:
 - minimal log and artifact retention;
 - a new read-only plan after any failure.
 
-See [CI/CD automation](../automation/index.md) for supported `0.5` examples
+See [CI/CD automation](../automation/index.md) for supported examples
 and for how one job hands a reviewed plan to another.
 
 ## Threats and mitigations

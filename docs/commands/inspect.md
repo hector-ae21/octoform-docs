@@ -37,14 +37,14 @@ can therefore do. This one does contact GitHub, because that is where the
 evidence is.
 
 ```text
-Organisation: example-org (id 12345678) — team plan
-  organisation-wide rulesets: available
+Organization: example-org (id 12345678) — team plan
+  organization-wide rulesets: available
   no declarations that do not apply to this owner
 
 Personal account: example-personal (id 87654321)
-  organisation-wide rulesets: not available
+  organization-wide rulesets: not available
   declarations that do not apply to this owner:
-    classify.property: "example-personal" is a personal account, so "classify.property" does not apply: custom properties are an organisation-only feature, so repository types come from the "repos" entries in the configuration file instead.
+    classify.property: "example-personal" is a personal account, so "classify.property" does not apply: custom properties are an organization-only feature, so repository types come from the "repos" entries in the configuration file instead.
 ```
 
 Each line is evidence, not a guess:

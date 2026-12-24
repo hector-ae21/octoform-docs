@@ -9,7 +9,7 @@ participant "npm registry" as NPM
 participant "GitHub Releases" as Releases
 
 Maintainer -> AppRepo : open pull request
-AppRepo -> AppCI : verify on Node.js\n20, 22 and 24
+AppRepo -> AppCI : verify on Node.js\n22, 24 and 26
 Maintainer -> AppRepo : merge reviewed pull\nrequest to vMAJOR.x
 AppRepo -> AppCI : protected branch push
 AppCI -> AppCI : check release metadata

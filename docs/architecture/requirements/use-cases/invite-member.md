@@ -72,7 +72,7 @@ There is no diff here, so the two "already done" states carry it instead:
 | `0` | The invitation was sent, or there was nothing to send |
 | `1` | Declined at the prompt |
 | `2` | The role is not one GitHub accepts, or the account is personal |
-| `3` | There is no token, it lacks a scope or a user, or GitHub refused it |
+| `3` | There is no token, it lacks a scope, or GitHub refused it |
 | `4` | No GitHub account answers to the login, or it could not be looked up |
 | `5` | GitHub refused the invitation |
 

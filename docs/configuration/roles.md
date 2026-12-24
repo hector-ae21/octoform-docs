@@ -38,8 +38,8 @@ refused as a name rather than treated as a request to define it:
 ```text
 1 not applied:
 
-  (example-org: the organisation itself)
-    organization.roles.Release manager.users.example-lead: (unset) -> Release manager  [skipped: no organisation role called "Release manager", and there is no endpoint that creates one, so this is a name rather than a definition]
+  (example-org: the organization itself)
+    organization.roles.Release manager.users.example-lead: (unset) -> Release manager  [skipped: no organization role called "Release manager", and there is no endpoint that creates one, so this is a name rather than a definition]
 ```
 
 Custom repository roles are not modeled at all, for the same reason.
@@ -83,7 +83,7 @@ What the second guard looks at depends on the lists:
 | The role lists | It is blocked when |
 | --- | --- |
 | `users`, with or without `teams` | `users` does not name the account, whether or not it holds the role today |
-| Only `teams` | GitHub lists the account among the users who hold the role today |
+| Only `teams` | The account holds the role directly today |
 
 In the example at the top, the run has to be authenticated as `example-auditor`
 or `example-lead`.
@@ -94,15 +94,31 @@ A blocked role is listed under *not applied* with the reason, and the run exits
 ```text
 1 not applied:
 
-  (example-org: the organisation itself)
+  (example-org: the organization itself)
     organization.roles.Security manager: (unset) -> nobody  [skipped: an authoritative role that names nobody would revoke it from everyone, which is not something a blank section should say]
 ```
 
-The guard compares accounts, not teams. Before confirming, check that a team
-losing the role is not the one that gives it to the account the run uses.
+A team can also be the only reason the account holds a role. Revoking the role from that
+team, or deleting the team, is blocked too, unless the account owns the organization or
+another team that stays gives it the role.
 
-When the token does not say which account it belongs to, grants still go ahead,
-and every revocation is blocked, from users and from teams.
+The bot account of a [GitHub App](../getting-started/authentication.md#tokens-of-a-github-app)
+cannot hold an organization role, so these guards do not apply to it and the lists do not
+have to name it.
+
+!!! info "Changed in 0.6.0"
+
+    The guard used to look at accounts only, and a team could take the role away from the
+    account the run used.
+
+## Held directly, or through a team
+
+GitHub lists a person who holds a role through a team beside the ones who hold it
+directly. Octoform compares `users` with the direct holders only:
+
+- A person listed in `users` who holds the role through a team is granted it directly.
+- A person who holds it only through a team is not revoked by an authoritative role. What
+  decides is whether the team is listed in `teams`.
 
 !!! warning "Fixed in 0.5.2"
 
