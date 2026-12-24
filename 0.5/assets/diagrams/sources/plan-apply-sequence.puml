@@ -2,53 +2,42 @@
 !include _theme.iuml
 hide footbox
 
-actor Operator
-participant "CLI apply command" as CLI
-participant "Configuration resolver" as Config
-participant "plan()" as Plan
-participant "GitHub client" as Client
-participant "GitHub REST API" as GitHub
-participant "planRepo()" as Planner
-participant "Change applier" as Applier
+actor "Repository operator" as Operator
+participant "cli.ts" as CLI
+participant "commands/\napply.ts" as Apply
+participant "commands/\nplan.ts" as Plan
+participant "commands/\nexecute.ts" as Execute
+participant "github/\napply.ts" as Applier
+participant "GitHub API" as GitHub
 
 Operator -> CLI : octoform apply [filters]
-CLI -> Config : loadConfig(path)
-Config --> CLI : normalized Config
-CLI -> Client : create client and check classic scopes
-Client -> GitHub : GET /user
-GitHub --> Client : authenticated identity and headers
-CLI -> Plan : plan(..., quiet: true)
-Plan -> Client : detect owner and list repositories
-Client -> GitHub : discovery requests
-GitHub --> Client : repositories and owner evidence
+CLI -> CLI : load and validate\nthe configuration
+CLI -> GitHub : check the token\nand its classic scopes
 
-loop each selected repository
-  Plan -> Config : resolvePolicy(config, repository)
-  Config --> Plan : effective PolicySet
-  Plan -> Client : read only policy-relevant state
-  Client -> GitHub : repository, capability and resource GETs
-  GitHub --> Client : observed state or unreadable evidence
-  Client --> Plan : RepositoryDetail
-  Plan -> Planner : planRepo(detail, policy, capabilities)
-  Planner --> Plan : executable and blocked Change[]
-end
+loop each selected account, in declaration order
+  CLI -> Apply : apply(scope, options)
+  Apply -> Plan : plan(scope, filter)
+  Plan -> GitHub : discover, then read\nthe account and each\nselected repository
+  GitHub --> Plan : observed state, or\nunreadable evidence
+  Plan --> Apply : changes, blocked,\nnot examined, skipped
+  Apply -> Operator : show what will be sent,\nand how many are blocked
 
-Plan --> CLI : one computed plan
-CLI -> Operator : show executable changes and blocked count
-
-alt no executable changes
-  CLI --> Operator : nothing to apply
-else confirmation declined
-  Operator --> CLI : no
-  CLI --> Operator : aborted; no mutation
-else confirmed or protected --yes
-  Operator --> CLI : yes
-  loop each repository
-    CLI -> Applier : already displayed Change[]
-    Applier -> GitHub : ordered, endpoint-grouped mutations
+  alt no executable change
+    Apply --> CLI : nothing to apply
+  else confirmation declined
+    Operator --> Apply : any answer but y
+    Apply --> CLI : aborted; no mutation
+  else confirmed, or --yes
+    Operator --> Apply : y
+    Apply -> Execute : the displayed Change[]
+    Execute -> Applier : account, shared property\nvalues, repositories
+    Applier -> GitHub : ordered writes,\ngrouped by endpoint
     GitHub --> Applier : success or API error
-    Applier --> CLI : AppliedChange[]
+    Applier --> Execute : results
+    Execute --> Apply : one outcome per change
+    Apply -> Operator : outcomes
   end
-  CLI --> Operator : per-change outcomes and exit code
 end
+
+CLI --> Operator : most severe exit class
 @enduml

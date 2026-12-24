@@ -5,7 +5,7 @@ left to right direction
 actor "Person" as Person
 rectangle "Repository" as Repo
 
-package "Declared by the organisation" {
+package "Declared by the organization" {
   rectangle "organization.members.base_permission\nA floor under every repository" as Base
   rectangle "organization.roles.<name>\nAssignment only" as Role
   rectangle "organization.teams.<slug>.membership\nWho is on the team" as Team
@@ -21,11 +21,11 @@ Person --> Team : as member or maintainer
 Person --> Role : as a holder
 Person --> Direct : by name
 
-Base --> Repo : every repository the\norganisation owns
+Base --> Repo : every repository the\norganization owns
 Team --> TeamGrant
 TeamGrant --> Repo : one repository
 Direct --> Repo : one repository
-Role --> Repo : every repository the\norganisation owns
+Role --> Repo : every repository the\norganization owns
 
 note bottom of Base
   <b>The floor is not a grant.</b> No repository

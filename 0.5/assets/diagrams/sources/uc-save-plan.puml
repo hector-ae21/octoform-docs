@@ -1,7 +1,7 @@
 @startuml uc-save-plan
 !include _theme.iuml
 
-state savePlan as "savePlan()" {
+state savePlan as "UC-07 savePlan()" {
 
   state " " as RequestingArtifact
   state " " as Recording
@@ -17,7 +17,7 @@ state savePlan as "savePlan()" {
   note on link
   <b>Octoform</b> plans as usual and records the identity the
   plan was produced under
-  • the authenticated actor
+  • the Octoform version and the authenticated actor
   • each account's numeric identity
   • a digest of every configuration source file
   • a digest of the resolved configuration itself
@@ -27,6 +27,7 @@ state savePlan as "savePlan()" {
   note on link
   <b>Octoform</b> writes the artifact and gives it an expiry,
   one hour by default
+  • it is plain JSON: not signed, and not encrypted
   • it carries no credential
   • it does name private repositories and their
     settings, so it is as sensitive as the configuration
@@ -41,12 +42,14 @@ state savePlan as "savePlan()" {
 
 savePlan --> PLAN_SAVED
 note on link
-the artifact is on disk and reviewable
+the artifact is on disk and reviewable;
+the exit class is that of the plan
 end note
 
-savePlan -[#A78BFA]-> PLAN_SAVED
+savePlan -[#A78BFA]-> CONFIGURATION_RESOLVED
 note on link
---expires-in narrows the window in which
-the artifact stays applicable
+no file is written: an account could not be planned,
+exit 3 or 5 · the token exposes no login, exit 2 ·
+the path cannot be written, exit 5
 end note
 @enduml

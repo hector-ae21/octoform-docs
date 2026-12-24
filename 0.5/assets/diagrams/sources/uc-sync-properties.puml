@@ -1,7 +1,7 @@
 @startuml uc-sync-properties
 !include _theme.iuml
 
-state syncProperties as "syncProperties()" {
+state syncProperties as "UC-11 syncProperties()" {
 
   state " " as RequestingSync
   state " " as Reconciling
@@ -9,30 +9,29 @@ state syncProperties as "syncProperties()" {
 
   [*] --> RequestingSync
   note on link
-  <b>Operator</b> asks for the organisation property schema to
+  <b>Repository operator</b> asks for the organization property schema to
   match the types the configuration declares
   end note
 
   RequestingSync --> Reconciling
   note on link
-  <b>Octoform</b> compares the declared type values and the
-  explicitly declared repository assignments with the schema
-  that the organisation currently carries
+  <b>Octoform</b> reads the property definition the organization
+  carries, so that the fields it does not declare survive
   end note
 
   Reconciling --> Writing
   note on link
-  <b>Octoform</b> converges the allowed values and the declared
-  assignments
+  <b>Octoform</b> writes the allowed values, then the types
+  declared for named repositories, without a prompt
   • a repository the configuration does not mention
     keeps whatever value it has
-  • an organisation custom-property write needs
+  • an organization custom-property write needs
     admin:org on a classic token
   end note
 
   Writing --> [*]
   note on link
-  <b>Operator</b> receives the outcome of each write separately
+  <b>Repository operator</b> receives the outcome of each write separately
   end note
 }
 
@@ -43,8 +42,9 @@ end note
 
 syncProperties -[#A78BFA]-> CONFIGURATION_RESOLVED
 note on link
-custom properties are an organisation feature,
-so this use case does not apply to a personal
-account; a write failure exits 5
+a personal account, no declared property or no
+types, exit 2 · no token, or a refused one,
+exit 3 · unreadable definitions, exit 4 ·
+a failed write, exit 5
 end note
 @enduml

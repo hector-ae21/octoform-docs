@@ -1,7 +1,7 @@
 @startuml uc-validate-configuration
 !include _theme.iuml
 
-state validateConfiguration as "validateConfiguration()" {
+state validateConfiguration as "UC-01 validateConfiguration()" {
 
   state " " as RequestingCheck
   state " " as Composing
@@ -30,6 +30,7 @@ state validateConfiguration as "validateConfiguration()" {
   • reference to a policy that was never declared
   • value shaped like an issued credential
   • owner that is not a GitHub account login
+  • seed file that is missing or outside its directory
   end note
 
   Reporting --> [*]

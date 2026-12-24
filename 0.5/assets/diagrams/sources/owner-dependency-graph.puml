@@ -3,36 +3,22 @@
 
 start
 
-:Collect every owner-level change
-the plan produced;
+:Collect every change the plan produced;
 
 :Record what each one waits for;
 note right
-  A change carries its prerequisites.
-  Nothing infers them from the order
-  the file happens to be written in.
+  Only a prerequisite that this run also
+  plans counts. A parent team that already
+  exists is nothing to wait for. One that
+  neither exists nor is declared was blocked
+  while planning, and is not here.
 end note
 
-if (Does anything wait for a change
-that is not in this run?) then (yes)
-  :Report it as blocked;
-  note right
-    A parent that already exists is
-    nothing to wait for. A parent that
-    was never declared is a mistake in
-    the file, and is named as one.
-  end note
-  stop
-else (no)
-endif
-
 repeat
-  :Take the changes whose prerequisites
-  have all succeeded;
-  :Attempt them;
+  :Take the next change whose\nprerequisites were all attempted;
 
   if (Did a prerequisite fail?) then (yes)
-    :Block everything that waited for it;
+    :Outcome: blocked, naming\nwhat it waited for;
     note right
       Blocked, not attempted. Sending a
       child team to sit under a parent
@@ -40,12 +26,12 @@ repeat
       way nobody asked about.
     end note
   else (no)
+    :Send it; outcome: applied or failed;
   endif
-repeat while (Anything left that can be attempted?) is (yes)
+repeat while (Anything left?) is (yes)
 ->no;
 
-:Report every outcome, including the
-ones that were never attempted;
+:Report one outcome per change;
 
 stop
 @enduml

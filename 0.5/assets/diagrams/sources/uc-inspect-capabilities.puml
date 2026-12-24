@@ -1,7 +1,7 @@
 @startuml uc-inspect-capabilities
 !include _theme.iuml
 
-state inspectCapabilities as "inspectCapabilities()" {
+state inspectCapabilities as "UC-04 inspectCapabilities()" {
 
   state " " as RequestingEvidence
   state " " as Resolving
@@ -9,7 +9,7 @@ state inspectCapabilities as "inspectCapabilities()" {
 
   [*] --> RequestingEvidence
   note on link
-  <b>Operator</b> asks what Octoform believes each selected
+  <b>Repository operator</b> asks what Octoform believes each selected
   account supports, before planning against it
   end note
 
@@ -24,14 +24,15 @@ state inspectCapabilities as "inspectCapabilities()" {
   <b>Octoform</b> reports evidence rather than assumption
   • the account kind, resolved from the API
   • the numeric identity, stable across renames
-  • whether organisation-wide rulesets are available
+  • whether organization-wide rulesets are available
+  • whether one repository's rulesets are, with --repo
   • every declaration that does not apply to this kind
     of account, with the reason it does not
   end note
 
   Presenting --> [*]
   note on link
-  <b>Operator</b> corrects the declaration or accepts that
+  <b>Repository operator</b> corrects the declaration or accepts that
   it will be reported on every run
   end note
 }

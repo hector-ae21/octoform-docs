@@ -20,11 +20,15 @@ case (Scheduled observation)
   end note
 case (Protected application)
   :Require a trusted branch or immutable ref;
-  :Require protected-environment approval;
-  :Load the minimum write-capable secret;
-  :Run octoform plan and retain the log;
-  if (Plan approved?) then (yes)
-    :Run octoform apply --yes in the same\nprotected workflow context;
+  :Run octoform plan ~--out as the\nidentity that will apply;
+  :Review the plan and keep the\nfile access-controlled;
+  if (Protected environment approved?) then (yes)
+    :Load the minimum write-capable secret;
+    :Run octoform apply ~--plan ~--yes;
+    note right
+      Refuses, and writes nothing,
+      when the plan is stale.
+    end note
     :Publish per-change outcomes;
   else (no)
     :Stop without mutation;

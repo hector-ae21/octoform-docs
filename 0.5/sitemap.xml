@@ -33,6 +33,54 @@
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/decisions/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/decisions/adr-001-omission-means-unmanaged/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/decisions/adr-002-no-local-state/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/decisions/adr-003-block-what-cannot-be-proven/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/decisions/adr-004-capability-from-evidence/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/decisions/adr-005-bind-a-saved-plan/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/decisions/adr-006-read-again-before-writing/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/decisions/adr-007-membership-outside-the-plan/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/decisions/adr-008-order-from-prerequisites/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/decisions/adr-009-graphql-only-where-needed/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/decisions/adr-010-no-rollback-command/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/decisions/adr-011-no-ecosystem-special-cases/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
          <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/delivery/automation-patterns/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
@@ -49,11 +97,27 @@
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/requirements/glossary/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
          <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/requirements/operator-context/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/requirements/stakeholders/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/requirements/supplementary-specification/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
          <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/requirements/system-context/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/requirements/vision/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
@@ -125,6 +189,10 @@
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/software/deployment-view/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
          <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/software/domain-model/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
@@ -133,7 +201,19 @@
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/software/use-case-realizations/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
          <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/trust/trust-and-data-flow/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/verification/risks-and-limits/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/0.5/architecture/verification/traceability-matrix/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>

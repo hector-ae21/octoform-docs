@@ -1,7 +1,7 @@
 @startuml uc-apply-plan
 !include _theme.iuml
 
-state applyPlan as "applyPlan()" {
+state applyPlan as "UC-08 applyPlan()" {
 
   state " " as RequestingApply
   state " " as Presenting
@@ -10,7 +10,7 @@ state applyPlan as "applyPlan()" {
 
   [*] --> RequestingApply
   note on link
-  <b>Operator</b> asks to converge a selection they have
+  <b>Repository operator</b> asks to converge a selection they have
   already planned and understood
   end note
 
@@ -23,19 +23,21 @@ state applyPlan as "applyPlan()" {
   Presenting --> Confirming
   note on link
   <b>Octoform</b> asks for confirmation of exactly the displayed
-  operations, and treats any answer other than y as a refusal
+  operations, one account at a time, and treats any
+  answer other than y as a refusal
   end note
 
   Confirming --> Executing
   note on link
-  <b>Operator</b> authorizes that run only; confirmation is
+  <b>Repository operator</b> authorizes that run only; confirmation is
   never a standing approval
   end note
 
   Executing --> [*]
   note on link
   <b>Octoform</b> attempts each independent endpoint group and
-  reports every outcome separately
+  gives every change exactly one outcome
+  • applied, failed, or blocked by a failed prerequisite
   • a default-branch rename runs before resources
     that name branches
   • a failure does not roll back what succeeded
@@ -44,12 +46,13 @@ state applyPlan as "applyPlan()" {
 
 applyPlan --> CHANGES_APPLIED
 note on link
-everything requested was applied; exit 0
+every change was applied, exit 0 · something
+was blocked or not examined, exit 4 ·
+an operation failed, exit 5
 end note
 
 applyPlan -[#A78BFA]-> CONFIGURATION_RESOLVED
 note on link
-declined at the prompt, exit 1 · something
-blocked, exit 4 · an operation failed, exit 5
+declined at the prompt; exit 1
 end note
 @enduml
