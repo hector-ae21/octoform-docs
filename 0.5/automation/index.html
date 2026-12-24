@@ -4434,14 +4434,16 @@ repository selection, credentials, and approval boundary are established.</p>
 </span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/setup-node@v4</span>
 </span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">        </span><span class="nt">with</span><span class="p">:</span>
 </span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">          </span><span class="nt">node-version</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;20&#39;</span>
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npx --yes @hector21/octoform@0.5.0 audit --config octoform.yml</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npx --yes @hector21/octoform@0.5.1 audit --config octoform.yml</span>
 </span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">        </span><span class="nt">env</span><span class="p">:</span>
 </span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">          </span><span class="nt">GITHUB_TOKEN</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.OCTOFORM_AUDIT_TOKEN }}</span>
 </span></code></pre></div>
 <p><code>audit</code> exits <code>1</code> when it reports findings, so the scheduled job fails on
 drift and the failure is the notification. On the <code>0.3</code> line it exited <code>0</code>
 regardless; a job carried over from that line starts failing the first time it
-finds something, which is the intended behaviour rather than a regression.</p>
+finds something, which is the intended behavior rather than a regression. A <code>4</code>
+means that repository types were needed and could not be read, and a <code>3</code> or a <code>5</code>
+that the audit did not finish. See <a href="../commands/audit/#exit-codes">exit codes</a>.</p>
 <h2 id="credential-selection">Credential selection<a class="headerlink" href="#credential-selection" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4454,30 +4456,47 @@ finds something, which is the intended behaviour rather than a regression.</p>
 <tbody>
 <tr>
 <td>Workflow <code>GITHUB_TOKEN</code></td>
-<td>Repositories visible to that workflow's repository token</td>
-<td>Usually insufficient for an owner-wide inventory</td>
-</tr>
-<tr>
-<td>Fine-grained PAT</td>
-<td>Initial or narrowly scoped automation</td>
-<td>Long-lived secret; restrict repositories and permissions</td>
+<td><code>audit</code> and <code>plan</code> of what that workflow's token can see</td>
+<td>Read-only commands only; usually insufficient for an owner-wide inventory</td>
 </tr>
 <tr>
 <td>GitHub App installation token</td>
-<td>Production owner-wide automation</td>
-<td>Short-lived and installation-scoped; preferred</td>
+<td>Owner-wide <code>audit</code> and <code>plan</code></td>
+<td>Read-only commands only; short-lived and installation-scoped</td>
+</tr>
+<tr>
+<td>Fine-grained PAT</td>
+<td>Anything that writes: <code>apply</code>, <code>classify --apply</code>, <code>properties sync</code>, <code>members</code>. Also <code>plan --out</code></td>
+<td>Long-lived secret; restrict repositories, permissions and lifetime</td>
 </tr>
 </tbody>
 </table>
+<p>The first two have no user behind them, and Octoform refuses to write without
+knowing which account it is running as. See
+<a href="../getting-started/authentication/#tokens-without-a-user">tokens without a user</a>.</p>
+<div class="admonition info">
+<p class="admonition-title">Changed in 0.5.1</p>
+<p>In <code>0.5.0</code>, <code>audit</code>, <code>plan</code>, <code>classify</code> and <code>inspect members</code> also stopped
+with a <code>403</code> when given one of those tokens.</p>
+</div>
 <p>Never print the token, enable shell tracing around it, or expose private
 repository names through a public workflow log.</p>
 <h2 id="protected-apply">Protected apply<a class="headerlink" href="#protected-apply" title="Permanent link">&para;</a></h2>
 <p>Octoform <code>0.5</code> can hand a reviewed plan from one job to another. <code>plan --out</code>
 writes a versioned artifact and <code>apply --plan</code> performs exactly the operations
 it records, refusing with a named reason when the actor, an account's numeric
-identity, the configuration digest, a source digest, or the expiry no longer
-match. This is the shape to prefer: the job that mutates applies what was
-reviewed, rather than re-deriving it and hoping the two agree.</p>
+identity, the configuration digest, a source digest, the Octoform version, or
+the expiry no longer match. It also reads GitHub again and refuses when a saved
+change is no longer what would be planned. This is the shape to prefer: the job
+that mutates applies what was reviewed, rather than re-deriving it and hoping
+the two agree.</p>
+<p>For the hand-over to work, both jobs need:</p>
+<ul>
+<li>a token of the <strong>same account</strong>, although the first one can be read-only;</li>
+<li>the same Octoform version;</li>
+<li>the same revision of the configuration and its imports, at the same absolute
+  path.</li>
+</ul>
 <p>The artifact is not cryptographically signed and does not try to be. It
 detects a plan that no longer matches the world it was made in, not an
 attacker who can rewrite files in the workspace — it carries the same trust as
@@ -4489,9 +4508,11 @@ process, which remains correct for interactive use.</p>
 <ul>
 <li>manual <code>workflow_dispatch</code>, never an unreviewed pull-request workflow;</li>
 <li>a protected environment with required reviewers;</li>
-<li>a GitHub App or narrowly scoped token stored only in that environment;</li>
+<li>a narrowly scoped token of a user, stored only in that environment;</li>
 <li>a pinned Octoform patch;</li>
-<li>an explicit <code>--repo</code> or reviewed <code>--type</code> selector;</li>
+<li>an explicit <code>--repo</code> or reviewed <code>--type</code> selector, or a saved plan. Either
+  selector leaves organization changes out, so those need a saved plan or a run
+  without a selector;</li>
 <li>concurrency that prevents simultaneous governance runs;</li>
 <li>retained logs with secret masking and restricted access.</li>
 </ul>
@@ -4522,7 +4543,7 @@ process, which remains correct for interactive use.</p>
 </span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/setup-node@v4</span>
 </span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">        </span><span class="nt">with</span><span class="p">:</span>
 </span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">          </span><span class="nt">node-version</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;20&#39;</span>
-</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npx --yes @hector21/octoform@0.5.0 apply --yes --config octoform.yml --repo &quot;$TARGET_REPOSITORY&quot;</span>
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npx --yes @hector21/octoform@0.5.1 apply --yes --config octoform.yml --repo &quot;$TARGET_REPOSITORY&quot;</span>
 </span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">        </span><span class="nt">env</span><span class="p">:</span>
 </span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="w">          </span><span class="nt">GITHUB_TOKEN</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.OCTOFORM_APPLY_TOKEN }}</span>
 </span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="w">          </span><span class="nt">TARGET_REPOSITORY</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ inputs.repository }}</span>
@@ -4531,12 +4552,14 @@ process, which remains correct for interactive use.</p>
 policy may additionally pin Actions to reviewed commit SHAs.</p>
 <div class="admonition note">
 <p class="admonition-title">Patch shown in commands</p>
-<p>The documentation line is <code>0.5</code>. Executable examples pin <code>0.5.0</code>, the
+<p>The documentation line is <code>0.5</code>. Executable examples pin <code>0.5.1</code>, the
 latest patch verified by this publication. Review the
 <a href="../releases/changelog/">changelog</a> before adopting a later patch.</p>
 </div>
 <h2 id="failure-and-recovery">Failure and recovery<a class="headerlink" href="#failure-and-recovery" title="Permanent link">&para;</a></h2>
-<p>If apply exits non-zero, assume partial success is possible. Preserve the log,
+<p>If apply exits non-zero, assume partial success is possible: other accounts, or
+the changes that were not blocked, may have been applied. A saved plan that is
+refused writes nothing. Preserve the log,
 run a fresh read-only plan, and reconcile the remaining state. Do not blindly
 rerun a failed workflow before reviewing the new plan.</p>
 

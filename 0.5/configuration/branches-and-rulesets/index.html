@@ -4599,22 +4599,21 @@ ruleset creates a second one and leaves the first untouched.</p>
 documented on one page, because a repository ruleset and an
 <a href="../organization-rulesets/">organization ruleset</a> share all of them:</p>
 <p><strong><a href="../ruleset-rules/">Ruleset rules →</a></strong></p>
-<p><code>0.5.0</code> completed that surface. Earlier releases modelled branch targets,
+<p><code>0.5.0</code> completed that surface. Earlier releases modeled branch targets,
 approvals, checks and two restrictions; a ruleset can now declare tags, pushes,
 the merge queue, pattern rules, file restrictions, required workflows, code
 scanning thresholds and bypass actors.</p>
 <h3 id="comparison-boundary">Comparison boundary<a class="headerlink" href="#comparison-boundary" title="Permanent link">&para;</a></h3>
 <p>Octoform compares only the fields a policy declares. A rule it does not model,
 and a rule the policy does not mention, both survive an update untouched:
-before sending, it reads the existing ruleset and keeps what the policy is
-silent about.</p>
+before sending, it reads the existing ruleset and
+<a href="../ruleset-rules/#what-an-update-keeps">keeps what the policy is silent about</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Fixed in 0.5.0</p>
 <p>Earlier releases did not preserve those rules. GitHub's update endpoint
 replaces the whole rule list, and what was not sent back was removed with
 nothing in the plan to say so. See
-<a href="../ruleset-rules/#what-an-update-replaces">what an update replaces</a> for the
-three related defects fixed together.</p>
+<a href="../ruleset-rules/#what-an-update-keeps">what an update keeps</a>.</p>
 </div>
 <p>Undeclared rulesets are never deleted.</p>
 <h3 id="one-branch-one-mechanism">One branch, one mechanism<a class="headerlink" href="#one-branch-one-mechanism" title="Permanent link">&para;</a></h3>

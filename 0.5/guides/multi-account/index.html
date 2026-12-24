@@ -4480,9 +4480,13 @@ uses the shape.</p>
 <p>The first is offline and needs no token: it catches an owner login that is not
 a valid GitHub account before a run spends several requests discovering that
 as a <code>404</code>. The second reports each account's kind, numeric identity, ruleset
-availability, and any declaration that does not apply to it.</p>
-<p>A declaration that does not apply is reported, never silently ignored. Pass
-<code>--strict</code> to turn those reports into a failed run.</p>
+availability, and whether <code>classify.property</code> is declared for a personal
+account, which cannot have it. Pass <code>--strict</code> to turn that report into a failed
+run. Anything else that only an organization can have shows up in <code>plan</code> as a
+blocked change; see
+<a href="../../commands/inspect/#declarations-that-do-not-apply">declarations that do not apply</a>.</p>
+<p>An <code>organization</code> block at the root applies to every account in the file. Put it
+under the one organization it is about.</p>
 <h2 id="narrow-before-you-widen">Narrow before you widen<a class="headerlink" href="#narrow-before-you-widen" title="Permanent link">&para;</a></h2>
 <p>Introduce a new shared layer against one account and one repository first:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="go">octoform plan --config octoform.yml --owner example-org --repo example-service</span>
@@ -4493,13 +4497,18 @@ once, and the account you were not thinking about is the one that will
 surprise you.</p>
 <h2 id="read-a-report-that-spans-accounts">Read a report that spans accounts<a class="headerlink" href="#read-a-report-that-spans-accounts" title="Permanent link">&para;</a></h2>
 <p>Accounts run one at a time, in declaration order, so their reports never
-interleave. Two behaviours follow from that:</p>
+interleave. Three behaviors follow from that:</p>
 <ul>
 <li>By default a failure in one account does not stop the others. The run
-  continues and reports every account's outcome. <code>--fail-fast</code> stops at the
-  first failure instead.</li>
-<li>The run's exit class is the most severe class any account produced. A <code>4</code>
-  does not tell you which account was blocked; the report does.</li>
+  continues and reports every account's outcome. <code>--fail-fast</code>
+  <a href="../../commands/#stopping-at-the-first-failure">stops after the first account that fails</a>
+  instead, and names the ones it did not run.</li>
+<li>The run's exit class is the
+  <a href="../../commands/execution-contract/#when-accounts-end-differently">most severe class</a>
+  any account produced: <code>5</code>, <code>3</code>, <code>2</code>, <code>4</code>, <code>1</code>, <code>0</code>. A <code>4</code> does not tell you
+  which account was blocked; the report does.</li>
+<li>With <code>--format json</code>, <code>data</code> is a list with one entry per account, including
+  the ones that failed.</li>
 </ul>
 <p>Bound the work inside an account with <code>--concurrency &lt;n&gt;</code>.</p>
 <h2 id="disambiguate-a-repository-name">Disambiguate a repository name<a class="headerlink" href="#disambiguate-a-repository-name" title="Permanent link">&para;</a></h2>

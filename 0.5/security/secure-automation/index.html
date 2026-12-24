@@ -4399,7 +4399,7 @@ evidence; a protected job decides whether write credentials may be used.</p>
 <li>a new read-only plan after any failure.</li>
 </ul>
 <p>See <a href="../../automation/">CI/CD automation</a> for supported <code>0.5</code> examples
-and its important immutable-plan limitation.</p>
+and for how one job hands a reviewed plan to another.</p>
 <h2 id="threats-and-mitigations">Threats and mitigations<a class="headerlink" href="#threats-and-mitigations" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4419,7 +4419,7 @@ and its important immutable-plan limitation.</p>
 </tr>
 <tr>
 <td>Token can see too many repositories</td>
-<td>Fine-grained selection or GitHub App installation scope</td>
+<td>Fine-grained repository selection; for read-only jobs, a GitHub App installation scope</td>
 </tr>
 <tr>
 <td>Unreadable state causes overwrite</td>
@@ -4431,7 +4431,7 @@ and its important immutable-plan limitation.</p>
 </tr>
 <tr>
 <td>Plan becomes stale</td>
-<td>Apply immediately after review and re-plan after failure</td>
+<td><code>apply --plan</code> refuses it; re-plan after a refusal or a failure</td>
 </tr>
 <tr>
 <td>Public logs reveal private inventory</td>
@@ -4444,10 +4444,18 @@ and its important immutable-plan limitation.</p>
 </tbody>
 </table>
 <h2 id="plan-freshness">Plan freshness<a class="headerlink" href="#plan-freshness" title="Permanent link">&para;</a></h2>
-<p>Octoform <code>0.5</code> does not consume a separately approved immutable plan artifact.
-The apply command plans again immediately before confirmation. Protect the
-configuration revision and apply environment, and review the plan displayed by
-that authorized run.</p>
+<p>There are two ways to make sure that what runs is what was reviewed:</p>
+<ul>
+<li><strong>Apply a saved plan.</strong> <code>plan --out</code> writes the plan, a person reviews it, and
+  <a href="../../commands/apply/#applying-a-saved-plan"><code>apply --plan</code></a> applies exactly
+  that. It refuses the file when the configuration, the account, the Octoform
+  version or the state on GitHub is no longer what was reviewed.</li>
+<li><strong>Review the run itself.</strong> Without <code>--plan</code>, <code>apply</code> plans again and shows the
+  result before asking. Review the plan displayed by that authorized run.</li>
+</ul>
+<p>A saved plan is not signed. It detects a world that changed, not somebody who
+can rewrite the file, so protect the artifact, the configuration revision and
+the apply environment alike.</p>
 <p>Use <a href="../incidents-and-recovery/">Incidents and recovery</a> when a workflow fails
 after one or more mutations have succeeded.</p>
 

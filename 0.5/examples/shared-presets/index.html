@@ -4436,11 +4436,11 @@
 configurations import the same project-type and security presets.</p>
 <h2 id="organization-root">Organization root<a class="headerlink" href="#organization-root" title="Permanent link">&para;</a></h2>
 <div class="octoform-example">
-<div class="highlight"><span class="filename">org.octoform.yml</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># One of two owners sharing the same presets — this one is an organisation.</span>
+<div class="highlight"><span class="filename">org.octoform.yml</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># One of two owners sharing the same presets — this one is an organization.</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># Compare with personal.octoform.yml: both import the exact same two files,</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># and neither preset had to be written with either owner in mind.</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1">#</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># `org-name` is a placeholder — try it against your own organisation:</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># `org-name` is a placeholder — try it against your own organization:</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1">#   export GITHUB_TOKEN=...</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1">#   octoform plan --config org.octoform.yml --type npm-package</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
@@ -4518,9 +4518,11 @@ configurations import the same project-type and security presets.</p>
 </div>
 <h2 id="composition-rules">Composition rules<a class="headerlink" href="#composition-rules" title="Permanent link">&para;</a></h2>
 <p>Imports resolve relative to the file that declares them. A reusable preset can
-omit <code>owner</code>, while the resolved root configuration must supply one. Policies
-merge by documented precedence; omission remains unmanaged and does not erase
-an unrelated value contributed by another preset.</p>
+omit <code>owner</code>, while the resolved root configuration must supply <code>owner</code> or
+<code>owners</code>. Policies merge by
+<a href="../../configuration/document-composition/#how-layers-combine">documented rules</a>;
+an omission or an empty block remains silent and does not erase an unrelated
+value contributed by another preset.</p>
 <p>Keep imported files in the same reviewed change as their roots. A plan should
 be regenerated whenever a preset changes because every importing owner can
 receive a different effective policy.</p>

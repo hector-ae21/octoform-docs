@@ -4354,8 +4354,8 @@
 
 <h1 id="configuration-reference">Configuration reference<a class="headerlink" href="#configuration-reference" title="Permanent link">&para;</a></h1>
 <p>An Octoform configuration declares the GitHub state the operator intends to
-manage. The root file requires only <code>owner</code>; every omitted policy value remains
-unmanaged.</p>
+manage. The root file requires only <code>owner</code>, or <code>version</code> and <code>owners</code> for
+several accounts; every omitted policy value remains unmanaged.</p>
 <div class="highlight"><span class="filename">octoform.yml</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">your-account</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">defaults</span><span class="p">:</span>
@@ -4492,7 +4492,10 @@ See <a href="../commands/members/"><code>octoform members</code></a>.</p>
 </table>
 <p>After resolution, <code>null</code> and omission both mean that the effective field is
 unmanaged. Lists such as <code>rulesets</code>, <code>environments</code>, and <code>files</code> are compared
-according to their resource-specific rules; they are not scalar toggles.</p>
+according to their resource-specific rules; they are not scalar toggles. An
+empty block, such as <code>access:</code> with nothing under it,
+<a href="document-composition/#empty-is-not-null">says nothing</a>: it does not cancel
+what it inherits.</p>
 <p>Because <code>null</code> is already taken, every resource that can be <em>removed</em> has its
 own word for it, and each one has to be written:</p>
 <table>
@@ -4522,8 +4525,8 @@ own word for it, and each one has to be written:</p>
 the <a href="../commands/plan/">plan command</a> for interpreting the resulting diff.</p>
 <h2 id="global-boundaries">Global boundaries<a class="headerlink" href="#global-boundaries" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Archived repositories are observed but receive no planned mutations, unless
-  the policy is unarchiving them.</li>
+<li>Archived repositories are reported as skipped and receive no planned
+  mutations, unless the policy is unarchiving them.</li>
 <li>An unreadable current value produces a blocked change, not an assumed value.</li>
 <li>Octoform <code>0.5</code> never deletes an undeclared ruleset, environment, branch, team,
   property definition, or repository file. Removal happens only where a policy
@@ -4531,7 +4534,9 @@ the <a href="../commands/plan/">plan command</a> for interpreting the resulting 
 <li>Owner plan names are not configuration. Availability is inferred from owner
   kind, visibility, permissions, and GitHub responses.</li>
 <li>A declaration that does not apply to the kind of account that declared it is
-  reported, not silently ignored. <code>--strict</code> turns that report into a failure.</li>
+  reported, not silently ignored. Most are blocked changes;
+  <a href="../commands/inspect/#declarations-that-do-not-apply"><code>classify.property</code></a>
+  is a note that <code>--strict</code> turns into a failure.</li>
 </ul>
 
 

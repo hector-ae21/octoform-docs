@@ -2041,6 +2041,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-an-update-keeps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What an update keeps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#team-reviewer-boundary" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4374,6 +4385,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-an-update-keeps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What an update keeps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#team-reviewer-boundary" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4442,10 +4464,17 @@ set of required user reviewers.</p>
 <tr>
 <td><code>reviewers</code></td>
 <td>No</td>
-<td>GitHub user logins required to approve deployment.</td>
+<td>GitHub user logins required to approve deployment. Omitted means none.</td>
 </tr>
 </tbody>
 </table>
+<div class="admonition warning">
+<p class="admonition-title">Declaring an environment also declares its reviewers</p>
+<p><code>reviewers</code> is not left unmanaged when it is omitted. An existing
+environment that has user reviewers, declared here with only its <code>name</code>, is
+planned as <code>no required reviewers</code>. List the reviewers it should keep, or
+leave the environment out of the policy.</p>
+</div>
 <h2 id="observation-and-comparison">Observation and comparison<a class="headerlink" href="#observation-and-comparison" title="Permanent link">&para;</a></h2>
 <p>Octoform reads existing environments and their required-reviewer rules only
 when policy declares environments. Reviewers are compared as a set, so order
@@ -4453,7 +4482,20 @@ does not create drift.</p>
 <p>A missing environment produces a creation change. An existing environment
 with different user reviewers produces a correction change. Each declared
 login is resolved to a GitHub user ID before mutation; an unresolved login
-fails the complete environment change instead of applying fewer reviewers.</p>
+fails the complete environment change instead of applying fewer reviewers.
+Logins match in any case, and environment names exactly.</p>
+<h2 id="what-an-update-keeps">What an update keeps<a class="headerlink" href="#what-an-update-keeps" title="Permanent link">&para;</a></h2>
+<p>Octoform manages the existence of an environment and its user reviewers, and
+nothing else. When it changes the reviewers it sends back the rest of the
+stored protection: the wait timer, whether self-review is prevented, and the
+deployment branch policy. If that protection could not be read, the change is
+blocked, because there would be nothing to send back.</p>
+<div class="admonition warning">
+<p class="admonition-title">Fixed in 0.5.1</p>
+<p><code>0.5.0</code> sent only the reviewers, so those settings were not part of its
+request. It also read only the first page of environments, and planned the
+others as new.</p>
+</div>
 <h2 id="team-reviewer-boundary">Team-reviewer boundary<a class="headerlink" href="#team-reviewer-boundary" title="Permanent link">&para;</a></h2>
 <p>Octoform <code>0.5</code> models declared reviewers as users only. If an existing
 required reviewer is a team, the current reviewer state is marked unreadable

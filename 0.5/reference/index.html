@@ -4331,6 +4331,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-changed-in-051" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changed in 0.5.1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-changed-in-050" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4343,10 +4354,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#fixed-behaviour" class="md-nav__link">
+  <a href="#fixed-behavior" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Fixed behaviour
+        Fixed behavior
       
     </span>
   </a>
@@ -4438,7 +4449,7 @@ contains the complete generated operation data.</p>
 </tr>
 <tr>
 <td>Apply</td>
-<td><code>applyRepoChanges</code>, <code>applyOrganizationChanges</code>, <code>propertiesSync</code></td>
+<td><code>applyRepoChanges</code>, <code>applyOrganizationChanges</code>, <code>applyPropertyValues</code>, <code>propertiesSync</code></td>
 </tr>
 <tr>
 <td>Membership</td>
@@ -4463,7 +4474,7 @@ contains the complete generated operation data.</p>
 </tbody>
 </table>
 <p>That table names the entry point of each area rather than every export. The
-<a href="https://github.com/hector-ae21/octoform/releases/download/v0.5.0/api.json">TypeDoc JSON reference</a> published with each release is the complete
+<a href="https://github.com/hector-ae21/octoform/releases/download/v0.5.1/api.json">TypeDoc JSON reference</a> published with each release is the complete
 list.</p>
 <p>Prefer the CLI unless an integration already owns authentication, complete
 repository observation, output, and error handling. The latest verified <code>0.5</code>
@@ -4478,15 +4489,37 @@ permission, and API manifests.</p>
   text-only.</li>
 <li>Exit codes: six frozen classes, documented in the
   <a href="../commands/execution-contract/#exit-codes">execution contract</a>.</li>
-<li>REST API version header: pinned and sent on every request.</li>
-<li>GraphQL transport: used for four repository settings only, and requested only
-  when a policy manages one of them.</li>
-<li>Documentation line: <code>0.5</code>; latest verified application patch: <code>0.5.0</code>.</li>
+<li>REST API version header: <code>2022-11-28</code>, sent on every request.</li>
+<li>GraphQL transport: used to read and write four repository settings, and to
+  write <code>features.discussions</code>; requested only when a policy manages one of
+  them.</li>
+<li>Documentation line: <code>0.5</code>; latest verified application patch: <code>0.5.1</code>.</li>
+</ul>
+<h2 id="what-changed-in-051">What changed in <code>0.5.1</code><a class="headerlink" href="#what-changed-in-051" title="Permanent link">&para;</a></h2>
+<p><code>0.5.1</code> is a corrective release, and an unchanged configuration can plan new
+changes. <a href="../releases/#moving-from-050-to-051">Moving from <code>0.5.0</code> to <code>0.5.1</code></a>
+says what to check first. These are the changes for programmatic callers:</p>
+<ul>
+<li><strong>Rulesets.</strong> The lookup table that a ruleset change carries in
+  <code>payload.context</code> is a plain object instead of a <code>Map</code>, so it survives being
+  saved as JSON.</li>
+<li><strong>Selection.</strong> <code>PlanSelector</code> accepts <code>repos</code>, a list of names, and
+  <code>organization</code>.</li>
+<li><strong>Saved plans.</strong> <code>PlanIdentity</code> accepts <code>octoformVersion</code>, and a plan can be
+  rejected with <code>octoform-version-mismatch</code>.</li>
+<li><strong>Reads that fail.</strong> <code>readPropertyValues</code> returns <code>undefined</code> when the values
+  are refused. <code>readRepoFile</code> and <code>authenticatedLogin</code> raise on a failure that is
+  not an answer. Access levels and classification results can be <code>UNREADABLE</code>,
+  and <code>orgRulesets</code> can be <code>null</code>, which means unknown.</li>
+<li><strong>Results.</strong> <code>ExistingEnvironment</code> carries <code>protection</code>. Plan and apply results
+  can carry <code>skipped</code> and <code>unread</code>. <code>classify</code> and <code>propertiesSync</code> return the
+  <a href="../commands/execution-contract/#exit-codes">exit codes</a> of the command line
+  instead of <code>0</code> or <code>1</code>.</li>
 </ul>
 <h2 id="what-changed-in-050">What changed in <code>0.5.0</code><a class="headerlink" href="#what-changed-in-050" title="Permanent link">&para;</a></h2>
 <p>Every existing configuration file keeps working and produces the plans it
 produced on <code>0.4.x</code> — with the exception described under
-<a href="#fixed-behaviour">fixed behaviour</a>.</p>
+<a href="#fixed-behavior">fixed behavior</a>.</p>
 <p>Two exported shapes moved, which is what makes this a minor bump rather than a
 patch:</p>
 <ul>
@@ -4500,13 +4533,14 @@ patch:</p>
   a body built by the caller, because a definition has to be read before it is
   written.</li>
 </ul>
-<p><code>Change</code> also gained the operation kinds <code>attach</code>, <code>detach</code> and <code>delete</code>, the
-risk level <code>destructive</code>, and <code>prerequisites</code>. Adding an enum member is a
-compatible change; a caller that exhaustively switched on the old sets is the
+<p>The types of <code>Change</code> already had the operation kinds <code>attach</code>, <code>detach</code> and
+<code>delete</code>, the risk level <code>destructive</code>, and <code>prerequisites</code>. <code>0.5.0</code> is the
+first release that produces them, so a caller that never handled them is the
 case to check.</p>
-<h3 id="fixed-behaviour">Fixed behaviour<a class="headerlink" href="#fixed-behaviour" title="Permanent link">&para;</a></h3>
-<p>Three fixes change what a run does to a configuration you have not edited. Each
-is a correction, and each is worth knowing before the first <code>0.5</code> apply:</p>
+<h3 id="fixed-behavior">Fixed behavior<a class="headerlink" href="#fixed-behavior" title="Permanent link">&para;</a></h3>
+<p>Several fixes change what a run does to a configuration you have not edited; the
+<a href="../releases/changelog/">changelog</a> lists all of them. These three are worth
+knowing before the first <code>0.5</code> apply:</p>
 <ul>
 <li><strong>Ruleset updates no longer delete the rules Octoform does not model, or the
   ones the policy does not mention.</strong> Rules lost to an earlier release are not

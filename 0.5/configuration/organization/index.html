@@ -4529,10 +4529,19 @@ block describes the account above them.</p>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="nt">create_public_repositories</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="nt">fork_private_repositories</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </span></code></pre></div>
-<p><strong>Shape:</strong> an optional <code>organization</code> object at the root of a single-owner
-file, or under <code>owners.&lt;login&gt;</code> in a multi-owner one. It is resolved per
-account and is never inherited from one account to another: an organization
-policy is about one specific organization.</p>
+<div class="admonition warning">
+<p class="admonition-title">Fixed in 0.5.1</p>
+<p><code>0.5.0</code> accepted and validated an <code>organization</code> block and then ignored it:
+nothing in it was planned or applied, and nothing said so. From <code>0.5.1</code> it
+takes effect. If your file already declares one, the first plan after the
+upgrade can propose changes to the organization that you wrote months ago.
+Read that plan before applying it.</p>
+</div>
+<p><strong>Shape:</strong> an optional <code>organization</code> object at the root of the file, or under
+<code>owners.&lt;login&gt;</code>. In a file with several accounts, a block at the root applies
+to every one of them, and each account's own block
+<a href="../document-composition/#how-layers-combine">combines with it key by key</a>.
+Declare it under the account when it is about one specific organization.</p>
 <p>The block has six parts. This page covers the first two; each of the others has
 its own page.</p>
 <table>
@@ -4573,12 +4582,16 @@ its own page.</p>
 <p>Nothing here has a command of its own. Organization changes appear in the same
 plan as repository changes, are confirmed the same way, and are grouped under a
 heading that cannot be mistaken for a repository name:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>2 change(s) across 1 repositories:
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>2 change(s) across 0 repositories:
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  (example-org: the organisation itself)
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    organization.members.base_permission: write -&gt; read
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    organization.profile.description: (unset) -&gt; Platform engineering for the example estate
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    organization.profile.description: (unset) -&gt; Platform engineering for the example estate
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    organization.members.base_permission: write -&gt; read
 </span></code></pre></div>
+<p>The heading counts repositories, and no repository changes here.</p>
+<p>A run narrowed by <code>--repo</code> or <code>--type</code> leaves all of this out and
+<a href="../../commands/#narrowing-a-run">says so</a>. Plan without either option to
+review the organization.</p>
 <p>A setting that decides something about every repository an account owns should
 never be the one thing nobody saw a diff for. That is the whole reason for
 putting it in the plan rather than behind a subcommand.</p>
@@ -4759,13 +4772,13 @@ yet, or about all of them at once. Those eight are reported as <code>sensitive</
 </ul>
 <p>The remaining member settings, and every profile field, are <code>normal</code>.</p>
 <h3 id="one-deliberate-omission">One deliberate omission<a class="headerlink" href="#one-deliberate-omission" title="Permanent link">&para;</a></h3>
-<p><code>members_allowed_repository_creation_type</code> is not modelled. GitHub documents it
+<p><code>members_allowed_repository_creation_type</code> is not modeled. GitHub documents it
 as closing down, and documents that using it overrides <code>create_repositories</code> —
 so a file that set both would have the field on its way out silently win. The
 three per-visibility switches say the same thing without that hazard.</p>
 <p>The security defaults for new repositories are absent for the same kind of
 reason. GitHub documents every one of them as closing down on this endpoint in
-favour of code security configurations, and a governance tool has no business
+favor of code security configurations, and a governance tool has no business
 writing a setting whose own API says to stop using it.</p>
 <h2 id="personal-accounts">Personal accounts<a class="headerlink" href="#personal-accounts" title="Permanent link">&para;</a></h2>
 <p>A personal account has no profile block, no member policies, no custom
@@ -4777,7 +4790,9 @@ the reason, so a shared preset stays shareable:</p>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  (example-personal: the organisation itself)
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    organization.members.base_permission: (unset) -&gt; read  [skipped: &quot;example-personal&quot; is a personal account, which has none of the organisation settings]
 </span></code></pre></div>
-<p>Pass <code>--strict</code> to fail the run instead of reporting it.</p>
+<p>The run exits <code>4</code>, as with any other blocked change.
+<a href="../../commands/inspect/#declarations-that-do-not-apply"><code>--strict</code></a> makes no
+difference to it.</p>
 <h2 id="observation-and-blocking">Observation and blocking<a class="headerlink" href="#observation-and-blocking" title="Permanent link">&para;</a></h2>
 <p>The organization is read once per account, before any repository is touched.</p>
 <ul>

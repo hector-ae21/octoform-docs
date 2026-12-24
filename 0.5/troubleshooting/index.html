@@ -4514,9 +4514,54 @@ affected change. Redact tokens and private repository names before sharing it.</
 <td>Correct the command line</td>
 </tr>
 <tr>
-<td>Exit <code>1</code> before repository output</td>
-<td>Invalid configuration, unreadable import, or authentication failure</td>
-<td>Validate paths, YAML, owner, and token</td>
+<td>Exit <code>2</code> with a message about the configuration</td>
+<td>Invalid configuration, unreadable import, or invalid YAML</td>
+<td>Run <a href="../commands/config/#config-validate"><code>config validate</code></a>; it names the file and the path</td>
+</tr>
+<tr>
+<td>Exit <code>2</code> naming <code>--repo</code> or <code>--type</code></td>
+<td>No selected account has that repository, or the configuration never mentions that type</td>
+<td>Correct the selector</td>
+</tr>
+<tr>
+<td>Exit <code>3</code> before repository output</td>
+<td>The token is missing, was refused, or lacks a scope</td>
+<td>Check the token and its access</td>
+</tr>
+<tr>
+<td>Exit <code>3</code> from a command that writes, with a GitHub Actions or App token</td>
+<td>The token has no user behind it</td>
+<td>Use the token of a user; see <a href="../getting-started/authentication/#tokens-without-a-user">tokens without a user</a></td>
+</tr>
+<tr>
+<td>New organization changes after upgrading to <code>0.5.1</code></td>
+<td><code>0.5.0</code> ignored the <code>organization</code> block</td>
+<td>Review them: they are what the file has been asking for</td>
+</tr>
+<tr>
+<td>New grants or property values after upgrading to <code>0.5.1</code></td>
+<td><code>0.5.0</code> dropped inherited entries when a narrower layer declared its own</td>
+<td>Review them; cancel one with <code>null</code> if it was never wanted</td>
+</tr>
+<tr>
+<td>Organization changes missing from a plan</td>
+<td>The run was narrowed by <code>--repo</code> or <code>--type</code></td>
+<td>Plan without either option</td>
+</tr>
+<tr>
+<td>A configuration that loaded in <code>0.5.0</code> declares a name twice</td>
+<td>Two keys of one map differ only in case</td>
+<td>Keep one of them</td>
+</tr>
+<tr>
+<td>A saved plan is refused</td>
+<td>The configuration, the version, the account or GitHub changed since it was saved</td>
+<td>Read the reason, then <a href="../commands/apply/#applying-a-saved-plan">plan again</a></td>
+</tr>
+<tr>
+<td><code>plan --out</code> saves nothing</td>
+<td>An account could not be planned, or the token has no user behind it</td>
+<td>Fix the reported account or token, and save again</td>
 </tr>
 <tr>
 <td>Missing classic scope message</td>
@@ -4549,9 +4594,24 @@ affected change. Redact tokens and private repository names before sharing it.</
 <td>Update the workflow trigger before applying rename</td>
 </tr>
 <tr>
-<td>Apply exits <code>1</code> after some successes</td>
+<td>Apply exits <code>5</code> after some successes</td>
 <td>Independent endpoint group failed</td>
 <td>Run a fresh plan and reconcile the remaining state</td>
+</tr>
+<tr>
+<td>Apply exits <code>4</code> and names a repository</td>
+<td>The repository could not be read, so nothing was planned for it</td>
+<td>Check the token's access to it and run again</td>
+</tr>
+<tr>
+<td>A repository is missing from the plan</td>
+<td>It is archived or excluded</td>
+<td>Look for it in the skipped line; declare <code>repo.archived: false</code> to unarchive it</td>
+</tr>
+<tr>
+<td>An authoritative team or role is not emptied</td>
+<td>Its lists name nobody, which removes nobody</td>
+<td>Name who should stay; see <a href="../configuration/teams/#authoritative-and-its-two-guards">the two guards</a></td>
 </tr>
 <tr>
 <td>A branch's protection and its ruleset both blocked</td>
@@ -4589,11 +4649,15 @@ affected change. Redact tokens and private repository names before sharing it.</
 <p>Check, in order:</p>
 <ol>
 <li><code>--config</code> points to a readable YAML mapping.</li>
-<li>The resolved import chain declares exactly one compatible <code>owner</code>.</li>
+<li>The resolved import chain declares <code>owner</code>, or <code>version: 1</code> and <code>owners</code>,
+   but not both.</li>
 <li>Import paths are relative to the file that declares them.</li>
 <li>Imports contain no cycle.</li>
 <li>Every <code>repos.&lt;name&gt;.type</code> exists under <code>types</code> when types are declared.</li>
-<li>Every <code>files[].from</code> exists relative to its declaring file.</li>
+<li>Every <code>files[].from</code> exists relative to its declaring file, and inside its
+   directory.</li>
+<li>No two keys of <code>owners</code>, <code>repos</code>, <code>access.users</code>, <code>access.teams</code> or
+   <code>organization.teams</code> differ only in case.</li>
 </ol>
 <h2 id="a-change-is-blocked">A change is blocked<a class="headerlink" href="#a-change-is-blocked" title="Permanent link">&para;</a></h2>
 <p>A block is an expected safety result, not an internal exception. Octoform
@@ -4607,17 +4671,20 @@ resolved by granting the smallest repository permission required for that
 specific capability, not by replacing the token with an unrestricted classic
 PAT.</p>
 <h2 id="apply-was-declined">Apply was declined<a class="headerlink" href="#apply-was-declined" title="Permanent link">&para;</a></h2>
-<p>Declining confirmation exits <code>1</code> and performs no mutation. This is deliberate;
-scripts should not interpret every exit <code>1</code> as partial failure without reading
-the preceding output.</p>
+<p>Declining confirmation exits <code>1</code> and performs no mutation, and so does a prompt
+whose input ends without an answer, as in a job that has no terminal. Exit <code>1</code>
+never means that something failed: a failure exits <code>5</code>.</p>
 <h2 id="something-was-refused-rather-than-blocked">Something was refused rather than blocked<a class="headerlink" href="#something-was-refused-rather-than-blocked" title="Permanent link">&para;</a></h2>
 <p>Several refusals are Octoform's decisions rather than GitHub's, and they exit
 <code>4</code> with the reason. GitHub would perform every one of them:</p>
 <ul>
 <li>Removing or converting the <strong>only remaining owner</strong> of an organization.</li>
 <li>Removing or converting <strong>the account the run is authenticated as</strong>.</li>
-<li>An <code>authoritative</code> team membership or role that <strong>names nobody</strong>, or that
-  would remove the authenticated account.</li>
+<li>Removing or lowering that account's own <code>admin</code> access to a repository.</li>
+<li>An <code>authoritative</code> team membership, or an <code>authoritative</code> role with <code>users</code>,
+  that does not name the authenticated account.</li>
+<li>Removing anybody from an authoritative list, or anybody's <code>admin</code> access, or
+  any owner, when the token does not say which account it belongs to.</li>
 <li>Deleting a team whose children the configuration declares should exist.</li>
 </ul>
 <p>Each is about leaving nobody able to undo the change. If you genuinely intend

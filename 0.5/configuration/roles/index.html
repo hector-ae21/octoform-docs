@@ -4489,7 +4489,7 @@
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">Security manager</span><span class="p">:</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">      </span><span class="nt">teams</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">security</span><span class="p p-Indicator">]</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="nt">All-repository read</span><span class="p">:</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">      </span><span class="nt">users</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">example-auditor</span><span class="p p-Indicator">]</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">      </span><span class="nt">users</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">example-auditor</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">example-lead</span><span class="p p-Indicator">]</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">      </span><span class="nt">authoritative</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </span></code></pre></div>
 <p><strong>Shape:</strong> a map under <code>organization.roles</code>, keyed by the role's name as GitHub
@@ -4531,10 +4531,10 @@ refused as a name rather than treated as a request to define it:</p>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  (example-org: the organisation itself)
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    organization.roles.Release manager.users.example-lead: (unset) -&gt; Release manager  [skipped: no organisation role called &quot;Release manager&quot;, and there is no endpoint that creates one, so this is a name rather than a definition]
 </span></code></pre></div>
-<p>Custom repository roles are not modelled at all, for the same reason.</p>
+<p>Custom repository roles are not modeled at all, for the same reason.</p>
 <h2 id="why-these-are-names-and-ruleset-roles-are-numbers">Why these are names and ruleset roles are numbers<a class="headerlink" href="#why-these-are-names-and-ruleset-roles-are-numbers" title="Permanent link">&para;</a></h2>
 <p>The organization role listing maps a name to the id the assignment endpoints
-take, so a file can say <code>Security manager</code> and octoform can still send a
+take, so a file can say <code>Security manager</code> and Octoform can still send a
 number.</p>
 <p>A ruleset's <a href="../ruleset-rules/#why-roles-are-numbers">repository roles</a> have no
 such listing, which is why those stay numeric ids. The difference is not a
@@ -4551,11 +4551,22 @@ is.</p>
 guards are the ones <a href="../teams/#authoritative-and-its-two-guards">team membership</a>
 already needed, for the same reasons:</p>
 <ul>
-<li><strong>The lists name nobody.</strong> That would revoke the role from everyone, which is
-  what a half-rendered template looks like.</li>
-<li><strong>It would revoke the role from the account the run is authenticated as.</strong>
-  That may be the permission it needs to grant it back.</li>
+<li><strong>The lists name nobody.</strong> Nobody loses the role. Revoking it from everyone
+  is what a half-rendered template looks like. The plan has no line for it.</li>
+<li><strong><code>users</code> names somebody but not the account the run is authenticated as.</strong>
+  Every change to that role is blocked, because the role may be the permission
+  the account needs to grant it back. In the example at the top, the run has to
+  be authenticated as <code>example-auditor</code> or <code>example-lead</code>.</li>
 </ul>
+<div class="admonition warning">
+<p class="admonition-title">A role that lists only teams has no guard for you</p>
+<p>With <code>authoritative: true</code>, <code>teams</code> and no <code>users</code>, the role is revoked from
+everybody who holds it directly, the account the run is authenticated as
+included. Add that account to <code>users</code> if it holds the role directly and has
+to keep it.</p>
+</div>
+<p>When the token does not say which account it belongs to, grants still go ahead
+and nothing is revoked.</p>
 <h2 id="teams-the-same-run-is-creating">Teams the same run is creating<a class="headerlink" href="#teams-the-same-run-is-creating" title="Permanent link">&para;</a></h2>
 <p>A team granted a role that this run is also creating waits for the team, the
 same way a <a href="../teams/#creation-order-is-derived-not-written">membership</a> does.
@@ -4566,12 +4577,12 @@ against a team that does not exist.</p>
 <li>Roles that could not be read block every declared assignment, rather than
   granting a role whose current holders are unknown.</li>
 <li>A role whose holders could not be read blocks that role only.</li>
-<li>A personal account has no organization roles, and a declaration under one is
-  reported as not applicable.</li>
+<li>A personal account has no organization roles, and a declaration under one is a
+  blocked change.</li>
 </ul>
 <h2 id="recovery">Recovery<a class="headerlink" href="#recovery" title="Permanent link">&para;</a></h2>
 <p>Declare the previous holders and run again. A revoked role is re-granted by
-naming the holder; nothing about the role's own definition was ever octoform's
+naming the holder; nothing about the role's own definition was ever Octoform's
 to change, so nothing about it can have been lost.</p>
 
 

@@ -4503,7 +4503,8 @@ explicit policy and a deliberately selected repository set.</p>
 <li>Pin the Octoform patch used by the operator or workflow.</li>
 <li>Review the configuration diff and every imported file.</li>
 <li>Confirm the <code>owner</code> and the token's repository selection.</li>
-<li>Start with <code>--repo</code> or <code>--type</code> when introducing a new policy.</li>
+<li>Start with <code>--repo</code> or <code>--type</code> when introducing a new policy. Either one
+   leaves organization changes out, so finish with a plan that uses neither.</li>
 <li>Ensure no secret or private repository name will enter a public log.</li>
 </ol>
 <h2 id="read-the-result-by-category">Read the result by category<a class="headerlink" href="#read-the-result-by-category" title="Permanent link">&para;</a></h2>
@@ -4562,17 +4563,20 @@ runs before it acts, and the reason it reports when one fails.</p>
 <p>When the configuration declares several accounts, they run one at a time in
 declaration order, so their reports never interleave. A failure in one does
 not stop the rest: by default the run continues and reports every account's
-outcome, and <code>--fail-fast</code> stops at the first failure instead. Narrow with
-repeatable <code>--owner</code>, and bound the work inside an account with
+outcome, and <code>--fail-fast</code> stops after the first account that fails instead.
+Narrow with repeatable <code>--owner</code>, and bound the work inside an account with
 <code>--concurrency &lt;n&gt;</code>.</p>
-<p>The run's exit code is the most severe class any account produced.</p>
+<p>The run's exit code is the
+<a href="../../commands/execution-contract/#when-accounts-end-differently">most severe class</a>
+any account produced.</p>
 <h2 id="handle-partial-failure">Handle partial failure<a class="headerlink" href="#handle-partial-failure" title="Permanent link">&para;</a></h2>
 <p>Octoform attempts independent endpoint groups even if another group fails. A
 failure does not imply that every operation was rolled back.</p>
 <ol>
 <li>Preserve the complete command output without exposing its token.</li>
 <li>Inspect every per-change result, not only the final exit code. The code
-   distinguishes blocked (<code>4</code>) from failed (<code>5</code>), but not which operation.</li>
+   distinguishes blocked or unread (<code>4</code>) from failed (<code>5</code>), but not which
+   operation.</li>
 <li>Run <code>plan</code> again to observe the resulting GitHub state.</li>
 <li>Correct the permission, capability, conflict, or policy error.</li>
 <li>Review the new plan before applying again.</li>

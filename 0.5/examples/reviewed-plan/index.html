@@ -4461,11 +4461,12 @@ be the same. This example is written for that split.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">octoform plan  --config octoform.yml --repo example-service --out plan.json --expires-in 30</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="go">octoform apply --plan plan.json</span>
 </span></code></pre></div>
-<p>The first can run with read-only credentials. The second needs write access,
-and performs exactly the operations the file records — it does not re-plan and
-does not re-observe.</p>
+<p>The first can run with a read-only token. The second needs write access, and
+performs exactly the operations the file records. Both tokens have to belong to
+the same account, and both commands need the same Octoform version and the
+configuration at the same path.</p>
 <h2 id="what-the-second-command-checks-first">What the second command checks first<a class="headerlink" href="#what-the-second-command-checks-first" title="Permanent link">&para;</a></h2>
-<p>Before it touches anything it re-checks six things, and refuses naming which
+<p>Before it touches anything it re-checks eight things, and refuses naming which
 one failed if any of them moved:</p>
 <table>
 <thead>
@@ -4478,6 +4479,10 @@ one failed if any of them moved:</p>
 <tr>
 <td>Artifact schema version</td>
 <td>The file came from an incompatible release</td>
+</tr>
+<tr>
+<td>Octoform version</td>
+<td>Another version saved the plan</td>
 </tr>
 <tr>
 <td>Expiry</td>
@@ -4499,11 +4504,20 @@ one failed if any of them moved:</p>
 <td>Resolved configuration digest</td>
 <td>The document now means something different</td>
 </tr>
+<tr>
+<td>State on GitHub, read again</td>
+<td>A saved change is no longer what would be planned</td>
+</tr>
 </tbody>
 </table>
 <p>A stale plan is never silently repaired and never quietly re-planned into
 something else. The remedy is always to plan again, review the new plan, and
 hand over the new artifact.</p>
+<div class="admonition info">
+<p class="admonition-title">Changed in 0.5.1</p>
+<p><code>0.5.0</code> checked neither the Octoform version nor the state on GitHub, so a
+setting changed after the review was overwritten.</p>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">Treat the artifact like the configuration</p>
 <p>It carries no credential, but it does name private repositories and their

@@ -4305,6 +4305,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#moving-from-050-to-051" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moving from 0.5.0 to 0.5.1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#moving-from-04-to-05" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4373,7 +4384,7 @@ produce a narrow plan, and retain a recovery path.</p>
 </div>
 <div class="octoform-card octoform-card--linked">
 <h2 id="verify-publication">Verify publication<a class="headerlink" href="#verify-publication" title="Permanent link">&para;</a></h2>
-<p>See the checks, immutable artefacts, tags, releases, aliases, and GitHub Pages
+<p>See the checks, immutable artifacts, tags, releases, aliases, and GitHub Pages
 deployment produced from the default branch.</p>
 <p><a href="publication/">Review publication guarantees</a></p>
 </div>
@@ -4392,7 +4403,7 @@ deployment produced from the default branch.</p>
 <tr>
 <td><a href="versioning/"><code>0.5</code></a></td>
 <td><code>0.5.x</code> subject to availability notices</td>
-<td><a href="https://github.com/hector-ae21/octoform/releases/tag/v0.5.0"><code>0.5.0</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/releases/tag/v0.5.1"><code>0.5.1</code></a></td>
 <td>Node.js 20 or newer</td>
 </tr>
 <tr>
@@ -4415,11 +4426,34 @@ when operating those lines. Within a line, a notice such as
 <strong>Available since 0.5.1</strong> means that the surrounding behavior does not apply to
 <code>0.5.0</code>. Changes that would make the line-wide instructions incompatible
 require a new minor documentation version instead.</p>
+<h2 id="moving-from-050-to-051">Moving from <code>0.5.0</code> to <code>0.5.1</code><a class="headerlink" href="#moving-from-050-to-051" title="Permanent link">&para;</a></h2>
+<p>An unchanged configuration can plan new changes. Before the first apply:</p>
+<ol>
+<li><strong>Expect organization changes.</strong> <code>0.5.0</code> validated an
+   <a href="../configuration/organization/"><code>organization</code> block</a> and never applied
+   it. <code>0.5.1</code> plans it, so settings declared months ago can appear now.</li>
+<li><strong>Expect inherited grants and values.</strong> <code>access</code> and <code>properties</code> now
+   <a href="../configuration/document-composition/#how-layers-combine">combine across layers</a>,
+   and an empty block no longer cancels what it inherits. If a repository was
+   relying on that to drop a grant, cancel the entry with <code>null</code> or revoke it
+   with <code>none</code>.</li>
+<li><strong>Discard saved plans.</strong> A file saved by <code>0.5.0</code> is refused.</li>
+<li><strong>Check scripts that branch on exit codes or parse JSON.</strong> An unreadable
+   repository exits <code>4</code>, an unexpected error exits <code>5</code>, and a run over several
+   owners prints one JSON document. See
+   <a href="../commands/execution-contract/#exit-codes">exit codes</a> and
+   <a href="../commands/execution-contract/#json-output">JSON output</a>.</li>
+<li><strong>Check the rulesets <code>0.5.0</code> updated.</strong> Rule parameters Octoform does not
+   model, and the application a required check was bound to, could be lost. They
+   are not restored automatically.</li>
+</ol>
+<p>Then run <code>octoform plan</code> and read every change. The
+<a href="changelog/">changelog</a> lists every fix.</p>
 <h2 id="moving-from-04-to-05">Moving from <code>0.4</code> to <code>0.5</code><a class="headerlink" href="#moving-from-04-to-05" title="Permanent link">&para;</a></h2>
-<p>Every existing configuration file keeps working. Read
-<a href="../reference/#what-changed-in-050">what changed in <code>0.5.0</code></a> before the
-first apply: two exported shapes moved, and three fixes change what a run does
-to a file you have not edited.</p>
+<p>Existing configuration files keep working. Read
+<a href="../reference/#what-changed-in-050">what changed in <code>0.5.0</code></a> as well as
+the section above before the first apply: two exported shapes moved, and
+several fixes change what a run does to a file you have not edited.</p>
 <p>If you have ever run <code>properties sync</code>, check each definition's description,
 default value and editor setting. Earlier releases reset all three on every
 run.</p>
@@ -4430,8 +4464,8 @@ run.</p>
 <li><a href="https://github.com/hector-ae21/octoform/blob/v0.x/CHANGELOG.md">Application changelog</a>
   records Octoform behavior changes and upgrade notes.</li>
 <li><a href="https://www.npmjs.com/package/@hector21/octoform?activeTab=versions">npm package versions</a>
-  identify immutable published application artefacts.</li>
-<li>The <a href="https://github.com/hector-ae21/octoform/releases/download/v0.5.0/SHA256SUMS">0.5.0 SHA-256 manifest</a> verifies the generated references
+  identify immutable published application artifacts.</li>
+<li>The <a href="https://github.com/hector-ae21/octoform/releases/download/v0.5.1/SHA256SUMS">0.5.1 SHA-256 manifest</a> verifies the generated references
   attached to the latest application Release.</li>
 </ul>
 

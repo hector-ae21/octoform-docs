@@ -4472,8 +4472,9 @@ on this page.</p>
 <code>apply</code> performs its own planning pass, presents the result, requests the
 required confirmation, and then sends ordered mutations. Given <code>--plan</code>, it
 sends exactly the operations a reviewed plan recorded, after re-checking the
-actor, each account's numeric identity, the configuration and source digests,
-and the expiry — or refuses, naming which check failed.</p>
+Octoform version, the actor, each account's numeric identity, the configuration
+and source digests, and the expiry, and after reading GitHub again — or refuses,
+naming what no longer matches.</p>
 <p>An unreadable setting is not equivalent to a disabled or absent setting. When
 Octoform lacks enough evidence to compare current and desired state safely, the
 operation is blocked.</p>
@@ -4484,7 +4485,8 @@ is about to do and to whom, and asks. See
 <a href="../../commands/members/#why-these-are-commands-and-not-policy">why these are commands and not policy</a>.</p>
 <h2 id="two-transports-one-meaning-for-failure">Two transports, one meaning for failure<a class="headerlink" href="#two-transports-one-meaning-for-failure" title="Permanent link">&para;</a></h2>
 <p>Four repository settings are read and written through GitHub's GraphQL API
-rather than REST. A GraphQL response can carry data and errors together under
+rather than REST, and a fifth, <code>features.discussions</code>, is written through it. A
+GraphQL response can carry data and errors together under
 HTTP <code>200</code>, which is a shape a REST client never has to consider — so the
 transport reports what arrived alongside what failed, instead of letting a
 partial observation read as a complete one.</p>

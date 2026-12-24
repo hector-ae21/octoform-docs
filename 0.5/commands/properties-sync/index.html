@@ -2305,6 +2305,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exit codes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recovery" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4363,6 +4374,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exit codes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recovery" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4417,9 +4439,50 @@ the policies those values select.</p>
 <p>The command writes only schema or value differences, so a second run against
 matching state is a no-op. It operates on organization custom properties and
 is unavailable for personal accounts.</p>
+<p>Only that one property is synchronized. Other
+<a href="../../configuration/custom-properties/">custom property definitions</a> belong under
+<code>organization.properties</code> and go through <code>plan</code> and <code>apply</code>.</p>
+<p>The command writes without asking for confirmation, and it needs a token with a
+user behind it.</p>
 <p>Use it before <code>classify --apply</code> on a new organization. Review removal or
 renaming of a type carefully: changing allowed values can affect repositories
 whose current property value is no longer represented.</p>
+<h2 id="exit-codes">Exit codes<a class="headerlink" href="#exit-codes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Exit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Synchronized, or nothing to do</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>Personal account, no <code>classify.property</code>, no <code>types</code>, or invalid configuration</td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>Authentication or permission failure</td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td>The current definition or values could not be read; nothing was written from them</td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td>A write or the run failed</td>
+<td><code>5</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Changed in 0.5.1</p>
+<p><code>0.5.0</code> exited <code>5</code> where the table says <code>2</code> or <code>4</code>, invalid configuration
+aside.</p>
+</div>
 <h2 id="recovery">Recovery<a class="headerlink" href="#recovery" title="Permanent link">&para;</a></h2>
 <p>Restore the prior type keys and explicit assignments, then run the command
 again. Octoform does not retain schema history, so retrieve former values from

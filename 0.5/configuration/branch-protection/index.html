@@ -1968,6 +1968,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-an-update-keeps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What an update keeps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#risk" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4418,6 +4429,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-an-update-keeps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What an update keeps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#risk" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4629,8 +4651,8 @@ sides:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>2 not applied:
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  example-service
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    branch_protection.main: (unset) -&gt; left as it is  [skipped: the ruleset &quot;protect-main&quot; both govern &quot;main&quot;; GitHub applies both and the stricter wins per rule, so neither block describes what is enforced]
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    rulesets.protect-main: (unset) -&gt; left as it is  [skipped: branch_protection both govern &quot;main&quot;; GitHub applies both and the stricter wins per rule, so neither block describes what is enforced]
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    branch_protection.main: (unset) -&gt; admins included  [skipped: the ruleset &quot;protect-main&quot; both govern &quot;main&quot;; GitHub applies both and the stricter wins per rule, so neither block describes what is enforced]
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    rulesets.protect-main: (unset) -&gt; branch: main; no deletion  [skipped: branch_protection both govern &quot;main&quot;; GitHub applies both and the stricter wins per rule, so neither block describes what is enforced]
 </span></code></pre></div>
 <p>GitHub applies both mechanisms, and the stricter of the two wins per rule. The
 effective protection on that branch is therefore neither of the two things the
@@ -4649,10 +4671,27 @@ the intended way to put a floor under repositories that manage themselves.</p>
 <h2 id="the-request-and-the-response-are-different-shapes">The request and the response are different shapes<a class="headerlink" href="#the-request-and-the-response-are-different-shapes" title="Permanent link">&para;</a></h2>
 <p>GitHub takes a bare boolean for each switch and answers with <code>{ enabled: true }</code>;
 it takes a restriction as plain logins and answers with objects. Both halves are
-right about their own direction, and octoform bridges them, so a declared value
+right about their own direction, and Octoform bridges them, so a declared value
 reads back as the value that was declared.</p>
+<h2 id="what-an-update-keeps">What an update keeps<a class="headerlink" href="#what-an-update-keeps" title="Permanent link">&para;</a></h2>
 <p>An omitted member of this body is read by GitHub as an instruction to remove
-it, which is why the request always carries every modelled field.</p>
+it, which is why the request always carries every modeled field: the declared
+ones as declared, and the others as they are stored. The plan line describes the
+result, not only what changes.</p>
+<ul>
+<li>A required check that is bound to one GitHub App stays bound to it while its
+  name is still required. A check you add is bound to none, so any app can
+  report it. The policy has no key for the binding.</li>
+<li><code>require_pull_request: false</code> removes the pull request rule together with the
+  review settings that depend on it.</li>
+<li><code>require_signatures</code> has its own endpoint and is touched only when declared.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Fixed in 0.5.1</p>
+<p><code>0.5.0</code> dropped the app a required check was bound to, which let any app
+satisfy the check. It is not restored automatically: check the branches an
+earlier release updated.</p>
+</div>
 <h2 id="risk">Risk<a class="headerlink" href="#risk" title="Permanent link">&para;</a></h2>
 <p>Every <code>branch_protection</code> change is <code>sensitive</code>.</p>
 <h2 id="observation-and-blocking">Observation and blocking<a class="headerlink" href="#observation-and-blocking" title="Permanent link">&para;</a></h2>

@@ -4521,7 +4521,16 @@
 </tbody>
 </table>
 <p>Both maps merge by key across precedence layers, so a narrower layer adds
-grants rather than replacing the set.</p>
+grants rather than replacing the set. <code>example-service</code> above ends up with four
+grants. To stop managing an inherited one, set that entry to <code>null</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Fixed in 0.5.1</p>
+<p><code>0.5.0</code> replaced the inherited grants instead. In the example,
+<code>example-service</code> would have lost <code>platform</code> and <code>security</code> from its policy,
+so they can appear in the first plan after the upgrade.</p>
+</div>
+<p>Logins and team slugs match in any case. Two spellings of the same one in the
+same map are an error.</p>
 <h2 id="levels">Levels<a class="headerlink" href="#levels" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4563,7 +4572,7 @@ grants rather than replacing the set.</p>
 </table>
 <p>GitHub has three vocabularies for the same five levels — the grant endpoints
 take <code>pull</code> and <code>push</code>, invitations take <code>read</code> and <code>write</code>, and a collaborator
-reads back as <code>role_name</code>. A policy writes one spelling and octoform sends
+reads back as <code>role_name</code>. A policy writes one spelling and Octoform sends
 whichever each endpoint wants, so a grant does not read as drift on the next
 run.</p>
 <p>A personal repository grants collaborators write access and nothing else. Any
@@ -4577,9 +4586,15 @@ unmanaged, here as everywhere.</p>
 </span></code></pre></div>
 <p><code>none</code> is the instruction. It is reported as <code>destructive</code>, because the person
 loses the repository.</p>
-<p>One revocation is refused: taking admin access away from the account octoform
-is authenticated as, on a repository it is being run against. That would lock
-the run out of the repository it is in the middle of governing.</p>
+<p>One change is refused: removing or lowering the <code>admin</code> access of the account
+Octoform is authenticated as. That would lock the run out of the repository it
+is in the middle of governing. When the token does not say which account it
+belongs to, nobody's <code>admin</code> access is removed or lowered.</p>
+<div class="admonition info">
+<p class="admonition-title">Changed in 0.5.1</p>
+<p><code>0.5.0</code> blocked removing that access but not lowering it, and compared the
+login exactly.</p>
+</div>
 <h2 id="pending-invitations-are-read">Pending invitations are read<a class="headerlink" href="#pending-invitations-are-read" title="Permanent link">&para;</a></h2>
 <p>A grant to somebody who is not a collaborator yet produces an invitation, and
 an invitation sits unanswered until the person accepts it.</p>
@@ -4599,8 +4614,8 @@ when the team itself is declared under
 <p>Two places to declare a single grant would be two places for them to
 contradict each other, so there is deliberately no team-side spelling of the
 same thing.</p>
-<p>There are no teams on a personal repository, and a <code>access.teams</code> declaration
-under one is reported as not applicable.</p>
+<p>There are no teams on a personal repository, and an <code>access.teams</code> declaration
+under one is a blocked change.</p>
 <h2 id="risk">Risk<a class="headerlink" href="#risk" title="Permanent link">&para;</a></h2>
 <p>Every <code>access</code> change is <code>sensitive</code>, and a revocation is <code>destructive</code>.
 Granting somebody <code>read</code> and taking away their <code>admin</code> are the same setting;
@@ -4612,7 +4627,8 @@ either way, and what changes is whether they are linked to this repository.</p>
 <ul>
 <li>Collaborators and invitations that could not be read block, rather than
   granting access on top of a state nobody saw.</li>
-<li>Teams whose access could not be read block the same way.</li>
+<li>Teams whose access could not be read block the same way, and so does a level
+  that GitHub returned in a form Octoform does not recognize.</li>
 <li>An archived repository receives no access changes, like every other change.</li>
 </ul>
 <h2 id="recovery">Recovery<a class="headerlink" href="#recovery" title="Permanent link">&para;</a></h2>

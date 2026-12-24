@@ -4462,7 +4462,7 @@
 
 <h1 id="core-concepts">Core concepts<a class="headerlink" href="#core-concepts" title="Permanent link">&para;</a></h1>
 <p>Four ideas. The reference reads as arbitrary until these are in place, and
-almost every surprising behaviour in octoform follows from one of them.</p>
+almost every surprising behavior in Octoform follows from one of them.</p>
 <h2 id="1-every-setting-is-tri-state">1. Every setting is tri-state<a class="headerlink" href="#1-every-setting-is-tri-state" title="Permanent link">&para;</a></h2>
 <p>A setting is not on or off. It is on, off, or <strong>none of your business</strong>.</p>
 <table>
@@ -4507,7 +4507,8 @@ alone.</p>
 <p>The consequence worth stating: <strong>no value has a default in the code</strong>. An empty
 configuration file changes nothing, and there is a test that says so. If
 octoform is about to change something, it is because your file asked for it.</p>
-<p><code>null</code> exists for one job — cancelling something a wider layer already said.
+<p><code>null</code> exists for one job — canceling something a wider layer already said. An
+empty block is not <code>null</code>: <code>merge:</code> with nothing under it says nothing at all.
 See precedence, below.</p>
 <h2 id="2-precedence-widest-to-narrowest-key-by-key">2. Precedence: widest to narrowest, key by key<a class="headerlink" href="#2-precedence-widest-to-narrowest-key-by-key" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>defaults  →  types.&lt;type&gt;  →  repos.&lt;name&gt;
@@ -4525,13 +4526,17 @@ type about one setting without restating the other twenty.</p>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span><span class="nt">the-odd-one</span><span class="p">:</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="nt">merge</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> delete_branch_on_merge</span><span class="p">:</span><span class="w"> </span><span class="nv">null</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">   </span><span class="c1"># cancels just this one</span>
 </span></code></pre></div>
-<p><code>the-odd-one</code> ends up with <code>allow_squash: true</code>, <code>allow_rebase: false</code>, and
-<code>delete_branch_on_merge</code> unmanaged.</p>
+<p>With <code>type: library</code>, <code>the-odd-one</code> ends up with <code>allow_squash: true</code>,
+<code>allow_rebase: false</code>, and <code>delete_branch_on_merge</code> unmanaged.</p>
+<p>Maps work the same way: <code>access</code> and <code>properties</code> combine entry by entry, so a
+repository that names one more team keeps every grant it inherits.</p>
 <p><strong>Lists replace, they do not accumulate.</strong> <code>rulesets</code>, <code>environments</code>, <code>files</code>
 and <code>ensure_branches</code> are whole values: a repository declaring <code>rulesets:</code>
 replaces its type's rulesets rather than adding to them. This is what lets a
 repository opt out of a ruleset its type declares — with merging there would be
 no way to say "not that one".</p>
+<p><a href="../configuration/document-composition/#how-layers-combine">How layers combine</a>
+has the complete rules.</p>
 <h3 id="three-escape-hatches-narrowest-to-widest">Three escape hatches, narrowest to widest<a class="headerlink" href="#three-escape-hatches-narrowest-to-widest" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4551,14 +4556,15 @@ no way to say "not that one".</p>
 </tr>
 <tr>
 <td><code>exclude.repos: [...]</code></td>
-<td>drop it entirely, including from audits</td>
+<td>drop it from plans, findings and counts</td>
 </tr>
 </tbody>
 </table>
-<p><code>manage: false</code> and <code>exclude</code> are not the same thing. An excluded repository
-does not appear in reports at all; a <code>manage: false</code> one still shows up in
-<code>audit</code>, which is usually what you want for something you have decided not to
-govern but still want to see.</p>
+<p><code>manage: false</code> and <code>exclude</code> are not the same thing. An excluded repository is
+never inspected, and <code>audit</code> only names it in its list of exclusions; a
+<code>manage: false</code> one still shows up in <code>audit</code> with its findings, which is
+usually what you want for something you have decided not to govern but still
+want to see.</p>
 <h2 id="3-blocked-is-not-skipped">3. Blocked is not skipped<a class="headerlink" href="#3-blocked-is-not-skipped" title="Permanent link">&para;</a></h2>
 <p>Everything octoform cannot do is reported, with the reason. Nothing is dropped
 in silence — a tool that quietly does less than you asked for is worse than one

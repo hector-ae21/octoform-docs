@@ -4471,11 +4471,26 @@ exist. Octoform <code>0.5</code> intentionally has no overwrite or deletion mode
 <td>Yes</td>
 <td>Must be <code>create-if-missing</code>.</td>
 </tr>
+<tr>
+<td><code>message</code></td>
+<td>No</td>
+<td>Message of the commit that creates the file. Defaults to <code>chore: add &lt;path&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>branch</code></td>
+<td>No</td>
+<td>Branch to create the file on. Defaults to the repository's default branch.</td>
+</tr>
 </tbody>
 </table>
-<p>Resolving <code>from</code> against the declaring file keeps imported presets portable.
-The source is read locally; the destination is checked through GitHub only for
-repositories whose effective policy includes the entry.</p>
+<p>Resolving <code>from</code> against the declaring file keeps imported presets portable. It
+has to stay inside that file's directory, and it has to be readable when the
+configuration loads: a missing source is a configuration error, not a failed
+change. The source is read locally; the destination is checked through GitHub
+only for repositories whose effective policy includes the entry, and on the
+branch the file would be created on.</p>
+<p>Set <code>message</code> where the repository's own rules constrain commit messages, and
+<code>branch</code> where the default branch refuses direct pushes.</p>
 <h2 id="plan-behavior">Plan behavior<a class="headerlink" href="#plan-behavior" title="Permanent link">&para;</a></h2>
 <ul>
 <li>An existing destination produces no change, regardless of its contents.</li>

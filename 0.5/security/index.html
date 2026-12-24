@@ -4351,8 +4351,8 @@ operational information may appear in plans and logs.</p>
 </div>
 <div class="octoform-card octoform-card--linked">
 <h2 id="credentials-and-permissions">Credentials and permissions<a class="headerlink" href="#credentials-and-permissions" title="Permanent link">&para;</a></h2>
-<p>Choose between personal access tokens and GitHub App installation tokens, then
-grant only the permission families required by the policy.</p>
+<p>Choose between a personal access token and a token without a user behind it,
+then grant only the permission families required by the policy.</p>
 <p><a href="credentials-and-permissions/">Select a credential</a></p>
 </div>
 <div class="octoform-card octoform-card--linked">
@@ -4423,7 +4423,7 @@ and report suspected vulnerabilities through a private channel.</p>
 </tr>
 <tr>
 <td>Lockout</td>
-<td>Refused: not the only organization owner, and not the account the run is authenticated as</td>
+<td>Refused: removing the only organization owner, removing the account the run is authenticated as, or lowering that account's own <code>admin</code> access. When that account is unknown, nobody's is taken. <a href="../configuration/roles/#authoritative-and-its-two-guards">An authoritative role that lists only teams</a> is not covered</td>
 </tr>
 </tbody>
 </table>

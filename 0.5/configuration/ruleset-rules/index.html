@@ -2073,10 +2073,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-an-update-replaces" class="md-nav__link">
+  <a href="#what-an-update-keeps" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What an update replaces
+        What an update keeps
       
     </span>
   </a>
@@ -4662,10 +4662,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-an-update-replaces" class="md-nav__link">
+  <a href="#what-an-update-keeps" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What an update replaces
+        What an update keeps
       
     </span>
   </a>
@@ -4767,7 +4767,7 @@ than a ref path.</p>
 <tbody>
 <tr>
 <td><code>active</code></td>
-<td>The rules block. This is the default.</td>
+<td>The rules block. A new ruleset gets this when the policy does not say.</td>
 </tr>
 <tr>
 <td><code>evaluate</code></td>
@@ -4779,12 +4779,17 @@ than a ref path.</p>
 </tr>
 </tbody>
 </table>
+<p>An existing ruleset keeps its stored enforcement when the policy does not
+declare one. The same goes for <code>exclude</code>, as long as the target stays the same.</p>
+<div class="admonition warning">
+<p class="admonition-title">Fixed in 0.5.1</p>
+<p><code>0.5.0</code> treated both omissions as a value. An update could turn on a
+ruleset that somebody had disabled, and drop its exclusions.</p>
+</div>
 <h2 id="rules">Rules<a class="headerlink" href="#rules" title="Permanent link">&para;</a></h2>
-<p>Every key is optional, and only a declared one is compared or sent. A rule
-octoform never modelled, and a rule the policy simply did not mention, both
-survive an update untouched.</p>
-<p>That last sentence is a behaviour change, not a restatement. See
-<a href="#what-an-update-replaces">what an update replaces</a>.</p>
+<p>Every key is optional, and only a declared one is compared. A rule Octoform
+does not model, and a rule the policy simply did not mention, both survive an
+update untouched. See <a href="#what-an-update-keeps">what an update keeps</a>.</p>
 <h3 id="pull-requests">Pull requests<a class="headerlink" href="#pull-requests" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4906,7 +4911,7 @@ survive an update untouched.</p>
 </tbody>
 </table>
 <p>GitHub has no "off" for a rule, only its absence. Writing <code>block_force_push:
-false</code> is how a policy says so, and octoform translates the two spellings at
+false</code> is how a policy says so, and Octoform translates the two spellings at
 the API boundary.</p>
 <h3 id="merge-queue">Merge queue<a class="headerlink" href="#merge-queue" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">rulesets</span><span class="p">:</span>
@@ -5167,7 +5172,7 @@ been used.</p>
 <p>Everything in that table is named except <code>roles</code>. GitHub's ruleset endpoints
 take a repository role as a numeric id, and its REST surface has no route that
 maps a repository-role name to one — only <em>organization</em> roles can be listed.
-So the number is what a policy writes, rather than a name octoform would have
+So the number is what a policy writes, rather than a name Octoform would have
 to translate through a table it cannot verify.</p>
 <p><a href="../roles/">Organization roles</a> do have that listing, which is why those are
 declared by name.</p>
@@ -5175,16 +5180,37 @@ declared by name.</p>
 <p>Users, teams and apps are resolved to the ids GitHub's endpoints take before
 anything is sent. A name that resolves to nothing is a blocked line in the plan,
 naming the actor, rather than an exception thrown partway through an apply.</p>
-<h2 id="what-an-update-replaces">What an update replaces<a class="headerlink" href="#what-an-update-replaces" title="Permanent link">&para;</a></h2>
-<p>GitHub's ruleset update endpoint replaces the entire rule list. Sending back
-only the rules a policy mentions therefore deletes every other rule the ruleset
-had — including ones octoform does not model.</p>
-<p>Octoform reads the existing ruleset, keeps what the policy is silent about, and
-sends the union.</p>
+<h2 id="what-an-update-keeps">What an update keeps<a class="headerlink" href="#what-an-update-keeps" title="Permanent link">&para;</a></h2>
+<p>GitHub's ruleset update endpoint replaces the entire ruleset, and an omitted
+rule parameter goes back to its default. Sending only what a policy mentions
+would therefore undo everything else the ruleset had — including what Octoform
+does not model.</p>
+<p>Octoform reads the existing ruleset, lays the declared keys over it, and sends
+the union. These survive when the policy is silent about them:</p>
+<ul>
+<li>every rule the policy does not mention, modeled or not;</li>
+<li>every parameter of a rule, including the ones no key describes, such as
+  <code>ignored_file_paths</code> or <code>required_reviewers</code>;</li>
+<li>the GitHub App a required check is bound to, while that check is still
+  required. A check you add is bound to none, and no key declares the binding;</li>
+<li>the bypass list, the enforcement, and the excluded refs.</li>
+</ul>
+<p>What <em>is</em> declared replaces what was stored: a <code>bypass</code> list replaces the whole
+bypass list, and <code>required_checks</code> the whole list of checks.</p>
+<p>The plan describes the ruleset as it will be stored, so a line names kept
+settings too. Whatever no key describes is counted as unmanaged:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>    rulesets.protect-main: branch: main; except old; disabled; 1 approval(s); no force-push; 1 unmanaged parameter(s) -&gt; branch: main; except old; disabled; 1 approval(s); checks: verify; no force-push; no deletion; 1 unmanaged parameter(s)
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Fixed in 0.5.1</p>
+<p><code>0.5.0</code> kept whole rules but dropped the parameters it does not model and
+the app a required check was bound to. They are not restored automatically:
+check the rulesets an earlier release updated.</p>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">Fixed in 0.5.0</p>
-<p>Earlier releases did not. An update removed the rules octoform did not
-model and the ones the policy did not mention, with nothing in the plan to
+<p>Earlier releases did not keep anything. An update removed the rules Octoform
+did not model and the ones the policy did not mention, with nothing in the plan to
 say so. Two related defects were fixed in the same release: an undeclared
 key was treated as a demand for GitHub's default, which made every run offer
 to strip approvals nobody had asked about; and two different lists of

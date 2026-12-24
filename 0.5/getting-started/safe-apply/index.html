@@ -4446,11 +4446,12 @@ file:</p>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="go">octoform apply --plan plan.json</span>
 </span></code></pre></div>
 <p><code>apply --plan</code> performs exactly the operations the file records. Before it
-touches anything it re-checks the schema version, the expiry, the
-authenticated actor, each account's numeric identity, every configuration
-source file, and the resolved configuration itself — and refuses, naming which
-check failed, if any of them moved. A stale plan fails; it is never silently
-repaired or re-planned.</p>
+touches anything it re-checks the schema version, the Octoform version, the
+expiry, the authenticated actor, each account's numeric identity, every
+configuration source file, and the resolved configuration itself. Then it reads
+GitHub again and compares. If anything moved, it refuses, names what did, and
+changes nothing. A stale plan fails; it is never silently repaired or replaced
+by a new one.</p>
 <p>The saved plan expires after an hour by default; <code>--expires-in &lt;minutes&gt;</code>
 changes that. It carries no credential, but it does name private repositories
 and their settings, so treat it with the same care as the configuration.</p>

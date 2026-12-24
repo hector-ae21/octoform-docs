@@ -27,7 +27,7 @@ organization:
     website: https://example.invalid
     location: Remote
 
-  # Eight of these reach every repository the organisation owns, including
+  # Eight of these reach every repository the organization owns, including
   # ones this file never names, so the plan reports them as sensitive.
   # `base_permission` is a floor: no repository policy can go below it.
   members:
@@ -37,7 +37,7 @@ organization:
     fork_private_repositories: false
     web_commit_signoff_required: true
 
-  # The organisation *defines* a property here. A repository *answers* it under
+  # The organization *defines* a property here. A repository *answers* it under
   # its own `properties`, further down. The two are not interchangeable.
   #
   # The definition endpoint replaces rather than patches, so octoform reads the
@@ -51,7 +51,7 @@ organization:
       values_editable_by: org_actors
 
   # Aimed at whatever the condition matches — which can include repositories
-  # this file never lists. Every organisation ruleset is reported as sensitive
+  # this file never lists. Every organization ruleset is reported as sensitive
   # for that reason.
   #
   # Run it once with `enforcement: evaluate`. That reports what would have been
@@ -77,7 +77,7 @@ defaults:
 types:
   service:
     # The repository's half of the property defined above. Changing this can
-    # change which organisation rulesets reach the repository, which is why a
+    # change which organization rulesets reach the repository, which is why a
     # property value is sensitive too.
     properties:
       tier: gold

@@ -2193,10 +2193,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#permissions-and-failure" class="md-nav__link">
+  <a href="#exit-codes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Permissions and failure
+        Exit codes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permissions
       
     </span>
   </a>
@@ -4363,10 +4374,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#permissions-and-failure" class="md-nav__link">
+  <a href="#exit-codes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Permissions and failure
+        Exit codes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permissions
       
     </span>
   </a>
@@ -4398,7 +4420,11 @@
 <a href="../../configuration/classification-and-audit/#audit"><code>audit</code></a> expectations.
 It never changes GitHub state.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">octoform audit --config octoform.yml</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">octoform audit --config octoform.yml --repo example-org/octoform</span>
 </span></code></pre></div>
+<p><code>--repo</code> limits the inventory and the findings to one repository, and accepts a
+qualified <code>owner/name</code>. <code>--fail-fast</code> stops after the first account that fails.
+See <a href="../#narrowing-a-run">narrowing a run</a>.</p>
 <h2 id="reads">Reads<a class="headerlink" href="#reads" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Repositories visible for the configured owner and token.</li>
@@ -4410,20 +4436,61 @@ lighter inventory operation.</p>
 <h2 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h2>
 <p>The report lists discovered repositories, exclusions, owner context, and
 findings such as missing descriptions, topics, or types. Archived repositories
-produce no findings.</p>
-<p><code>audit</code> exits <code>1</code> when it reports findings and <code>0</code> when it reports none, so a
-scheduled job fails on drift without having to interpret its output. This
-changed in <code>0.4</code>: on the <code>0.3</code> line, findings still exited <code>0</code>. A pipeline
-that treats drift as informational should test for the exact code rather than
-for success.</p>
-<p><code>audit</code> has no <code>--format json</code> in this release. A gate that needs structured
-detail rather than a pass or fail should use <a href="../plan/"><code>plan --format json</code></a>
-instead.</p>
-<h2 id="permissions-and-failure">Permissions and failure<a class="headerlink" href="#permissions-and-failure" title="Permanent link">&para;</a></h2>
-<p>The command requires a token accepted for repository reads. Authentication,
-invalid configuration, and GitHub API failures exit <code>1</code>. A missing token never
-falls back to credentials embedded in configuration because token fields are
-not accepted.</p>
+produce no findings; they are listed by name as skipped.</p>
+<p><code>audit</code> has no <code>--format json</code> in this release, and asking for it is a usage
+error. A gate that needs structured detail rather than a pass or fail should use
+<a href="../plan/"><code>plan --format json</code></a> instead.</p>
+<h2 id="exit-codes">Exit codes<a class="headerlink" href="#exit-codes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Exit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No findings</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>Findings reported</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>Configuration or selector error</td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>Authentication or permission failure</td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td>Repository types were needed and could not be read</td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td>GitHub API or unexpected failure</td>
+<td><code>5</code></td>
+</tr>
+</tbody>
+</table>
+<p>A scheduled job therefore fails on drift without having to interpret its
+output. A pipeline that treats drift as informational should test for the exact
+code rather than for success. On the <code>0.3</code> line, findings still exited <code>0</code>.</p>
+<p>When the recorded types cannot be read, <code>audit</code> says so instead of reporting
+every repository as untyped.</p>
+<div class="admonition info">
+<p class="admonition-title">Changed in 0.5.1</p>
+<p><code>0.5.0</code> ignored <code>--repo</code>, did not mention archived repositories as skipped,
+and reported unreadable types as missing ones.</p>
+</div>
+<h2 id="permissions">Permissions<a class="headerlink" href="#permissions" title="Permanent link">&para;</a></h2>
+<p>The command requires a token accepted for repository reads. A missing token
+never falls back to credentials embedded in configuration because token fields
+are not accepted. Since <code>0.5.1</code> a
+<a href="../../getting-started/authentication/#tokens-without-a-user">token without a user</a>,
+such as the one GitHub Actions provides, is enough.</p>
 <p>Use the <a href="../../examples/scheduled-audit/">scheduled-audit example</a> and
 <a href="../../automation/">CI/CD guide</a> for a read-only automation boundary.</p>
 

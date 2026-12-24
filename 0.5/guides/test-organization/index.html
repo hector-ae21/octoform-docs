@@ -4788,8 +4788,8 @@ repository it does not.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">gh repo create example-sandbox/example-sandbox-service --public --add-readme</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">gh repo create example-sandbox/example-sandbox-tool    --public --add-readme</span>
 </span></code></pre></div>
-<p>Public repositories on purpose. Organization rulesets and some security
-settings are unavailable to a Free organization's private repositories, and a
+<p>Public repositories on purpose. Repository rulesets and some security settings
+are unavailable to a Free organization's private repositories, and a
 verification run should be measuring Octoform rather than a plan tier.</p>
 <h2 id="3-find-out-what-this-organization-supports">3. Find out what this organization supports<a class="headerlink" href="#3-find-out-what-this-organization-supports" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">octoform inspect capabilities --config octoform.yml</span>
@@ -4798,7 +4798,7 @@ verification run should be measuring Octoform rather than a plan tier.</p>
 <p>Record both. They are the baseline the rest of the run is read against, and the
 first one decides how much of the policy can converge at all:</p>
 <ul>
-<li><strong>Organization rulesets unavailable.</strong> Expected on some plans. That part of
+<li><strong>Organization rulesets unavailable.</strong> Expected on the Free plan. That part of
   the policy will report as blocked with the reason, which is a correct
   observation rather than a failure. Note it and continue.</li>
 <li><strong>Organization roles unavailable.</strong> The same. Roles are probed in step 6
@@ -4819,14 +4819,14 @@ applying.</p>
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1">#</span>
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="c1"># Nothing here removes anything. The refusals are probed separately, in the</span>
 </span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1"># runbook, so that a mistake in this file cannot delete anything on a real</span>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1"># organisation somebody pointed it at by accident.</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1"># organization somebody pointed it at by accident.</span>
 </span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="c1">#</span>
 </span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="c1">#   export GITHUB_TOKEN=...</span>
 </span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="c1">#   octoform plan  --config octoform.yml</span>
 </span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="c1">#   octoform apply --config octoform.yml</span>
 </span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="c1">#   octoform plan  --config octoform.yml     # must report nothing to do</span>
 </span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="c1">#</span>
-</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="c1"># Replace `example-sandbox` with the disposable organisation, and the two</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="c1"># Replace `example-sandbox` with the disposable organization, and the two</span>
 </span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="c1"># repository names with the two repositories seeded in it.</span>
 </span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
 </span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
@@ -4834,7 +4834,7 @@ applying.</p>
 </span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>
 </span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="nt">organization</span><span class="p">:</span>
 </span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="w">  </span><span class="nt">profile</span><span class="p">:</span>
-</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Disposable organisation for verifying octoform</span>
+</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Disposable organization for verifying octoform</span>
 </span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="w">    </span><span class="nt">location</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Nowhere</span>
 </span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>
 </span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="w">  </span><span class="c1"># Normal risk, and reversible: the whole point of running this somewhere</span>
@@ -4926,8 +4926,10 @@ repository.</p>
 <p><strong>The third command is the test.</strong> It must report that there is nothing to do:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>2 repositories match the configuration. Nothing to do.
 </span></code></pre></div>
-<p>Anything still listed is drift that a run just created, and each family has a
-different cause worth naming separately:</p>
+<p>A blocked change, such as an organization ruleset on the Free plan, stays listed
+under <em>not applied</em> and the run exits <code>4</code>. Any <em>change</em> still listed is drift
+that a run just created, and each family has a different cause worth naming
+separately:</p>
 <table>
 <thead>
 <tr>
@@ -4958,12 +4960,12 @@ different cause worth naming separately:</p>
 </tr>
 <tr>
 <td>A label</td>
-<td>The colour comparison is not normalizing the leading <code>#</code> or the case</td>
+<td>The color comparison is not normalizing the leading <code>#</code> or the case</td>
 </tr>
 </tbody>
 </table>
 <h2 id="6-probe-the-refusals">6. Probe the refusals<a class="headerlink" href="#6-probe-the-refusals" title="Permanent link">&para;</a></h2>
-<p>Each of these should be <strong>refused</strong>, and the reason should say why. None of
+<p>Each of these should be <strong>refused</strong>, and all but one of them say why. None of
 them is an API error: GitHub performs every one of them happily.</p>
 <p>Add one at a time to the policy, run <code>plan</code>, read the reason, and take it out
 again. <code>plan</code> is read-only, so none of them needs an apply to prove.</p>
@@ -4979,10 +4981,9 @@ and the account the run is authenticated as:</p>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">membership</span><span class="p">:</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="nt">authoritative</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </span></code></pre></div>
-<blockquote>
-<p>an authoritative membership that names nobody would empty the team, which is
-not something a blank section should say</p>
-</blockquote>
+<p>This is the one that says nothing. The plan has no line for the team, and nobody
+is removed from it. Put somebody on <code>sandbox-oncall</code> first, so that there is a
+person it could have removed.</p>
 <h3 id="an-authoritative-membership-that-would-remove-you">An authoritative membership that would remove you<a class="headerlink" href="#an-authoritative-membership-that-would-remove-you" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">sandbox-oncall</span><span class="p">:</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="nt">membership</span><span class="p">:</span>
@@ -5055,13 +5056,16 @@ repository condition beside the refs</p>
 <p>a merge queue rule is not among the rules an organisation ruleset can carry</p>
 </blockquote>
 <h2 id="7-probe-the-personal-account-boundary">7. Probe the personal-account boundary<a class="headerlink" href="#7-probe-the-personal-account-boundary" title="Permanent link">&para;</a></h2>
-<p>The same policy, pointed at a personal account, must classify every
-organization-only declaration as not applicable <strong>before</strong> any mutating call:</p>
+<p>The same policy, pointed at a personal account, must block every
+organization-only declaration <strong>before</strong> any mutating call:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="go">octoform plan --config personal.octoform.yml</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="go">octoform plan --config personal.octoform.yml --strict</span>
 </span></code></pre></div>
-<p>Without <code>--strict</code>, each one is reported and the run continues. With it, the
-run fails. Neither should reach an endpoint.</p>
+<p>Each part of the <code>organization</code> block, each <code>access.teams</code> grant and each
+property value is listed under <em>not applied</em>, with a reason that names the
+personal account or says that the feature does not exist there. The labels are
+still planned. The run exits <code>4</code>.</p>
+<p><code>--strict</code> changes nothing here. It concerns one declaration this policy does
+not make, <a href="../../commands/inspect/#declarations-that-do-not-apply"><code>classify.property</code></a>.</p>
 <h2 id="8-record-what-the-plan-tier-decided">8. Record what the plan tier decided<a class="headerlink" href="#8-record-what-the-plan-tier-decided" title="Permanent link">&para;</a></h2>
 <p>Anything the run reported as blocked because this organization does not support
 it is worth writing down alongside the plan tier, because it is the difference

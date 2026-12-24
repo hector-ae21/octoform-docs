@@ -2362,6 +2362,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#declarations-that-do-not-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declarations that do not apply
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#one-repository-at-a-time" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4392,6 +4403,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#declarations-that-do-not-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declarations that do not apply
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#one-repository-at-a-time" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4479,21 +4501,30 @@ evidence is.</p>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>Personal account: example-personal (id 87654321)
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>  organisation-wide rulesets: not available
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>  declarations that do not apply to this owner:
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    classify.property: custom properties are an organisation feature
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    classify.property: &quot;example-personal&quot; is a personal account, so &quot;classify.property&quot; does not apply: custom properties are an organisation-only feature, so repository types come from the &quot;repos&quot; entries in the configuration file instead.
 </span></code></pre></div>
 <p>Each line is evidence, not a guess:</p>
 <ul>
-<li>the account kind — organisation or personal — resolved from the API rather
+<li>the account kind — organization or personal — resolved from the API rather
   than assumed from the configuration;</li>
 <li>GitHub's numeric identity for the account, which is stable across renames
   and is what a <a href="../plan/#saving-a-plan">saved plan</a> verifies against;</li>
-<li>whether organisation-wide rulesets are available;</li>
+<li>whether organization-wide rulesets are available: <code>available</code>,
+  <code>not available</code>, or <code>unknown</code> when GitHub did not give an answer that settles
+  it;</li>
 <li>every declaration in the configuration that does not apply to this kind of
   account, with the reason it does not.</li>
 </ul>
-<p>A declaration that does not apply is reported, never silently ignored. Pass
-<code>--strict</code> to any GitHub-facing command to turn those reports into a failed
-run instead.</p>
+<h3 id="declarations-that-do-not-apply">Declarations that do not apply<a class="headerlink" href="#declarations-that-do-not-apply" title="Permanent link">&para;</a></h3>
+<p>One declaration can be <strong>not applicable</strong>: <code>classify.property</code> on a personal
+account, because custom properties exist only for organizations. It is reported,
+never silently ignored, and it does not affect the rest of the run.</p>
+<p><code>--strict</code> turns that report into exit code <code>2</code>, before anything is written. It
+is accepted by <code>audit</code>, <code>plan</code>, <code>apply</code>, <code>classify</code> and <code>properties sync</code>.</p>
+<p>Everything else that only an organization can have — an <code>organization</code> block,
+<code>access.teams</code>, <code>properties</code> — is planned as a <strong>blocked change</strong> on a personal
+account instead, with its reason, and the run exits <code>4</code>. <code>--strict</code> does not
+change that.</p>
 <h3 id="one-repository-at-a-time">One repository at a time<a class="headerlink" href="#one-repository-at-a-time" title="Permanent link">&para;</a></h3>
 <p><code>--repo &lt;name&gt;</code> narrows the ruleset question to one repository and reports what
 answered it:</p>
@@ -4514,7 +4545,9 @@ no part of it.</p>
 envelope described in the
 <a href="../execution-contract/#json-output">execution contract</a>. All three exit <code>0</code> on
 success and <code>2</code> on a configuration or selector error; <code>inspect capabilities</code>
-and <code>inspect members</code> exit <code>3</code> when the token cannot authenticate.</p>
+and <code>inspect members</code> exit <code>3</code> when the token cannot authenticate and <code>5</code> when
+GitHub fails. <code>inspect members</code> exits <code>2</code> for a personal account, which has no
+members.</p>
 
 
 

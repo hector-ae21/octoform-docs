@@ -5,7 +5,7 @@
 #
 #   organization.members.base_permission   a floor under every repository
 #   organization.teams.<slug>.membership   who is on a team
-#   organization.roles.<name>              who holds an organisation role
+#   organization.roles.<name>              who holds an organization role
 #   access.teams / access.users            what a team or person may do *here*
 #
 # The last one is declared from the repository side even for teams, so there is
@@ -16,7 +16,7 @@
 #   octoform plan            --config octoform.yml
 #
 # Every login below is fictitious. Replace them, and read `inspect members`
-# before applying: a grant to somebody who is not in the organisation becomes
+# before applying: a grant to somebody who is not in the organization becomes
 # an invitation, and an invitation nobody accepts is access that never arrives.
 
 version: 1
@@ -49,7 +49,7 @@ organization:
         members: [example-dev-a, example-dev-b]
         # Additive. Nobody is removed for not appearing above.
         #
-        # `authoritative: true` asks for the other behaviour and is refused in
+        # `authoritative: true` asks for the other behavior and is refused in
         # two cases: when the lists name nobody, and when it would remove the
         # account the run is authenticated as.
         authoritative: false
@@ -61,10 +61,10 @@ organization:
       membership:
         maintainers: [example-security-lead]
 
-  # Assignment only. There is no endpoint that creates an organisation role, so
+  # Assignment only. There is no endpoint that creates an organization role, so
   # a name that matches nothing is refused as a name rather than treated as a
   # definition. Both granting and revoking are sensitive: a role reaches every
-  # repository the organisation owns.
+  # repository the organization owns.
   roles:
     Security manager:
       teams: [security]

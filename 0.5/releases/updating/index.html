@@ -4420,7 +4420,7 @@ before permitting mutation.</p>
 </ol>
 <h2 id="validate-the-target">Validate the target<a class="headerlink" href="#validate-the-target" title="Permanent link">&para;</a></h2>
 <p>Install an exact version in a reviewed branch or isolated workspace:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">npm install --save-exact @hector21/octoform@0.5.0</span>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">npm install --save-exact @hector21/octoform@0.5.1</span>
 </span></code></pre></div>
 <p>This command shows the latest patch verified by the current <code>0.5</code>
 documentation publication. Replace it only with another <code>0.5.x</code> patch after
@@ -4434,6 +4434,11 @@ only the preset file.</p>
 <li>Run <code>plan --repo &lt;name&gt;</code> for a representative repository.</li>
 <li>Inspect executable, warning, and blocked entries.</li>
 <li>Expand to <code>--type &lt;type&gt;</code> before reviewing the complete owner.</li>
+<li>Run <code>plan</code> without <code>--repo</code> or <code>--type</code> and review the complete owner. A
+   narrowed run leaves <a href="../../configuration/organization/">organization changes</a>
+   out, so this is the only step that shows them.</li>
+<li>Discard any plan file saved by the previous version. <code>apply --plan</code> refuses
+   a plan that another Octoform version saved.</li>
 <li>Update protected automation only after interactive or isolated validation.</li>
 </ol>
 <p>Do not compare only console formatting. Confirm selected repositories, resolved

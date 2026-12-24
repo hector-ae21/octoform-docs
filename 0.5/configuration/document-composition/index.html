@@ -1693,6 +1693,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-layers-combine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How layers combine
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How layers combine">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#empty-is-not-null" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Empty is not null
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#excluderepos" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4524,6 +4552,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-layers-combine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How layers combine
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How layers combine">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#empty-is-not-null" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Empty is not null
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#excluderepos" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4602,9 +4658,11 @@ silently accepting it would make a typo look like a valid old-style document.</p
 </span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">      </span><span class="nt">features</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> issues</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="w"> </span><span class="p p-Indicator">}</span>
 </span></code></pre></div>
 <p>Each key is one account. Everything at the root — <code>defaults</code>, <code>types</code>,
-<code>policies</code> — is shared by all of them, and each account's block states only
-what differs. The account's own layer wins key by key, so
-<code>example-personal</code> above keeps every root default except <code>issues</code>.</p>
+<code>policies</code>, <code>classify</code>, <code>audit</code>, <code>exclude</code>, <code>organization</code> — is shared by all of
+them, and each account's block states only what differs. The account's own layer
+wins key by key, so <code>example-personal</code> above keeps every root default except
+<code>issues</code>. An account with nothing under it is valid, and takes only what the
+root shares.</p>
 <p>Accounts are resolved, planned, and applied in the order they are declared,
 one at a time, so their reports never interleave. A failure in one does not
 stop another; see <a href="../../commands/plan/#determinism-and-concurrency">plan</a>.</p>
@@ -4707,6 +4765,8 @@ import additional files, which allows a preset directory to remain portable.</p>
 <li>The importing file overrides every imported value.</li>
 <li>Repository policy precedence runs after document composition.</li>
 </ol>
+<p>Each step combines the two documents as <a href="#how-layers-combine">described below</a>:
+blocks key by key, lists as a whole.</p>
 <p>An imported preset may omit <code>owner</code> and <code>owners</code> entirely, which is what makes
 it portable: a preset directory can be shared by unrelated accounts because it
 names none of them. An import may also declare <code>owners</code> for a file that
@@ -4724,17 +4784,113 @@ preset.</p>
 <p>Remove the import or cancel individual inherited scalar fields with <code>null</code> at
 a narrower layer. Removing an import stops managing values that only came from
 that file; it does not revert settings already applied to GitHub.</p>
+<h2 id="how-layers-combine">How layers combine<a class="headerlink" href="#how-layers-combine" title="Permanent link">&para;</a></h2>
+<p>Imports, named policies, root defaults, an account's own defaults, types and
+repository entries all combine by the same rules. What decides is the kind of
+field, not the layer:</p>
+<table>
+<thead>
+<tr>
+<th>Kind of field</th>
+<th>How a narrower layer combines</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single value</td>
+<td>Replaces the wider value</td>
+<td><code>features.wiki</code>, <code>merge.allow_squash</code>, one level in <code>access.teams</code></td>
+</tr>
+<tr>
+<td>Block or map</td>
+<td>Combines key by key</td>
+<td><code>features</code>, <code>merge</code>, <code>access</code>, <code>properties</code>, <code>organization</code>, <code>owners</code>, <code>repos</code></td>
+</tr>
+<tr>
+<td>List</td>
+<td>Replaces the whole list</td>
+<td><code>rulesets</code>, <code>environments</code>, <code>files</code>, <code>labels</code>, <code>milestones</code>, <code>branch_protection</code>, <code>repo.topics</code>, <code>ensure_branches</code></td>
+</tr>
+<tr>
+<td><code>exclude.repos</code></td>
+<td>Adds to the names already excluded</td>
+<td></td>
+</tr>
+<tr>
+<td><code>classify.rules</code></td>
+<td>Keeps every rule, and tries the narrower layer's rules first</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><code>audit.require_description</code> and <code>audit.require_topics</code> are blocks that are
+replaced as a whole.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nt">defaults</span><span class="p">:</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="nt">access</span><span class="p">:</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="nt">teams</span><span class="p">:</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">      </span><span class="nt">platform</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">maintain</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="nt">types</span><span class="p">:</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">  </span><span class="nt">service</span><span class="p">:</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="nt">access</span><span class="p">:</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">      </span><span class="nt">users</span><span class="p">:</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">        </span><span class="nt">example-dev</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">write</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">    </span><span class="nt">properties</span><span class="p">:</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">      </span><span class="nt">tier</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gold</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="nt">owners</span><span class="p">:</span>
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">  </span><span class="nt">example-org</span><span class="p">:</span>
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">    </span><span class="nt">repos</span><span class="p">:</span>
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">      </span><span class="nt">example-service</span><span class="p">:</span>
+</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service</span>
+</span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="w">        </span><span class="nt">access</span><span class="p">:</span>
+</span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="w">          </span><span class="nt">teams</span><span class="p">:</span>
+</span><span id="__span-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="w">            </span><span class="nt">docs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">read</span>
+</span></code></pre></div>
+<p><code>example-service</code> gives <code>maintain</code> to <code>platform</code>, <code>read</code> to <code>docs</code> and <code>write</code>
+to <code>example-dev</code>, and sets <code>tier</code> to <code>gold</code>. Naming one team does not drop the
+grants that came from the wider layers.</p>
+<div class="admonition warning">
+<p class="admonition-title">Fixed in 0.5.1</p>
+<p>In <code>0.5.0</code>, <code>access</code> and <code>properties</code> were replaced by the narrower layer
+instead of combining with it, so a repository that added one grant lost
+every grant it inherited. Inherited grants and values can therefore appear
+in the first <code>0.5.1</code> plan of a file nobody edited.</p>
+</div>
+<h3 id="empty-is-not-null">Empty is not null<a class="headerlink" href="#empty-is-not-null" title="Permanent link">&para;</a></h3>
+<p>An empty block says nothing, so what it inherits stands. It makes no difference
+whether it is written <code>access:</code>, <code>access: {}</code> or <code>access: null</code>. The same holds
+for <code>exclude.repos</code> and <code>classify.rules</code>.</p>
+<p><code>null</code> cancels one of these three, and nothing wider:</p>
+<ul>
+<li>a single value: <code>features.wiki: null</code>;</li>
+<li>a list that is replaced as a whole: <code>rulesets: null</code>;</li>
+<li>one entry of a map: <code>access.users.example-dev: null</code>.</li>
+</ul>
+<p>To cancel everything a block inherits, cancel each entry. Canceling a grant
+stops managing it; it does not take the access away, which is written
+<a href="../access/"><code>none</code></a>.</p>
+<div class="admonition info">
+<p class="admonition-title">Changed in 0.5.1</p>
+<p>In <code>0.5.0</code> an empty block canceled everything it inherited, and an account
+declared with nothing under it ended the run with an error.</p>
+</div>
 <h2 id="excluderepos"><code>exclude.repos</code><a class="headerlink" href="#excluderepos" title="Permanent link">&para;</a></h2>
 <p><strong>Shape:</strong> optional string array nested under <code>exclude</code>.</p>
-<div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">exclude</span><span class="p">:</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">repos</span><span class="p">:</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scratch</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">retired-prototype</span>
+<div class="highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">exclude</span><span class="p">:</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nt">repos</span><span class="p">:</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scratch</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">retired-prototype</span>
 </span></code></pre></div>
-<p>Excluded repositories are removed from inventory, audit, plan, apply, and
-counts. The names are exact repository names, and an exclusion belongs to the
+<p>Excluded repositories are left out of findings, plans, applies, and counts.
+<code>audit</code> names them on one line and says nothing else about them. Names match
+whole repository names in any letter case, and an exclusion belongs to the
 account that declares it: excluding <code>scratch</code> under one account never hides a
-repository of the same name under another.</p>
+repository of the same name under another. Names excluded at the root apply to
+every account.</p>
 <p>Use <a href="../selection-and-precedence/#manage"><code>manage: false</code></a> when the repository
 should remain visible in audit output but receive no desired-state changes.</p>
 <h3 id="recovery_1">Recovery<a class="headerlink" href="#recovery_1" title="Permanent link">&para;</a></h3>

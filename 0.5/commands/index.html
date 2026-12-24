@@ -4293,6 +4293,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#narrowing-a-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Narrowing a run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stopping-at-the-first-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stopping at the first failure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usage-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage errors
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4317,15 +4350,15 @@
 <p>Octoform separates observation, planning, confirmation, and mutation into
 explicit commands. Start with a read-only command and narrow the account and
 repository set before introducing writes.</p>
-<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>octoform audit      [--config &lt;path&gt;] [--owner &lt;login&gt;]
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>octoform audit      [--config &lt;path&gt;] [--owner &lt;login&gt;] [--repo &lt;name&gt;] [--fail-fast]
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>octoform plan       [--config &lt;path&gt;] [--owner &lt;login&gt;] [--repo &lt;name&gt;] [--type &lt;type&gt;]
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>                    [--concurrency &lt;n&gt;] [--fail-fast] [--format &lt;text|json&gt;]
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>                    [--out &lt;path&gt;] [--expires-in &lt;minutes&gt;]
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>octoform apply      [--config &lt;path&gt;] [--owner &lt;login&gt;] [--repo &lt;name&gt;] [--type &lt;type&gt;]
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>                    [--concurrency &lt;n&gt;] [--fail-fast] [--yes]
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>octoform apply      --plan &lt;path&gt; [--yes]
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>octoform classify   [--config &lt;path&gt;] [--owner &lt;login&gt;] [--apply]
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>octoform properties sync [--config &lt;path&gt;] [--owner &lt;login&gt;]
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>octoform classify   [--config &lt;path&gt;] [--owner &lt;login&gt;] [--apply] [--fail-fast]
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>octoform properties sync [--config &lt;path&gt;] [--owner &lt;login&gt;] [--fail-fast]
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>octoform config validate [--config &lt;path&gt;]
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>octoform config migrate  [--config &lt;path&gt;] [--write]
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>octoform inspect config       [--config &lt;path&gt;] [--owner &lt;login&gt;] [--format &lt;text|json&gt;]
@@ -4439,8 +4472,8 @@ Organization membership is deliberately not declarative; see
 </tr>
 <tr>
 <td><code>--repo &lt;name&gt;</code></td>
-<td><code>plan</code>, <code>apply</code>, <code>inspect capabilities</code></td>
-<td>Limit to one exact repository. Accepts a qualified <code>owner/name</code>.</td>
+<td><code>audit</code>, <code>plan</code>, <code>apply</code>, <code>inspect capabilities</code></td>
+<td>Limit to one repository. Accepts a qualified <code>owner/name</code>.</td>
 </tr>
 <tr>
 <td><code>--type &lt;type&gt;</code></td>
@@ -4464,8 +4497,8 @@ Organization membership is deliberately not declarative; see
 </tr>
 <tr>
 <td><code>--fail-fast</code></td>
-<td><code>plan</code>, <code>apply</code>, <code>classify</code>, <code>properties sync</code></td>
-<td>Stop at the first account that fails, instead of continuing through the rest.</td>
+<td><code>audit</code>, <code>plan</code>, <code>apply</code>, <code>classify</code>, <code>properties sync</code></td>
+<td><a href="#stopping-at-the-first-failure">Stop at the first account that fails</a>, instead of continuing through the rest.</td>
 </tr>
 <tr>
 <td><code>--format &lt;text\|json&gt;</code></td>
@@ -4485,12 +4518,12 @@ Organization membership is deliberately not declarative; see
 <tr>
 <td><code>--plan &lt;path&gt;</code></td>
 <td><code>apply</code></td>
-<td>Apply exactly a previously saved plan instead of planning again.</td>
+<td>Apply exactly a previously saved plan. Cannot be combined with <code>--owner</code>, <code>--repo</code> or <code>--type</code>.</td>
 </tr>
 <tr>
 <td><code>--strict</code></td>
-<td>All GitHub-facing commands</td>
-<td>Fail the run when a declaration does not apply to the account that declared it.</td>
+<td><code>audit</code>, <code>plan</code>, <code>apply</code>, <code>classify</code>, <code>properties sync</code></td>
+<td>Fail the run when <a href="inspect/#declarations-that-do-not-apply"><code>classify.property</code> is declared for a personal account</a>.</td>
 </tr>
 <tr>
 <td><code>--write</code></td>
@@ -4525,6 +4558,35 @@ matches repositories under more than one selected account is rejected, and the
 error lists the qualified forms that would resolve it. A qualified selector
 that contradicts an explicit <code>--owner</code> is rejected rather than silently
 preferring one of the two.</p>
+<p>Account logins and repository names match in any case, as they do on GitHub.
+Types are exact.</p>
+<h2 id="narrowing-a-run">Narrowing a run<a class="headerlink" href="#narrowing-a-run" title="Permanent link">&para;</a></h2>
+<p><code>--repo</code> has to name a repository that a selected account has, and <code>--type</code> a
+type the configuration declares or uses. Anything else is a usage error. When
+the repository exists but is excluded or archived, the run says so instead.</p>
+<p>A run narrowed by <code>--repo</code> or <code>--type</code> covers repositories only. Changes to the
+organization itself are left out, and the run says it:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Note: organization changes are left out of a run narrowed by --repo or --type.
+</span></code></pre></div>
+<p>To see them, run <code>plan</code> without either option. Without them, an organization is
+planned even when no repository matches.</p>
+<div class="admonition info">
+<p class="admonition-title">Changed in 0.5.1</p>
+<p><code>0.5.0</code> accepted a <code>--repo</code> or a <code>--type</code> that matched nothing and reported
+an empty result, and <code>audit</code> ignored <code>--repo</code>.</p>
+</div>
+<h2 id="stopping-at-the-first-failure">Stopping at the first failure<a class="headerlink" href="#stopping-at-the-first-failure" title="Permanent link">&para;</a></h2>
+<p>By default, an account that fails is reported and the rest of the selection
+continues. With <code>--fail-fast</code> the run stops after the first account that ends
+with status <code>5</code> (something failed) or <code>3</code> (the token was refused), and names the
+accounts it did not run. An account that only has blocked changes, status <code>4</code>,
+does not stop it.</p>
+<div class="admonition info">
+<p class="admonition-title">Changed in 0.5.1</p>
+<p><code>0.5.0</code> stopped only after an account that could not be reached at all, not
+after one whose changes failed.</p>
+</div>
+<h2 id="usage-errors">Usage errors<a class="headerlink" href="#usage-errors" title="Permanent link">&para;</a></h2>
 <p>Options unknown to the released CLI, missing option values, and invalid
 command or subcommand forms are usage errors. See the
 <a href="execution-contract/">execution contract</a> for authentication, exit codes,

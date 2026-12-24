@@ -2246,6 +2246,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Applying a saved plan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#github-is-read-again-before-writing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub is read again before writing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-applies-with-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What applies with --plan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2286,6 +2314,17 @@
     <span class="md-ellipsis">
       
         Partial failure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exit codes
       
     </span>
   </a>
@@ -4404,6 +4443,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Applying a saved plan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#github-is-read-again-before-writing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub is read again before writing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-applies-with-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What applies with --plan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4451,6 +4518,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exit codes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recovery" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4485,14 +4563,15 @@
 <p><code>apply</code> has two modes. By default it calls the same planning implementation as
 <code>plan</code>, displays the resulting executable changes, requests confirmation, and
 applies only that change set. Given <code>--plan</code>, it applies exactly a plan that
-was saved earlier, without planning again.</p>
+was saved earlier, after checking that it is still valid.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">octoform apply --config octoform.yml --repo example-org/octoform</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">octoform apply --plan plan.json</span>
 </span></code></pre></div>
 <h2 id="confirmation">Confirmation<a class="headerlink" href="#confirmation" title="Permanent link">&para;</a></h2>
 <p>Interactive execution asks before mutation and defaults to refusal. Declining
-returns exit code <code>1</code> and writes nothing. <code>--yes</code> or <code>-y</code> skips the prompt and
-is intended for an externally protected automation boundary, not initial use.</p>
+returns exit code <code>1</code> and writes nothing, and so does a prompt whose input ends
+without an answer. <code>--yes</code> or <code>-y</code> skips the prompt and is intended for an
+externally protected automation boundary, not initial use.</p>
 <p>Blocked changes are counted and reported but excluded from mutation. A change
 shown only as blocked cannot be made executable by confirmation.</p>
 <h2 id="applying-a-saved-plan">Applying a saved plan<a class="headerlink" href="#applying-a-saved-plan" title="Permanent link">&para;</a></h2>
@@ -4513,7 +4592,11 @@ reason when:</p>
 <tbody>
 <tr>
 <td><code>unsupported-schema-version</code></td>
-<td>The file was written by a version of Octoform this one cannot read.</td>
+<td>The file uses a format this version of Octoform cannot read.</td>
+</tr>
+<tr>
+<td><code>octoform-version-mismatch</code></td>
+<td>Another version of Octoform saved the plan.</td>
 </tr>
 <tr>
 <td><code>expired</code></td>
@@ -4537,9 +4620,33 @@ reason when:</p>
 </tr>
 </tbody>
 </table>
-<p>A stale plan fails. It is never silently repaired or re-planned. Verification
-answers <code>2</code>, a usage error, because the input was wrong rather than the
-operation.</p>
+<h3 id="github-is-read-again-before-writing">GitHub is read again before writing<a class="headerlink" href="#github-is-read-again-before-writing" title="Permanent link">&para;</a></h3>
+<p>The digests above prove that the configuration did not change. They say nothing
+about GitHub, so once the plan is confirmed, Octoform reads the repositories and
+the organization the file touches and plans them again. If any saved change is no
+longer exactly what would be planned now, nothing is applied for any account,
+and each difference is listed:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Refusing to apply plan.json: GitHub no longer matches what the plan recorded.
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>  example-org/example-service  features.wiki: is no longer part of a plan: GitHub already matches it, or what it applies to is gone
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>Nothing was changed. Run &#39;octoform plan&#39; again and review the new plan.
+</span></code></pre></div>
+<p>A stale plan fails. It is never silently repaired or replaced by a new one.
+Verification answers <code>2</code>, a usage error, because the input was wrong rather than
+the operation. A refused token answers <code>3</code> and a GitHub API failure <code>5</code>, as in
+any other command.</p>
+<h3 id="what-applies-with-plan">What applies with <code>--plan</code><a class="headerlink" href="#what-applies-with-plan" title="Permanent link">&para;</a></h3>
+<p>The file decides the scope, so the whole file is applied, organization changes
+included. <code>--owner</code>, <code>--repo</code> and <code>--type</code> are refused with exit code <code>2</code>; to
+apply less, save a narrower plan. The configuration is read from the path the
+file recorded, not from <code>--config</code>. <code>--yes</code> and <code>--concurrency</code> work as usual,
+and <code>--strict</code> and <code>--fail-fast</code> have no effect.</p>
+<div class="admonition warning">
+<p class="admonition-title">Fixed in 0.5.1</p>
+<p><code>0.5.0</code> left organization changes and property values out of a saved plan
+without saying so, failed every repository ruleset in it, did not read
+GitHub again, and ignored the selectors that are now refused. A plan it
+saved has to be made again with <code>0.5.1</code>.</p>
+</div>
 <p>The saved plan is trusted exactly as far as the configuration file is: both
 are ordinary files on disk. Its digests detect a plan that no longer matches
 the world it was made in, not an attacker who can rewrite files at will.</p>
@@ -4547,9 +4654,11 @@ the world it was made in, not an attacker who can rewrite files at will.</p>
 <p><code>--owner</code> limits the run to the named accounts and is repeatable.
 <code>--concurrency &lt;n&gt;</code> bounds how many repositories are worked on at once within
 one account, defaulting to <code>4</code>. A failure in one account does not stop
-another; <code>--fail-fast</code> stops at the first one that fails instead. Every run
-ends with a stable summary of applied, failed, and blocked counts, per account
-and across the whole selection.</p>
+another; <code>--fail-fast</code>
+<a href="../#stopping-at-the-first-failure">stops after the first one that fails</a>
+instead. Every run ends with a stable summary of applied, failed, and blocked
+counts, per account and across the whole selection. Every change that was
+planned ends as exactly one of the three.</p>
 <h2 id="operation-order">Operation order<a class="headerlink" href="#operation-order" title="Permanent link">&para;</a></h2>
 <p>The account is brought into agreement with the file before any repository is
 touched:</p>
@@ -4561,20 +4670,25 @@ touched:</p>
 <li>Organization rulesets, last of the owner-level work, because they reach
    furthest.</li>
 </ol>
+<p>Repository property values that several repositories share come next, in
+requests of up to thirty repositories.</p>
 <p>Then, per repository:</p>
 <ol>
 <li>Unarchive, when planned. Everything else waits for it.</li>
-<li>Rename the repository or the default branch when planned.</li>
-<li>Apply repository settings in endpoint-compatible groups.</li>
-<li>Execute branch, ruleset, protection, access, collection, environment,
-   security, and file operations in their defined groups.</li>
+<li>Repository settings, visibility and the repository rename, bundled into one
+   request, followed by the settings that need GraphQL.</li>
+<li>Topics and security settings.</li>
+<li>Default branch rename, then the branches that have to exist.</li>
+<li>User access and team access.</li>
+<li>Labels, milestones and the remaining property values.</li>
+<li>Environments, branch protection and rulesets.</li>
+<li>Files.</li>
 <li>Archive, when planned, and only if everything else succeeded.</li>
-<li>Report the outcome of every attempted change.</li>
 </ol>
-<p>The default branch is renamed before operations that can name a branch. Fields
-accepted by the repository update endpoint are bundled into one request. If a
-group request fails, every field in that request receives the same failure
-because individual success cannot be established.</p>
+<p>The default branch is renamed before operations that can name a branch, and
+everything after a repository rename uses the new name. If a bundled request
+fails, every field in that request receives the same failure because individual
+success cannot be established.</p>
 <h2 id="order-comes-from-a-dependency-graph">Order comes from a dependency graph<a class="headerlink" href="#order-comes-from-a-dependency-graph" title="Permanent link">&para;</a></h2>
 <div class="admonition info">
 <p class="admonition-title">Available since 0.5.0</p>
@@ -4592,9 +4706,45 @@ for the graph itself.</p>
 <p>A failure in one endpoint group does not suppress unrelated groups, unless
 something depended on it — in which case the dependent is reported as blocked
 with the reason, rather than attempted and failing for a second time.</p>
-<p>The command exits <code>5</code> when any attempted change fails, <code>4</code> when nothing failed
-but something was blocked, and leaves successful earlier groups in place. There
-is no transaction or automatic rollback across GitHub endpoints.</p>
+<p>The command leaves successful earlier groups in place. There is no transaction
+or automatic rollback across GitHub endpoints.</p>
+<h2 id="exit-codes">Exit codes<a class="headerlink" href="#exit-codes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Exit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Everything requested was applied, or there was nothing to apply</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>Declined at the prompt</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>Configuration or selector error, or a saved plan that was refused</td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>Authentication or permission failure</td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td>Nothing failed, but something was blocked or a repository could not be read</td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td>Any attempted change failed, or the run itself failed</td>
+<td><code>5</code></td>
+</tr>
+</tbody>
+</table>
+<p>A repository that could not be read is named and counted, and it is never taken
+for one that needed nothing.</p>
 <h2 id="recovery">Recovery<a class="headerlink" href="#recovery" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Preserve the output and identify successful and failed groups.</li>

@@ -2277,6 +2277,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#when-something-cannot-be-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When something cannot be read
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exit codes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#boundary" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4363,6 +4385,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#when-something-cannot-be-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When something cannot be read
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exit codes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#boundary" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4411,10 +4455,57 @@ organization custom property in which to store them.</p>
 <p><code>--apply</code> writes proposed types to the organization custom property named by
 <code>classify.property</code>. It groups repositories by type to reduce API operations.
 The mode requires an organization, a configured property name, and write
-permission. It exits <code>1</code> on a personal account instead of pretending to save
-the proposals.</p>
+permission. It exits <code>2</code> on a personal account, or without a property name,
+instead of pretending to save the proposals.</p>
 <p>Run <a href="../properties-sync/"><code>properties sync</code></a> first for a new organization so
 the property and its allowed type values exist.</p>
+<h2 id="when-something-cannot-be-read">When something cannot be read<a class="headerlink" href="#when-something-cannot-be-read" title="Permanent link">&para;</a></h2>
+<p>A proposal is never made from missing information:</p>
+<ul>
+<li>If the current property values cannot be read, nothing is written, because
+  which repositories already have a type is unknown.</li>
+<li>If a file that a rule asks about cannot be read, that repository is left out
+  and named, rather than moving on to the next rule.</li>
+</ul>
+<p>Both exit <code>4</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Fixed in 0.5.1</p>
+<p><code>0.5.0</code> treated an unreadable file as an absent one. It moved on to the next
+rule and could record the wrong type. It also exited <code>5</code> for every failure,
+including the ones that now exit <code>2</code> or <code>4</code>.</p>
+</div>
+<h2 id="exit-codes">Exit codes<a class="headerlink" href="#exit-codes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Exit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Done, with or without proposals</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>--apply</code> has nowhere to record types, or the configuration is invalid</td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>Authentication or permission failure</td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td>Property values or a file needed by a rule could not be read</td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td>A write or the run failed</td>
+<td><code>5</code></td>
+</tr>
+</tbody>
+</table>
+<p>Without <code>--apply</code>, proposals alone do not change the exit code.</p>
 <h2 id="boundary">Boundary<a class="headerlink" href="#boundary" title="Permanent link">&para;</a></h2>
 <p>Classification fills missing values. It does not reconcile an existing type
 with current rules and does not cause <code>plan</code> or <code>apply</code> to persist inferred

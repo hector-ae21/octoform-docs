@@ -1671,6 +1671,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#names-and-letter-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Names and letter case
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#manage" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4435,6 +4446,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#names-and-letter-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Names and letter case
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#manage" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4495,7 +4517,9 @@
 
 <h1 id="selection-and-precedence">Selection and precedence<a class="headerlink" href="#selection-and-precedence" title="Permanent link">&para;</a></h1>
 <p>Octoform resolves policy from the widest layer to the narrowest, one field at
-a time. A narrow policy can override one value without copying its siblings.</p>
+a time. A narrow policy can override one value without copying its siblings.
+<a href="../document-composition/#how-layers-combine">How layers combine</a> states the rule
+for each kind of field.</p>
 <p>The complete chain, widest first:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>imported files, in declaration order
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  root policies referenced by the layer being resolved
@@ -4551,8 +4575,8 @@ not excluded.</p>
 from <code>repos.&lt;name&gt;.type</code> or the configured organization custom property. The
 type policy is inserted between <code>defaults</code> and the named repository override.</p>
 <h2 id="repos"><code>repos</code><a class="headerlink" href="#repos" title="Permanent link">&para;</a></h2>
-<p><strong>Shape:</strong> optional map from exact repository name to a policy set plus an
-optional <code>type</code> string.</p>
+<p><strong>Shape:</strong> optional map from repository name to a policy set plus an optional
+<code>type</code> string.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">repos</span><span class="p">:</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">octoform</span><span class="p">:</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npm-package</span>
@@ -4571,21 +4595,53 @@ repository with that name is discovered.</p>
 <ul>
 <li>A concrete narrower value replaces the wider value.</li>
 <li><code>null</code> cancels a wider scalar value.</li>
-<li>An omitted narrower field leaves the wider value intact.</li>
+<li>An omitted narrower field leaves the wider value intact, and so does an
+  <a href="../document-composition/#empty-is-not-null">empty block</a>.</li>
 </ul>
-<p>Resource lists are resolved as complete values at their layer. Octoform does
-not merge two rulesets with the same name across layers field by field during
-configuration resolution.</p>
+<p><code>access</code> and <code>properties</code> combine entry by entry, so a repository can add one
+grant and keep the rest. Resource lists are resolved as complete values at
+their layer. Octoform does not merge two rulesets with the same name across
+layers field by field during configuration resolution.</p>
+<h2 id="names-and-letter-case">Names and letter case<a class="headerlink" href="#names-and-letter-case" title="Permanent link">&para;</a></h2>
+<p>GitHub treats some names as the same whatever their letter case, and Octoform
+does too:</p>
+<table>
+<thead>
+<tr>
+<th>Matches in any case</th>
+<th>Has to be written exactly</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account logins, repository names, people, team slugs</td>
+<td>Types, ruleset names, environment names, role names, property names</td>
+</tr>
+</tbody>
+</table>
+<p>Two keys of one map that GitHub takes for the same name are an error, because
+nothing says which one was meant:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>octoform.yml: &quot;owners&quot; declares both &quot;Acme&quot; and &quot;acme&quot;, which are one name to GitHub. Keep one of them.
+</span></code></pre></div>
+<p>The check covers <code>owners</code>, <code>repos</code>, <code>access.users</code>, <code>access.teams</code> and
+<code>organization.teams</code> within one file. The same name written in two cases in
+different layers is one entry, combined like any other.</p>
+<div class="admonition info">
+<p class="admonition-title">Changed in 0.5.1</p>
+<p><code>0.5.0</code> compared these names exactly. A team member written in another case
+was planned as one addition and one removal, and the guards that keep an
+account from losing its own access did not recognize it.</p>
+</div>
 <h2 id="manage"><code>manage</code><a class="headerlink" href="#manage" title="Permanent link">&para;</a></h2>
 <p><strong>Shape:</strong> optional boolean accepted in <code>defaults</code>, a type policy, or a named
 repository policy.</p>
-<div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">repos</span><span class="p">:</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">legacy-service</span><span class="p">:</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nt">manage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<div class="highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">repos</span><span class="p">:</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nt">legacy-service</span><span class="p">:</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="nt">manage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </span></code></pre></div>
 <p><code>manage: false</code> keeps the repository in inventory and audit output but removes
 its desired-state changes from apply consideration. This is distinct from
-<code>exclude</code>, which removes the repository entirely.</p>
+<code>exclude</code>, which leaves the repository out of everything.</p>
 <h3 id="plan-and-apply-effect">Plan and apply effect<a class="headerlink" href="#plan-and-apply-effect" title="Permanent link">&para;</a></h3>
 <p>A repository resolving to unmanaged produces no policy changes. Audit findings
 can still be reported. Restoring <code>manage: true</code> or removing the narrow false

@@ -4573,9 +4573,9 @@ radius is larger and the evidence is elsewhere.</p>
    reports what it would have blocked, which is also how to find out what a
    <code>~ALL</code> condition actually covers before setting it back to <code>active</code>.</li>
 <li><strong>A role granted too widely.</strong> Declare the intended holders with
-   <code>authoritative: true</code> and run again. Read the plan before confirming: the
-   guard that refuses removing the account you are authenticated as is the only
-   thing standing between an over-corrected list and a lockout.</li>
+   <code>authoritative: true</code> and run again. Read the plan before confirming, and
+   list users as well as teams: with only teams listed, nothing stops the run
+   from <a href="../../configuration/roles/#authoritative-and-its-two-guards">revoking the role from the account it uses</a>.</li>
 <li><strong>Somebody removed from the organization.</strong> Re-invite them with
    <a href="../../commands/members/#members-invite"><code>members invite</code></a>. Their team
    memberships do not come back with them.</li>

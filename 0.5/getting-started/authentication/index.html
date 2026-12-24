@@ -664,6 +664,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tokens-without-a-user" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tokens without a user
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#understand-incomplete-evidence" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4374,6 +4385,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tokens-without-a-user" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tokens without a user
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#understand-incomplete-evidence" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4446,19 +4468,19 @@ operations GitHub reports as available.</p>
 <td>Repository selection and permissions can be kept narrow</td>
 </tr>
 <tr>
-<td>Organization automation</td>
-<td>GitHub App installation token</td>
-<td>Short-lived token with installation-scoped access</td>
+<td>Automation that only reads</td>
+<td>GitHub App installation token, or the token GitHub Actions provides</td>
+<td>Short-lived, and no user credential is stored</td>
 </tr>
 <tr>
-<td>GitHub Actions</td>
-<td>Installation token or deliberately scoped workflow token</td>
-<td>Avoids a long-lived user credential</td>
+<td>Automation that writes</td>
+<td>Fine-grained personal access token of a dedicated account</td>
+<td>Octoform has to know which account it is running as</td>
 </tr>
 <tr>
 <td>Local use with GitHub CLI</td>
-<td>Existing <code>gh</code> credential, when its access is appropriate</td>
-<td>Octoform can fall back to <code>GH_TOKEN</code></td>
+<td><code>gh</code> credential exported as <code>GH_TOKEN</code>, when its access is appropriate</td>
+<td>Octoform does not read the credential <code>gh</code> stores</td>
 </tr>
 </tbody>
 </table>
@@ -4479,8 +4501,44 @@ the required permission.</p>
 </div>
 </div>
 </div>
+<p>To use the credential of the GitHub CLI, pass it for one shell session with
+<code>export GH_TOKEN="$(gh auth token)"</code>.</p>
 <p>Do not place a token in <code>octoform.yml</code>, a committed workflow, an example,
 command history, an issue, or copied plan output.</p>
+<h2 id="tokens-without-a-user">Tokens without a user<a class="headerlink" href="#tokens-without-a-user" title="Permanent link">&para;</a></h2>
+<p>The token GitHub Actions provides and a GitHub App installation token do not
+belong to a user account. Octoform needs to know which account it runs as before
+it writes, because several of its guards protect that account from locking
+itself out.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>With a token that has no user</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>audit</code>, <code>plan</code>, <code>classify</code>, <code>inspect</code></td>
+<td>Runs. For a personal account, only its public repositories are visible</td>
+</tr>
+<tr>
+<td><code>plan --out</code></td>
+<td>Refused with exit code <code>2</code>: there is no account to record</td>
+</tr>
+<tr>
+<td><code>apply</code>, <code>classify --apply</code>, <code>properties sync</code>, <code>members</code></td>
+<td>Refused by GitHub with a <code>403</code>; exit code <code>3</code></td>
+</tr>
+</tbody>
+</table>
+<p>A plan made this way also blocks every change that could take away somebody's
+<code>admin</code> access or empty an authoritative list, since that somebody could be the
+account that will apply it.</p>
+<div class="admonition info">
+<p class="admonition-title">Available since 0.5.1</p>
+<p>In <code>0.5.0</code> the read-only commands stopped with a <code>403</code> as well.</p>
+</div>
 <h2 id="understand-incomplete-evidence">Understand incomplete evidence<a class="headerlink" href="#understand-incomplete-evidence" title="Permanent link">&para;</a></h2>
 <p>A token can discover a repository but still lack permission to read one of its
 settings. Octoform treats that value as unreadable and blocks any dependent

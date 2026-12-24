@@ -4446,7 +4446,7 @@ shape the 0.4 line introduced, and the reason the rest of the release exists.</p
 </span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">      </span><span class="nt">secret_scanning_push_protection</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>
 </span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="nt">owners</span><span class="p">:</span>
-</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">  </span><span class="c1"># An organisation: rulesets are available at owner level, and custom</span>
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">  </span><span class="c1"># An organization: rulesets are available at owner level, and custom</span>
 </span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="w">  </span><span class="c1"># properties exist, so classification can be persisted.</span>
 </span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="w">  </span><span class="nt">example-org</span><span class="p">:</span>
 </span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="w">    </span><span class="nt">classify</span><span class="p">:</span>
@@ -4460,7 +4460,7 @@ shape the 0.4 line introduced, and the reason the rest of the release exists.</p
 </span><span id="__span-0-45"><a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a><span class="w">          </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">main</span>
 </span><span id="__span-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>
 </span><span id="__span-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a><span class="w">  </span><span class="c1"># A personal account: the same named policy applies, but nothing here</span>
-</span><span id="__span-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a><span class="w">  </span><span class="c1"># depends on an organisation-only feature. `octoform inspect capabilities`</span>
+</span><span id="__span-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a><span class="w">  </span><span class="c1"># depends on an organization-only feature. `octoform inspect capabilities`</span>
 </span><span id="__span-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a><span class="w">  </span><span class="c1"># reports any declaration that would not apply, with the reason.</span>
 </span><span id="__span-0-50"><a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a><span class="w">  </span><span class="nt">example-personal</span><span class="p">:</span>
 </span><span id="__span-0-51"><a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a><span class="w">    </span><span class="nt">repos</span><span class="p">:</span>
@@ -4483,8 +4483,9 @@ a referenced policy never overrides a key the referencing layer states itself.</
 </span></code></pre></div>
 <p>Without <code>--owner</code>, both accounts run, one at a time, in declaration order.
 Their reports never interleave. A failure in one does not stop the other
-unless you pass <code>--fail-fast</code>, and the run's exit class is the most severe any
-account produced.</p>
+unless you pass <code>--fail-fast</code>, and the run's exit class is the
+<a href="../../commands/execution-contract/#when-accounts-end-differently">most severe</a>
+any account produced.</p>
 <p>A <code>--repo</code> name that exists under both accounts is rejected rather than
 guessed at, and the error lists the qualified forms that would resolve it:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="go">octoform plan --config octoform.yml --repo example-org/example-service</span>
@@ -4493,9 +4494,10 @@ guessed at, and the error lists the qualified forms that would resolve it:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="go">octoform inspect capabilities --config octoform.yml</span>
 </span></code></pre></div>
 <p>This reports each account's kind, its numeric identity, whether
-organization-wide rulesets are available, and any declaration that does not
-apply to that kind of account. The personal account here declares nothing
-organization-only, but the check is what proves it rather than assumes it.</p>
+organization-wide rulesets are available, and whether <code>classify.property</code> is
+declared for an account that cannot have it. The personal account here declares
+nothing organization-only, but the check is what proves it rather than assumes
+it.</p>
 <h2 id="migrating-an-existing-single-owner-file">Migrating an existing single-owner file<a class="headerlink" href="#migrating-an-existing-single-owner-file" title="Permanent link">&para;</a></h2>
 <p>A file that names its account in a root <code>owner</code> field keeps its exact meaning
 and produces the same plans. Nothing has to change. When you want this shape:</p>

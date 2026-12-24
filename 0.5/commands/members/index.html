@@ -4629,6 +4629,12 @@ converge on. Organization membership is not, for three reasons:</p>
 </ul>
 <p>So each command takes one login, says what it is about to do, asks, and does it
 once.</p>
+<div class="admonition warning">
+<p class="admonition-title">Name the account when you declare more than one</p>
+<p>Without <code>--owner</code>, the three write commands run for every declared account
+in turn, asking for each. With <code>--yes</code> nothing asks. Pass <code>--owner</code>
+whenever the configuration declares several.</p>
+</div>
 <h2 id="inspect-members"><code>inspect members</code><a class="headerlink" href="#inspect-members" title="Permanent link">&para;</a></h2>
 <p>Read-only. It changes nothing and needs only <code>read:org</code> on a classic token.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">octoform inspect members --config octoform.yml --owner example-org</span>
@@ -4662,7 +4668,7 @@ on. The sources are:</p>
 <li><code>access.users</code> in <code>defaults</code>, in any <code>types.&lt;type&gt;</code>, and in any <code>repos.&lt;name&gt;</code></li>
 </ul>
 <p>A revocation is not a grant, so <code>access.users</code> entries set to <code>none</code> are not
-counted as naming anybody.</p>
+counted as naming anybody. Logins match in any case, as they do on GitHub.</p>
 <p>An outside collaborator counts as known: having repository access without being
 a member is a legitimate arrangement, not an omission. Somebody already invited
 counts as known too — they have been asked, and asking again is not the finding.</p>
@@ -4671,7 +4677,8 @@ counts as known too — they have been asked, and asking again is not the findin
 useful question is whether something has been sitting there for a fortnight,
 not how many seconds ago it was sent, and a stale invitation is not visible at
 all without it.</p>
-<p>Failed invitations carry GitHub's own reason rather than a paraphrase.</p>
+<p>Failed invitations carry GitHub's own reason rather than a paraphrase. A person
+whose invitation failed counts as not in the organization.</p>
 <h3 id="two-factor-authentication">Two-factor authentication<a class="headerlink" href="#two-factor-authentication" title="Permanent link">&para;</a></h3>
 <p>GitHub answers the <code>2fa_disabled</code> filter only for an organization owner. When
 the token is not one, the report says <strong>not visible to this token</strong> rather than
@@ -4701,7 +4708,7 @@ is a different and possibly untrue statement.</p>
 </tr>
 <tr>
 <td><code>--owner &lt;login&gt;</code></td>
-<td>Which declared account, when the configuration names more than one</td>
+<td>Which declared account. All of them when omitted.</td>
 </tr>
 <tr>
 <td><code>--yes</code>, <code>-y</code></td>
@@ -4735,7 +4742,7 @@ will be emailed about it.</p>
 </tr>
 <tr>
 <td><code>--owner &lt;login&gt;</code></td>
-<td>Which declared account</td>
+<td>Which declared account. All of them when omitted.</td>
 </tr>
 <tr>
 <td><code>--yes</code>, <code>-y</code></td>
@@ -4766,7 +4773,9 @@ true:</p>
 <li><strong>The account the run is authenticated as.</strong> It could not put itself back,
   whatever it was allowed to do a moment earlier.</li>
 </ul>
-<p>Neither is an API error. GitHub performs both happily; these are decisions
+<p>When the token does not say which account it belongs to, no owner can be removed
+or converted, because it might be the account running the command.</p>
+<p>None of these is an API error. GitHub performs them happily; they are decisions
 taken here rather than failures reported back.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="gp">$ </span>octoform<span class="w"> </span>members<span class="w"> </span>remove<span class="w"> </span>--user<span class="w"> </span>example-lead
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="go">Refused: &quot;example-lead&quot; is the only owner of this organisation, and an organisation with no owners cannot be administered by anybody.</span>
@@ -4775,6 +4784,11 @@ taken here rather than failures reported back.</p>
 <a href="../../configuration/teams/#authoritative-and-its-two-guards">team membership</a>
 and <a href="../../configuration/roles/#authoritative-and-its-two-guards">role holders</a>,
 where they take the form of a refused authoritative block.</p>
+<div class="admonition info">
+<p class="admonition-title">Changed in 0.5.1</p>
+<p>The guards recognize an account in any letter case. In <code>0.5.0</code>,
+<code>Example-Lead</code> and <code>example-lead</code> were compared as two different people.</p>
+</div>
 <h2 id="exit-codes">Exit codes<a class="headerlink" href="#exit-codes" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4794,19 +4808,19 @@ where they take the form of a refused authoritative block.</p>
 </tr>
 <tr>
 <td><code>2</code></td>
-<td>The command line or the configuration could not be understood</td>
+<td>The command line or the configuration could not be understood, the role is not one of the three, or the account is a personal one</td>
 </tr>
 <tr>
 <td><code>3</code></td>
-<td>The token is missing, lacks a scope, or was rejected</td>
+<td>The token is missing, lacks a scope, or was rejected. The three write commands also need a token with a user behind it</td>
 </tr>
 <tr>
 <td><code>4</code></td>
-<td>A guard refused it, or the login or role does not exist</td>
+<td>A guard refused it, the login does not exist or could not be read, or the person to convert is not a member</td>
 </tr>
 <tr>
 <td><code>5</code></td>
-<td>GitHub refused the request</td>
+<td>GitHub refused the change, or the run itself failed</td>
 </tr>
 </tbody>
 </table>

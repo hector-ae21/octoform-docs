@@ -4442,7 +4442,7 @@ uses all four, and the point of it is where each one is declared.</p>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1">#</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1">#   organization.members.base_permission   a floor under every repository</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1">#   organization.teams.&lt;slug&gt;.membership   who is on a team</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1">#   organization.roles.&lt;name&gt;              who holds an organisation role</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1">#   organization.roles.&lt;name&gt;              who holds an organization role</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1">#   access.teams / access.users            what a team or person may do *here*</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1">#</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="c1"># The last one is declared from the repository side even for teams, so there is</span>
@@ -4453,7 +4453,7 @@ uses all four, and the point of it is where each one is declared.</p>
 </span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="c1">#   octoform plan            --config octoform.yml</span>
 </span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="c1">#</span>
 </span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="c1"># Every login below is fictitious. Replace them, and read `inspect members`</span>
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="c1"># before applying: a grant to somebody who is not in the organisation becomes</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="c1"># before applying: a grant to somebody who is not in the organization becomes</span>
 </span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="c1"># an invitation, and an invitation nobody accepts is access that never arrives.</span>
 </span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
 </span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
@@ -4486,7 +4486,7 @@ uses all four, and the point of it is where each one is declared.</p>
 </span><span id="__span-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a><span class="w">        </span><span class="nt">members</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">example-dev-a</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">example-dev-b</span><span class="p p-Indicator">]</span>
 </span><span id="__span-0-50"><a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a><span class="w">        </span><span class="c1"># Additive. Nobody is removed for not appearing above.</span>
 </span><span id="__span-0-51"><a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a><span class="w">        </span><span class="c1">#</span>
-</span><span id="__span-0-52"><a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a><span class="w">        </span><span class="c1"># `authoritative: true` asks for the other behaviour and is refused in</span>
+</span><span id="__span-0-52"><a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a><span class="w">        </span><span class="c1"># `authoritative: true` asks for the other behavior and is refused in</span>
 </span><span id="__span-0-53"><a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a><span class="w">        </span><span class="c1"># two cases: when the lists name nobody, and when it would remove the</span>
 </span><span id="__span-0-54"><a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a><span class="w">        </span><span class="c1"># account the run is authenticated as.</span>
 </span><span id="__span-0-55"><a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a><span class="w">        </span><span class="nt">authoritative</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
@@ -4498,10 +4498,10 @@ uses all four, and the point of it is where each one is declared.</p>
 </span><span id="__span-0-61"><a id="__codelineno-0-61" name="__codelineno-0-61" href="#__codelineno-0-61"></a><span class="w">      </span><span class="nt">membership</span><span class="p">:</span>
 </span><span id="__span-0-62"><a id="__codelineno-0-62" name="__codelineno-0-62" href="#__codelineno-0-62"></a><span class="w">        </span><span class="nt">maintainers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">example-security-lead</span><span class="p p-Indicator">]</span>
 </span><span id="__span-0-63"><a id="__codelineno-0-63" name="__codelineno-0-63" href="#__codelineno-0-63"></a>
-</span><span id="__span-0-64"><a id="__codelineno-0-64" name="__codelineno-0-64" href="#__codelineno-0-64"></a><span class="w">  </span><span class="c1"># Assignment only. There is no endpoint that creates an organisation role, so</span>
+</span><span id="__span-0-64"><a id="__codelineno-0-64" name="__codelineno-0-64" href="#__codelineno-0-64"></a><span class="w">  </span><span class="c1"># Assignment only. There is no endpoint that creates an organization role, so</span>
 </span><span id="__span-0-65"><a id="__codelineno-0-65" name="__codelineno-0-65" href="#__codelineno-0-65"></a><span class="w">  </span><span class="c1"># a name that matches nothing is refused as a name rather than treated as a</span>
 </span><span id="__span-0-66"><a id="__codelineno-0-66" name="__codelineno-0-66" href="#__codelineno-0-66"></a><span class="w">  </span><span class="c1"># definition. Both granting and revoking are sensitive: a role reaches every</span>
-</span><span id="__span-0-67"><a id="__codelineno-0-67" name="__codelineno-0-67" href="#__codelineno-0-67"></a><span class="w">  </span><span class="c1"># repository the organisation owns.</span>
+</span><span id="__span-0-67"><a id="__codelineno-0-67" name="__codelineno-0-67" href="#__codelineno-0-67"></a><span class="w">  </span><span class="c1"># repository the organization owns.</span>
 </span><span id="__span-0-68"><a id="__codelineno-0-68" name="__codelineno-0-68" href="#__codelineno-0-68"></a><span class="w">  </span><span class="nt">roles</span><span class="p">:</span>
 </span><span id="__span-0-69"><a id="__codelineno-0-69" name="__codelineno-0-69" href="#__codelineno-0-69"></a><span class="w">    </span><span class="nt">Security manager</span><span class="p">:</span>
 </span><span id="__span-0-70"><a id="__codelineno-0-70" name="__codelineno-0-70" href="#__codelineno-0-70"></a><span class="w">      </span><span class="nt">teams</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">security</span><span class="p p-Indicator">]</span>
@@ -4603,10 +4603,11 @@ actually has:</p>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    example-contractor: repos.example-service.access.users
 </span></code></pre></div>
 <p>Those are the grants that will turn into invitations. An invitation nobody
-accepts is access that never arrives while the file goes on claiming it does —
-and somebody who is not in the organization at all cannot be put on one of its
-teams, so that line will block until they are.</p>
-<p>Adding them is <a href="../../commands/members/">a command</a>, one person at a time:</p>
+accepts is access that never arrives while the file goes on claiming it does.</p>
+<p>Applying the first line emails <code>example-dev-b</code> an invitation to the
+<em>organization</em>, because nobody can be on one of its teams without belonging to
+it. If you prefer to invite people deliberately and before anything else, there
+is <a href="../../commands/members/">a command</a> for one person at a time:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="go">octoform members invite --user example-dev-b --role direct_member</span>
 </span></code></pre></div>
 <h2 id="removal-is-always-a-word">Removal is always a word<a class="headerlink" href="#removal-is-always-a-word" title="Permanent link">&para;</a></h2>
@@ -4616,8 +4617,8 @@ teams, so that line will block until they are.</p>
   the line would only stop managing it.</li>
 <li><code>membership.authoritative: false</code> — the default — means the membership lists
   add people and never remove them. Setting it to <code>true</code> is what asks for
-  removal, and it is refused if the lists name nobody, or if it would remove
-  the account the run is authenticated as.</li>
+  removal. Even then, lists that name nobody remove nobody, and lists that leave
+  out the account the run is authenticated as are blocked.</li>
 </ul>
 <p>Both revocations are reported as <code>destructive</code>. Taking somebody off a team
 takes them out of every repository that team reached.</p>

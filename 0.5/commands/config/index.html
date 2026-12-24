@@ -2330,6 +2330,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="config migrate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#imports-that-bind-bare-repository-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Imports that bind bare repository names
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -4349,6 +4366,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="config migrate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#imports-that-bind-bare-repository-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Imports that bind bare repository names
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -4410,30 +4444,31 @@ anything:</p>
 </span></code></pre></div>
 <p><code>--write</code> updates the file in place. Comments, ordering, and formatting are
 preserved — the conversion moves blocks, it does not re-serialize the
-document. Because it rewrites a file you are expected to keep under version
-control, it refuses to run when that file has uncommitted changes in a git
-working tree, so the conversion is always reviewable as a diff.</p>
+document. Because it rewrites files you are expected to keep under version
+control, it refuses to run when any of them has uncommitted changes in a git
+working tree, so the conversion is always reviewable as a diff. Nothing is
+written unless every file can be.</p>
 <p>A file that already declares <code>owners</code> needs no migration and is reported as
-such.</p>
+such, with exit code <code>2</code>.</p>
+<h3 id="imports-that-bind-bare-repository-names">Imports that bind bare repository names<a class="headerlink" href="#imports-that-bind-bare-repository-names" title="Permanent link">&para;</a></h3>
+<p>A <code>repos</code> block at the root of an imported file is accepted beside <code>owner</code> but
+rejected beside <code>owners</code>: a bare repository name identifies nothing once more
+than one account can be in scope. The migration therefore converts those
+imports too, moving the block under the account the root file declares. The
+preview prints every file it would change, each under a <code># &lt;path&gt;</code> heading.</p>
+<p>Imports that keep repositories out of their root — declaring <code>types</code>,
+<code>classify</code>, <code>audit</code> or <code>defaults</code> instead — are left as they are. An import
+that declares both <code>owners</code> and a root <code>repos</code> is refused, because which account
+those repositories belong to cannot be told; move that block by hand.</p>
+<div class="admonition info">
+<p class="admonition-title">Changed in 0.5.0</p>
+<p><code>0.4.1</code> refused the whole migration when an import declared <code>repos</code> at its
+root, and <code>0.4.0</code> produced a file that failed to load.</p>
+</div>
 <div class="admonition warning">
-<p class="admonition-title">Available since 0.4.1 — imports that bind bare repository names</p>
-<p>Only the file you name is converted. A <code>repos</code> block at the root of an
-imported file therefore stays where it is, and that block is accepted
-beside <code>owner</code> but rejected beside <code>owners</code>: a bare repository name
-identifies nothing once more than one account can be in scope.</p>
-<p>Converting the root alone would leave a configuration that no longer
-loads, so the migration refuses and names the files to move first:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="gp">$ </span>octoform<span class="w"> </span>config<span class="w"> </span>migrate<span class="w"> </span>--config<span class="w"> </span>octoform.yml
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="go">octoform.yml cannot be migrated automatically. metadata.yml,</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="go">overrides.yml declare &quot;repos&quot; at the root, and only the file you named</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="go">is converted. [...] Move those entries under the account they belong</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="go">to, then migrate again.</span>
-</span></code></pre></div>
-<p>Move each entry under the account's own <code>repos</code>, then migrate again.
-Imports that keep repositories out of their root — declaring <code>types</code>,
-<code>classify</code>, <code>audit</code> or <code>defaults</code> instead — are unaffected.</p>
-<p>In <code>0.4.0</code> this case was not detected, and the conversion produced a file
-that failed to load on the next command.</p>
+<p class="admonition-title">Fixed in 0.5.1</p>
+<p>An <code>organization</code> block at the root moves under the account with the other
+account-level keys. <code>0.5.0</code> left it at the root.</p>
 </div>
 <p>Migration is optional. A single-owner file keeps its exact meaning in this
 release and produces the same plans; see

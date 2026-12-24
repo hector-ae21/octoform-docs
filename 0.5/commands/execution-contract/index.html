@@ -2425,6 +2425,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exit codes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#when-accounts-end-differently" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When accounts end differently
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2435,6 +2452,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="JSON output">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-standard-output-contains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What standard output contains
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -4415,6 +4449,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exit codes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#when-accounts-end-differently" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When accounts end differently
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4425,6 +4476,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="JSON output">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-standard-output-contains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What standard output contains
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -4513,11 +4581,11 @@ fails early with a remediation message rather than partway through a run:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>audit</code>, <code>plan</code>, <code>apply</code>, <code>classify</code>, <code>inspect capabilities</code></td>
+<td><code>audit</code>, <code>plan</code>, <code>apply</code>, <code>classify</code></td>
 <td><code>repo</code></td>
 </tr>
 <tr>
-<td><code>properties sync</code></td>
+<td><code>classify --apply</code>, <code>properties sync</code></td>
 <td><code>repo</code>, <code>admin:org</code></td>
 </tr>
 <tr>
@@ -4530,12 +4598,18 @@ fails early with a remediation message rather than partway through a run:</p>
 </tr>
 </tbody>
 </table>
+<p><code>inspect capabilities</code> needs <code>repo</code> to see private repositories, but it checks
+nothing first: it reports what GitHub answers.</p>
 <p>A configuration with an <a href="../../configuration/organization/"><code>organization</code> block</a>
-needs <code>admin:org</code> for the parts of it that write, whichever command carries
-them.</p>
+also needs <code>admin:org</code> to apply it. That is not checked before the run: <code>plan</code>
+and <code>apply</code> ask for <code>repo</code>, and GitHub refuses the individual writes a token is
+not allowed to make.</p>
 <p>Fine-grained tokens do not report classic scope headers. Their absence is
 treated as unknown rather than missing; GitHub endpoint responses remain the
 authority for permitted repositories and operations.</p>
+<p>Some tokens have no user behind them, such as the one GitHub Actions provides.
+They can run the read-only commands but none that writes; see
+<a href="../../getting-started/authentication/#tokens-without-a-user">tokens without a user</a>.</p>
 <p>Repository rulesets and administrative settings require suitable repository
 administration permission. Capability checks do not grant permission and do
 not infer authorization from a commercial plan name. Use
@@ -4561,25 +4635,38 @@ support, with the evidence behind each answer.</p>
 </tr>
 <tr>
 <td><code>2</code></td>
-<td>Usage or configuration error: unknown command or option, missing option value, invalid subcommand, an undeclared <code>--owner</code>, or a configuration that does not load. Also a saved plan that failed verification.</td>
+<td>Usage or configuration error: unknown command or option, missing option value, invalid subcommand, an undeclared <code>--owner</code>, a <code>--repo</code> or <code>--type</code> that names nothing known, <code>--format json</code> on a command without it, or a configuration that does not load, invalid YAML included. Also a saved plan that failed verification, and an organization-only command run against a personal account.</td>
 </tr>
 <tr>
 <td><code>3</code></td>
-<td>Authentication or permission failure, including a missing token and a <code>401</code> or <code>403</code> from GitHub.</td>
+<td>Authentication or permission failure: a missing token, a missing scope, or a <code>401</code> or <code>403</code> from GitHub.</td>
 </tr>
 <tr>
 <td><code>4</code></td>
-<td>One or more operations were blocked. Nothing that was blocked was attempted.</td>
+<td>One or more operations were blocked, or something the run needed could not be read. Nothing that was blocked was attempted.</td>
 </tr>
 <tr>
 <td><code>5</code></td>
-<td>One or more operations failed, or the run itself failed.</td>
+<td>One or more operations failed, or the run itself failed. An exhausted rate limit and any unexpected error belong here.</td>
 </tr>
 </tbody>
 </table>
 <p><code>--help</code> exits <code>0</code>; invoking the CLI without a command prints usage and exits
-<code>2</code>. When a run reaches several accounts, its exit code is the most severe
-class any of them produced.</p>
+<code>2</code>.</p>
+<h3 id="when-accounts-end-differently">When accounts end differently<a class="headerlink" href="#when-accounts-end-differently" title="Permanent link">&para;</a></h3>
+<p>A run that reaches several accounts exits with the most severe status any of
+them produced. From most to least severe:</p>
+<p><code>5</code> (failed), <code>3</code> (authentication), <code>2</code> (usage), <code>4</code> (blocked or unread),
+<code>1</code> (changes pending), <code>0</code> (success).</p>
+<p>The order is not numeric: an account the token is refused for outranks one that
+only has blocked changes.</p>
+<div class="admonition info">
+<p class="admonition-title">Changed in 0.5.1</p>
+<p>The meaning of each class is the same, and more situations now follow it. In
+<code>0.5.0</code> an unexpected error exited <code>1</code>, a repository that could not be read
+exited <code>5</code> from <code>plan</code> and could exit <code>0</code> from <code>apply</code>, and unreadable
+property values did not change the exit code of <code>audit</code> or <code>classify</code>.</p>
+</div>
 <p>Stable per-reason diagnostic codes for individual blocked changes and warnings
 are not part of this release. A blocked change carries a human-readable
 reason, not a code, so match on the exit class rather than on that text.</p>
@@ -4592,8 +4679,57 @@ independent of the package version:</p>
 <p>Adding a field is a compatible change. Removing or repurposing one increments
 <code>schemaVersion</code>. The envelope never contains a token, an authorization header,
 or private file content.</p>
+<h3 id="what-standard-output-contains">What standard output contains<a class="headerlink" href="#what-standard-output-contains" title="Permanent link">&para;</a></h3>
+<p>Standard output is exactly one JSON document, so it can be piped straight into
+a parser. Notes, the scope summary, headings, totals and the location of a saved
+plan go to standard error.</p>
+<p>The shape of <code>data</code> depends on how many accounts are selected:</p>
+<table>
+<thead>
+<tr>
+<th>Selection</th>
+<th><code>data</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One account</td>
+<td>The result itself, as an object</td>
+</tr>
+<tr>
+<td>Several accounts</td>
+<td>A list with one entry per account, in the order the run takes them. Every entry names its <code>owner</code></td>
+</tr>
+<tr>
+<td><code>inspect config</code></td>
+<td>Always a list, also for one account</td>
+</tr>
+</tbody>
+</table>
+<p>An account that failed is in the document too, with its <code>owner</code> and an <code>error</code>
+instead of a result, and so is one that <code>--fail-fast</code> did not run:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">&quot;schemaVersion&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;plan&quot;</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;owner&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;example-org&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;changes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nt">&quot;blocked&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nt">&quot;errors&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nt">&quot;scanned&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;owner&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;example-personal&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Not Found&quot;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="p">]</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>A <code>plan</code> result carries <code>changes</code>, <code>blocked</code>, <code>errors</code> and <code>scanned</code>, plus
+<code>skipped</code> when archived repositories were left out. A run that stops before it
+reaches any account, such as one whose configuration does not load, prints no
+document: check the exit code before parsing.</p>
 <p><code>audit</code>, <code>apply</code>, <code>classify</code>, <code>properties sync</code>, and the three <code>members</code>
-commands remain text-only in this release.</p>
+commands are text-only in this release and refuse <code>--format json</code> with exit code
+<code>2</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Fixed in 0.5.1</p>
+<p><code>0.5.0</code> mixed headings and totals into standard output, printed one document
+per account when several were selected, and ignored <code>--format json</code> on a
+command that has none.</p>
+</div>
 <h2 id="reading-terminal-output-safely">Reading terminal output safely<a class="headerlink" href="#reading-terminal-output-safely" title="Permanent link">&para;</a></h2>
 <p>Repository names, descriptions, topics, and custom-property values are
 writable by anyone with access to the account being audited, which is not

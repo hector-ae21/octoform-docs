@@ -4598,7 +4598,8 @@
 update operation. Octoform groups compatible changes into one request per
 repository.</p>
 <p>Four of these settings exist only in GitHub's GraphQL API and are read and
-written there; they are marked below and explained under
+written there, and <code>features.discussions</code> is written there; they are marked
+below and explained under
 <a href="#settings-that-only-graphql-exposes">settings that only GraphQL exposes</a>.</p>
 <h2 id="features"><code>features</code><a class="headerlink" href="#features" title="Permanent link">&para;</a></h2>
 <p><strong>Shape:</strong> optional toggle object inside any policy layer.</p>
@@ -4636,7 +4637,7 @@ written there; they are marked below and explained under
 <tr>
 <td><code>discussions</code></td>
 <td><code>has_discussions</code></td>
-<td>REST repository update</td>
+<td>Read through REST, changed through GraphQL</td>
 </tr>
 <tr>
 <td><code>sponsorships</code></td>
@@ -4735,7 +4736,10 @@ merged.</p>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">squash_title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PR_TITLE</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">squash_message</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PR_BODY</span>
 </span></code></pre></div>
-<p>The values are GitHub's own spelling, in capitals, and are sent unchanged.</p>
+<p>The values are GitHub's own spelling, in capitals, and are sent unchanged.
+GitHub accepts a message only together with its title, so declare
+<code>squash_title</code> with <code>squash_message</code> and <code>merge_commit_title</code> with
+<code>merge_commit_message</code>. A message declared alone is a blocked change.</p>
 <p><code>plan</code> reports each field separately even when <code>apply</code> bundles them into one
 repository update. If that request fails, every bundled field receives the
 same failed outcome because none can be proven successful independently.</p>
@@ -4831,8 +4835,8 @@ because they describe one project. Placing them in <code>defaults</code> or a ty
 accepted but would converge every selected repository on the same metadata.</p>
 <h2 id="the-four-guarded-changes">The four guarded changes<a class="headerlink" href="#the-four-guarded-changes" title="Permanent link">&para;</a></h2>
 <p><code>visibility</code>, <code>archived</code>, <code>template</code> and the repository rename are not ordinary
-metadata. Each is reported as <code>sensitive</code>, and the order they are applied in is
-part of the contract.</p>
+metadata. All but <code>template</code> are reported as <code>sensitive</code>, and the order they are
+applied in is part of the contract.</p>
 <h3 id="visibility"><code>visibility</code><a class="headerlink" href="#visibility" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">repos</span><span class="p">:</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">example-prototype</span><span class="p">:</span>
@@ -4841,12 +4845,15 @@ part of the contract.</p>
 </span></code></pre></div>
 <p>Making a repository public exposes everything in its history, and making it
 private hides it from anybody who is not a collaborator, including forks and
-stars. <code>internal</code> is not an accepted value and a repository that currently has
-it is blocked rather than converted.</p>
+stars. <code>internal</code> is not an accepted value. Changing a repository that is
+<code>internal</code> today is planned with a warning, because GitHub does not accept
+<code>internal</code> as a value to set and the change cannot be undone from the
+configuration.</p>
 <h3 id="archived"><code>archived</code><a class="headerlink" href="#archived" title="Permanent link">&para;</a></h3>
 <p>An archived repository is read-only. Octoform respects that everywhere: an
-archived repository receives no planned mutation at all.</p>
-<p>That creates an ordering requirement, and octoform follows it:</p>
+archived repository is reported as skipped and receives no planned mutation,
+unless its policy declares <code>archived: false</code>.</p>
+<p>That creates an ordering requirement, and Octoform follows it:</p>
 <ul>
 <li><strong>Unarchiving is sent first</strong>, and every other change to that repository
   waits for it. There is no point planning work against a repository that is
@@ -4864,10 +4871,18 @@ archived repository receives no planned mutation at all.</p>
 </span></code></pre></div>
 <p>Renaming a repository changes every URL that names it. GitHub redirects, but
 nothing rewrites a workflow, a submodule or a package reference.</p>
-<p><code>rename_from</code> is a safety condition, exactly as it is for the
-<a href="../branches-and-rulesets/#default_branch">default branch</a>: when the current
-name is not in the list, the plan reports a blocked rename rather than renaming
-an unanticipated repository.</p>
+<p><code>rename_from</code> is a safety condition, and here it is required: a <code>name</code> without
+it is a blocked change. When the current name is not in the list, the plan
+reports a blocked rename rather than renaming an unanticipated repository. For
+the <a href="../branches-and-rulesets/#default_branch">default branch</a> the same key is
+optional.</p>
+<p>The rest of the repository's changes are applied after the rename, under the new
+name.</p>
+<div class="admonition warning">
+<p class="admonition-title">Fixed in 0.5.1</p>
+<p><code>0.5.0</code> kept using the old name after renaming a repository, so the changes
+that followed in the same run could fail.</p>
+</div>
 <p>The rename is keyed against the repository the policy layer selected, so a
 <code>repo.name</code> in <code>defaults</code> would try to converge every selected repository on
 one name. Declare it under <code>repos.&lt;name&gt;</code>.</p>
@@ -4879,8 +4894,9 @@ one name. Declare it under <code>repos.&lt;name&gt;</code>.</p>
 <li><code>repo.issue_creation</code></li>
 <li><code>repo.pull_request_creation</code></li>
 </ul>
-<p>They are asked for only when a policy manages one of them, so a configuration
-that does not mention any of the four never makes a GraphQL request at all.
+<p>They are asked for only when a policy manages one of them. A configuration that
+mentions none of the four, and does not change <code>features.discussions</code>, never
+makes a GraphQL request at all.
 They need a token GraphQL accepts, and a change to one is blocked rather than
 attempted when the repository's node identity could not be read.</p>
 <p>A GraphQL failure narrows to the same unreadable state a REST failure does, so

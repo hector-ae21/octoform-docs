@@ -4466,12 +4466,16 @@ proposals instead.</p>
 </table>
 <p>Every condition in <code>when</code> must match. The first matching rule wins, so place
 narrow conditions before broad conditions. An empty <code>when: {}</code> is a valid
-catch-all. Missing JSON or JSON that does not match simply skips the rule; it is not a configuration
-failure.</p>
+catch-all. Missing JSON or JSON that does not match simply skips the rule; it is
+not a configuration failure. A file that could not be <em>read</em> is different: the
+repository is left out and reported, because nothing shows which rule matches.</p>
+<p><code>classify</code> and <code>audit</code> can be declared at the root, for every account, or under
+one account. When both declare rules, the account's rules are tried first and
+the shared ones after them.</p>
 <p>Rules are consumed by <a href="../../commands/classify/"><code>octoform classify</code></a>. <code>plan</code>
 and <code>apply</code> do not infer and persist a missing type as a side effect.</p>
 <h2 id="audit"><code>audit</code><a class="headerlink" href="#audit" title="Permanent link">&para;</a></h2>
-<p><strong>Shape:</strong> optional object at the document root.</p>
+<p><strong>Shape:</strong> optional object at the document root or under <code>owners.&lt;login&gt;</code>.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">audit</span><span class="p">:</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">require_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">require_description</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> visibility</span><span class="p">:</span><span class="w"> </span><span class="nv">public</span><span class="w"> </span><span class="p p-Indicator">}</span>
@@ -4504,9 +4508,9 @@ and <code>apply</code> do not infer and persist a missing type as a side effect.
 </tr>
 </tbody>
 </table>
-<p>Archived repositories produce no audit findings. Findings are informational;
-the <a href="../../commands/audit/"><code>audit</code> command</a> exits successfully even when it
-reports them.</p>
+<p>Archived repositories produce no audit findings. The
+<a href="../../commands/audit/#exit-codes"><code>audit</code> command</a> exits <code>1</code> when it reports
+findings, and changes nothing.</p>
 <h2 id="mutation-boundary">Mutation boundary<a class="headerlink" href="#mutation-boundary" title="Permanent link">&para;</a></h2>
 <p>Audit rules never generate apply changes. Classification writes only when the
 operator explicitly uses <code>classify --apply</code>, and that operation is available

@@ -7,14 +7,14 @@
 #
 # Nothing here removes anything. The refusals are probed separately, in the
 # runbook, so that a mistake in this file cannot delete anything on a real
-# organisation somebody pointed it at by accident.
+# organization somebody pointed it at by accident.
 #
 #   export GITHUB_TOKEN=...
 #   octoform plan  --config octoform.yml
 #   octoform apply --config octoform.yml
 #   octoform plan  --config octoform.yml     # must report nothing to do
 #
-# Replace `example-sandbox` with the disposable organisation, and the two
+# Replace `example-sandbox` with the disposable organization, and the two
 # repository names with the two repositories seeded in it.
 
 version: 1
@@ -22,7 +22,7 @@ owner: example-sandbox
 
 organization:
   profile:
-    description: Disposable organisation for verifying octoform
+    description: Disposable organization for verifying octoform
     location: Nowhere
 
   # Normal risk, and reversible: the whole point of running this somewhere

@@ -4483,7 +4483,7 @@ GitHub does not expose trustworthy current state.</p>
 </tr>
 <tr>
 <td><code>immutable_releases</code></td>
-<td>Repository update</td>
+<td>Enable or disable immutable releases</td>
 </tr>
 </tbody>
 </table>
@@ -4492,7 +4492,8 @@ inherited value; omission contributes no policy at that layer.</p>
 <p><code>immutable_releases</code> stops a published release and its assets from being
 changed after the fact. It is an ordinary managed setting, and turning it on is
 the direction that is hard to reverse in practice: releases published while it
-was on cannot be edited afterwards.</p>
+was on cannot be edited afterwards. When the account enforces immutable releases
+across its repositories, a change to it is blocked with that reason.</p>
 <h2 id="capability-evidence">Capability evidence<a class="headerlink" href="#capability-evidence" title="Permanent link">&para;</a></h2>
 <p>Private repository access to secret scanning and CodeQL default setup depends
 on GitHub availability and permissions. GitHub may omit unavailable fields
@@ -4517,10 +4518,6 @@ to want. What made it worth reporting is that GitHub refuses the combination
 without either side reporting a failure: the uploads simply stop arriving.</p>
 <p>Workflow files that could not be read produce their own warning, saying so,
 rather than an assurance that there was nothing to disable.</p>
-<p>A second consequence is reported the same way: a repository whose visibility is
-<code>internal</code> warns that GitHub does not accept <code>internal</code> as a visibility to
-<em>set</em>, so changing away from it cannot be undone by changing the configuration
-back.</p>
 <h2 id="plan-and-apply-behavior">Plan and apply behavior<a class="headerlink" href="#plan-and-apply-behavior" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Readable drift becomes an executable change.</li>
