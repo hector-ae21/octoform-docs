@@ -32,6 +32,7 @@ environments:
 | `deploy_from` | Branches and tags that may deploy |
 | `protection_apps` | GitHub Apps that must allow a deployment, by slug |
 | `variables` | Variables of the environment |
+| `secrets` | Secrets of the environment. Since `0.7.0` |
 | `mode` | `absent` removes the environment |
 
 Only `name` is required. Octoform leaves an environment you do not declare alone.
@@ -107,7 +108,21 @@ environments:
 ```
 
 They follow the same rules as the [variables of a repository](actions.md#variables). Plans show
-their values, so they are not a place for credentials. Octoform does not manage secrets.
+their values, so they are not a place for credentials.
+
+## Secrets
+
+```yaml
+environments:
+  - name: production
+    secrets:
+      DEPLOY_KEY: { from_env: OCTOFORM_SECRET_DEPLOY }
+```
+
+A secret is sent only after the protection of the environment is in place. See
+[secrets of an environment](secrets.md#secrets-of-an-environment).
+
+!!! info "Available since 0.7.0"
 
 ## Remove an environment
 
@@ -137,5 +152,6 @@ offer it in the operation Octoform uses.
 
 ## Order of the changes
 
-Octoform creates or updates the environment first. Its branches, Apps and variables follow, and
-wait for it: if the environment is blocked or fails, they are not attempted.
+Octoform creates or updates the environment first. Its branches, Apps, variables and secrets
+follow, and wait for it: if the environment is blocked or fails, they are not attempted. A secret
+also waits for the branches and the Apps.

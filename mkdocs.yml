@@ -159,6 +159,8 @@ nav:
           - Labels and milestones: configuration/collections.md
           - Repository Actions settings: configuration/actions.md
           - Environments: configuration/environments.md
+          - Secrets: configuration/secrets.md
+          - Dependabot access: configuration/dependabot.md
           - Files: configuration/files.md
       - Command line:
           - Command overview: commands/index.md

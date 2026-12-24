@@ -21,10 +21,12 @@ network, and GitHub-controlled boundaries.
 | Flow | Control |
 | --- | --- |
 | Token → process | Read from `GITHUB_TOKEN`, then `GH_TOKEN`; a library caller can pass one. Use environment injection, minimum permissions, protected secret storage, and rotation. |
+| Secret values → process | Only `apply` reads them, and only from variables named `OCTOFORM_SECRET_*` that the configuration names. Pass them only to the step that applies. |
 | Configuration → process | Require repository review because it selects owners, repositories, desired values, and local content. |
 | Seed files → process | Octoform refuses a seed path outside the directory of the file that declares it. Review the content before permitting creation. |
 | Process ↔ saved plan | Keep the file where only the people and jobs that apply it can read or replace it. Its checks show that the configuration, the token, an account or GitHub changed; they do not prove who wrote it. |
 | Process ↔ GitHub | Use authenticated HTTPS; treat response fields and status codes as state and capability evidence. |
+| Secret values → GitHub | Each one is encrypted with the public key of its repository, environment or organization before it is sent. |
 | Process → terminal | Names, values and the message of each change are escaped in findings, plans and outcomes, so they cannot carry terminal control sequences. The key of a change is printed as the configuration writes it. The error that ends a run or an account, and the errors of `properties sync`, are printed as received. |
 | Process → logs | Restrict retention and audience because names, private topology, current settings, and API errors can be sensitive. |
 

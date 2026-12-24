@@ -1,0 +1,175 @@
+---
+title: Secrets
+description: Set, rotate and remove GitHub Actions and Dependabot secrets with Octoform without writing their values.
+---
+
+# Secrets
+
+Octoform sets the secrets of a repository, an environment or an organization. The
+configuration says where each value comes from. It never holds the value.
+
+!!! info "Available since 0.7.0"
+
+## Declare a secret
+
+```yaml
+repos:
+  example-service:
+    actions:
+      secrets:
+        REGISTRY_TOKEN: { from_env: OCTOFORM_SECRET_REGISTRY }
+        OLD_TOKEN: { mode: absent }
+```
+
+`REGISTRY_TOKEN` is the name of the secret on GitHub. `OCTOFORM_SECRET_REGISTRY` is an
+environment variable that holds the value when `apply` runs.
+
+| Field | Value | Meaning |
+| --- | --- | --- |
+| `from_env` | Name of a variable | Where the value is. It must start with `OCTOFORM_SECRET_` and use only capitals, digits and underscores |
+| `updated_since` | Date | [Send the value again](#rotate-a-secret) if GitHub holds an older one |
+| `mode` | `present`, `absent` | `absent` removes the secret and takes no other key |
+
+The same form works in five places:
+
+| Secrets of | Key |
+| --- | --- |
+| A repository, for Actions | `actions.secrets` |
+| An environment | `environments[].secrets` |
+| A repository, for Dependabot | `dependabot.secrets` |
+| An organization, for Actions | `organization.actions.secrets` |
+| An organization, for Dependabot | `organization.dependabot.secrets` |
+
+Octoform leaves the secrets you do not name alone. GitHub ignores case in names, and so
+does Octoform.
+
+!!! warning "Why the prefix is required"
+
+    Whoever can edit the configuration could otherwise send any variable of the job to a
+    repository: a cloud key, or the token Octoform itself uses. With the prefix, the person
+    who sets up the job decides which values Octoform may send.
+
+A value written in place of `from_env` is refused when the configuration loads. The error
+does not repeat it. If the file was already committed, treat the value as exposed and
+replace it.
+
+## What a plan can tell
+
+GitHub returns the name of a secret and the date it was last set, never its value. So
+Octoform cannot compare values, and decides like this:
+
+| On GitHub | Change |
+| --- | --- |
+| The secret is missing | Set it |
+| It exists | None |
+| It exists and is older than `updated_since` | Set it again |
+
+If somebody replaces a value by hand, the plan does not notice.
+
+The plan shows the name of the variable, not its content, and does not check that the
+variable exists. A job that only plans therefore needs none of the values. A saved plan
+holds only the name too.
+
+## Rotate a secret
+
+1. Put the new value where the job reads it.
+2. Set `updated_since` to the date of the rotation:
+
+    ```yaml
+    REGISTRY_TOKEN:
+      from_env: OCTOFORM_SECRET_REGISTRY
+      updated_since: 2026-12-24
+    ```
+
+3. Apply. The secret is now newer than that date, so the next plan is empty.
+
+A date means midnight UTC. If the secret was already set that same day, write a time:
+`updated_since: 2026-12-24T15:30:00Z`. A moment more than a day ahead is refused, because
+it would send the value on every run until then.
+
+## Give `apply` the values
+
+In a workflow, pass each value to the step that applies, and only to that one:
+
+```yaml
+- name: Apply the plan
+  env:
+    GITHUB_TOKEN: ${{ steps.token.outputs.token }}
+    OCTOFORM_SECRET_REGISTRY: ${{ secrets.REGISTRY_TOKEN }}
+  run: npx octoform apply --plan plan.json --yes
+```
+
+Before asking for confirmation, `apply` checks that every variable it needs is there. If
+one is missing or empty, its change is blocked with the code `secret.unavailable`, the
+other changes continue, and the run ends with status `4`.
+
+## Secrets of an environment
+
+```yaml
+repos:
+  example-service:
+    environments:
+      - name: production
+        reviewers: [release-maintainer]
+        secrets:
+          DEPLOY_KEY: { from_env: OCTOFORM_SECRET_DEPLOY }
+```
+
+A secret waits for the protection of its environment. If the same run changes the
+reviewers, the wait time, the branches and tags or the protection apps, all of that is
+applied first. If any of it is blocked or fails, the secret is not sent.
+
+## Secrets of an organization
+
+```yaml
+organization:
+  actions:
+    secrets:
+      REGISTRY_TOKEN:
+        from_env: OCTOFORM_SECRET_REGISTRY
+        visibility: selected
+        repositories: [example-service]
+```
+
+| Field | Value | Meaning |
+| --- | --- | --- |
+| `visibility` | `all`, `private`, `selected` | Which repositories may use it. A new secret needs one |
+| `repositories` | List | The selected repositories. Needs `visibility: selected` |
+
+`repositories` is complete: a repository that is not listed loses the secret. A name that
+matches no repository blocks the change.
+
+Changing `visibility` sends the value again, because GitHub changes both in one request. So
+the variable has to be there. Changing only the list does not need it.
+
+A personal account has no organization secrets. There the changes are blocked.
+
+## How a value is protected
+
+- Only the variables that a planned change names are read, when it is applied.
+- The value is encrypted on your machine with the public key of the repository,
+  environment or organization, just before it is sent. Only GitHub can decrypt it.
+- Everything Octoform prints is searched for the values it has read, and `[secret]` takes
+  their place. A value of fewer than four characters is not searched for.
+
+The variables stay in the environment of the process, like the token. Do not run other
+programs in the same step.
+
+## Risk
+
+Setting a secret is `sensitive`. Removing one is `destructive`, because GitHub cannot give
+the value back; `apply` needs
+[`--allow-destructive`](../commands/apply.md#destructive-changes) for it.
+
+## Permissions
+
+| To manage | Permission of the token |
+| --- | --- |
+| Actions secrets of a repository | Secrets, on the repository |
+| Secrets of an environment | Environments, on the repository |
+| Dependabot secrets of a repository | Dependabot secrets, on the repository |
+| Actions secrets of an organization | Secrets, on the organization |
+| Dependabot secrets of an organization | Dependabot secrets, on the organization |
+
+Reading is enough to plan. A classic token needs `repo`, and `admin:org` for the secrets of
+an organization.

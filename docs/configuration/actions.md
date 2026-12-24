@@ -130,13 +130,29 @@ so does Octoform.
 
 !!! danger "Variables are not secrets"
 
-    Plans, logs and saved plans show their values. Never put a credential in a variable.
+    Plans, logs and saved plans show their values. Put a credential in a
+    [secret](secrets.md) instead.
+
+## Secrets
+
+```yaml
+repos:
+  example-service:
+    actions:
+      secrets:
+        REGISTRY_TOKEN: { from_env: OCTOFORM_SECRET_REGISTRY }
+```
+
+The configuration names the environment variable that holds the value. [Secrets](secrets.md)
+explains how to set, rotate and remove one.
+
+!!! info "Available since 0.7.0"
 
 ## Risk
 
 `retention_days`, `cache` and adding or changing a variable are ordinary changes. The rest
 is sensitive, because it decides what code runs and with which access. Removing a variable
-is destructive.
+or a secret is destructive.
 
 ## Settings fixed by the organization
 

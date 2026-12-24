@@ -40,6 +40,9 @@ the direction that is hard to reverse in practice: releases published while it
 was on cannot be edited afterwards. When the account enforces immutable releases
 across its repositories, a change to it is blocked with that reason.
 
+The secrets that Dependabot uses, and the private repositories it may read, are in
+[Dependabot access](dependabot.md).
+
 ## Capability evidence
 
 Private repository access to secret scanning and CodeQL default setup depends

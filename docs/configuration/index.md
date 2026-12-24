@@ -30,6 +30,8 @@ defaults:
 | [Custom properties](custom-properties.md) | `organization.properties` definitions and repository `properties` values |
 | [Organization rulesets](organization-rulesets.md) | `organization.rulesets` and the repositories they select |
 | [Teams and membership](teams.md) | `organization.teams`, nesting, and who is on each one |
+| [Organization Actions settings](organization-actions.md) | `organization.actions`, runner groups, variables and secrets |
+| [Dependabot access](dependabot.md) | `organization.dependabot`, the repositories it may read and its secrets |
 | [Organization roles](roles.md) | `organization.roles`, granted to users and teams |
 
 ### The repository
@@ -43,7 +45,10 @@ defaults:
 | [Classic branch protection](branch-protection.md) | `branch_protection`, and why one branch takes one mechanism |
 | [Repository access](access.md) | `access.users`, `access.teams`, and stating a revocation |
 | [Labels and milestones](collections.md) | `labels`, `milestones`, `rename_from`, `mode: absent` |
-| [Environments](environments.md) | Environment creation and required user reviewers |
+| [Repository Actions settings](actions.md) | `actions`: what may run, with which access, and how long results are kept |
+| [Environments](environments.md) | `environments`: creation, protection, variables and secrets |
+| [Secrets](secrets.md) | Where the value of a secret comes from, and how to rotate it |
+| [Dependabot access](dependabot.md) | `dependabot.secrets` |
 | [Files](files.md) | Safe `create-if-missing` repository file seeding |
 
 Organization membership is the one area that is deliberately not declarative.
@@ -84,7 +89,7 @@ own word for it, and each one has to be written:
 | To remove | Write |
 | --- | --- |
 | A collaborator or team grant | `none` |
-| A label, milestone, team, or property definition | `mode: absent` |
+| A label, milestone, team, property definition, environment, variable or secret | `mode: absent` |
 | A repository custom property value | `''` or `[]` |
 
 Deleting a line from the file never removes anything.

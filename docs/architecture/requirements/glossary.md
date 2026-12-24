@@ -82,5 +82,6 @@ Each term has one meaning in these pages. Names in `code` are types of the
 | Custom property | A field the organization defines and each repository answers. The definition and the value are declared in different places. |
 | Ruleset | A named set of rules for branches, tags or pushes, on one repository or across the organization. |
 | Runner group | A named set of self-hosted runners, with the repositories and workflows that can use it. |
+| Secret | A value that workflows or Dependabot can use and nobody can read back from GitHub. |
 | Variable | A value that is not secret and that workflows can read, on a repository, an environment or the organization. |
 | Base permission | What every member can do in every repository of the organization. |

@@ -29,6 +29,9 @@ and never repeats the value, so it is safe to paste into a bug report. Mapping
 keys are checked as well, so a token pasted where a login or a repository name
 belongs is caught and reported against its parent.
 
+The secrets that a policy sets on GitHub are not in the configuration either. It names the
+variable that holds each one; see [how a value is protected](../configuration/secrets.md#how-a-value-is-protected).
+
 Tokens are held in memory for the life of the process. Nothing writes one to a
 plan, a log, or an artifact.
 
@@ -80,17 +83,21 @@ these are the ones Octoform can need:
 | Issues or Pull requests | Labels and milestones. Either is enough |
 | Actions | Reading environments and the cache size; the OpenID Connect subject |
 | Variables | Variables of a repository |
-| Environments | Variables of an environment |
+| Secrets | Actions secrets of a repository |
+| Dependabot secrets | Dependabot secrets of a repository |
+| Environments | Variables and secrets of an environment |
 | Custom properties | Writing property values |
 
 | Organization permission | What takes it |
 | --- | --- |
-| Administration | The profile, member policies, Actions settings and rulesets. Rulesets take write even to read them |
+| Administration | The profile, member policies, Actions settings, Dependabot access and rulesets. Rulesets take write even to read them |
 | Members | Teams, their members, role assignment, team reviewers and the `members` commands |
 | Custom organization roles (read) | Role assignment |
 | Custom properties | Property definitions take admin access |
 | Self-hosted runners | Runner groups |
 | Variables | Variables of the organization |
+| Secrets | Actions secrets of the organization |
+| Dependabot secrets | Dependabot secrets of the organization |
 
 GitHub may also ask for the account permission *Private repository invitations* (read) to
 list pending invitations.
