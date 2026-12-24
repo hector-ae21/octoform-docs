@@ -5,7 +5,7 @@ description: Complete reviewed disposition of relevant REST operations and Graph
 
 # GitHub API surface disposition register
 
-This page summarizes the register published with Octoform `0.5.2`. The complete
+This page summarizes the register published with Octoform `0.6.0`. The complete
 operation-level data is in [`github-api-surface.json`](github-api-surface.json),
 a copy of the file that `scripts/generate-api-surface.mjs` generates in the
 [application repository](https://github.com/hector-ae21/octoform). The tables
@@ -18,112 +18,145 @@ below are computed from that file.
 | REST | GitHub OpenAPI `2026-03-10` at `f95a79452bdf3101fda195f9f088f469158c705a`, SHA-256 `8a634bfb82cca96f3daf1bd69f1af36d3970b68568c035f8d4b5c8111e945e54` |
 | GraphQL | Public schema mutation introspection captured `2026-12-24` (288 mutations) |
 
-The REST description is the one published on 2026-12-22. Compared with the
-register of `0.5.0`, 91 operations are new (76 REST and 15 GraphQL) and one
-GraphQL mutation that Octoform never called is gone. The operations Octoform
-implements are the same in both patches.
+Octoform sends `X-GitHub-Api-Version: 2026-03-10`, the version of that description, on
+every REST request. Earlier releases sent no version, so GitHub applied its default.
 
-That description is what dispositions API coverage; it is not the version sent
-at run time. Octoform `0.5` sends `X-GitHub-Api-Version: 2022-11-28` on every
-REST request, rather than leaving GitHub to apply whichever version is current
-by default.
-
-`0.5.0` is the first release that reaches GraphQL at all, for the four
-repository settings REST does not expose. It is also the release in which the
-organization, team, membership, role, access, protection and collection routes
-entered the product contract; the implementation table below states which
-release each route was implemented in.
+GraphQL is used only for the four repository settings that REST does not expose, and to
+learn which account the token of a GitHub App acts as. The register lists mutations; the
+queries that read those settings are not part of it.
 
 ## Summary
 
 | Measure | Count |
 | --- | ---: |
-| All dispositioned operations | 1428 |
-| REST operations | 1140 |
+| All dispositioned operations | 1429 |
+| REST operations | 1141 |
 | GraphQL mutations | 288 |
-| Implemented in total | 94 |
-| Implemented by `v0.3.1` | 37 |
-| Implemented by `v0.5.0` | 57 |
 | Deprecated upstream | 48 |
-| declarative operations | 65 |
+| declarative operations | 75 |
 | excluded operations | 12 |
-| observational operations | 570 |
-| operational operations | 465 |
-| sensitive-declarative operations | 316 |
+| observational operations | 573 |
+| operational operations | 468 |
+| sensitive-declarative operations | 301 |
 
-### Planned release targets
+### Status
 
-| Target | Operations |
-| --- | ---: |
-| `0.3.1` | 37 |
-| `0.5.0` | 313 |
-| `0.6.0` | 1066 |
-| Excluded | 12 |
+| Status | Operations | Meaning |
+| --- | ---: | --- |
+| Implemented | 167 | A released version sends it |
+| Planned | 130 | A later release has it as a target |
+| Not planned | 1120 | Reviewed, with the reason in the register. No release promises it |
+| Excluded | 12 | Octoform will never send it |
+
+| Release | Implemented | Planned |
+| --- | ---: | ---: |
+| `0.3.1` | 37 | 0 |
+| `0.5.0` | 57 | 0 |
+| `0.6.0` | 73 | 0 |
+| `0.7.0` | 0 | 61 |
+| `0.8.0` | 0 | 69 |
 
 ## REST families
 
 | Family | Total | Observational | Declarative | Sensitive declarative | Operational | Excluded |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| actions | 192 | 96 | 0 | 55 | 41 | 0 |
+| actions | 192 | 96 | 0 | 62 | 34 | 0 |
 | activity | 23 | 18 | 0 | 0 | 5 | 0 |
 | agents | 30 | 14 | 0 | 16 | 0 | 0 |
-| apps | 10 | 8 | 0 | 0 | 2 | 0 |
+| apps | 11 | 9 | 0 | 0 | 2 | 0 |
 | billing | 4 | 4 | 0 | 0 | 0 | 0 |
 | campaigns | 5 | 2 | 0 | 0 | 3 | 0 |
-| checks | 12 | 6 | 0 | 0 | 6 | 0 |
+| checks | 12 | 6 | 1 | 0 | 5 | 0 |
 | code-quality | 4 | 3 | 0 | 1 | 0 | 0 |
-| code-scanning | 26 | 15 | 0 | 9 | 2 | 0 |
+| code-scanning | 26 | 15 | 0 | 3 | 8 | 0 |
 | code-security | 11 | 5 | 0 | 6 | 0 | 0 |
-| codespaces | 48 | 22 | 0 | 14 | 12 | 0 |
+| codespaces | 48 | 22 | 0 | 15 | 11 | 0 |
 | copilot | 33 | 18 | 0 | 15 | 0 | 0 |
-| copilot-spaces | 28 | 10 | 0 | 6 | 12 | 0 |
-| dependabot | 26 | 13 | 0 | 10 | 3 | 0 |
+| copilot-spaces | 28 | 10 | 0 | 0 | 18 | 0 |
+| dependabot | 26 | 13 | 1 | 9 | 3 | 0 |
 | dependency-graph | 5 | 4 | 0 | 0 | 1 | 0 |
 | gists | 1 | 1 | 0 | 0 | 0 | 0 |
 | git | 13 | 6 | 0 | 0 | 7 | 0 |
 | hosted-compute | 6 | 3 | 0 | 3 | 0 | 0 |
-| interactions | 16 | 6 | 0 | 0 | 10 | 0 |
-| issues | 65 | 29 | 0 | 0 | 36 | 0 |
+| interactions | 16 | 6 | 0 | 10 | 0 | 0 |
+| issues | 65 | 29 | 6 | 0 | 30 | 0 |
 | licenses | 1 | 1 | 0 | 0 | 0 | 0 |
 | migrations | 22 | 11 | 0 | 0 | 11 | 0 |
 | oidc | 5 | 2 | 0 | 3 | 0 | 0 |
-| orgs | 115 | 52 | 0 | 49 | 5 | 9 |
+| orgs | 115 | 53 | 6 | 31 | 16 | 9 |
 | packages | 27 | 15 | 0 | 0 | 12 | 0 |
 | private-registries | 6 | 3 | 0 | 3 | 0 | 0 |
 | projects | 26 | 14 | 0 | 0 | 12 | 0 |
 | pulls | 41 | 17 | 0 | 0 | 24 | 0 |
 | reactions | 15 | 5 | 0 | 0 | 10 | 0 |
-| repos | 202 | 106 | 61 | 20 | 13 | 2 |
-| secret-scanning | 23 | 10 | 0 | 8 | 5 | 0 |
+| repos | 202 | 106 | 45 | 19 | 30 | 2 |
+| secret-scanning | 23 | 10 | 0 | 7 | 6 | 0 |
 | security-advisories | 12 | 5 | 0 | 0 | 7 | 0 |
 | teams | 32 | 17 | 0 | 15 | 0 | 0 |
-| users | 55 | 29 | 0 | 26 | 0 | 0 |
+| users | 55 | 30 | 0 | 22 | 3 | 0 |
 
 ## GraphQL mutation families
 
 | Family | Total | Observational | Declarative | Sensitive declarative | Operational | Excluded |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| collaboration | 59 | 0 | 0 | 0 | 59 | 0 |
-| delivery | 46 | 0 | 0 | 2 | 44 | 0 |
+| collaboration | 59 | 0 | 9 | 0 | 50 | 0 |
+| delivery | 46 | 0 | 1 | 2 | 43 | 0 |
 | migrations | 3 | 0 | 0 | 0 | 3 | 0 |
-| organization-governance | 62 | 0 | 0 | 35 | 26 | 1 |
+| organization-governance | 62 | 0 | 0 | 40 | 21 | 1 |
 | projects | 42 | 0 | 0 | 0 | 42 | 0 |
-| repository-governance | 39 | 0 | 4 | 19 | 16 | 0 |
+| repository-governance | 39 | 0 | 6 | 17 | 16 | 0 |
 | sponsors | 9 | 0 | 0 | 0 | 9 | 0 |
-| user-and-platform | 28 | 0 | 0 | 1 | 27 | 0 |
+| user-and-platform | 28 | 0 | 0 | 2 | 26 | 0 |
 
 ## Implemented operations
 
 | Release | Method | Path | Operation | Disposition |
 | --- | --- | --- | --- | --- |
 | `v0.5.0` | GET | `/apps/{app_slug}` | `apps/get-by-slug` | observational |
+| `v0.6.0` | GET | `/installation/repositories` | `apps/list-repos-accessible-to-installation` | observational |
 | `v0.3.1` | GET | `/orgs/{org}` | `orgs/get` | observational |
 | `v0.5.0` | PATCH | `/orgs/{org}` | `orgs/update` | sensitive-declarative |
+| `v0.6.0` | GET | `/orgs/{org}/actions/oidc/customization/properties/repo` | `oidc/list-oidc-custom-property-inclusions-for-org` | observational |
+| `v0.6.0` | POST | `/orgs/{org}/actions/oidc/customization/properties/repo` | `oidc/create-oidc-custom-property-inclusion-for-org` | sensitive-declarative |
+| `v0.6.0` | DELETE | `/orgs/{org}/actions/oidc/customization/properties/repo/{custom_property_name}` | `oidc/delete-oidc-custom-property-inclusion-for-org` | sensitive-declarative |
+| `v0.6.0` | GET | `/orgs/{org}/actions/oidc/customization/sub` | `oidc/get-oidc-custom-sub-template-for-org` | observational |
+| `v0.6.0` | PUT | `/orgs/{org}/actions/oidc/customization/sub` | `oidc/update-oidc-custom-sub-template-for-org` | sensitive-declarative |
+| `v0.6.0` | GET | `/orgs/{org}/actions/permissions` | `actions/get-github-actions-permissions-organization` | observational |
+| `v0.6.0` | PUT | `/orgs/{org}/actions/permissions` | `actions/set-github-actions-permissions-organization` | sensitive-declarative |
+| `v0.6.0` | GET | `/orgs/{org}/actions/permissions/artifact-and-log-retention` | `actions/get-artifact-and-log-retention-settings-organization` | observational |
+| `v0.6.0` | PUT | `/orgs/{org}/actions/permissions/artifact-and-log-retention` | `actions/set-artifact-and-log-retention-settings-organization` | sensitive-declarative |
+| `v0.6.0` | GET | `/orgs/{org}/actions/permissions/fork-pr-contributor-approval` | `actions/get-fork-pr-contributor-approval-permissions-organization` | observational |
+| `v0.6.0` | PUT | `/orgs/{org}/actions/permissions/fork-pr-contributor-approval` | `actions/set-fork-pr-contributor-approval-permissions-organization` | sensitive-declarative |
+| `v0.6.0` | GET | `/orgs/{org}/actions/permissions/fork-pr-workflows-private-repos` | `actions/get-private-repo-fork-pr-workflows-settings-organization` | observational |
+| `v0.6.0` | PUT | `/orgs/{org}/actions/permissions/fork-pr-workflows-private-repos` | `actions/set-private-repo-fork-pr-workflows-settings-organization` | sensitive-declarative |
+| `v0.6.0` | GET | `/orgs/{org}/actions/permissions/repositories` | `actions/list-selected-repositories-enabled-github-actions-organization` | observational |
+| `v0.6.0` | PUT | `/orgs/{org}/actions/permissions/repositories` | `actions/set-selected-repositories-enabled-github-actions-organization` | sensitive-declarative |
+| `v0.6.0` | GET | `/orgs/{org}/actions/permissions/selected-actions` | `actions/get-allowed-actions-organization` | observational |
+| `v0.6.0` | PUT | `/orgs/{org}/actions/permissions/selected-actions` | `actions/set-allowed-actions-organization` | sensitive-declarative |
+| `v0.6.0` | GET | `/orgs/{org}/actions/permissions/self-hosted-runners` | `actions/get-self-hosted-runners-permissions-organization` | observational |
+| `v0.6.0` | PUT | `/orgs/{org}/actions/permissions/self-hosted-runners` | `actions/set-self-hosted-runners-permissions-organization` | sensitive-declarative |
+| `v0.6.0` | GET | `/orgs/{org}/actions/permissions/self-hosted-runners/repositories` | `actions/list-selected-repositories-self-hosted-runners-organization` | observational |
+| `v0.6.0` | PUT | `/orgs/{org}/actions/permissions/self-hosted-runners/repositories` | `actions/set-selected-repositories-self-hosted-runners-organization` | sensitive-declarative |
+| `v0.6.0` | GET | `/orgs/{org}/actions/permissions/workflow` | `actions/get-github-actions-default-workflow-permissions-organization` | observational |
+| `v0.6.0` | PUT | `/orgs/{org}/actions/permissions/workflow` | `actions/set-github-actions-default-workflow-permissions-organization` | sensitive-declarative |
+| `v0.6.0` | GET | `/orgs/{org}/actions/runner-groups` | `actions/list-self-hosted-runner-groups-for-org` | observational |
+| `v0.6.0` | POST | `/orgs/{org}/actions/runner-groups` | `actions/create-self-hosted-runner-group-for-org` | sensitive-declarative |
+| `v0.6.0` | DELETE | `/orgs/{org}/actions/runner-groups/{runner_group_id}` | `actions/delete-self-hosted-runner-group-from-org` | sensitive-declarative |
+| `v0.6.0` | PATCH | `/orgs/{org}/actions/runner-groups/{runner_group_id}` | `actions/update-self-hosted-runner-group-for-org` | sensitive-declarative |
+| `v0.6.0` | GET | `/orgs/{org}/actions/runner-groups/{runner_group_id}/repositories` | `actions/list-repo-access-to-self-hosted-runner-group-in-org` | observational |
+| `v0.6.0` | PUT | `/orgs/{org}/actions/runner-groups/{runner_group_id}/repositories` | `actions/set-repo-access-to-self-hosted-runner-group-in-org` | sensitive-declarative |
+| `v0.6.0` | GET | `/orgs/{org}/actions/variables` | `actions/list-org-variables` | observational |
+| `v0.6.0` | POST | `/orgs/{org}/actions/variables` | `actions/create-org-variable` | sensitive-declarative |
+| `v0.6.0` | DELETE | `/orgs/{org}/actions/variables/{name}` | `actions/delete-org-variable` | sensitive-declarative |
+| `v0.6.0` | PATCH | `/orgs/{org}/actions/variables/{name}` | `actions/update-org-variable` | sensitive-declarative |
+| `v0.6.0` | GET | `/orgs/{org}/actions/variables/{name}/repositories` | `actions/list-selected-repos-for-org-variable` | observational |
+| `v0.6.0` | PUT | `/orgs/{org}/actions/variables/{name}/repositories` | `actions/set-selected-repos-for-org-variable` | sensitive-declarative |
 | `v0.5.0` | GET | `/orgs/{org}/failed_invitations` | `orgs/list-failed-invitations` | observational |
 | `v0.5.0` | GET | `/orgs/{org}/invitations` | `orgs/list-pending-invitations` | observational |
 | `v0.5.0` | POST | `/orgs/{org}/invitations` | `orgs/create-invitation` | sensitive-declarative |
 | `v0.5.0` | GET | `/orgs/{org}/members` | `orgs/list-members` | observational |
 | `v0.5.0` | DELETE | `/orgs/{org}/memberships/{username}` | `orgs/remove-membership-for-user` | sensitive-declarative |
+| `v0.6.0` | GET | `/orgs/{org}/memberships/{username}` | `orgs/get-membership-for-user` | observational |
 | `v0.5.0` | GET | `/orgs/{org}/organization-roles` | `orgs/list-org-roles` | observational |
 | `v0.5.0` | GET | `/orgs/{org}/organization-roles/{role_id}/teams` | `orgs/list-org-role-teams` | observational |
 | `v0.5.0` | GET | `/orgs/{org}/organization-roles/{role_id}/users` | `orgs/list-org-role-users` | observational |
@@ -157,6 +190,30 @@ release each route was implemented in.
 | `v0.5.0` | PUT | `/orgs/{org}/teams/{team_slug}/repos/{owner}/{repo}` | `teams/add-or-update-repo-permissions-in-org` | sensitive-declarative |
 | `v0.3.1` | GET | `/repos/{owner}/{repo}` | `repos/get` | observational |
 | `v0.3.1` | PATCH | `/repos/{owner}/{repo}` | `repos/update` | declarative |
+| `v0.6.0` | GET | `/repos/{owner}/{repo}/actions/cache/retention-limit` | `actions/get-actions-cache-retention-limit-for-repository` | observational |
+| `v0.6.0` | PUT | `/repos/{owner}/{repo}/actions/cache/retention-limit` | `actions/set-actions-cache-retention-limit-for-repository` | sensitive-declarative |
+| `v0.6.0` | GET | `/repos/{owner}/{repo}/actions/cache/storage-limit` | `actions/get-actions-cache-storage-limit-for-repository` | observational |
+| `v0.6.0` | PUT | `/repos/{owner}/{repo}/actions/cache/storage-limit` | `actions/set-actions-cache-storage-limit-for-repository` | sensitive-declarative |
+| `v0.6.0` | GET | `/repos/{owner}/{repo}/actions/oidc/customization/sub` | `actions/get-custom-oidc-sub-claim-for-repo` | observational |
+| `v0.6.0` | PUT | `/repos/{owner}/{repo}/actions/oidc/customization/sub` | `actions/set-custom-oidc-sub-claim-for-repo` | sensitive-declarative |
+| `v0.6.0` | GET | `/repos/{owner}/{repo}/actions/permissions` | `actions/get-github-actions-permissions-repository` | observational |
+| `v0.6.0` | PUT | `/repos/{owner}/{repo}/actions/permissions` | `actions/set-github-actions-permissions-repository` | sensitive-declarative |
+| `v0.6.0` | GET | `/repos/{owner}/{repo}/actions/permissions/access` | `actions/get-workflow-access-to-repository` | observational |
+| `v0.6.0` | PUT | `/repos/{owner}/{repo}/actions/permissions/access` | `actions/set-workflow-access-to-repository` | sensitive-declarative |
+| `v0.6.0` | GET | `/repos/{owner}/{repo}/actions/permissions/artifact-and-log-retention` | `actions/get-artifact-and-log-retention-settings-repository` | observational |
+| `v0.6.0` | PUT | `/repos/{owner}/{repo}/actions/permissions/artifact-and-log-retention` | `actions/set-artifact-and-log-retention-settings-repository` | sensitive-declarative |
+| `v0.6.0` | GET | `/repos/{owner}/{repo}/actions/permissions/fork-pr-contributor-approval` | `actions/get-fork-pr-contributor-approval-permissions-repository` | observational |
+| `v0.6.0` | PUT | `/repos/{owner}/{repo}/actions/permissions/fork-pr-contributor-approval` | `actions/set-fork-pr-contributor-approval-permissions-repository` | sensitive-declarative |
+| `v0.6.0` | GET | `/repos/{owner}/{repo}/actions/permissions/fork-pr-workflows-private-repos` | `actions/get-private-repo-fork-pr-workflows-settings-repository` | observational |
+| `v0.6.0` | PUT | `/repos/{owner}/{repo}/actions/permissions/fork-pr-workflows-private-repos` | `actions/set-private-repo-fork-pr-workflows-settings-repository` | sensitive-declarative |
+| `v0.6.0` | GET | `/repos/{owner}/{repo}/actions/permissions/selected-actions` | `actions/get-allowed-actions-repository` | observational |
+| `v0.6.0` | PUT | `/repos/{owner}/{repo}/actions/permissions/selected-actions` | `actions/set-allowed-actions-repository` | sensitive-declarative |
+| `v0.6.0` | GET | `/repos/{owner}/{repo}/actions/permissions/workflow` | `actions/get-github-actions-default-workflow-permissions-repository` | observational |
+| `v0.6.0` | PUT | `/repos/{owner}/{repo}/actions/permissions/workflow` | `actions/set-github-actions-default-workflow-permissions-repository` | sensitive-declarative |
+| `v0.6.0` | GET | `/repos/{owner}/{repo}/actions/variables` | `actions/list-repo-variables` | observational |
+| `v0.6.0` | POST | `/repos/{owner}/{repo}/actions/variables` | `actions/create-repo-variable` | sensitive-declarative |
+| `v0.6.0` | DELETE | `/repos/{owner}/{repo}/actions/variables/{name}` | `actions/delete-repo-variable` | sensitive-declarative |
+| `v0.6.0` | PATCH | `/repos/{owner}/{repo}/actions/variables/{name}` | `actions/update-repo-variable` | sensitive-declarative |
 | `v0.3.1` | DELETE | `/repos/{owner}/{repo}/automated-security-fixes` | `repos/disable-automated-security-fixes` | declarative |
 | `v0.3.1` | GET | `/repos/{owner}/{repo}/automated-security-fixes` | `repos/check-automated-security-fixes` | observational |
 | `v0.3.1` | PUT | `/repos/{owner}/{repo}/automated-security-fixes` | `repos/enable-automated-security-fixes` | declarative |
@@ -174,7 +231,19 @@ release each route was implemented in.
 | `v0.3.1` | GET | `/repos/{owner}/{repo}/contents/{path}` | `repos/get-content` | observational |
 | `v0.3.1` | PUT | `/repos/{owner}/{repo}/contents/{path}` | `repos/create-or-update-file-contents` | declarative |
 | `v0.3.1` | GET | `/repos/{owner}/{repo}/environments` | `repos/get-all-environments` | observational |
+| `v0.6.0` | DELETE | `/repos/{owner}/{repo}/environments/{environment_name}` | `repos/delete-an-environment` | sensitive-declarative |
 | `v0.3.1` | PUT | `/repos/{owner}/{repo}/environments/{environment_name}` | `repos/create-or-update-environment` | sensitive-declarative |
+| `v0.6.0` | GET | `/repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules` | `repos/get-all-deployment-protection-rules` | observational |
+| `v0.6.0` | POST | `/repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules` | `repos/create-deployment-protection-rule` | sensitive-declarative |
+| `v0.6.0` | DELETE | `/repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules/{protection_rule_id}` | `repos/disable-deployment-protection-rule` | sensitive-declarative |
+| `v0.6.0` | GET | `/repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules/apps` | `repos/list-custom-deployment-rule-integrations` | observational |
+| `v0.6.0` | GET | `/repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies` | `repos/list-deployment-branch-policies` | observational |
+| `v0.6.0` | POST | `/repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies` | `repos/create-deployment-branch-policy` | sensitive-declarative |
+| `v0.6.0` | DELETE | `/repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies/{branch_policy_id}` | `repos/delete-deployment-branch-policy` | sensitive-declarative |
+| `v0.6.0` | GET | `/repos/{owner}/{repo}/environments/{environment_name}/variables` | `actions/list-environment-variables` | observational |
+| `v0.6.0` | POST | `/repos/{owner}/{repo}/environments/{environment_name}/variables` | `actions/create-environment-variable` | sensitive-declarative |
+| `v0.6.0` | DELETE | `/repos/{owner}/{repo}/environments/{environment_name}/variables/{name}` | `actions/delete-environment-variable` | sensitive-declarative |
+| `v0.6.0` | PATCH | `/repos/{owner}/{repo}/environments/{environment_name}/variables/{name}` | `actions/update-environment-variable` | sensitive-declarative |
 | `v0.3.1` | GET | `/repos/{owner}/{repo}/git/ref/{ref}` | `git/get-ref` | observational |
 | `v0.3.1` | POST | `/repos/{owner}/{repo}/git/refs` | `git/create-ref` | operational |
 | `v0.5.0` | DELETE | `/repos/{owner}/{repo}/immutable-releases` | `repos/disable-immutable-releases` | declarative |
@@ -184,13 +253,13 @@ release each route was implemented in.
 | `v0.5.0` | DELETE | `/repos/{owner}/{repo}/invitations/{invitation_id}` | `repos/delete-invitation` | sensitive-declarative |
 | `v0.5.0` | PATCH | `/repos/{owner}/{repo}/invitations/{invitation_id}` | `repos/update-invitation` | sensitive-declarative |
 | `v0.5.0` | GET | `/repos/{owner}/{repo}/labels` | `issues/list-labels-for-repo` | observational |
-| `v0.5.0` | POST | `/repos/{owner}/{repo}/labels` | `issues/create-label` | operational |
-| `v0.5.0` | DELETE | `/repos/{owner}/{repo}/labels/{name}` | `issues/delete-label` | operational |
-| `v0.5.0` | PATCH | `/repos/{owner}/{repo}/labels/{name}` | `issues/update-label` | operational |
+| `v0.5.0` | POST | `/repos/{owner}/{repo}/labels` | `issues/create-label` | declarative |
+| `v0.5.0` | DELETE | `/repos/{owner}/{repo}/labels/{name}` | `issues/delete-label` | declarative |
+| `v0.5.0` | PATCH | `/repos/{owner}/{repo}/labels/{name}` | `issues/update-label` | declarative |
 | `v0.5.0` | GET | `/repos/{owner}/{repo}/milestones` | `issues/list-milestones` | observational |
-| `v0.5.0` | POST | `/repos/{owner}/{repo}/milestones` | `issues/create-milestone` | operational |
-| `v0.5.0` | DELETE | `/repos/{owner}/{repo}/milestones/{milestone_number}` | `issues/delete-milestone` | operational |
-| `v0.5.0` | PATCH | `/repos/{owner}/{repo}/milestones/{milestone_number}` | `issues/update-milestone` | operational |
+| `v0.5.0` | POST | `/repos/{owner}/{repo}/milestones` | `issues/create-milestone` | declarative |
+| `v0.5.0` | DELETE | `/repos/{owner}/{repo}/milestones/{milestone_number}` | `issues/delete-milestone` | declarative |
+| `v0.5.0` | PATCH | `/repos/{owner}/{repo}/milestones/{milestone_number}` | `issues/update-milestone` | declarative |
 | `v0.3.1` | DELETE | `/repos/{owner}/{repo}/private-vulnerability-reporting` | `repos/disable-private-vulnerability-reporting` | declarative |
 | `v0.3.1` | GET | `/repos/{owner}/{repo}/private-vulnerability-reporting` | `repos/check-private-vulnerability-reporting` | observational |
 | `v0.3.1` | PUT | `/repos/{owner}/{repo}/private-vulnerability-reporting` | `repos/enable-private-vulnerability-reporting` | declarative |
@@ -234,10 +303,9 @@ normal desired-state reconciliation.
 
 Two different reasons appear in that table. Deleting or transferring a
 repository or an organization is irreversible in a way no plan can describe, so
-absence must never imply it. The personal access token routes are a capability
-statement instead: every one of them states that only GitHub Apps can use it,
-and Octoform authenticates with a personal access token, so they would refuse
-it whatever permissions it carried. See
+absence must never imply it. The personal access token routes decide about the
+credential of another person, one request at a time, which is not a state that a
+file can describe. See
 [credentials and permissions](../security/credentials-and-permissions.md).
 
 ## Regeneration and review
@@ -268,8 +336,8 @@ are deliberately explicit so API growth cannot silently enter the register.
 - **Declarative** operations can represent ordinary durable desired state.
 - **Sensitive declarative** operations manage secrets, access, security, identity, or broad policy.
 - **Operational** operations are transient workflows or historical events and never run as an implicit `apply` side effect.
-- **Excluded** operations are outside normal reconciliation because absence must never imply deletion, transfer, or another irreversible action, or because the credential model cannot reach them at all.
+- **Excluded** operations are outside normal reconciliation because absence must never imply deletion, transfer, or another irreversible action, or because they decide about the credential of another person.
 
-An operation's target is a planning release, not a promise that GitHub grants it
-to every owner or token. Runtime capability and permission evidence remains the
+The target of a planned operation is an intention that can change. It does not promise
+that GitHub grants the operation to every owner or token. Runtime capability and permission evidence remains the
 authority.
