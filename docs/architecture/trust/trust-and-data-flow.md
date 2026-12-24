@@ -25,7 +25,7 @@ network, and GitHub-controlled boundaries.
 | Seed files → process | Octoform refuses a seed path outside the directory of the file that declares it. Review the content before permitting creation. |
 | Process ↔ saved plan | Keep the file where only the people and jobs that apply it can read or replace it. Its checks show that the configuration, the token, an account or GitHub changed; they do not prove who wrote it. |
 | Process ↔ GitHub | Use authenticated HTTPS; treat response fields and status codes as state and capability evidence. |
-| Process → terminal | Names, values and the message of each change are escaped in findings, plans and outcomes, so they cannot carry terminal control sequences. The error that ends a run or an account, and the errors of `properties sync`, are printed as received. |
+| Process → terminal | Names, values and the message of each change are escaped in findings, plans and outcomes, so they cannot carry terminal control sequences. The key of a change is printed as the configuration writes it. The error that ends a run or an account, and the errors of `properties sync`, are printed as received. |
 | Process → logs | Restrict retention and audience because names, private topology, current settings, and API errors can be sensitive. |
 
 Octoform `0.5` has no token configuration field, and rejects a

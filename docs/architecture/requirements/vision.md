@@ -18,11 +18,12 @@ what it should be like, and they do not compare the two.
 ## The answer
 
 Octoform keeps the intention in reviewed YAML, compares it with what GitHub
-holds, shows the difference as a plan, and writes only what somebody approved.
+holds and shows the difference as a plan. It writes after somebody approves that
+plan, or without asking when the run says `--yes`.
 
 | Statement | What it commits the product to |
 | --- | --- |
-| Review before mutation | `audit` and `plan` never write. `apply` shows its plan and asks first. |
+| Review before mutation | `audit` and `plan` never write. `apply` shows its plan and asks first, unless the run says `--yes`. |
 | Omission means unmanaged | A setting the policy does not mention is left as it is. |
 | Uncertainty blocks changes | A value that could not be read is reported, not guessed. |
 | Owner-neutral configuration | Names, types and conventions live in YAML, never in the source code. |
@@ -61,7 +62,7 @@ settings it can manage are listed in the
 | --- | --- |
 | Create or delete repositories | A name in the configuration that GitHub does not have is not created. |
 | Undo an apply | There is no rollback command. The way back is to correct the file and apply again. |
-| Treat the file as an inventory | A resource that is not declared is not removed. Removal is written explicitly. |
+| Treat the file as an inventory | A resource that is not declared is not removed, and removal is written explicitly. The exception is a child team, which GitHub deletes with its parent: see [LIM-13](../verification/risks-and-limits.md#limits). |
 | Overwrite files | A seed file is created when it is missing and never updated. |
 | Decide who belongs to an organization from a file | Membership is changed by a command, one person at a time. |
 | Run as a service | There is no server, database or schedule. A pipeline provides the schedule. |

@@ -26,7 +26,9 @@ A value that the policy does not declare is not compared and not changed. A
 managed setting is on, off, or a value; `null` cancels an inherited value.
 Removing a resource needs an explicit word: `none` for an access grant,
 `mode: absent` for a label, milestone, team or property definition, and
-`authoritative: true` for a list of people.
+`authoritative: true` for a list of people. GitHub deletes the child teams of a
+team that is removed, declared or not: see
+[LIM-13](../verification/risks-and-limits.md#limits).
 
 ## Consequences
 
