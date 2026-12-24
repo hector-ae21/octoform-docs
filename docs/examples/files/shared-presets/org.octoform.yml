@@ -1,8 +1,8 @@
-# One of two owners sharing the same presets — this one is an organisation.
+# One of two owners sharing the same presets — this one is an organization.
 # Compare with personal.octoform.yml: both import the exact same two files,
 # and neither preset had to be written with either owner in mind.
 #
-# `org-name` is a placeholder — try it against your own organisation:
+# `org-name` is a placeholder — try it against your own organization:
 #   export GITHUB_TOKEN=...
 #   octoform plan --config org.octoform.yml --type npm-package
 

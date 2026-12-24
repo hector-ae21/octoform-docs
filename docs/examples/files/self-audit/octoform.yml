@@ -14,7 +14,7 @@ owner: sample-maintainer
 
 audit:
   # No require_type: this account has no custom properties (they are an
-  # organisation feature) and does not classify its repositories, so asking
+  # organization feature) and does not classify its repositories, so asking
   # for a type would report every single repository as a finding forever.
   require_description:
     visibility: public

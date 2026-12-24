@@ -57,7 +57,11 @@ overwritten". Sending only the field a policy mentions is therefore how
 correcting a description silently resets who may edit the values.
 
 Octoform reads the current definition, lays the declared fields over it, and
-sends the union. Two consequences follow, and both are visible in a plan:
+sends the union. That includes the `regex` a `string` property can carry in
+GitHub: no key of this file declares it, and an update sends it back as it was
+unless the property stops being a `string`.
+
+Two consequences follow, and both are visible in a plan:
 
 - A definition that could **not** be read is a definition that cannot be
   written. There would be nothing to carry forward, so every declared property
@@ -69,8 +73,14 @@ sends the union. Two consequences follow, and both are visible in a plan:
 1 not applied:
 
   (example-org: the organisation itself)
-    organization.properties.tier: (unreadable) -> tier: single_select  [skipped: could not read the current custom property definitions, and writing one replaces every field of it]
+    organization.properties.tier: (unreadable) -> single_select; description=How closely this repository is watched; default_value=bronze; allowed_values=bronze|silver|gold; values_editable_by=org_actors  [skipped: could not read the current custom property definitions, and writing one replaces every field of it]
 ```
+
+!!! warning "Fixed in 0.5.1"
+
+    `0.5.0` dropped the `regex` of a text property when it updated the
+    definition. It is not restored automatically: check the text properties an
+    earlier release updated.
 
 !!! warning "Fixed in 0.5.0"
 
@@ -104,7 +114,7 @@ organization:
 ```
 
 Deleting a definition deletes every value every repository held for it. There
-is no way back: the values are not kept anywhere octoform can read them
+is no way back: the values are not kept anywhere Octoform can read them
 afterwards. It is reported as `destructive`, and it never happens because a
 line was removed from the file — `mode: absent` has to be written.
 
@@ -128,7 +138,9 @@ repos:
 ```
 
 **Shape:** a map of property name to value, in any policy layer. Values are
-strings, or lists of strings for a `multi_select`.
+strings, or lists of strings for a `multi_select`. The layers
+[combine by property](document-composition.md#how-layers-combine): above,
+`example-tool` keeps any other property it inherits.
 
 | Declared | Meaning |
 | --- | --- |
@@ -153,16 +165,19 @@ organization-wide value endpoint takes one list of properties for a group of
 repositories, so a run over a hundred repositories of the same type costs one
 request rather than a hundred.
 
-The endpoint takes **thirty repositories per request**, and octoform splits
-larger groups into batches of thirty. A repository whose values depend on
-something else in the same run — a definition being created, for instance — is
-written on its own instead, because a shared write shares its outcome.
+The endpoint takes **thirty repositories per request**, and Octoform splits
+larger groups into batches of thirty. Definitions are written first, so a value
+can use a property the same run creates. A repository that the same run
+unarchives or archives is written on its own instead, because its values have
+to wait their turn.
 
 ## `properties sync`
 
-[`octoform properties sync`](../commands/properties-sync.md) converges the
-definitions and the declared values without running the rest of a plan. It is
-the same model and the same guarantees; it is narrower in what it looks at.
+[`octoform properties sync`](../commands/properties-sync.md) is a separate
+command for one property: the one named by `classify.property`, which records
+each repository's type. It writes that definition, with the keys of `types` as
+allowed values, and the explicit `repos.<name>.type` values. It does not read
+`organization.properties` or `properties`, and it does not ask before writing.
 
 ## Recovery
 

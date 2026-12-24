@@ -5,7 +5,7 @@ description: Choose and download a complete Octoform 0.5 configuration for a foc
 
 # Validated examples
 
-Every root configuration in this catalogue is loaded with the exact Octoform
+Every root configuration in this catalog is loaded with the exact Octoform
 patch pinned by the documentation build before publication. Owners and
 repositories are intentionally fictitious.
 

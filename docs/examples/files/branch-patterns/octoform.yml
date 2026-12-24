@@ -12,7 +12,7 @@
 # none of them — `rulesets` is entirely optional.
 #
 # `org-name` and the repository names below are placeholders — replace them
-# with your own organisation and repositories before running this:
+# with your own organization and repositories before running this:
 #   export GITHUB_TOKEN=...
 #   octoform plan --config octoform.yml
 
@@ -57,7 +57,7 @@ types:
 # this file has no `classify.rules`), so without this section none of the
 # four types above would ever be assigned and `plan` would report nothing
 # for any of them. Assigning one placeholder repository to each type here is
-# purely to make the example concrete — an organisation with a `classify`
+# purely to make the example concrete — an organization with a `classify`
 # block, or custom properties already set, would not need this.
 repos:
   library-a: { type: default-branch-only }

@@ -7,17 +7,148 @@ description: Review Octoform 0.5 changes by exact package patch and identify whe
 
 The documentation selector remains `0.5` for compatible `0.5.x` packages.
 Entries below identify the exact patch that introduced each change. A page
-marked **Available since 0.5.1** would apply to `0.5.1` and every later
-`0.5.x` patch, but not to `0.5.0`.
+marked **Available since 0.5.1** applies to `0.5.1` and every later `0.5.x`
+patch, but not to `0.5.0`.
 
 Earlier lines keep their own published documentation; the `0.4` and `0.3`
 entries below remain here as the patch index for those lines.
+
+## 0.5.1 — 2026-12-24
+
+**Applies from:** `0.5.1`  
+**Compatibility:** existing configuration files keep working, unless two
+entries of the same map differ only in case, which is now an error. An unchanged
+file can plan changes it did not plan before, and some exit codes and JSON
+shapes changed — read **Before upgrading** first.
+
+A corrective release. What `0.5.0` announced for organizations now takes
+effect, a saved plan applies exactly what it recorded, and an update no longer
+loses settings the policy does not mention.
+
+### Before upgrading
+
+- **The [`organization` block](../configuration/organization.md) now takes
+  effect.** `0.5.0` validated it and then dropped it before planning, wherever
+  it was written. A configuration that already declares one can plan
+  organization changes for the first time.
+- **Inherited `access` and `properties` now
+  [combine key by key](../configuration/document-composition.md#how-layers-combine)**
+  across `defaults`, `types`, `repos`, named policies and imports. A repository
+  that added one grant used to lose every grant it inherited, so inherited
+  grants and values can appear in the next plan.
+- **An [empty block](../configuration/document-composition.md#empty-is-not-null)
+  says nothing** instead of canceling what it inherits, which can also bring
+  inherited settings back into the plan.
+- **A plan saved by `0.5.0` is
+  [refused](../commands/apply.md#applying-a-saved-plan).** Plan again with the
+  new version.
+
+Run `octoform plan` and read every change before the first apply. The
+[update procedure](updating.md) has the steps.
+
+### Fixed — configuration
+
+- An owner declared with nothing under it no longer ends the run with a
+  `TypeError`, and a key such as `constructor` is reported as unknown.
+- [Logins, owners, team slugs and repository names](../configuration/selection-and-precedence.md#names-and-letter-case)
+  match in any case, as they do on GitHub. A team member written in another
+  case used to be planned as one addition and one removal.
+- [`config migrate`](../commands/config.md#config-migrate) moves `organization`
+  under its owner with the other owner-level keys.
+
+### Fixed — what an update keeps
+
+- [Updating a ruleset](../configuration/ruleset-rules.md#what-an-update-keeps)
+  keeps its stored `enforcement` and ref exclusions when the policy declares
+  neither, and the rule parameters Octoform does not model. It could turn on a
+  disabled ruleset.
+- A required status check keeps the application it is bound to, on rulesets and
+  on [classic branch protection](../configuration/branch-protection.md).
+- Writing a text [custom property](../configuration/custom-properties.md) keeps
+  its `regex`.
+- Changing the reviewers of an
+  [environment](../configuration/environments.md) keeps its wait timer, its
+  self-review setting and its branch policy. The change is blocked when they
+  cannot be read.
+- A planned update of a ruleset or a protected branch describes what will be
+  stored. Kept settings looked removed.
+
+### Fixed — planning and applying
+
+- [`apply --plan`](../commands/apply.md#applying-a-saved-plan) applies the
+  whole file. Organization changes and property values used to be left out
+  without a word, and repository rulesets failed.
+- `apply --plan` reads GitHub again before writing. When a saved change is no
+  longer what a new plan would produce, nothing is applied for any owner. It
+  also refuses a file that names an owner the configuration does not declare.
+- [`plan --out`](../commands/plan.md#saving-a-plan) saves nothing when an owner
+  cannot be planned, and names the repositories it could not read.
+- Every planned change ends with an outcome, and a ruleset that names somebody
+  whose id is unknown is failed rather than sent without them.
+- After a [repository rename](../configuration/repository-settings.md#the-four-guarded-changes),
+  the rest of its changes use the new name. A team declared with `rename_from`
+  has its members read under the slug it still has.
+- Repository rulesets and environments are read across every page. One past the
+  first page used to be planned as new.
+- A failed read is no longer taken for an absent one: it is reported as could
+  not be read, and nothing is planned from it.
+- [`classify --apply`](../commands/classify.md) writes nothing when the current
+  property values cannot be read, and leaves out a repository when a file its
+  rules need cannot be read.
+
+### Fixed — running the command line
+
+- [Exit codes](../commands/execution-contract.md#exit-codes) follow their
+  published meaning. An unexpected error exits `5` instead of `1`, invalid YAML
+  exits `2`, and `apply` no longer exits `0` when it could not read a
+  repository.
+- With [`--format json`](../commands/execution-contract.md#json-output),
+  standard output is exactly one JSON document. For several owners `data` is a
+  list with one entry each, including the owners that failed.
+- [`--fail-fast`](../commands/index.md#stopping-at-the-first-failure) stops
+  after an owner whose changes failed, not only after one that could not be
+  reached, and names the owners it did not run.
+- [`audit`](../commands/audit.md) honors `--repo`.
+- `audit`, `plan`, `classify` without `--apply` and `inspect members` run with
+  [a token that has no user behind it](../getting-started/authentication.md#tokens-without-a-user),
+  such as the one GitHub Actions provides.
+- A confirmation prompt whose input ends without an answer counts as a no
+  instead of waiting forever.
+
+### Changed
+
+- `--owner`, `--repo` and `--type` are refused together with `apply --plan`,
+  where they used to be ignored.
+- A run [narrowed by `--repo` or `--type`](../commands/index.md#narrowing-a-run)
+  leaves organization changes out and says so. An organization is planned even
+  when no repository matches.
+- What could not be read exits `4` in `plan`, `apply`, `audit` and `classify`.
+  A token refused for one owner exits `3`. When owners end differently, the
+  most severe status wins: `5`, `3`, `2`, `4`, `1`, `0`.
+- A `--repo` that does not exist, a `--type` the configuration never mentions,
+  and `--format json` on a command without JSON output exit `2`.
+- `plan`, `apply` and `audit` report archived repositories as skipped. `plan`
+  no longer reads one unless its policy unarchives it.
+- Two entries of the same map that differ only in case, such as the owners
+  `Acme` and `acme`, are a configuration error that names both.
+- When the account behind the token is unknown, Octoform blocks
+  [whatever could remove the last way back in](../security/index.md). Lowering
+  the admin access of the account it runs as is blocked, as removing it already
+  was.
+- Several [library types and return values](../reference/index.md#what-changed-in-051)
+  changed.
+- The reviewed [GitHub API surface](../reference/github-api-surface.md) moves to
+  the REST description of 2026-12-22 and the GraphQL mutations of 2026-12-24:
+  1,428 operations, 91 of them new. Nothing Octoform calls was removed.
+
+The [0.5.1 application Release][release-051] contains the package evidence and
+[SHA-256 manifest][checksums-051].
 
 ## 0.5.0 — 2026-08-16
 
 **Applies from:** `0.5.0`  
 **Compatibility:** every existing configuration file keeps working. Two
-exported shapes moved, and three fixes change what a run does to a file you
+exported shapes moved, and several fixes change what a run does to a file you
 have not edited — see **Changed** and **Fixed**.
 
 Octoform now governs the account above the repositories as well as the
@@ -59,7 +190,7 @@ repositories themselves, and finishes the repository surface it had started.
 ### Added — the repository surface, completed
 
 - Every [ruleset rule type, target and condition](../configuration/ruleset-rules.md),
-  modelled as one table that reading, writing and comparison are all derived
+  modeled as one table that reading, writing and comparison are all derived
   from.
 - [Ruleset bypass actors](../configuration/ruleset-rules.md#bypass-actors) —
   users, teams, apps, repository roles, deploy keys and organization admins —
@@ -201,7 +332,7 @@ and produces the same plans. Two contracts changed — see **Changed** below.
 - **Exit codes are a frozen set of six classes.** `audit` now exits `1` when
   it reports findings rather than `0`, and `apply` follows the same classes. A
   pipeline that tested for success without inspecting the code will now fail
-  on drift, which is the intended behaviour. See the
+  on drift, which is the intended behavior. See the
   [execution contract](../commands/execution-contract.md#exit-codes).
 - **The programmatic API changed.** `loadConfig` returns a resolved
   configuration holding one scope per owner, so `config.owner` becomes
@@ -288,6 +419,8 @@ compatible within `0.5`, its guidance and selector entry move to the next minor
 line instead of silently changing the `0.5` contract.
 
 [checksums-032]: https://github.com/hector-ae21/octoform/releases/download/v0.3.2/SHA256SUMS
+[checksums-051]: https://github.com/hector-ae21/octoform/releases/download/v0.5.1/SHA256SUMS
+[release-051]: https://github.com/hector-ae21/octoform/releases/tag/v0.5.1
 [checksums-050]: https://github.com/hector-ae21/octoform/releases/download/v0.5.0/SHA256SUMS
 [release-050]: https://github.com/hector-ae21/octoform/releases/tag/v0.5.0
 [release-030]: https://github.com/hector-ae21/octoform/releases/tag/v0.3.0

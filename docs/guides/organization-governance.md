@@ -20,7 +20,7 @@ octoform inspect members      --config octoform.yml
 ```
 
 The first proves the account is an organization, gives you its numeric
-identity, and reports any declaration in your file that does not apply to it.
+identity, and says whether organization rulesets are available to it.
 
 The second is the one people skip, and it is the one that saves work later:
 
@@ -37,9 +37,10 @@ Organisation: example-org
 ```
 
 Two things to act on before writing any more policy. An invitation waiting 61
-days is not going to be accepted; withdraw it. And `example-reviewer` cannot be
-put on a team until they are in the organization, so that line will block on
-every run until somebody invites them.
+days is not going to be accepted; withdraw it. And `example-reviewer` is not in
+the organization, so applying that line emails them an invitation to it. The
+plan shows it as an ordinary team addition: decide here whether that is what
+you want.
 
 ## Step 1: the profile
 
@@ -58,6 +59,14 @@ octoform plan --config octoform.yml
 
 Every profile field is `normal` risk. This step exists to confirm the token,
 the account and the file, not to change anything important.
+
+Run every plan in this guide without `--repo` and `--type`: a narrowed run
+leaves the organization out.
+
+!!! warning "Fixed in 0.5.1"
+
+    `0.5.0` validated the `organization` block and never applied it. None of
+    these steps had any effect with that release.
 
 If the plan reports the change as blocked with *could not read the current
 organisation settings*, the token cannot administer the organization. Fix that
@@ -141,6 +150,9 @@ defaults:
 
 ## Step 5: organization rulesets, in `evaluate`
 
+Organization rulesets need a paid organization plan. Skip this step when
+`inspect capabilities` says that they are not available.
+
 ```yaml
 organization:
   rulesets:
@@ -182,13 +194,14 @@ that creates an organization role, so Octoform cannot define one for you.
 Not until the lists have been correct for several runs.
 
 `authoritative: true` on a [team membership](../configuration/teams.md#authoritative-and-its-two-guards)
-or a [role](../configuration/roles.md) is what asks for removal. Two guards
-protect you from the obvious mistakes — a list naming nobody, and a list that
-would remove the account you are authenticated as — and neither protects you
-from a list that is simply out of date.
+or a [role](../configuration/roles.md#authoritative-and-its-two-guards) is what
+asks for removal. Two guards protect you from the obvious mistakes: a list
+naming nobody removes nobody, and a list that leaves out the account you are
+authenticated as is blocked. Neither protects you from a list that is simply out
+of date, and the second does not cover a role that lists only teams.
 
-Turn it on one team at a time, and read the `detach` lines in the plan before
-confirming.
+Turn it on one team at a time, and read every line that ends in `-> (unset)`
+before confirming: each one takes somebody off.
 
 ## What stays outside the file
 

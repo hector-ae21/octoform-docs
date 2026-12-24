@@ -31,7 +31,7 @@ policies:
       secret_scanning_push_protection: true
 
 owners:
-  # An organisation: rulesets are available at owner level, and custom
+  # An organization: rulesets are available at owner level, and custom
   # properties exist, so classification can be persisted.
   example-org:
     classify:
@@ -45,7 +45,7 @@ owners:
           name: main
 
   # A personal account: the same named policy applies, but nothing here
-  # depends on an organisation-only feature. `octoform inspect capabilities`
+  # depends on an organization-only feature. `octoform inspect capabilities`
   # reports any declaration that would not apply, with the reason.
   example-personal:
     repos:

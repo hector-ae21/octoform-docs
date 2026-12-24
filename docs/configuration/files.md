@@ -24,10 +24,18 @@ files:
 | `path` | Yes | Repository-relative destination path. |
 | `from` | Yes | Local source path, relative to the configuration file declaring this entry. |
 | `mode` | Yes | Must be `create-if-missing`. |
+| `message` | No | Message of the commit that creates the file. Defaults to `chore: add <path>`. |
+| `branch` | No | Branch to create the file on. Defaults to the repository's default branch. |
 
-Resolving `from` against the declaring file keeps imported presets portable.
-The source is read locally; the destination is checked through GitHub only for
-repositories whose effective policy includes the entry.
+Resolving `from` against the declaring file keeps imported presets portable. It
+has to stay inside that file's directory, and it has to be readable when the
+configuration loads: a missing source is a configuration error, not a failed
+change. The source is read locally; the destination is checked through GitHub
+only for repositories whose effective policy includes the entry, and on the
+branch the file would be created on.
+
+Set `message` where the repository's own rules constrain commit messages, and
+`branch` where the default branch refuses direct pushes.
 
 ## Plan behavior
 

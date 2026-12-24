@@ -38,8 +38,9 @@ octoform plan --config octoform.yml
 
 Without `--owner`, both accounts run, one at a time, in declaration order.
 Their reports never interleave. A failure in one does not stop the other
-unless you pass `--fail-fast`, and the run's exit class is the most severe any
-account produced.
+unless you pass `--fail-fast`, and the run's exit class is the
+[most severe](../commands/execution-contract.md#when-accounts-end-differently)
+any account produced.
 
 A `--repo` name that exists under both accounts is rejected rather than
 guessed at, and the error lists the qualified forms that would resolve it:
@@ -55,9 +56,10 @@ octoform inspect capabilities --config octoform.yml
 ```
 
 This reports each account's kind, its numeric identity, whether
-organization-wide rulesets are available, and any declaration that does not
-apply to that kind of account. The personal account here declares nothing
-organization-only, but the check is what proves it rather than assumes it.
+organization-wide rulesets are available, and whether `classify.property` is
+declared for an account that cannot have it. The personal account here declares
+nothing organization-only, but the check is what proves it rather than assumes
+it.
 
 ## Migrating an existing single-owner file
 

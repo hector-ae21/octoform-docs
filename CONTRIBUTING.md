@@ -52,12 +52,13 @@ finish without rewriting tracked sources.
 
 ## Versioning
 
-Published documentation uses complete `MAJOR.MINOR.PATCH` versions. Its
-`MAJOR.MINOR` must match the documented Octoform release line; documentation
-patches advance independently. Every merge to the default `v0.x` branch creates an immutable tag,
-GitHub Release, and Pages version automatically. The line, `latest`, and
-`stable` aliases move to that verified version. Older patches remain available
-for operators who need an earlier documentation snapshot.
+The published site has one version per Octoform `MAJOR.MINOR` line, such as
+`/0.5/`. Every merge to the default `v0.x` branch creates an immutable
+publication tag and GitHub Release, and updates that line in place. The tag
+shares the line's `MAJOR.MINOR`; its patch advances independently of the npm
+package. Exact-patch, `latest`, and `stable` URLs are redirects. For an earlier
+snapshot of the text, use its publication tag. See
+[versioning and URLs](docs/releases/versioning.md).
 
 ## Pull requests
 

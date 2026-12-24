@@ -21,10 +21,19 @@ organization:
     fork_private_repositories: false
 ```
 
-**Shape:** an optional `organization` object at the root of a single-owner
-file, or under `owners.<login>` in a multi-owner one. It is resolved per
-account and is never inherited from one account to another: an organization
-policy is about one specific organization.
+!!! warning "Fixed in 0.5.1"
+
+    `0.5.0` accepted and validated an `organization` block and then ignored it:
+    nothing in it was planned or applied, and nothing said so. From `0.5.1` it
+    takes effect. If your file already declares one, the first plan after the
+    upgrade can propose changes to the organization that you wrote months ago.
+    Read that plan before applying it.
+
+**Shape:** an optional `organization` object at the root of the file, or under
+`owners.<login>`. In a file with several accounts, a block at the root applies
+to every one of them, and each account's own block
+[combines with it key by key](document-composition.md#how-layers-combine).
+Declare it under the account when it is about one specific organization.
 
 The block has six parts. This page covers the first two; each of the others has
 its own page.
@@ -45,12 +54,18 @@ plan as repository changes, are confirmed the same way, and are grouped under a
 heading that cannot be mistaken for a repository name:
 
 ```text
-2 change(s) across 1 repositories:
+2 change(s) across 0 repositories:
 
   (example-org: the organisation itself)
-    organization.members.base_permission: write -> read
     organization.profile.description: (unset) -> Platform engineering for the example estate
+    organization.members.base_permission: write -> read
 ```
+
+The heading counts repositories, and no repository changes here.
+
+A run narrowed by `--repo` or `--type` leaves all of this out and
+[says so](../commands/index.md#narrowing-a-run). Plan without either option to
+review the organization.
 
 A setting that decides something about every repository an account owns should
 never be the one thing nobody saw a diff for. That is the whole reason for
@@ -150,14 +165,14 @@ The remaining member settings, and every profile field, are `normal`.
 
 ### One deliberate omission
 
-`members_allowed_repository_creation_type` is not modelled. GitHub documents it
+`members_allowed_repository_creation_type` is not modeled. GitHub documents it
 as closing down, and documents that using it overrides `create_repositories` —
 so a file that set both would have the field on its way out silently win. The
 three per-visibility switches say the same thing without that hazard.
 
 The security defaults for new repositories are absent for the same kind of
 reason. GitHub documents every one of them as closing down on this endpoint in
-favour of code security configurations, and a governance tool has no business
+favor of code security configurations, and a governance tool has no business
 writing a setting whose own API says to stop using it.
 
 ## Personal accounts
@@ -174,7 +189,9 @@ the reason, so a shared preset stays shareable:
     organization.members.base_permission: (unset) -> read  [skipped: "example-personal" is a personal account, which has none of the organisation settings]
 ```
 
-Pass `--strict` to fail the run instead of reporting it.
+The run exits `4`, as with any other blocked change.
+[`--strict`](../commands/inspect.md#declarations-that-do-not-apply) makes no
+difference to it.
 
 ## Observation and blocking
 

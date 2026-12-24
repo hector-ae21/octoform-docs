@@ -7,5 +7,5 @@ PlantUML is a build-time tool and is not loaded by readers' browsers:
 - License: <https://github.com/plantuml/plantuml/blob/master/COPYING>
 
 Material for MkDocs, Mike, and the development tools listed in the dependency
-lock files retain their respective licences. They are build-time dependencies
+lock files retain their respective licenses. They are build-time dependencies
 and are not represented as Octoform project code.

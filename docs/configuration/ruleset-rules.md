@@ -47,18 +47,23 @@ rulesets:
 
 | Value | Meaning |
 | --- | --- |
-| `active` | The rules block. This is the default. |
+| `active` | The rules block. A new ruleset gets this when the policy does not say. |
 | `evaluate` | Report what would have been blocked, without blocking it. GitHub offers this only on some plans. |
 | `disabled` | The ruleset exists and does nothing. |
 
+An existing ruleset keeps its stored enforcement when the policy does not
+declare one. The same goes for `exclude`, as long as the target stays the same.
+
+!!! warning "Fixed in 0.5.1"
+
+    `0.5.0` treated both omissions as a value. An update could turn on a
+    ruleset that somebody had disabled, and drop its exclusions.
+
 ## Rules
 
-Every key is optional, and only a declared one is compared or sent. A rule
-octoform never modelled, and a rule the policy simply did not mention, both
-survive an update untouched.
-
-That last sentence is a behaviour change, not a restatement. See
-[what an update replaces](#what-an-update-replaces).
+Every key is optional, and only a declared one is compared. A rule Octoform
+does not model, and a rule the policy simply did not mention, both survive an
+update untouched. See [what an update keeps](#what-an-update-keeps).
 
 ### Pull requests
 
@@ -97,7 +102,7 @@ Any of the configuring keys implies the pull-request rule. `required_approvals:
 | `require_signatures` | boolean | |
 
 GitHub has no "off" for a rule, only its absence. Writing `block_force_push:
-false` is how a policy says so, and octoform translates the two spellings at
+false` is how a policy says so, and Octoform translates the two spellings at
 the API boundary.
 
 ### Merge queue
@@ -232,7 +237,7 @@ been used.
 Everything in that table is named except `roles`. GitHub's ruleset endpoints
 take a repository role as a numeric id, and its REST surface has no route that
 maps a repository-role name to one — only *organization* roles can be listed.
-So the number is what a policy writes, rather than a name octoform would have
+So the number is what a policy writes, rather than a name Octoform would have
 to translate through a table it cannot verify.
 
 [Organization roles](roles.md) do have that listing, which is why those are
@@ -244,19 +249,43 @@ Users, teams and apps are resolved to the ids GitHub's endpoints take before
 anything is sent. A name that resolves to nothing is a blocked line in the plan,
 naming the actor, rather than an exception thrown partway through an apply.
 
-## What an update replaces
+## What an update keeps
 
-GitHub's ruleset update endpoint replaces the entire rule list. Sending back
-only the rules a policy mentions therefore deletes every other rule the ruleset
-had — including ones octoform does not model.
+GitHub's ruleset update endpoint replaces the entire ruleset, and an omitted
+rule parameter goes back to its default. Sending only what a policy mentions
+would therefore undo everything else the ruleset had — including what Octoform
+does not model.
 
-Octoform reads the existing ruleset, keeps what the policy is silent about, and
-sends the union.
+Octoform reads the existing ruleset, lays the declared keys over it, and sends
+the union. These survive when the policy is silent about them:
+
+- every rule the policy does not mention, modeled or not;
+- every parameter of a rule, including the ones no key describes, such as
+  `ignored_file_paths` or `required_reviewers`;
+- the GitHub App a required check is bound to, while that check is still
+  required. A check you add is bound to none, and no key declares the binding;
+- the bypass list, the enforcement, and the excluded refs.
+
+What *is* declared replaces what was stored: a `bypass` list replaces the whole
+bypass list, and `required_checks` the whole list of checks.
+
+The plan describes the ruleset as it will be stored, so a line names kept
+settings too. Whatever no key describes is counted as unmanaged:
+
+```text
+    rulesets.protect-main: branch: main; except old; disabled; 1 approval(s); no force-push; 1 unmanaged parameter(s) -> branch: main; except old; disabled; 1 approval(s); checks: verify; no force-push; no deletion; 1 unmanaged parameter(s)
+```
+
+!!! warning "Fixed in 0.5.1"
+
+    `0.5.0` kept whole rules but dropped the parameters it does not model and
+    the app a required check was bound to. They are not restored automatically:
+    check the rulesets an earlier release updated.
 
 !!! warning "Fixed in 0.5.0"
 
-    Earlier releases did not. An update removed the rules octoform did not
-    model and the ones the policy did not mention, with nothing in the plan to
+    Earlier releases did not keep anything. An update removed the rules Octoform
+    did not model and the ones the policy did not mention, with nothing in the plan to
     say so. Two related defects were fixed in the same release: an undeclared
     key was treated as a demand for GitHub's default, which made every run offer
     to strip approvals nobody had asked about; and two different lists of

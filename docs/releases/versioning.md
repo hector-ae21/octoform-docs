@@ -24,7 +24,7 @@ For the current site:
 
 ```text
 Octoform package line:  0.5.x
-Validated package:      0.5.0
+Validated package:      0.5.1
 Version selector:       0.5
 Canonical path:         /octoform-docs/0.5/
 ```
@@ -53,13 +53,13 @@ the product release line independently of npm.
 
 ```text
 Documented line:        0.5
-Validated package:      0.5.0
+Validated package:      0.5.1
 Publication tags:       v0.5.0, v0.5.1, ... v0.5.25
 Visible site version:   0.5
 ```
 
 Consequently, documentation publication `v0.5.25` can update the `0.5` site
-while its build remains validated with Octoform `0.5.0`. The GitHub Release
+while its build remains validated with Octoform `0.5.1`. The GitHub Release
 title states the line, validation patch, and editorial revision.
 
 ## URL contract

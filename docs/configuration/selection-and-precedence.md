@@ -7,6 +7,8 @@ description: Resolve defaults, repository types, named overrides, and management
 
 Octoform resolves policy from the widest layer to the narrowest, one field at
 a time. A narrow policy can override one value without copying its siblings.
+[How layers combine](document-composition.md#how-layers-combine) states the rule
+for each kind of field.
 
 The complete chain, widest first:
 
@@ -78,8 +80,8 @@ type policy is inserted between `defaults` and the named repository override.
 
 ## `repos`
 
-**Shape:** optional map from exact repository name to a policy set plus an
-optional `type` string.
+**Shape:** optional map from repository name to a policy set plus an optional
+`type` string.
 
 ```yaml
 repos:
@@ -106,11 +108,39 @@ defaults -> resolved type -> named repository
 
 - A concrete narrower value replaces the wider value.
 - `null` cancels a wider scalar value.
-- An omitted narrower field leaves the wider value intact.
+- An omitted narrower field leaves the wider value intact, and so does an
+  [empty block](document-composition.md#empty-is-not-null).
 
-Resource lists are resolved as complete values at their layer. Octoform does
-not merge two rulesets with the same name across layers field by field during
-configuration resolution.
+`access` and `properties` combine entry by entry, so a repository can add one
+grant and keep the rest. Resource lists are resolved as complete values at
+their layer. Octoform does not merge two rulesets with the same name across
+layers field by field during configuration resolution.
+
+## Names and letter case
+
+GitHub treats some names as the same whatever their letter case, and Octoform
+does too:
+
+| Matches in any case | Has to be written exactly |
+| --- | --- |
+| Account logins, repository names, people, team slugs | Types, ruleset names, environment names, role names, property names |
+
+Two keys of one map that GitHub takes for the same name are an error, because
+nothing says which one was meant:
+
+```text
+octoform.yml: "owners" declares both "Acme" and "acme", which are one name to GitHub. Keep one of them.
+```
+
+The check covers `owners`, `repos`, `access.users`, `access.teams` and
+`organization.teams` within one file. The same name written in two cases in
+different layers is one entry, combined like any other.
+
+!!! info "Changed in 0.5.1"
+
+    `0.5.0` compared these names exactly. A team member written in another case
+    was planned as one addition and one removal, and the guards that keep an
+    account from losing its own access did not recognize it.
 
 ## `manage`
 
@@ -125,7 +155,7 @@ repos:
 
 `manage: false` keeps the repository in inventory and audit output but removes
 its desired-state changes from apply consideration. This is distinct from
-`exclude`, which removes the repository entirely.
+`exclude`, which leaves the repository out of everything.
 
 ### Plan and apply effect
 

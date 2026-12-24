@@ -13,14 +13,26 @@ affected change. Redact tokens and private repository names before sharing it.
 | Symptom | Likely cause | Next action |
 | --- | --- | --- |
 | Exit `2` with usage | Unknown command/option or missing option value | Correct the command line |
-| Exit `1` before repository output | Invalid configuration, unreadable import, or authentication failure | Validate paths, YAML, owner, and token |
+| Exit `2` with a message about the configuration | Invalid configuration, unreadable import, or invalid YAML | Run [`config validate`](../commands/config.md#config-validate); it names the file and the path |
+| Exit `2` naming `--repo` or `--type` | No selected account has that repository, or the configuration never mentions that type | Correct the selector |
+| Exit `3` before repository output | The token is missing, was refused, or lacks a scope | Check the token and its access |
+| Exit `3` from a command that writes, with a GitHub Actions or App token | The token has no user behind it | Use the token of a user; see [tokens without a user](../getting-started/authentication.md#tokens-without-a-user) |
+| New organization changes after upgrading to `0.5.1` | `0.5.0` ignored the `organization` block | Review them: they are what the file has been asking for |
+| New grants or property values after upgrading to `0.5.1` | `0.5.0` dropped inherited entries when a narrower layer declared its own | Review them; cancel one with `null` if it was never wanted |
+| Organization changes missing from a plan | The run was narrowed by `--repo` or `--type` | Plan without either option |
+| A configuration that loaded in `0.5.0` declares a name twice | Two keys of one map differ only in case | Keep one of them |
+| A saved plan is refused | The configuration, the version, the account or GitHub changed since it was saved | Read the reason, then [plan again](../commands/apply.md#applying-a-saved-plan) |
+| `plan --out` saves nothing | An account could not be planned, or the token has no user behind it | Fix the reported account or token, and save again |
 | Missing classic scope message | Classic PAT lacks `repo` or `admin:org` | Refresh only the named scope |
 | Blocked current value | GitHub did not expose enough state | Check feature availability and read permission |
 | Ruleset blocked on a private repository | Repository/token capability probe was inconclusive or forbidden | Confirm administration access and repository plan capability |
 | Environment reviewers blocked | Existing team reviewer cannot be represented by `0.5` | Preserve the remote setting or manage it outside this version |
 | File creation fails | File appeared after planning or source path is wrong | Re-plan; verify `files[].from` relative to its declaring YAML |
 | Branch rename warning | Workflow names the old branch explicitly | Update the workflow trigger before applying rename |
-| Apply exits `1` after some successes | Independent endpoint group failed | Run a fresh plan and reconcile the remaining state |
+| Apply exits `5` after some successes | Independent endpoint group failed | Run a fresh plan and reconcile the remaining state |
+| Apply exits `4` and names a repository | The repository could not be read, so nothing was planned for it | Check the token's access to it and run again |
+| A repository is missing from the plan | It is archived or excluded | Look for it in the skipped line; declare `repo.archived: false` to unarchive it |
+| An authoritative team or role is not emptied | Its lists name nobody, which removes nobody | Name who should stay; see [the two guards](../configuration/teams.md#authoritative-and-its-two-guards) |
 | A branch's protection and its ruleset both blocked | One policy governs the branch through both mechanisms | Delete one of them; see [classic branch protection](../configuration/branch-protection.md#one-branch-one-mechanism) |
 | A team you have appears as a creation | The slug in the file is not the slug GitHub uses | Add the current slug to [`rename_from`](../configuration/teams.md#rename_from), not a second team |
 | Every property definition blocked at once | The definitions could not be read, and the write endpoint replaces | Grant organization custom-property read; the block is per-account, not per-property |
@@ -33,11 +45,15 @@ affected change. Redact tokens and private repository names before sharing it.
 Check, in order:
 
 1. `--config` points to a readable YAML mapping.
-2. The resolved import chain declares exactly one compatible `owner`.
+2. The resolved import chain declares `owner`, or `version: 1` and `owners`,
+   but not both.
 3. Import paths are relative to the file that declares them.
 4. Imports contain no cycle.
 5. Every `repos.<name>.type` exists under `types` when types are declared.
-6. Every `files[].from` exists relative to its declaring file.
+6. Every `files[].from` exists relative to its declaring file, and inside its
+   directory.
+7. No two keys of `owners`, `repos`, `access.users`, `access.teams` or
+   `organization.teams` differ only in case.
 
 ## A change is blocked
 
@@ -56,9 +72,9 @@ PAT.
 
 ## Apply was declined
 
-Declining confirmation exits `1` and performs no mutation. This is deliberate;
-scripts should not interpret every exit `1` as partial failure without reading
-the preceding output.
+Declining confirmation exits `1` and performs no mutation, and so does a prompt
+whose input ends without an answer, as in a job that has no terminal. Exit `1`
+never means that something failed: a failure exits `5`.
 
 ## Something was refused rather than blocked
 
@@ -67,8 +83,11 @@ Several refusals are Octoform's decisions rather than GitHub's, and they exit
 
 - Removing or converting the **only remaining owner** of an organization.
 - Removing or converting **the account the run is authenticated as**.
-- An `authoritative` team membership or role that **names nobody**, or that
-  would remove the authenticated account.
+- Removing or lowering that account's own `admin` access to a repository.
+- An `authoritative` team membership, or an `authoritative` role with `users`,
+  that does not name the authenticated account.
+- Removing anybody from an authoritative list, or anybody's `admin` access, or
+  any owner, when the token does not say which account it belongs to.
 - Deleting a team whose children the configuration declares should exist.
 
 Each is about leaving nobody able to undo the change. If you genuinely intend

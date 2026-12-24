@@ -25,17 +25,22 @@ repository name — a repository really can be called the same thing as the
 organization that owns it:
 
 ```text
-5 change(s) across 2 repositories:
+6 change(s) across 1 repositories:
 
   (example-org: the organisation itself)
     organization.profile.description: (unset) -> Platform engineering for the example estate
     organization.members.base_permission: write -> read
-    organization.properties.tier: (unset) -> tier: single_select; bronze, silver, gold
-    organization.rulesets.watched-default-branches: (unset) -> evaluate on ~DEFAULT_BRANCH; ...
+    organization.properties.tier: (unset) -> single_select; description=How closely this repository is watched; default_value=bronze; allowed_values=bronze|silver|gold; values_editable_by=org_actors
+    organization.rulesets.watched-default-branches: (unset) -> branch: ~DEFAULT_BRANCH; evaluate; 1 approval(s); no force-push; no deletion; repositories where tier is gold or silver
 
   example-service
+    merge.delete_branch_on_merge: (unset) -> true
     properties.tier: (unset) -> gold
 ```
+
+The heading counts repositories only. An organization ruleset needs a
+[paid organization plan](../configuration/organization-rulesets.md); elsewhere
+it is reported as blocked.
 
 The owner-level work is applied first, and the organization ruleset last within
 it, because it reaches furthest. See
@@ -84,7 +89,7 @@ Switch it to `active` once you have seen a week of that.
 `types.service` answers it. Neither can stand in for the other, and the same
 word twice is GitHub's.
 
-The definition endpoint replaces rather than patches, so octoform reads the
+The definition endpoint replaces rather than patches, so Octoform reads the
 current definition and carries forward every field this file does not mention.
 That is why correcting a description does not silently reset who may edit the
 values — which is exactly what earlier releases did.

@@ -6,7 +6,7 @@ description: Install a verified Octoform 0.5 patch and confirm the executable be
 # Install Octoform
 
 Choose the `MAJOR.MINOR` documentation line that matches the package, then pin
-an exact patch. This page currently verifies `0.5.0`; the
+an exact patch. This page currently verifies `0.5.1`; the
 [changelog](../releases/changelog.md) identifies when patch-specific guidance
 begins to apply.
 
@@ -27,7 +27,7 @@ in local development and automation.
     Use this for evaluation, CI jobs, and occasional administration:
 
     ```console
-    npx --yes @hector21/octoform@0.5.0 --help
+    npx --yes @hector21/octoform@0.5.1 --help
     ```
 
 === "Install in a project"
@@ -35,7 +35,7 @@ in local development and automation.
     Use this when a repository owns its governance automation and lockfile:
 
     ```console
-    npm install --save-dev --save-exact @hector21/octoform@0.5.0
+    npm install --save-dev --save-exact @hector21/octoform@0.5.1
     npx octoform --help
     ```
 
@@ -45,15 +45,17 @@ in local development and automation.
     updates are deliberate:
 
     ```console
-    npm install --global @hector21/octoform@0.5.0
+    npm install --global @hector21/octoform@0.5.1
     octoform --help
     ```
 
 ## Verify what will run
 
-The help output must list `audit`, `plan`, `apply`, `classify`, and
-`properties sync`. If a shell resolves a different installation, inspect the
-executable path or use the fully pinned `npx` form.
+The help output must list `audit`, `plan`, `apply`, `classify`,
+`properties sync`, `config`, `inspect` and `members`. It does not print the
+version, so check which one is installed with your package manager. If a shell
+resolves a different installation, inspect the executable path or use the fully
+pinned `npx` form.
 
 !!! note "Documentation and package versions"
 

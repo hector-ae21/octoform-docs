@@ -59,9 +59,11 @@ configurations import the same project-type and security presets.
 ## Composition rules
 
 Imports resolve relative to the file that declares them. A reusable preset can
-omit `owner`, while the resolved root configuration must supply one. Policies
-merge by documented precedence; omission remains unmanaged and does not erase
-an unrelated value contributed by another preset.
+omit `owner`, while the resolved root configuration must supply `owner` or
+`owners`. Policies merge by
+[documented rules](../configuration/document-composition.md#how-layers-combine);
+an omission or an empty block remains silent and does not erase an unrelated
+value contributed by another preset.
 
 Keep imported files in the same reviewed change as their roots. A plan should
 be regenerated whenever a preset changes because every importing owner can

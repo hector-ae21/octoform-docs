@@ -42,10 +42,14 @@ octoform inspect capabilities --config octoform.yml
 The first is offline and needs no token: it catches an owner login that is not
 a valid GitHub account before a run spends several requests discovering that
 as a `404`. The second reports each account's kind, numeric identity, ruleset
-availability, and any declaration that does not apply to it.
+availability, and whether `classify.property` is declared for a personal
+account, which cannot have it. Pass `--strict` to turn that report into a failed
+run. Anything else that only an organization can have shows up in `plan` as a
+blocked change; see
+[declarations that do not apply](../commands/inspect.md#declarations-that-do-not-apply).
 
-A declaration that does not apply is reported, never silently ignored. Pass
-`--strict` to turn those reports into a failed run.
+An `organization` block at the root applies to every account in the file. Put it
+under the one organization it is about.
 
 ## Narrow before you widen
 
@@ -63,13 +67,18 @@ surprise you.
 ## Read a report that spans accounts
 
 Accounts run one at a time, in declaration order, so their reports never
-interleave. Two behaviours follow from that:
+interleave. Three behaviors follow from that:
 
 - By default a failure in one account does not stop the others. The run
-  continues and reports every account's outcome. `--fail-fast` stops at the
-  first failure instead.
-- The run's exit class is the most severe class any account produced. A `4`
-  does not tell you which account was blocked; the report does.
+  continues and reports every account's outcome. `--fail-fast`
+  [stops after the first account that fails](../commands/index.md#stopping-at-the-first-failure)
+  instead, and names the ones it did not run.
+- The run's exit class is the
+  [most severe class](../commands/execution-contract.md#when-accounts-end-differently)
+  any account produced: `5`, `3`, `2`, `4`, `1`, `0`. A `4` does not tell you
+  which account was blocked; the report does.
+- With `--format json`, `data` is a list with one entry per account, including
+  the ones that failed.
 
 Bound the work inside an account with `--concurrency <n>`.
 

@@ -13,7 +13,8 @@ explicit policy and a deliberately selected repository set.
 1. Pin the Octoform patch used by the operator or workflow.
 2. Review the configuration diff and every imported file.
 3. Confirm the `owner` and the token's repository selection.
-4. Start with `--repo` or `--type` when introducing a new policy.
+4. Start with `--repo` or `--type` when introducing a new policy. Either one
+   leaves organization changes out, so finish with a plan that uses neither.
 5. Ensure no secret or private repository name will enter a public log.
 
 ## Read the result by category
@@ -61,11 +62,13 @@ runs before it acts, and the reason it reports when one fails.
 When the configuration declares several accounts, they run one at a time in
 declaration order, so their reports never interleave. A failure in one does
 not stop the rest: by default the run continues and reports every account's
-outcome, and `--fail-fast` stops at the first failure instead. Narrow with
-repeatable `--owner`, and bound the work inside an account with
+outcome, and `--fail-fast` stops after the first account that fails instead.
+Narrow with repeatable `--owner`, and bound the work inside an account with
 `--concurrency <n>`.
 
-The run's exit code is the most severe class any account produced.
+The run's exit code is the
+[most severe class](../commands/execution-contract.md#when-accounts-end-differently)
+any account produced.
 
 ## Handle partial failure
 
@@ -74,7 +77,8 @@ failure does not imply that every operation was rolled back.
 
 1. Preserve the complete command output without exposing its token.
 2. Inspect every per-change result, not only the final exit code. The code
-   distinguishes blocked (`4`) from failed (`5`), but not which operation.
+   distinguishes blocked or unread (`4`) from failed (`5`), but not which
+   operation.
 3. Run `plan` again to observe the resulting GitHub state.
 4. Correct the permission, capability, conflict, or policy error.
 5. Review the new plan before applying again.

@@ -6,7 +6,7 @@ description: Understand unmanaged values, policy precedence, and blocked operati
 # Core concepts
 
 Four ideas. The reference reads as arbitrary until these are in place, and
-almost every surprising behaviour in octoform follows from one of them.
+almost every surprising behavior in Octoform follows from one of them.
 
 ## 1. Every setting is tri-state
 
@@ -33,7 +33,8 @@ The consequence worth stating: **no value has a default in the code**. An empty
 configuration file changes nothing, and there is a test that says so. If
 octoform is about to change something, it is because your file asked for it.
 
-`null` exists for one job — cancelling something a wider layer already said.
+`null` exists for one job — canceling something a wider layer already said. An
+empty block is not `null`: `merge:` with nothing under it says nothing at all.
 See precedence, below.
 
 ## 2. Precedence: widest to narrowest, key by key
@@ -58,8 +59,11 @@ repos:
     merge: { delete_branch_on_merge: null }   # cancels just this one
 ```
 
-`the-odd-one` ends up with `allow_squash: true`, `allow_rebase: false`, and
-`delete_branch_on_merge` unmanaged.
+With `type: library`, `the-odd-one` ends up with `allow_squash: true`,
+`allow_rebase: false`, and `delete_branch_on_merge` unmanaged.
+
+Maps work the same way: `access` and `properties` combine entry by entry, so a
+repository that names one more team keeps every grant it inherits.
 
 **Lists replace, they do not accumulate.** `rulesets`, `environments`, `files`
 and `ensure_branches` are whole values: a repository declaring `rulesets:`
@@ -67,18 +71,22 @@ replaces its type's rulesets rather than adding to them. This is what lets a
 repository opt out of a ruleset its type declares — with merging there would be
 no way to say "not that one".
 
+[How layers combine](../configuration/document-composition.md#how-layers-combine)
+has the complete rules.
+
 ### Three escape hatches, narrowest to widest
 
 | Hatch | Effect |
 | --- | --- |
 | `repos.<name>.<key>: null` | stop managing that one setting, in that one repository |
 | `repos.<name>.manage: false` | inventory and audit it, apply nothing |
-| `exclude.repos: [...]` | drop it entirely, including from audits |
+| `exclude.repos: [...]` | drop it from plans, findings and counts |
 
-`manage: false` and `exclude` are not the same thing. An excluded repository
-does not appear in reports at all; a `manage: false` one still shows up in
-`audit`, which is usually what you want for something you have decided not to
-govern but still want to see.
+`manage: false` and `exclude` are not the same thing. An excluded repository is
+never inspected, and `audit` only names it in its list of exclusions; a
+`manage: false` one still shows up in `audit` with its findings, which is
+usually what you want for something you have decided not to govern but still
+want to see.
 
 ## 3. Blocked is not skipped
 

@@ -24,7 +24,7 @@ before permitting mutation.
 Install an exact version in a reviewed branch or isolated workspace:
 
 ```console
-npm install --save-exact @hector21/octoform@0.5.0
+npm install --save-exact @hector21/octoform@0.5.1
 ```
 
 This command shows the latest patch verified by the current `0.5`
@@ -41,7 +41,12 @@ only the preset file.
 2. Run `plan --repo <name>` for a representative repository.
 3. Inspect executable, warning, and blocked entries.
 4. Expand to `--type <type>` before reviewing the complete owner.
-5. Update protected automation only after interactive or isolated validation.
+5. Run `plan` without `--repo` or `--type` and review the complete owner. A
+   narrowed run leaves [organization changes](../configuration/organization.md)
+   out, so this is the only step that shows them.
+6. Discard any plan file saved by the previous version. `apply --plan` refuses
+   a plan that another Octoform version saved.
+7. Update protected automation only after interactive or isolated validation.
 
 Do not compare only console formatting. Confirm selected repositories, resolved
 policy, capability decisions, endpoint effects, and recovery behavior.
