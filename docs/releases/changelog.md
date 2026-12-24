@@ -49,7 +49,7 @@ The [update procedure](updating.md#updating-to-060) has the complete list.
   with a stable [code](../reference/codes.md) on each error, warning and blocked change.
 - `apply` counts the changes by risk and marks the ones that matter.
 - Reads are repeated after a network failure, and a short rate limit is waited out. A
-  change is never sent twice.
+  change is never sent again after such a failure, because it may have taken effect.
 
 ### Changed
 
@@ -70,6 +70,8 @@ The [update procedure](updating.md#updating-to-060) has the complete list.
   that the same run creates.
 - `permissions.json` states the permissions GitHub's own data lists. Tokens built from the
   previous file were refused in some operations.
+- `apply --plan` checks the classic scopes of the token before it starts, as `apply` does.
+  It and `inspect capabilities` also warn when few API requests remain.
 
 The [0.6.0 application Release][release-060] contains the package evidence and
 [SHA-256 manifest][checksums-060].

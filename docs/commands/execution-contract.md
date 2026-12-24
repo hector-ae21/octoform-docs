@@ -40,8 +40,12 @@ fails early with a remediation message rather than partway through a run:
 | `inspect members` | `read:org` |
 | `members invite`, `members remove`, `members convert` | `admin:org` |
 
-`inspect capabilities` needs `repo` to see private repositories, but it checks
-nothing first: it reports what GitHub answers.
+`apply --plan` makes the same check as `apply`, before it compares anything with GitHub.
+`inspect capabilities` needs `repo` to see private repositories, but a missing scope does
+not stop it: it reports what GitHub answers.
+
+Every command that contacts GitHub also warns when less than a tenth of the request limit
+is left at its start.
 
 A configuration with an [`organization` block](../configuration/organization.md)
 also needs `admin:org` to apply it. That is not checked before the run: `plan`

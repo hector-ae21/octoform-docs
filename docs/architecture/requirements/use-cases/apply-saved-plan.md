@@ -44,7 +44,8 @@ description: Specification of the use case that verifies a saved plan, reads Git
 
 A file that cannot be read, or that does not have the shape of a saved plan, is
 refused before GitHub is contacted. Octoform then asks GitHub who the token
-belongs to and which numeric identity each account has. A login that no longer
+belongs to, and refuses a classic token without the `repo` scope with exit `3`. Next it
+asks which numeric identity each account has. A login that no longer
 exists ends the run there, with exit `5`, because there is no identity to compare.
 Then these checks run in order:
 
