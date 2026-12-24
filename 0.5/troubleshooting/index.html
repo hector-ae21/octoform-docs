@@ -4609,9 +4609,24 @@ affected change. Redact tokens and private repository names before sharing it.</
 <td>Look for it in the skipped line; declare <code>repo.archived: false</code> to unarchive it</td>
 </tr>
 <tr>
-<td>An authoritative team or role is not emptied</td>
-<td>Its lists name nobody, which removes nobody</td>
-<td>Name who should stay; see <a href="../configuration/teams/#authoritative-and-its-two-guards">the two guards</a></td>
+<td>An authoritative team or role is blocked and its new value is <code>nobody</code></td>
+<td>Its lists name nobody</td>
+<td>Name who should stay, or remove <code>authoritative</code>; see <a href="../configuration/teams/#authoritative-and-its-two-guards">the two guards</a></td>
+</tr>
+<tr>
+<td>An authoritative role is blocked because it would be revoked from the account the run uses</td>
+<td>Its lists leave that account out</td>
+<td>Add the account to <code>users</code>; see <a href="../configuration/roles/#authoritative-and-its-two-guards">the guards for roles</a></td>
+</tr>
+<tr>
+<td>A plan exits <code>4</code> after upgrading to <code>0.5.2</code></td>
+<td><code>0.5.1</code> ignored an authoritative list that names nobody, and did not guard a role that lists only teams</td>
+<td>Fix the blocked team or role as above</td>
+</tr>
+<tr>
+<td>A ruleset, a protected branch or a property definition is planned again on every run</td>
+<td><code>0.5.1</code> took some values written at their default for a difference</td>
+<td><a href="../releases/updating/#updating-to-052">Update to <code>0.5.2</code></a></td>
 </tr>
 <tr>
 <td>A branch's protection and its ruleset both blocked</td>
@@ -4681,10 +4696,14 @@ never means that something failed: a failure exits <code>5</code>.</p>
 <li>Removing or converting the <strong>only remaining owner</strong> of an organization.</li>
 <li>Removing or converting <strong>the account the run is authenticated as</strong>.</li>
 <li>Removing or lowering that account's own <code>admin</code> access to a repository.</li>
+<li>An <code>authoritative</code> team membership or role that names nobody.</li>
 <li>An <code>authoritative</code> team membership, or an <code>authoritative</code> role with <code>users</code>,
   that does not name the authenticated account.</li>
-<li>Removing anybody from an authoritative list, or anybody's <code>admin</code> access, or
-  any owner, when the token does not say which account it belongs to.</li>
+<li>An <code>authoritative</code> role with only <code>teams</code>, when the authenticated account is
+  among the users who hold it today.</li>
+<li>Removing a person or a team from an authoritative list, or anybody's <code>admin</code>
+  access, or any owner, when the token does not say which account it belongs
+  to.</li>
 <li>Deleting a team whose children the configuration declares should exist.</li>
 </ul>
 <p>Each is about leaving nobody able to undo the change. If you genuinely intend

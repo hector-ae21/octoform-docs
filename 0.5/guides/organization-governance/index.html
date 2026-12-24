@@ -4700,10 +4700,15 @@ that creates an organization role, so Octoform cannot define one for you.</p>
 <p>Not until the lists have been correct for several runs.</p>
 <p><code>authoritative: true</code> on a <a href="../../configuration/teams/#authoritative-and-its-two-guards">team membership</a>
 or a <a href="../../configuration/roles/#authoritative-and-its-two-guards">role</a> is what
-asks for removal. Two guards protect you from the obvious mistakes: a list
-naming nobody removes nobody, and a list that leaves out the account you are
-authenticated as is blocked. Neither protects you from a list that is simply out
-of date, and the second does not cover a role that lists only teams.</p>
+asks for removal. Two guards protect you from the obvious mistakes. Lists that
+name nobody are blocked, and so are lists that would take the team or the role
+away from the account you are authenticated as. Neither protects you from a list
+that is simply out of date.</p>
+<div class="admonition warning">
+<p class="admonition-title">Fixed in 0.5.2</p>
+<p><code>0.5.1</code> did not guard a role that lists only teams, and ignored lists that
+name nobody without saying so.</p>
+</div>
 <p>Turn it on one team at a time, and read every line that ends in <code>-&gt; (unset)</code>
 before confirming: each one takes somebody off.</p>
 <h2 id="what-stays-outside-the-file">What stays outside the file<a class="headerlink" href="#what-stays-outside-the-file" title="Permanent link">&para;</a></h2>

@@ -4573,9 +4573,11 @@ radius is larger and the evidence is elsewhere.</p>
    reports what it would have blocked, which is also how to find out what a
    <code>~ALL</code> condition actually covers before setting it back to <code>active</code>.</li>
 <li><strong>A role granted too widely.</strong> Declare the intended holders with
-   <code>authoritative: true</code> and run again. Read the plan before confirming, and
-   list users as well as teams: with only teams listed, nothing stops the run
-   from <a href="../../configuration/roles/#authoritative-and-its-two-guards">revoking the role from the account it uses</a>.</li>
+   <code>authoritative: true</code> and run again. Read the plan before confirming. If the
+   account the run uses holds the role directly, list it under <code>users</code>: the
+   role is <a href="../../configuration/roles/#authoritative-and-its-two-guards">blocked</a>
+   otherwise. <code>0.5.1</code> did not block it when only teams were listed, and revoked
+   the role from that account.</li>
 <li><strong>Somebody removed from the organization.</strong> Re-invite them with
    <a href="../../commands/members/#members-invite"><code>members invite</code></a>. Their team
    memberships do not come back with them.</li>

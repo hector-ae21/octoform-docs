@@ -4617,8 +4617,8 @@ is <a href="../../commands/members/">a command</a> for one person at a time:</p>
   the line would only stop managing it.</li>
 <li><code>membership.authoritative: false</code> — the default — means the membership lists
   add people and never remove them. Setting it to <code>true</code> is what asks for
-  removal. Even then, lists that name nobody remove nobody, and lists that leave
-  out the account the run is authenticated as are blocked.</li>
+  removal. Even then, the membership is blocked when the lists name nobody, or
+  leave out the account the run is authenticated as.</li>
 </ul>
 <p>Both revocations are reported as <code>destructive</code>. Taking somebody off a team
 takes them out of every repository that team reached.</p>

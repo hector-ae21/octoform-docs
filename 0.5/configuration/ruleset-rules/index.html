@@ -4790,6 +4790,20 @@ ruleset that somebody had disabled, and drop its exclusions.</p>
 <p>Every key is optional, and only a declared one is compared. A rule Octoform
 does not model, and a rule the policy simply did not mention, both survive an
 update untouched. See <a href="#what-an-update-keeps">what an update keeps</a>.</p>
+<p>Octoform compares a declared key with what the update would leave stored. So a
+value written at its default is not a change:</p>
+<ul>
+<li><code>negate: false</code> or an empty <code>name</code> on a <a href="#patterns">pattern</a>;</li>
+<li>a key of a rule the policy switches off, such as <code>required_approvals: 2</code>
+  beside <code>require_pull_request: false</code>;</li>
+<li>a <code>copilot_code_review</code> that declares only one of its two fields, when the
+  other one is off.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Fixed in 0.5.2</p>
+<p><code>0.5.1</code> compared the value as it was written, so each of these planned the
+same change on every run.</p>
+</div>
 <h3 id="pull-requests">Pull requests<a class="headerlink" href="#pull-requests" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -5180,6 +5194,15 @@ declared by name.</p>
 <p>Users, teams and apps are resolved to the ids GitHub's endpoints take before
 anything is sent. A name that resolves to nothing is a blocked line in the plan,
 naming the actor, rather than an exception thrown partway through an apply.</p>
+<p>The line lists every actor as the policy declares it, with the mode when it is
+not <code>always</code>. The reason says which one was not found:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>    rulesets.protect-main: (unset) -&gt; branch: main; no deletion; bypass: user:release-bot, team:platform (pull_request), RepositoryRole 5 (pull_request)  [skipped: no team called &quot;platform&quot;]
+</span></code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Changed in 0.5.2</p>
+<p><code>0.5.1</code> printed only the kind of an actor it could not find, such as
+<code>Team</code>.</p>
+</div>
 <h2 id="what-an-update-keeps">What an update keeps<a class="headerlink" href="#what-an-update-keeps" title="Permanent link">&para;</a></h2>
 <p>GitHub's ruleset update endpoint replaces the entire ruleset, and an omitted
 rule parameter goes back to its default. Sending only what a policy mentions
@@ -5199,7 +5222,7 @@ the union. These survive when the policy is silent about them:</p>
 bypass list, and <code>required_checks</code> the whole list of checks.</p>
 <p>The plan describes the ruleset as it will be stored, so a line names kept
 settings too. Whatever no key describes is counted as unmanaged:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>    rulesets.protect-main: branch: main; except old; disabled; 1 approval(s); no force-push; 1 unmanaged parameter(s) -&gt; branch: main; except old; disabled; 1 approval(s); checks: verify; no force-push; no deletion; 1 unmanaged parameter(s)
+<div class="highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>    rulesets.protect-main: branch: main; except old; disabled; 1 approval(s); no force-push; 1 unmanaged parameter(s) -&gt; branch: main; except old; disabled; 1 approval(s); checks: verify; no force-push; no deletion; 1 unmanaged parameter(s)
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Fixed in 0.5.1</p>

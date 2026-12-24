@@ -4331,6 +4331,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-changed-in-052" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changed in 0.5.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-changed-in-051" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4474,7 +4485,7 @@ contains the complete generated operation data.</p>
 </tbody>
 </table>
 <p>That table names the entry point of each area rather than every export. The
-<a href="https://github.com/hector-ae21/octoform/releases/download/v0.5.1/api.json">TypeDoc JSON reference</a> published with each release is the complete
+<a href="https://github.com/hector-ae21/octoform/releases/download/v0.5.2/api.json">TypeDoc JSON reference</a> published with each release is the complete
 list.</p>
 <p>Prefer the CLI unless an integration already owns authentication, complete
 repository observation, output, and error handling. The latest verified <code>0.5</code>
@@ -4493,7 +4504,20 @@ permission, and API manifests.</p>
 <li>GraphQL transport: used to read and write four repository settings, and to
   write <code>features.discussions</code>; requested only when a policy manages one of
   them.</li>
-<li>Documentation line: <code>0.5</code>; latest verified application patch: <code>0.5.1</code>.</li>
+<li>Documentation line: <code>0.5</code>; latest verified application patch: <code>0.5.2</code>.</li>
+</ul>
+<h2 id="what-changed-in-052">What changed in <code>0.5.2</code><a class="headerlink" href="#what-changed-in-052" title="Permanent link">&para;</a></h2>
+<p><code>0.5.2</code> is a corrective release. No exported function changed its arguments and
+no exported type changed. These are the changes for programmatic callers:</p>
+<ul>
+<li><strong>Blocked roles and memberships.</strong> <code>planOrganization</code> can return a blocked
+  change for a whole role or a whole team membership, with the key
+  <code>organization.roles.&lt;role&gt;</code> or <code>organization.membership.&lt;team&gt;</code> and <code>to</code> set
+  to <code>nobody</code>. Before, these keys always ended in the name of a holder or a
+  member.</li>
+<li><strong>Fewer changes.</strong> <code>planRepo</code> and <code>planOrganization</code> no longer return a change
+  for some values declared at their default. The
+  <a href="../releases/changelog/#052-2026-12-24">changelog</a> lists them.</li>
 </ul>
 <h2 id="what-changed-in-051">What changed in <code>0.5.1</code><a class="headerlink" href="#what-changed-in-051" title="Permanent link">&para;</a></h2>
 <p><code>0.5.1</code> is a corrective release, and an unchanged configuration can plan new

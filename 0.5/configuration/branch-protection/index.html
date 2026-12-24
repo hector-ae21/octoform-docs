@@ -4686,6 +4686,18 @@ result, not only what changes.</p>
   review settings that depend on it.</li>
 <li><code>require_signatures</code> has its own endpoint and is touched only when declared.</li>
 </ul>
+<p>A declared setting that this request does not send is not a change:</p>
+<ul>
+<li>a review setting, such as <code>required_approvals</code>, beside
+  <code>require_pull_request: false</code>;</li>
+<li><code>strict_required_checks</code> on a branch with no required checks.</li>
+</ul>
+<p>Neither is a <code>bypass_pull_request_allowances</code> that names nobody, on a branch
+that requires reviews and lets nobody past them.</p>
+<div class="admonition warning">
+<p class="admonition-title">Fixed in 0.5.2</p>
+<p><code>0.5.1</code> planned the same change on every run in these cases.</p>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">Fixed in 0.5.1</p>
 <p><code>0.5.0</code> dropped the app a required check was bound to, which let any app

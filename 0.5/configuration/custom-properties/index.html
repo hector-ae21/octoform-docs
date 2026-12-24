@@ -4631,6 +4631,9 @@ correcting a description silently resets who may edit the values.</p>
 sends the union. That includes the <code>regex</code> a <code>string</code> property can carry in
 GitHub: no key of this file declares it, and an update sends it back as it was
 unless the property stops being a <code>string</code>.</p>
+<p>A property for which GitHub returns no editors counts as <code>org_actors</code>. Declaring
+<code>values_editable_by: org_actors</code> on it is not a change. <code>0.5.1</code> planned one on
+every run.</p>
 <p>Two consequences follow, and both are visible in a plan:</p>
 <ul>
 <li>A definition that could <strong>not</strong> be read is a definition that cannot be

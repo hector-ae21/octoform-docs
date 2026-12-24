@@ -4551,22 +4551,53 @@ is.</p>
 guards are the ones <a href="../teams/#authoritative-and-its-two-guards">team membership</a>
 already needed, for the same reasons:</p>
 <ul>
-<li><strong>The lists name nobody.</strong> Nobody loses the role. Revoking it from everyone
-  is what a half-rendered template looks like. The plan has no line for it.</li>
-<li><strong><code>users</code> names somebody but not the account the run is authenticated as.</strong>
+<li><strong>The lists name nobody.</strong> The role is blocked and nobody loses it. Revoking
+  it from everyone is what a half-rendered template looks like. Name who should
+  hold the role, or remove <code>authoritative</code>.</li>
+<li><strong>The role would be revoked from the account the run is authenticated as.</strong>
   Every change to that role is blocked, because the role may be the permission
-  the account needs to grant it back. In the example at the top, the run has to
-  be authenticated as <code>example-auditor</code> or <code>example-lead</code>.</li>
+  the account needs to grant it back. Add the account to <code>users</code> to apply the
+  rest.</li>
 </ul>
+<p>What the second guard looks at depends on the lists:</p>
+<table>
+<thead>
+<tr>
+<th>The role lists</th>
+<th>It is blocked when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>users</code>, with or without <code>teams</code></td>
+<td><code>users</code> does not name the account, whether or not it holds the role today</td>
+</tr>
+<tr>
+<td>Only <code>teams</code></td>
+<td>GitHub lists the account among the users who hold the role today</td>
+</tr>
+</tbody>
+</table>
+<p>In the example at the top, the run has to be authenticated as <code>example-auditor</code>
+or <code>example-lead</code>.</p>
+<p>A blocked role is listed under <em>not applied</em> with the reason, and the run exits
+<code>4</code>:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>1 not applied:
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  (example-org: the organisation itself)
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    organization.roles.Security manager: (unset) -&gt; nobody  [skipped: an authoritative role that names nobody would revoke it from everyone, which is not something a blank section should say]
+</span></code></pre></div>
+<p>The guard compares accounts, not teams. Before confirming, check that a team
+losing the role is not the one that gives it to the account the run uses.</p>
+<p>When the token does not say which account it belongs to, grants still go ahead,
+and every revocation is blocked, from users and from teams.</p>
 <div class="admonition warning">
-<p class="admonition-title">A role that lists only teams has no guard for you</p>
-<p>With <code>authoritative: true</code>, <code>teams</code> and no <code>users</code>, the role is revoked from
-everybody who holds it directly, the account the run is authenticated as
-included. Add that account to <code>users</code> if it holds the role directly and has
-to keep it.</p>
+<p class="admonition-title">Fixed in 0.5.2</p>
+<p><code>0.5.1</code> revoked a role that listed only <code>teams</code> from the account the run
+was authenticated as. It ignored a role that named nobody, with no line in
+the plan. With the account unknown, it still planned revocations from
+teams.</p>
 </div>
-<p>When the token does not say which account it belongs to, grants still go ahead
-and nothing is revoked.</p>
 <h2 id="teams-the-same-run-is-creating">Teams the same run is creating<a class="headerlink" href="#teams-the-same-run-is-creating" title="Permanent link">&para;</a></h2>
 <p>A team granted a role that this run is also creating waits for the team, the
 same way a <a href="../teams/#creation-order-is-derived-not-written">membership</a> does.

@@ -4199,6 +4199,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#updating-to-052" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating to 0.5.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#before-updating" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4341,6 +4352,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#updating-to-052" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating to 0.5.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#before-updating" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4408,6 +4430,52 @@
 <p>Treat an Octoform update as a governance-tool change: review behavior first,
 validate configuration against the exact package, and observe a narrow scope
 before permitting mutation.</p>
+<h2 id="updating-to-052">Updating to <code>0.5.2</code><a class="headerlink" href="#updating-to-052" title="Permanent link">&para;</a></h2>
+<p><strong>Who needs it.</strong> Upgrade if a configuration declares an
+<a href="../../configuration/roles/#authoritative-and-its-two-guards">organization role</a>
+with <code>authoritative: true</code> and lists only <code>teams</code>. <code>0.5.1</code> can revoke that role
+from the account the run is authenticated as. For any other configuration it is
+an ordinary corrective update. No configuration key changed.</p>
+<p><strong>Whether an unchanged configuration can plan something different.</strong> It can, in
+these cases:</p>
+<table>
+<thead>
+<tr>
+<th>In the configuration</th>
+<th>What changes</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An authoritative team membership or role that names nobody</td>
+<td>It is reported as blocked and the run exits <code>4</code>. <code>0.5.1</code> ignored it</td>
+<td>Name who should stay, or remove <code>authoritative</code></td>
+</tr>
+<tr>
+<td>An authoritative role that lists only <code>teams</code>, and that the account of the run holds directly today</td>
+<td>The whole role is blocked and the run exits <code>4</code>. <code>0.5.1</code> planned to revoke it from that account</td>
+<td>Add the account to <code>users</code></td>
+</tr>
+<tr>
+<td>The same kind of role, planned with <a href="../../getting-started/authentication/#tokens-without-a-user">a token without a user</a></td>
+<td>Revocations from teams are blocked, as those from users already were</td>
+<td>Apply with the token of a user</td>
+</tr>
+<tr>
+<td>A <a href="../../configuration/ruleset-rules/#rules">ruleset</a>, a <a href="../../configuration/branch-protection/#what-an-update-keeps">protected branch</a> or a <a href="../../configuration/custom-properties/">property definition</a> with a value written at its default</td>
+<td>A change that came back on every run is gone</td>
+<td>Nothing</td>
+</tr>
+</tbody>
+</table>
+<p>A scheduled job that treats exit <code>4</code> as a failure can start failing because of
+the first three. The plan names the team or the role.</p>
+<p>A plan saved by <code>0.5.1</code> is
+<a href="../../commands/apply/#applying-a-saved-plan">refused</a>. Plan again with the new
+version.</p>
+<p>Coming from <code>0.5.0</code>, read
+<a href="../#moving-from-050-to-051">what <code>0.5.1</code> changed</a> first.</p>
 <h2 id="before-updating">Before updating<a class="headerlink" href="#before-updating" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Record the installed version with your package manager.</li>
@@ -4420,7 +4488,7 @@ before permitting mutation.</p>
 </ol>
 <h2 id="validate-the-target">Validate the target<a class="headerlink" href="#validate-the-target" title="Permanent link">&para;</a></h2>
 <p>Install an exact version in a reviewed branch or isolated workspace:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">npm install --save-exact @hector21/octoform@0.5.1</span>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">npm install --save-exact @hector21/octoform@0.5.2</span>
 </span></code></pre></div>
 <p>This command shows the latest patch verified by the current <code>0.5</code>
 documentation publication. Replace it only with another <code>0.5.x</code> patch after

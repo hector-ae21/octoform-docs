@@ -4305,6 +4305,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#moving-from-051-to-052" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moving from 0.5.1 to 0.5.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#moving-from-050-to-051" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4403,7 +4414,7 @@ deployment produced from the default branch.</p>
 <tr>
 <td><a href="versioning/"><code>0.5</code></a></td>
 <td><code>0.5.x</code> subject to availability notices</td>
-<td><a href="https://github.com/hector-ae21/octoform/releases/tag/v0.5.1"><code>0.5.1</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/releases/tag/v0.5.2"><code>0.5.2</code></a></td>
 <td>Node.js 20 or newer</td>
 </tr>
 <tr>
@@ -4426,6 +4437,16 @@ when operating those lines. Within a line, a notice such as
 <strong>Available since 0.5.1</strong> means that the surrounding behavior does not apply to
 <code>0.5.0</code>. Changes that would make the line-wide instructions incompatible
 require a new minor documentation version instead.</p>
+<h2 id="moving-from-051-to-052">Moving from <code>0.5.1</code> to <code>0.5.2</code><a class="headerlink" href="#moving-from-051-to-052" title="Permanent link">&para;</a></h2>
+<p>Upgrade if a configuration gives an
+<a href="../configuration/roles/#authoritative-and-its-two-guards">organization role</a>
+to teams with <code>authoritative: true</code> and lists no users. <code>0.5.1</code> can revoke that
+role from the account the run uses.</p>
+<p>An unchanged configuration can plan something different: an authoritative list
+that names nobody is now blocked and the run exits <code>4</code>, and some changes that
+came back on every run are gone. The
+<a href="updating/#updating-to-052">update procedure</a> says what to check.</p>
+<p>Coming from <code>0.5.0</code>, read the next section too.</p>
 <h2 id="moving-from-050-to-051">Moving from <code>0.5.0</code> to <code>0.5.1</code><a class="headerlink" href="#moving-from-050-to-051" title="Permanent link">&para;</a></h2>
 <p>An unchanged configuration can plan new changes. Before the first apply:</p>
 <ol>
@@ -4465,7 +4486,7 @@ run.</p>
   records Octoform behavior changes and upgrade notes.</li>
 <li><a href="https://www.npmjs.com/package/@hector21/octoform?activeTab=versions">npm package versions</a>
   identify immutable published application artifacts.</li>
-<li>The <a href="https://github.com/hector-ae21/octoform/releases/download/v0.5.1/SHA256SUMS">0.5.1 SHA-256 manifest</a> verifies the generated references
+<li>The <a href="https://github.com/hector-ae21/octoform/releases/download/v0.5.2/SHA256SUMS">0.5.2 SHA-256 manifest</a> verifies the generated references
   attached to the latest application Release.</li>
 </ul>
 

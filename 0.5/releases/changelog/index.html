@@ -4143,6 +4143,56 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#052-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.5.2 — 2026-12-24
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.5.2 — 2026-12-24">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#before-upgrading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before upgrading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed-authoritative-teams-and-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed — authoritative teams and roles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed-planning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed — planning
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#051-2026-12-24" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4155,7 +4205,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#before-upgrading" class="md-nav__link">
+  <a href="#before-upgrading_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Before upgrading
@@ -4636,6 +4686,56 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#052-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.5.2 — 2026-12-24
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.5.2 — 2026-12-24">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#before-upgrading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before upgrading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed-authoritative-teams-and-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed — authoritative teams and roles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed-planning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed — planning
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#051-2026-12-24" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4648,7 +4748,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#before-upgrading" class="md-nav__link">
+  <a href="#before-upgrading_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Before upgrading
@@ -5001,6 +5101,57 @@ marked <strong>Available since 0.5.1</strong> applies to <code>0.5.1</code> and 
 patch, but not to <code>0.5.0</code>.</p>
 <p>Earlier lines keep their own published documentation; the <code>0.4</code> and <code>0.3</code>
 entries below remain here as the patch index for those lines.</p>
+<h2 id="052-2026-12-24">0.5.2 — 2026-12-24<a class="headerlink" href="#052-2026-12-24" title="Permanent link">&para;</a></h2>
+<p><strong>Applies from:</strong> <code>0.5.2</code><br />
+<strong>Compatibility:</strong> existing configuration files keep working. A run that names
+nobody in an authoritative list exits <code>4</code> instead of ignoring it — read
+<strong>Before upgrading</strong> first.</p>
+<p>A corrective release for organizations. Upgrade if a configuration gives an
+organization role to teams with <code>authoritative: true</code>.</p>
+<h3 id="before-upgrading">Before upgrading<a class="headerlink" href="#before-upgrading" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>An authoritative list that names nobody is now blocked</strong>, on a
+  <a href="../../configuration/teams/#authoritative-and-its-two-guards">team</a> and on a
+  <a href="../../configuration/roles/#authoritative-and-its-two-guards">role</a>. A job
+  that exited <code>0</code> can exit <code>4</code>.</li>
+<li><strong>An authoritative role that lists only <code>teams</code> can now be blocked.</strong> Add the
+  account the run uses to <code>users</code> if it holds the role directly.</li>
+<li><strong>A plan saved by <code>0.5.1</code> is
+  <a href="../../commands/apply/#applying-a-saved-plan">refused</a>.</strong> Plan again with the
+  new version.</li>
+</ul>
+<p>The <a href="../updating/#updating-to-052">update procedure</a> says who needs this release
+and how an unchanged plan can differ.</p>
+<h3 id="fixed-authoritative-teams-and-roles">Fixed — authoritative teams and roles<a class="headerlink" href="#fixed-authoritative-teams-and-roles" title="Permanent link">&para;</a></h3>
+<ul>
+<li>An <a href="../../configuration/roles/#authoritative-and-its-two-guards">authoritative role</a>
+  that lists only <code>teams</code> no longer revokes the role from the account the run
+  is authenticated as. When that account holds the role directly, the role is
+  reported as blocked. Add the account to <code>users</code> to apply the rest.</li>
+<li>Correction to <code>0.5.1</code>: with the account behind the token unknown, an
+  authoritative role could still be revoked from teams. Those revocations are
+  now blocked, as the ones from users already were.</li>
+<li>An authoritative role or team membership that names nobody is reported as
+  blocked, and the run exits <code>4</code>. It used to be ignored without a word.</li>
+</ul>
+<h3 id="fixed-planning">Fixed — planning<a class="headerlink" href="#fixed-planning" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A value declared at its default no longer plans a change on every run. On
+  <a href="../../configuration/ruleset-rules/#rules">rulesets</a>, that is a pattern rule
+  with <code>negate: false</code> or an empty <code>name</code>, a key of a rule that is switched
+  off, and a partly declared <code>copilot_code_review</code>.</li>
+<li>The same goes for a
+  <a href="../../configuration/branch-protection/#what-an-update-keeps">classic branch protection</a>
+  setting the write does not send, an empty <code>bypass_pull_request_allowances</code>,
+  and <code>values_editable_by: org_actors</code> on a
+  <a href="../../configuration/custom-properties/">custom property</a> that stores no
+  editors.</li>
+<li>A ruleset blocked over a
+  <a href="../../configuration/ruleset-rules/#names-are-resolved-while-reading">bypass actor</a>
+  names the actors the policy declared instead of only their kinds.</li>
+</ul>
+<p>The <a href="https://github.com/hector-ae21/octoform/releases/tag/v0.5.2">0.5.2 application Release</a> contains the package evidence and
+<a href="https://github.com/hector-ae21/octoform/releases/download/v0.5.2/SHA256SUMS">SHA-256 manifest</a>.</p>
 <h2 id="051-2026-12-24">0.5.1 — 2026-12-24<a class="headerlink" href="#051-2026-12-24" title="Permanent link">&para;</a></h2>
 <p><strong>Applies from:</strong> <code>0.5.1</code><br />
 <strong>Compatibility:</strong> existing configuration files keep working, unless two
@@ -5010,7 +5161,7 @@ shapes changed — read <strong>Before upgrading</strong> first.</p>
 <p>A corrective release. What <code>0.5.0</code> announced for organizations now takes
 effect, a saved plan applies exactly what it recorded, and an update no longer
 loses settings the policy does not mention.</p>
-<h3 id="before-upgrading">Before upgrading<a class="headerlink" href="#before-upgrading" title="Permanent link">&para;</a></h3>
+<h3 id="before-upgrading_1">Before upgrading<a class="headerlink" href="#before-upgrading_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>The <a href="../../configuration/organization/"><code>organization</code> block</a> now takes
   effect.</strong> <code>0.5.0</code> validated it and then dropped it before planning, wherever

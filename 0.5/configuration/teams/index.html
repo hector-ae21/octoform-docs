@@ -4787,15 +4787,27 @@ file, for the reason absence means "not managed" everywhere else. Deleting a
 line from a configuration file should not quietly take somebody's access away.</p>
 <p><code>authoritative: true</code> asks for the other behavior, with two guards:</p>
 <ul>
-<li><strong>The lists name nobody.</strong> Nobody is removed. An authoritative membership
-  naming nobody would empty the team, which is what a half-rendered template
-  looks like, and never what anyone means by leaving a section blank. The plan
-  has no line for it, so an empty list looks like a team that already matches.</li>
+<li><strong>The lists name nobody.</strong> The membership is blocked and nobody is removed.
+  An authoritative membership naming nobody would empty the team, which is what
+  a half-rendered template looks like, and never what anyone means by leaving a
+  section blank. Name who should be on the team, or remove <code>authoritative</code>.</li>
 <li><strong>The lists do not name the account the run is authenticated as.</strong> Every
   change to that team's membership is blocked, whether or not the account is on
   the team today. Removing it can be the last change the account is able to
-  make to the team.</li>
+  make to the team. Add the account to one of the lists to apply the rest.</li>
 </ul>
+<p>A blocked membership is listed under <em>not applied</em> with the reason, and the run
+exits <code>4</code>:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>1 not applied:
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  (example-org: the organisation itself)
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    organization.membership.platform-oncall: (unset) -&gt; nobody  [skipped: an authoritative membership that names nobody would empty the team, which is not something a blank section should say]
+</span></code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Changed in 0.5.2</p>
+<p><code>0.5.1</code> ignored an authoritative membership that named nobody. The plan had
+no line for it, and the run could exit <code>0</code>.</p>
+</div>
 <p>When the token does not say which account it belongs to, additions still go
 ahead, and every removal and every demotion of a maintainer is blocked.</p>
 <p>None of this comes from GitHub. These are decisions taken here, because GitHub
@@ -4806,10 +4818,10 @@ reached — the team was the reason they could reach any of them. Removal is
 reported as <code>destructive</code>, and it withdraws a pending invitation as well as an
 active membership.</p>
 <h2 id="deleting-a-team">Deleting a team<a class="headerlink" href="#deleting-a-team" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">organization</span><span class="p">:</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">teams</span><span class="p">:</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">legacy-reviewers</span><span class="p">:</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">      </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">absent</span>
+<div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">organization</span><span class="p">:</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">teams</span><span class="p">:</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nt">legacy-reviewers</span><span class="p">:</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">      </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">absent</span>
 </span></code></pre></div>
 <p>GitHub deletes a parent's child teams along with it. So <code>mode: absent</code> on a
 team whose children the configuration declares should exist is a file asking

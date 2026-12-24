@@ -4423,7 +4423,11 @@ and report suspected vulnerabilities through a private channel.</p>
 </tr>
 <tr>
 <td>Lockout</td>
-<td>Refused: removing the only organization owner, removing the account the run is authenticated as, or lowering that account's own <code>admin</code> access. When that account is unknown, nobody's is taken. <a href="../configuration/roles/#authoritative-and-its-two-guards">An authoritative role that lists only teams</a> is not covered</td>
+<td>Refused: removing the only organization owner, removing the account the run is authenticated as, lowering that account's own <code>admin</code> access, or taking it out of an authoritative <a href="../configuration/teams/#authoritative-and-its-two-guards">team</a> or <a href="../configuration/roles/#authoritative-and-its-two-guards">role</a>. When that account is unknown, nobody's is taken. <code>0.5.1</code> did not cover a role that lists only teams</td>
+</tr>
+<tr>
+<td>Empty authoritative list</td>
+<td>Refused: a team or a role is never emptied because its lists name nobody. It is reported as blocked since <code>0.5.2</code></td>
 </tr>
 </tbody>
 </table>

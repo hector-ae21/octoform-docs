@@ -4965,8 +4965,8 @@ separately:</p>
 </tbody>
 </table>
 <h2 id="6-probe-the-refusals">6. Probe the refusals<a class="headerlink" href="#6-probe-the-refusals" title="Permanent link">&para;</a></h2>
-<p>Each of these should be <strong>refused</strong>, and all but one of them say why. None of
-them is an API error: GitHub performs every one of them happily.</p>
+<p>Each of these should be <strong>refused</strong>, and say why. None of them is an API error:
+GitHub performs every one of them happily.</p>
 <p>Add one at a time to the policy, run <code>plan</code>, read the reason, and take it out
 again. <code>plan</code> is read-only, so none of them needs an apply to prove.</p>
 <h3 id="the-last-owner-and-yourself">The last owner, and yourself<a class="headerlink" href="#the-last-owner-and-yourself" title="Permanent link">&para;</a></h3>
@@ -4981,9 +4981,11 @@ and the account the run is authenticated as:</p>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">membership</span><span class="p">:</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="nt">authoritative</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </span></code></pre></div>
-<p>This is the one that says nothing. The plan has no line for the team, and nobody
-is removed from it. Put somebody on <code>sandbox-oncall</code> first, so that there is a
-person it could have removed.</p>
+<blockquote>
+<p>an authoritative membership that names nobody would empty the team, which is
+not something a blank section should say</p>
+</blockquote>
+<p><code>0.5.1</code> ignored it, with no line in the plan.</p>
 <h3 id="an-authoritative-membership-that-would-remove-you">An authoritative membership that would remove you<a class="headerlink" href="#an-authoritative-membership-that-would-remove-you" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">sandbox-oncall</span><span class="p">:</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="nt">membership</span><span class="p">:</span>
