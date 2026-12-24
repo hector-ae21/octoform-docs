@@ -1,158 +1,54 @@
 ---
 title: CI/CD automation
-description: Run read-only Octoform audits and carefully protected apply operations in GitHub Actions.
+description: Choose the GitHub Actions workflow for each job - validate a policy, report drift, or apply an approved plan.
 ---
 
 # CI/CD automation
 
-The [automation architecture view](../architecture/delivery/automation-patterns.md)
-shows how pull-request planning, scheduled observation, and protected apply
-must use different trust boundaries.
+Each job needs a different level of trust. Keep them in separate workflows, so a
+job never holds more access than its own task needs.
 
-Automation should make drift visible more often than it changes state. Begin
-with a scheduled read-only job and introduce apply only after the policy,
-repository selection, credentials, and approval boundary are established.
+| Job | Workflow | Credential | Writes to GitHub |
+| --- | --- | --- | --- |
+| Check a policy change in a pull request | [Validate a policy](validate-policy.md) | None | No |
+| Find out when GitHub and the policy differ | [Report drift](drift-report.md) | GitHub App, read only | Only the drift issue |
+| Change GitHub after somebody approved it | [Apply an approved plan](reviewed-apply.md) | GitHub App, read to plan and write to apply | Yes |
 
-## Scheduled read-only audit
+Start with the first two. Add the third when the policy has been reviewed and the
+drift report shows only what you expect.
 
-```yaml title=".github/workflows/governance-audit.yml"
-name: Repository governance audit
+All three use the same GitHub App. [Set it up](github-app.md) first.
 
-on:
-  workflow_dispatch:
-  schedule:
-    - cron: '17 6 * * 1'
+## Rules the workflows follow
 
-permissions:
-  contents: read
+- Actions are pinned to a commit, and Octoform to an exact version.
+- `permissions` starts at `contents: read` and grows only where a job needs it.
+- Pull requests never receive a credential of the App.
+- Only one workflow run writes at a time.
+- Text that comes from outside the workflow reaches a script through an
+  environment variable, never inside the script itself.
 
-jobs:
-  audit:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      - run: npx --yes @hector21/octoform@0.5.2 audit --config octoform.yml
-        env:
-          GITHUB_TOKEN: ${{ secrets.OCTOFORM_AUDIT_TOKEN }}
-```
+The [automation patterns](../architecture/delivery/automation-patterns.md) page
+explains the reasoning behind this separation.
 
-`audit` exits `1` when it reports findings, so the scheduled job fails on
-drift and the failure is the notification. On the `0.3` line it exited `0`
-regardless; a job carried over from that line starts failing the first time it
-finds something, which is the intended behavior rather than a regression. A `4`
-means that repository types were needed and could not be read, and a `3` or a `5`
-that the audit did not finish. See [exit codes](../commands/audit.md#exit-codes).
+## React to the exit status
 
-## Credential selection
+Every command ends with a status that a job can test:
 
-| Credential | Appropriate use | Boundary |
+| Status | Meaning | Usual reaction |
 | --- | --- | --- |
-| Workflow `GITHUB_TOKEN` | `audit` and `plan` of what that workflow's token can see | Read-only commands only; usually insufficient for an owner-wide inventory |
-| GitHub App installation token | Owner-wide `audit` and `plan` | Read-only commands only; short-lived and installation-scoped |
-| Fine-grained PAT | Anything that writes: `apply`, `classify --apply`, `properties sync`, `members`. Also `plan --out` | Long-lived secret; restrict repositories, permissions and lifetime |
+| `0` | Nothing to do, or everything was applied | Continue |
+| `1` | Changes or findings are pending | Report, or ask for approval |
+| `2` | The configuration or an option is wrong | Fail |
+| `3` | The token was refused | Fail |
+| `4` | Something is blocked, could not be read, or was refused | Report, then review |
+| `5` | A write or GitHub itself failed | Fail, then plan again |
 
-The first two have no user behind them, and Octoform refuses to write without
-knowing which account it is running as. See
-[tokens without a user](../getting-started/authentication.md#tokens-without-a-user).
+For anything more detailed, use `--format json`. See the
+[execution contract](../commands/execution-contract.md).
 
-!!! info "Changed in 0.5.1"
+## After a failure
 
-    In `0.5.0`, `audit`, `plan`, `classify` and `inspect members` also stopped
-    with a `403` when given one of those tokens.
-
-Never print the token, enable shell tracing around it, or expose private
-repository names through a public workflow log.
-
-## Protected apply
-
-Octoform `0.5` can hand a reviewed plan from one job to another. `plan --out`
-writes a versioned artifact and `apply --plan` performs exactly the operations
-it records, refusing with a named reason when the actor, an account's numeric
-identity, the configuration digest, a source digest, the Octoform version, or
-the expiry no longer match. It also reads GitHub again and refuses when a saved
-change is no longer what would be planned. This is the shape to prefer: the job
-that mutates applies what was reviewed, rather than re-deriving it and hoping
-the two agree.
-
-For the hand-over to work, both jobs need:
-
-- a token of the **same account**, although the first one can be read-only;
-- the same Octoform version;
-- the same revision of the configuration and its imports, at the same absolute
-  path.
-
-The artifact is not cryptographically signed and does not try to be. It
-detects a plan that no longer matches the world it was made in, not an
-attacker who can rewrite files in the workspace — it carries the same trust as
-the configuration file beside it. A protected job must therefore still approve
-the workflow revision and the policy, not the plan file alone.
-
-Running `apply` without `--plan` plans, displays, and mutates in the same
-process, which remains correct for interactive use.
-
-Use all of these controls:
-
-- manual `workflow_dispatch`, never an unreviewed pull-request workflow;
-- a protected environment with required reviewers;
-- a narrowly scoped token of a user, stored only in that environment;
-- a pinned Octoform patch;
-- an explicit `--repo` or reviewed `--type` selector, or a saved plan. Either
-  selector leaves organization changes out, so those need a saved plan or a run
-  without a selector;
-- concurrency that prevents simultaneous governance runs;
-- retained logs with secret masking and restricted access.
-
-```yaml title=".github/workflows/governance-apply.yml"
-name: Apply repository governance
-
-on:
-  workflow_dispatch:
-    inputs:
-      repository:
-        description: Exact repository name
-        required: true
-        type: string
-
-permissions:
-  contents: read
-
-concurrency:
-  group: octoform-apply
-  cancel-in-progress: false
-
-jobs:
-  apply:
-    environment: governance-apply
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      - run: npx --yes @hector21/octoform@0.5.2 apply --yes --config octoform.yml --repo "$TARGET_REPOSITORY"
-        env:
-          GITHUB_TOKEN: ${{ secrets.OCTOFORM_APPLY_TOKEN }}
-          TARGET_REPOSITORY: ${{ inputs.repository }}
-```
-
-The example uses version tags for readability. A production supply-chain
-policy may additionally pin Actions to reviewed commit SHAs.
-
-!!! note "Patch shown in commands"
-
-    The documentation line is `0.5`. Executable examples pin `0.5.2`, the
-    latest patch verified by this publication. Review the
-    [changelog](../releases/changelog.md) before adopting a later patch.
-
-## Failure and recovery
-
-If apply exits non-zero, assume partial success is possible: other accounts, or
-the changes that were not blocked, may have been applied. A saved plan that is
-refused writes nothing. Preserve the log,
-run a fresh read-only plan, and reconcile the remaining state. Do not blindly
-rerun a failed workflow before reviewing the new plan.
+A run that fails may have applied part of its changes. Keep the log, make a new
+plan, and review what is left. Do not run the failed job again before that. A saved
+plan that is refused writes nothing.
