@@ -1,19 +1,18 @@
 ---
-title: inviteMember()
+title: UC-13 inviteMember()
 description: Specification of the confirmed write use case that invites exactly one person to an organization.
 ---
 
-# `inviteMember()`
+# UC-13 `inviteMember()`
 
 ## Use-case information
 
 | Attribute | Value |
 | --- | --- |
+| Identifier | UC-13 |
 | Name | `inviteMember()` |
 | Primary actor | Repository operator |
 | Goal | Invite one named person to the organization |
-| Level | User goal |
-| Type | Secondary |
 | Precondition | The selected account is an organization; the token can administer its membership |
 | Successful postcondition | Exactly one invitation was sent, or the person was already a member or already invited |
 | Failure postcondition | Nothing was sent, and the reason names the login, the role, or GitHub's refusal |
@@ -37,15 +36,15 @@ description: Specification of the confirmed write use case that invites exactly 
 | 2 | Octoform | Reports and stops when the person is already a member, or when an invitation to them is already waiting |
 | 3 | Octoform | Resolves the login to the user id the endpoint takes, and refuses a login no account answers to |
 | 4 | Octoform | States who will be invited, as what, and that they will be emailed about it |
-| 5 | Repository operator | Confirms |
+| 5 | Repository operator | Confirms, or has already done so with `--yes` |
 | 6 | Octoform | Sends exactly one invitation and reports the outcome |
 
 ## Why this is a command and not a policy
 
 An invitation is an act addressed to a person, who is then emailed about it. A
 file that listed members authoritatively would remove somebody the first time a
-name was mistyped, and would send an invitation because a schedule fired rather
-than because anybody decided to.
+name was mistyped, and would send an invitation because a line changed rather than
+because anybody decided to invite that person.
 
 GitHub's own note on the endpoint — that inviting people too quickly runs into
 secondary rate limiting — is the API agreeing that this is not a bulk
@@ -66,6 +65,17 @@ There is no diff here, so the two "already done" states carry it instead:
 - Already invited: reported **with how long they have been waiting**, exit `0`,
   nothing sent. A second invitation is not what a stale one needs.
 
+## How it ends
+
+| Exit | Meaning |
+| --- | --- |
+| `0` | The invitation was sent, or there was nothing to send |
+| `1` | Declined at the prompt |
+| `2` | The role is not one GitHub accepts, or the account is personal |
+| `3` | There is no token, it lacks a scope or a user, or GitHub refused it |
+| `4` | No GitHub account answers to the login, or it could not be looked up |
+| `5` | GitHub refused the invitation |
+
 ## Internal states
 
 | State | Description | Responsibility |
@@ -79,14 +89,15 @@ There is no diff here, so the two "already done" states carry it instead:
 
 - `CONFIGURATION_RESOLVED` → `inviteMember()` → `MEMBERSHIP_CHANGED`
 - `CONFIGURATION_RESOLVED` → `inviteMember()` → `CONFIGURATION_RESOLVED` when
-  the confirmation is declined, the login or role is refused, or GitHub refuses
-  the request
+  there was nothing to send, the confirmation is declined, the login or role is
+  refused, or GitHub refuses the request
 
 ## Vocabulary
 
 **Repository operator** names, confirms.
 **Octoform** checks, resolves, states, asks, sends, reports. It never invites
-more than one person, and never without asking.
+more than one person. It asks before it sends, unless `--yes` replaces the
+question.
 
 ## References
 

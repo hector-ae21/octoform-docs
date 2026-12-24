@@ -2,12 +2,11 @@
 !include _theme.iuml
 
 participant "Applier" as Applier
-participant "Organisation settings" as Settings
+participant "Organization settings" as Settings
 participant "Property definitions" as Definitions
-participant "Teams" as Teams
-participant "Team membership" as Membership
-participant "Organisation roles" as Roles
-participant "Organisation rulesets" as Rulesets
+participant "Teams, membership\nand roles" as Teams
+participant "Organization rulesets" as Rulesets
+participant "Property values" as Values
 participant "Repositories" as Repos
 
 Applier -> Settings : one PATCH for every declared field
@@ -19,22 +18,17 @@ end note
 Applier -> Definitions : one write per property
 note right
   The current definition is read before it is
-  written, because the endpoint replaces.
+  written, because the endpoint replaces it.
 end note
 
 group Ordered by the dependency graph
-  Applier -> Teams : create, update or delete
-  Teams --> Applier : outcome per team
-  Applier -> Membership : add, promote or remove
+  Applier -> Teams : create, update, add, grant or remove
+  Teams --> Applier : one outcome per change
   note right
-    A member of a team created in this same run
-    waits for that team. If it failed, this is
+    Somebody joining a team created in this run
+    waits for that team, and so does a role
+    granted to it. If the team failed, they are
     blocked rather than attempted.
-  end note
-  Applier -> Roles : grant or revoke
-  note right
-    A team granted a role waits for the team
-    for the same reason.
   end note
 end
 
@@ -44,9 +38,12 @@ note right
   repositories the file may never name.
 end note
 
-Applier -> Repos : per-repository plan
+Applier -> Values : equal values, up to 30 repositories a request
+
+Applier -> Repos : per-repository changes, several at a time
 note right
-  Every repository is worked on only after the
-  account above it agrees with the file.
+  Every repository is attempted after the
+  account stage has ended, including when a
+  change of that stage failed.
 end note
 @enduml

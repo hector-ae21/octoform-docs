@@ -1,19 +1,18 @@
 ---
-title: inspectMembers()
+title: UC-12 inspectMembers()
 description: Specification of the read-only use case that reports who is in an organization and which of the people the configuration names are not.
 ---
 
-# `inspectMembers()`
+# UC-12 `inspectMembers()`
 
 ## Use-case information
 
 | Attribute | Value |
 | --- | --- |
+| Identifier | UC-12 |
 | Name | `inspectMembers()` |
 | Primary actor | Repository operator |
 | Goal | Know who is in the organization, and which of the people the configuration names are not |
-| Level | User goal |
-| Type | Secondary |
 | Precondition | The selected account is an organization; the token can read its membership |
 | Successful postcondition | The four listings and the comparison are reported; nothing is changed |
 | Failure postcondition | The reason is reported; no listing is presented as complete when it was not |
@@ -78,7 +77,7 @@ else in the product, applied to a listing rather than to a field.
 
 - `CONFIGURATION_RESOLVED` → `inspectMembers()` → `MEMBERSHIP_REPORTED`
 - `CONFIGURATION_RESOLVED` → `inspectMembers()` → `CONFIGURATION_RESOLVED` when
-  the account is personal, or a listing cannot be read
+  the account is personal, exit `2`, or a listing cannot be read, exit `3` or `5`
 
 ## Vocabulary
 

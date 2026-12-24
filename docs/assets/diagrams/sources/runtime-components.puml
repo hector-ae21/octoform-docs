@@ -2,10 +2,11 @@
 !include _theme.iuml
 top to bottom direction
 
-actor "CLI user or workflow" as User
-component "TypeScript consumer" as Consumer
-file "YAML policy and imports" as YAML
-cloud "GitHub REST API" as GitHub
+actor "Repository operator or\nautomation workflow" as User
+component "Integrating application" as Consumer
+file "YAML policy\nand imports" as YAML
+file "Saved plan" as SavedPlan
+cloud "GitHub API\nREST and GraphQL" as GitHub
 
 package "Interface adapters" {
   component "CLI parser and dispatcher" as CLI
@@ -14,41 +15,48 @@ package "Interface adapters" {
 }
 
 package "Application orchestration" {
-  component "Command services\n\naudit · classify · properties sync\nplan · apply" as Commands
+  component "Command services\n\naudit · classify · properties sync\nplan · apply · apply --plan\nconfig · inspect · members" as Commands
 }
 
 package "Domain and configuration" {
-  component "Configuration loader\nand import composer" as Loader
-  component "Repository selector" as Selector
-  component "Policy resolver" as Resolver
-  component "Desired-state planner" as Planner
+  component "Configuration\nload, compose, select, resolve" as Configuration
+  component "Plan artifact\nbuild, read, verify" as Artifact
+  component "Desired-state planner\naccount and repository" as Planner
+  component "Dependency graph" as Graph
 }
 
 package "GitHub infrastructure" {
-  component "Repository observer" as Observer
-  component "Capability probes" as Capabilities
+  component "Observer and\ncapability probes" as Observer
   component "Change applier" as Applier
-  component "Octokit client" as Client
+  component "GraphQL transport" as GraphQL
 }
 
 User --> CLI
 Consumer --> PublicAPI
-YAML --> Loader
+YAML --> Configuration
+SavedPlan <--> Artifact
 CLI --> Commands : validated command intent
+CLI --> Artifact : plan --out
 PublicAPI --> Commands : service invocation
 PublicAPI --> Planner : pure planning export
-Commands --> Loader : normalized Config
-Commands --> Selector : discovered repository set
-Commands --> Resolver : effective PolicySet
-Commands --> Observer : policy-relevant state
-Commands --> Capabilities : availability evidence
+Commands --> Configuration : policy in force
+Commands --> Artifact : apply --plan
+Commands --> Observer : current state and evidence
 Commands --> Planner : desired + observed + evidence
-Commands --> Applier : confirmed executable Change[]
-Commands --> Report : findings, changes and outcomes
-Report --> CLI
-Selector --> Client
-Observer --> Client
-Capabilities --> Client
-Applier --> Client
-Client --> GitHub : authenticated REST
+Commands --> Applier : confirmed Change[]
+Commands --> Report : findings, changes, outcomes
+Planner --> Graph : prerequisites
+Applier --> Graph : order and blocked dependents
+Observer --> GraphQL
+Applier --> GraphQL
+Observer --> GitHub : REST reads
+Applier --> GitHub : REST writes
+GraphQL --> GitHub : HTTPS
+
+note as Omitted
+  <b>Not drawn, to keep the picture readable</b>
+  The CLI also loads the configuration and opens
+  the GitHub client. The public exports also reach
+  Configuration, Plan artifact, Observer and Applier.
+end note
 @enduml

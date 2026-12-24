@@ -1,7 +1,7 @@
 @startuml uc-remove-member
 !include _theme.iuml
 
-state removeMember as "removeMember()" {
+state removeMember as "UC-14 removeMember()" {
 
   state " " as NamingOnePerson
   state " " as Guarding
@@ -10,17 +10,18 @@ state removeMember as "removeMember()" {
 
   [*] --> NamingOnePerson
   note on link
-  <b>Operator</b> names one login to take out of the
-  organisation
+  <b>Repository operator</b> names one login to take out of the
+  organization
   end note
 
   NamingOnePerson --> Guarding
   note on link
   <b>Octoform</b> refuses two people whatever else is true
-  • the only remaining owner, because an organisation
+  • the only remaining owner, because an organization
     with no owners cannot be administered by anybody
   • the account this run is authenticated as, because it
-    could not put itself back
+    could not put itself back; when that account is
+    unknown, no owner can be removed
   Neither is an API error: GitHub performs both happily
   end note
 
@@ -33,7 +34,7 @@ state removeMember as "removeMember()" {
 
   Asking --> Removing
   note on link
-  <b>Operator</b> confirms
+  <b>Repository operator</b> confirms, unless --yes already did
   end note
 
   Removing --> [*]
@@ -44,10 +45,18 @@ state removeMember as "removeMember()" {
   end note
 }
 
-removeMember --> CONFIGURATION_RESOLVED
+removeMember --> MEMBERSHIP_CHANGED
 note on link
-a guard exits 4 and nothing is attempted;
-declining exits 1; somebody who is neither
-a member nor invited is reported and exits 0
+one membership was removed, or one
+invitation withdrawn; exit 0
+end note
+
+removeMember -[#A78BFA]-> CONFIGURATION_RESOLVED
+note on link
+a guard exits 4 and nothing is attempted ·
+declining exits 1 · no token, or a refused one,
+exits 3 · a refused request exits 5 ·
+somebody who is neither a member nor invited
+is reported and exits 0
 end note
 @enduml

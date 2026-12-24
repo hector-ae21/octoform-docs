@@ -2,38 +2,33 @@
 !include _theme.iuml
 
 start
-:Read the saved plan file;
+:Read the plan file and check its shape;
+:Ask GitHub for the authenticated actor\nand each account's numeric identity;
 
-if (Schema version supported?) then (no)
-  :Refuse: unsupported-schema-version; <<#173B69>>
+if (Schema version, Octoform version\nand expiry hold?) then (no)
+  :Refuse: unsupported-schema-version,\noctoform-version-mismatch or expired; <<#173B69>>
   stop
 endif
 
-if (Still within its expiry?) then (no)
-  :Refuse: expired; <<#173B69>>
+if (Same actor, same accounts?) then (no)
+  :Refuse: actor-mismatch or\nowner-identity-mismatch; <<#173B69>>
   stop
 endif
 
-:Resolve the authenticated actor;
-if (Same actor that produced the plan?) then (no)
-  :Refuse: actor-mismatch; <<#173B69>>
+if (Source files and resolved\nconfiguration unchanged?) then (no)
+  :Refuse: source-digest-mismatch or\nconfig-digest-mismatch; <<#173B69>>
   stop
 endif
 
-:Resolve each target account's numeric identity;
-if (Every identity unchanged?) then (no)
-  :Refuse: owner-identity-mismatch; <<#173B69>>
+:Show the recorded changes and ask;
+if (Confirmed, or --yes?) then (no)
+  :Exit 1 without mutation; <<#173B69>>
   stop
 endif
 
-:Reload the configuration from the recorded path;
-if (Every source file digest unchanged?) then (no)
-  :Refuse: source-digest-mismatch; <<#173B69>>
-  stop
-endif
-
-if (Resolved configuration digest unchanged?) then (no)
-  :Refuse: config-digest-mismatch; <<#173B69>>
+:Read GitHub again for every account\nwith changes, and plan it again;
+if (Every recorded change would\nstill be sent unchanged?) then (no)
+  :Refuse the whole plan, for every\naccount, naming what moved; <<#173B69>>
   stop
 endif
 
@@ -43,6 +38,6 @@ note right
   repaired or re-planned.
 end note
 
-:Apply exactly the recorded operations;
+:Send exactly the recorded operations;
 stop
 @enduml

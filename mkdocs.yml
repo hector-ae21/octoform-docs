@@ -171,30 +171,37 @@ nav:
       - Architecture overview: architecture/index.md
       - Requirements:
           - Requirements overview: architecture/requirements/index.md
+          - Vision and context:
+              - Vision: architecture/requirements/vision.md
+              - Stakeholders: architecture/requirements/stakeholders.md
+              - Glossary: architecture/requirements/glossary.md
+              - Operator context: architecture/requirements/operator-context.md
+              - System context: architecture/requirements/system-context.md
           - Actors and use cases: architecture/requirements/actors-and-use-cases.md
-          - Operator context: architecture/requirements/operator-context.md
-          - System context: architecture/requirements/system-context.md
           - Use-case specifications:
-              - Specification catalogue: architecture/requirements/use-cases/index.md
-              - validateConfiguration(): architecture/requirements/use-cases/validate-configuration.md
-              - migrateConfiguration(): architecture/requirements/use-cases/migrate-configuration.md
-              - inspectConfiguration(): architecture/requirements/use-cases/inspect-configuration.md
-              - inspectCapabilities(): architecture/requirements/use-cases/inspect-capabilities.md
-              - auditRepositories(): architecture/requirements/use-cases/audit-repositories.md
-              - planChanges(): architecture/requirements/use-cases/plan-changes.md
-              - savePlan(): architecture/requirements/use-cases/save-plan.md
-              - applyPlan(): architecture/requirements/use-cases/apply-plan.md
-              - applySavedPlan(): architecture/requirements/use-cases/apply-saved-plan.md
-              - classifyRepositories(): architecture/requirements/use-cases/classify-repositories.md
-              - syncProperties(): architecture/requirements/use-cases/sync-properties.md
-              - inspectMembers(): architecture/requirements/use-cases/inspect-members.md
-              - inviteMember(): architecture/requirements/use-cases/invite-member.md
-              - removeMember(): architecture/requirements/use-cases/remove-member.md
-              - convertMember(): architecture/requirements/use-cases/convert-member.md
+              - Specification catalog: architecture/requirements/use-cases/index.md
+              - UC-01 validateConfiguration(): architecture/requirements/use-cases/validate-configuration.md
+              - UC-02 migrateConfiguration(): architecture/requirements/use-cases/migrate-configuration.md
+              - UC-03 inspectConfiguration(): architecture/requirements/use-cases/inspect-configuration.md
+              - UC-04 inspectCapabilities(): architecture/requirements/use-cases/inspect-capabilities.md
+              - UC-05 auditRepositories(): architecture/requirements/use-cases/audit-repositories.md
+              - UC-06 planChanges(): architecture/requirements/use-cases/plan-changes.md
+              - UC-07 savePlan(): architecture/requirements/use-cases/save-plan.md
+              - UC-08 applyPlan(): architecture/requirements/use-cases/apply-plan.md
+              - UC-09 applySavedPlan(): architecture/requirements/use-cases/apply-saved-plan.md
+              - UC-10 classifyRepositories(): architecture/requirements/use-cases/classify-repositories.md
+              - UC-11 syncProperties(): architecture/requirements/use-cases/sync-properties.md
+              - UC-12 inspectMembers(): architecture/requirements/use-cases/inspect-members.md
+              - UC-13 inviteMember(): architecture/requirements/use-cases/invite-member.md
+              - UC-14 removeMember(): architecture/requirements/use-cases/remove-member.md
+              - UC-15 convertMember(): architecture/requirements/use-cases/convert-member.md
+          - Supplementary specification: architecture/requirements/supplementary-specification.md
       - Software structure:
           - Container view: architecture/software/container-view.md
           - Runtime components: architecture/software/runtime-components.md
           - Domain model: architecture/software/domain-model.md
+          - Deployment view: architecture/software/deployment-view.md
+          - Use-case realizations: architecture/software/use-case-realizations.md
       - Behavior:
           - Configuration loading: architecture/behavior/configuration-loading.md
           - Policy resolution: architecture/behavior/policy-resolution.md
@@ -206,6 +213,22 @@ nav:
           - Trust and data flow: architecture/trust/trust-and-data-flow.md
           - Automation patterns: architecture/delivery/automation-patterns.md
           - Release pipelines: architecture/delivery/release-pipelines.md
+      - Decisions and verification:
+          - Decision records:
+              - Decision overview: architecture/decisions/index.md
+              - ADR-001 Omission means unmanaged: architecture/decisions/adr-001-omission-means-unmanaged.md
+              - ADR-002 No local state: architecture/decisions/adr-002-no-local-state.md
+              - ADR-003 Block what cannot be proven: architecture/decisions/adr-003-block-what-cannot-be-proven.md
+              - ADR-004 Capability from evidence: architecture/decisions/adr-004-capability-from-evidence.md
+              - ADR-005 Bind a saved plan: architecture/decisions/adr-005-bind-a-saved-plan.md
+              - ADR-006 Read again before writing: architecture/decisions/adr-006-read-again-before-writing.md
+              - ADR-007 Membership outside the plan: architecture/decisions/adr-007-membership-outside-the-plan.md
+              - ADR-008 Order from prerequisites: architecture/decisions/adr-008-order-from-prerequisites.md
+              - ADR-009 GraphQL only where needed: architecture/decisions/adr-009-graphql-only-where-needed.md
+              - ADR-010 No rollback command: architecture/decisions/adr-010-no-rollback-command.md
+              - ADR-011 No ecosystem special cases: architecture/decisions/adr-011-no-ecosystem-special-cases.md
+          - Traceability matrix: architecture/verification/traceability-matrix.md
+          - Risks and limits: architecture/verification/risks-and-limits.md
   - Security:
       - Security overview: security/index.md
       - Trust and data boundaries: security/trust-and-data.md

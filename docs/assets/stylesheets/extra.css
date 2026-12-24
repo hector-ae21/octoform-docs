@@ -103,7 +103,10 @@
   margin-top: 0.7rem;
 }
 
+/* The scroll padding keeps a link that receives keyboard focus away from the
+   clipped edge of a long sidebar. */
 .md-sidebar__scrollwrap {
+  scroll-padding-block: 2.4rem;
   scrollbar-color: var(--octo-border) transparent;
 }
 
@@ -119,10 +122,10 @@
   padding: 0 0 0 0.7rem;
 }
 
-/* Material pins the section heading while the rest of the navigation scrolls.
-   It needs an opaque background of its own, otherwise the links pass visibly
-   underneath it. The mix reproduces the translucent panel over the page, so
-   the heading is opaque without reading as a different surface. */
+/* Material pins the title of a navigation list while its links scroll. It needs
+   an opaque background of its own, otherwise the links pass visibly underneath
+   it. The mix reproduces the translucent panel over the page, so the heading is
+   opaque without reading as a different surface. */
 .md-sidebar--primary .md-nav__title,
 .md-sidebar--secondary .md-nav__title {
   background: color-mix(in srgb, var(--octo-panel) 72%, var(--md-default-bg-color));
@@ -143,6 +146,14 @@
   .md-nav__link.md-nav__container {
   background: color-mix(in srgb, var(--octo-panel) 72%, var(--md-default-bg-color));
   box-shadow: none !important;
+}
+
+/* Material also pins the heading of the current section. In a long section the
+   links then scroll half hidden underneath it, where they are hard to press and
+   a focused one can be covered. The heading scrolls with its links instead. */
+.md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active >
+  .md-nav__link {
+  position: static;
 }
 
 .md-sidebar--primary .md-nav__link.md-nav__container > a.md-nav__link {

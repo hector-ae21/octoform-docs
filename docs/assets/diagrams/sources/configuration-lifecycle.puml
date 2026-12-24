@@ -1,18 +1,22 @@
 @startuml configuration-lifecycle
 !include _theme.iuml
-
+hide empty description
 [*] --> Unloaded
-Unloaded --> Loading : command or API call supplies path
-Loading --> Invalid : parse, import, owner or type error
-Loading --> Normalized : composition and validation succeed
-Invalid --> [*] : report ConfigError
+Unloaded --> Loading : a command or an API call\nsupplies the path
+Loading --> Invalid : parse, shape, import, owner,\ncredential or seed-file error
+Loading --> Normalized : composed and valid
+Invalid --> [*] : ConfigError, exit 2
 Normalized --> Resolving : repository selected
-Resolving --> InventoryOnly : excluded, archived or manage false
-Resolving --> Effective : applicable policy resolved
-InventoryOnly --> [*] : audit visibility or no mutation
-Effective --> Observing : request policy-relevant GitHub state
-Observing --> Planned : readable or explicitly unreadable evidence captured
-Observing --> Failed : unhandled discovery or API failure
+Resolving --> Skipped : archived, unless the\npolicy unarchives it
+Resolving --> Unresolved : recorded type\ncould not be read
+Resolving --> Effective : policy resolved
+Effective --> Observing : read the repository
+Observing --> Unexamined : the repository itself\ncould not be read
+Observing --> InventoryOnly : manage is false
+Observing --> Planned : every value read,\nor marked unreadable
+Skipped --> [*] : named as skipped
+Unresolved --> [*] : not examined, exit 4
+Unexamined --> [*] : not examined, exit 4
+InventoryOnly --> [*] : nothing planned
 Planned --> [*] : changes returned
-Failed --> [*] : command reports failure
 @enduml

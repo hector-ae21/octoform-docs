@@ -5,39 +5,38 @@ left to right direction
 actor "Automation workflow" as Automation
 actor "Integrating application" as Application
 
-rectangle "Octoform 0.4 · non-interactive use" {
-  package "Reachable without a prompt" {
-    usecase "validateConfiguration()" as Validate
-    usecase "auditRepositories()" as Audit
-    usecase "planChanges()" as Plan
-    usecase "savePlan()" as Save
+rectangle "Octoform 0.5 · non-interactive use" {
+  package "Without a prompt" as Free {
+    usecase "UC-01\nvalidateConfiguration()" as U1
+    usecase "UC-02\nmigrateConfiguration()" as U2
+    usecase "UC-03\ninspectConfiguration()" as U3
+    usecase "UC-04\ninspectCapabilities()" as U4
+    usecase "UC-05\nauditRepositories()" as U5
+    usecase "UC-06\nplanChanges()" as U6
+    usecase "UC-07\nsavePlan()" as U7
+    usecase "UC-10\nclassifyRepositories()" as U10
+    usecase "UC-11\nsyncProperties()" as U11
+    usecase "UC-12\ninspectMembers()" as U12
   }
-  package "Reachable only with --yes" {
-    usecase "applyPlan()" as Apply
-    usecase "applySavedPlan()" as ApplySaved
+  package "Only with --yes" as Yes {
+    usecase "UC-08\napplyPlan()" as U8
+    usecase "UC-09\napplySavedPlan()" as U9
+    usecase "UC-13\ninviteMember()" as U13
+    usecase "UC-14\nremoveMember()" as U14
+    usecase "UC-15\nconvertMember()" as U15
   }
-  usecase "embedGovernanceServices()" as Embed
 }
 
-Automation --> Validate
-Automation --> Audit
-Automation --> Plan
-Automation --> Save
-Automation --> Apply
-Automation --> ApplySaved
-Application --> Embed
+U1 -[hidden]-> U2
+U3 -[hidden]-> U4
+U5 -[hidden]-> U6
+U7 -[hidden]-> U10
+U11 -[hidden]-> U12
+U8 -[hidden]-> U9
+U13 -[hidden]-> U14
 
-Apply ..> Plan : <<include>>
-ApplySaved ..> Save : <<include>>
-
-note bottom of Embed
-  An automation workflow is the same actor role as an operator
-  minus the ability to answer a prompt. It reaches the same use
-  cases; --yes replaces the confirmation step, so the review it
-  represents has to exist outside Octoform.
-
-  An integrating application calls exported functions directly
-  and therefore owns authentication, invocation and error
-  handling around them.
-end note
+Automation --> Free
+Automation --> Yes
+Application --> Free
+Application --> Yes
 @enduml

@@ -1,0 +1,40 @@
+@startuml realization-plan
+!include _theme.iuml
+hide footbox
+
+actor "Repository operator" as Operator
+participant "cli.ts" as CLI
+participant "config/resolve.ts" as Config
+participant "commands/plan.ts" as Plan
+participant "github/client.ts" as Client
+participant "core/organization.ts" as Organization
+participant "core/plan.ts" as Planner
+participant "report/format.ts" as Report
+
+Operator -> CLI : octoform plan [filters]
+CLI -> Config : loadConfigWithSources(path)
+Config --> CLI : ResolvedConfig, or a ConfigError
+CLI -> Plan : plan(scope, filter)
+Plan -> Client : account kind, actor, repositories, recorded types
+Client --> Plan : inventory, with unreadable values marked
+
+opt run not narrowed, and an organization block exists
+  Plan -> Client : read the account
+  Plan -> Organization : planOrganization(state, policy)
+  Organization --> Plan : changes and blocked changes
+end
+
+loop each selected repository, several at a time
+  Plan -> Config : resolvePolicy(scope, repository)
+  Config --> Plan : effective PolicySet
+  Plan -> Client : settings, evidence and named resources
+  Client --> Plan : RepoDetail, or the repository is not examined
+  Plan -> Planner : planRepo(detail, policy, evidence)
+  Planner --> Plan : changes and blocked changes
+end
+
+Plan -> Report : changes, reasons and summary
+Report --> Operator : plan as text
+Plan --> CLI : PlanResult
+CLI --> Operator : JSON when asked, saved plan with --out, exit class
+@enduml

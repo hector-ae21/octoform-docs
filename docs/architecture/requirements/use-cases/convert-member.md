@@ -1,19 +1,18 @@
 ---
-title: convertMember()
+title: UC-15 convertMember()
 description: Specification of the confirmed write use case that turns one organization member into an outside collaborator.
 ---
 
-# `convertMember()`
+# UC-15 `convertMember()`
 
 ## Use-case information
 
 | Attribute | Value |
 | --- | --- |
+| Identifier | UC-15 |
 | Name | `convertMember()` |
 | Primary actor | Repository operator |
 | Goal | Turn one named member into an outside collaborator |
-| Level | User goal |
-| Type | Secondary |
 | Precondition | The selected account is an organization; the named person is a member; the token can administer its membership |
 | Successful postcondition | Exactly one membership was converted, and what the person keeps was stated |
 | Failure postcondition | Nothing was converted, and the reason is a guard, a non-member, or GitHub's refusal |
@@ -37,7 +36,7 @@ description: Specification of the confirmed write use case that turns one organi
 | 2 | Octoform | Applies the same two refusals a removal does |
 | 3 | Octoform | Refuses somebody who is not a member, and reports somebody who is already an outside collaborator without changing anything |
 | 4 | Octoform | States that they stop being a member and keep only the repositories their current teams allow |
-| 5 | Repository operator | Confirms |
+| 5 | Repository operator | Confirms, or has already done so with `--yes` |
 | 6 | Octoform | Converts them and reports the outcome |
 
 ## A narrowing that is still a departure
@@ -47,15 +46,24 @@ teams give them. But they do leave the organization, and everything that
 follows from membership goes with it.
 
 So it is guarded exactly like a removal, by the same two refusals — the only
-remaining owner, and the account the run is authenticated as. Treating it as a
+remaining owner, and the account the run is authenticated as, or any owner when
+that account is unknown. Treating it as a
 softer operation because the outcome sounds softer would put the same lockout
 one command away.
 
-## Two states that are not failures
+## How it ends
 
-- **Already an outside collaborator.** Reported, exit `0`, nothing changed.
-- **Not a member at all.** Refused, exit `4`: there is no membership to
-  convert, and inventing one by inviting them would not be what was asked for.
+| Exit | Meaning |
+| --- | --- |
+| `0` | Converted, or the person was already an outside collaborator |
+| `1` | Declined at the prompt |
+| `2` | The account is personal |
+| `3` | There is no token, it lacks a scope or a user, or GitHub refused it |
+| `4` | A guard refused it, or the person is not a member |
+| `5` | GitHub refused the request |
+
+Somebody who is not a member is not invited instead: that would not be what was
+asked for.
 
 ## Internal states
 

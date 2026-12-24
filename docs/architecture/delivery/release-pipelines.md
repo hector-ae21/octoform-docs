@@ -10,21 +10,33 @@ The exact package version identifies an immutable executable. The documentation
 publication tag identifies an editorial source revision, while Mike exposes
 the compatible `MAJOR.MINOR` line described by that revision.
 
-<div class="octoform-diagram" role="region" aria-label="Scrollable UML release pipeline sequence diagram" tabindex="0" markdown>
+## Application release
 
-![UML sequence diagram showing version-branch merges, npm trusted publishing, GitHub Releases, documentation verification, versioned mike deployment, and GitHub Pages](../../assets/diagrams/release-pipelines.svg)
+<div class="octoform-diagram" role="region" aria-label="Scrollable UML application release sequence diagram" tabindex="0" markdown>
+
+![UML sequence diagram of an application release: a reviewed merge to the version branch, a checked and tagged version, trusted publishing to npm, and a GitHub Release with the reference files](../../assets/diagrams/release-pipelines.svg)
 
 </div>
 
 [Open the PlantUML source](../../assets/diagrams/sources/release-pipelines.puml)
 
-## Application release
-
-A reviewed merge to the version branch triggers version and tag checks, full
-package verification, an annotated tag, npm trusted publishing through OIDC
-with provenance, and a GitHub Release.
+The full verification runs on every pull request, on Node.js 20, 22 and 24. A
+reviewed merge to the version branch then checks the release metadata and creates
+an annotated tag. The release workflow starts on that tag: it checks that the tag
+matches the package version, that the version was not published from another
+commit, and that the generated reference files are current. It publishes to npm
+through OIDC trusted publishing with provenance, creates the GitHub Release, and
+attaches the reference files with their checksums.
 
 ## Documentation release
+
+<div class="octoform-diagram" role="region" aria-label="Scrollable UML documentation release sequence diagram" tabindex="0" markdown>
+
+![UML sequence diagram of a documentation release: a reviewed merge to the default branch, verification, a publication tag, a versioned deployment to GitHub Pages, and a check of the published addresses](../../assets/diagrams/documentation-release-pipeline.svg)
+
+</div>
+
+[Open the PlantUML source](../../assets/diagrams/sources/documentation-release-pipeline.puml)
 
 Every reviewed revision reaching the default `v0.x` branch is verified and
 receives a complete immutable publication tag. That editorial patch advances

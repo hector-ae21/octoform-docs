@@ -1,7 +1,7 @@
 @startuml uc-audit-repositories
 !include _theme.iuml
 
-state auditRepositories as "auditRepositories()" {
+state auditRepositories as "UC-05 auditRepositories()" {
 
   state " " as RequestingAudit
   state " " as Observing
@@ -9,8 +9,9 @@ state auditRepositories as "auditRepositories()" {
 
   [*] --> RequestingAudit
   note on link
-  <b>Operator</b> asks which selected repositories fail the
-  declared audit rules
+  <b>Repository operator</b> asks which selected repositories fail the
+  audit rules: a missing type always counts, unless
+  the configuration turns that rule off
   end note
 
   RequestingAudit --> Observing
@@ -29,18 +30,22 @@ state auditRepositories as "auditRepositories()" {
 
   Reporting --> [*]
   note on link
-  <b>Operator</b> reads the findings as evidence, not as a
+  <b>Repository operator</b> reads the findings as evidence, not as a
   plan: no desired state was declared for them
   end note
 }
 
 auditRepositories --> FINDINGS_REPORTED
 note on link
-findings were reported; exit 1
+findings were reported; exit 1 · the recorded
+types could not be read, exit 4 · no token, or
+GitHub refused it, exit 3 · an account could not
+be read, exit 5
 end note
 
 auditRepositories -[#A78BFA]-> FINDINGS_REPORTED
 note on link
-nothing was found; exit 0
+nothing was found, and everything was checked;
+exit 0
 end note
 @enduml

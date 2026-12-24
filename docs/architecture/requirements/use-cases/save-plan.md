@@ -1,22 +1,21 @@
 ---
-title: savePlan()
+title: UC-07 savePlan()
 description: Specification of the use case that turns a reviewed plan into a verifiable artifact so approval and execution can be separated.
 ---
 
-# `savePlan()`
+# UC-07 `savePlan()`
 
 ## Use-case information
 
 | Attribute | Value |
 | --- | --- |
+| Identifier | UC-07 |
 | Name | `savePlan()` |
 | Primary actor | Change reviewer |
-| Goal | Turn a reviewed plan into an artifact that someone else, or something else, can carry out unchanged |
-| Level | User goal |
-| Type | Primary, essential to the 0.4 release |
+| Goal | Turn a plan into an artifact that can be reviewed now and carried out later, unchanged |
 | Precondition | A plan can be produced for the selection |
 | Successful postcondition | An artifact exists on disk recording the operations and the identity they were produced under |
-| Failure postcondition | No artifact is written |
+| Failure postcondition | No artifact is written, and the account that could not be planned is named |
 | Command | `octoform plan --out <path>` |
 
 ## Specification diagram
@@ -40,18 +39,40 @@ description: Specification of the use case that turns a reviewed plan into a ver
 
 ## What the artifact records
 
-Four things, each of which [`applySavedPlan()`](apply-saved-plan.md) will
-re-check before acting:
+The artifact is a JSON file. Besides the changes and the blocked changes of each
+account, it records what [`applySavedPlan()`](apply-saved-plan.md) checks before
+acting:
 
+- the **schema version** of the file and the **Octoform version** that wrote it;
 - the **authenticated actor** the plan was produced as;
 - each account's **numeric identity**, which is stable across renames;
-- a **digest of every configuration source file** that contributed;
-- a **digest of the resolved configuration** itself, computed over a
+- the **time of the observation** and the **expiry**;
+- a **SHA-256 digest of every configuration source file** that contributed;
+- a **SHA-256 digest of the resolved configuration** itself, computed over a
   canonical form so that reordering keys is not treated as a change.
 
 Recording both digests is deliberate. The source digest catches an edited
-file; the structural digest catches a document that was rewritten to look
-different while meaning the same, or the reverse.
+file; the structural digest catches a document that means something different.
+
+The content of the [seed files](../../../configuration/files.md) that a policy
+copies is not recorded or covered by a digest: the plan names their paths only.
+
+The file is neither signed nor encrypted, and it holds no key. The digests show
+that the configuration changed since the plan was made. They do not prove who wrote the
+file, and somebody who can rewrite it can also recompute them.
+
+## What is saved, and when nothing is
+
+| Situation | Result |
+| --- | --- |
+| Every selected account was planned | The artifact is written |
+| An account could not be planned | Nothing is written, and the account is named |
+| A repository could not be read | The artifact is written without changes for it, and the repository is named |
+| The token exposes no login | Nothing is written: there is no actor to bind the plan to |
+| The path cannot be written | Nothing is saved, and the error is reported |
+
+The run ends on the class of the plan, with two exceptions. A token that exposes no
+login ends it on `2`, and a path that cannot be written ends it on `5`.
 
 ## Why the problem is worth an artifact
 
@@ -62,7 +83,9 @@ anything the first did not describe.
 
 ## Handling
 
-The artifact carries no credential. It does name private repositories and
+The artifact carries no credential, and is created readable by its owner only
+where the platform supports file modes. A file that already exists at that path
+keeps the permissions it had, so prefer a new path. The artifact does name private repositories and
 their settings, so it deserves the same care as the configuration: it is not
 a build log attachment.
 
@@ -80,10 +103,11 @@ go stale. `--expires-in <minutes>` narrows the window.
 ## Connection with the operator context
 
 - `CONFIGURATION_RESOLVED` → `savePlan()` → `PLAN_SAVED`
+- `CONFIGURATION_RESOLVED` → `savePlan()` → `CONFIGURATION_RESOLVED` when no
+  artifact could be written
 
-`PLAN_SAVED` is one of only two states in the context from which work can
-continue in a later invocation, and it is the only one that survives the
-process exiting.
+Work can continue from two states of the context, `PLAN_PRESENTED` and
+`PLAN_SAVED`. Only `PLAN_SAVED` survives the process exiting.
 
 ## Vocabulary
 

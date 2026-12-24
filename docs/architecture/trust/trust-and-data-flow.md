@@ -10,7 +10,7 @@ network, and GitHub-controlled boundaries.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML trust and data-flow diagram" tabindex="0" markdown>
 
-![UML data-flow diagram showing reviewed configuration, seed files, environment secrets, the Octoform process, logs, HTTPS transport, GitHub API, and repository state](../../assets/diagrams/trust-and-data-flow.svg)
+![UML data-flow diagram showing reviewed configuration, seed files, environment secrets, the Octoform process, saved plans, logs, HTTPS transport, GitHub API, and repository state](../../assets/diagrams/trust-and-data-flow.svg)
 
 </div>
 
@@ -20,19 +20,25 @@ network, and GitHub-controlled boundaries.
 
 | Flow | Control |
 | --- | --- |
-| Token → process | Use environment injection, minimum permissions, protected secret storage, and rotation. |
+| Token → process | Read from `GITHUB_TOKEN`, then `GH_TOKEN`; a library caller can pass one. Use environment injection, minimum permissions, protected secret storage, and rotation. |
 | Configuration → process | Require repository review because it selects owners, repositories, desired values, and local content. |
-| Seed files → process | Review content and relative path provenance before permitting creation. |
+| Seed files → process | Octoform refuses a seed path outside the directory of the file that declares it. Review the content before permitting creation. |
+| Process ↔ saved plan | Keep the file where only the people and jobs that apply it can read or replace it. Its checks show that the configuration, the token, an account or GitHub changed; they do not prove who wrote it. |
 | Process ↔ GitHub | Use authenticated HTTPS; treat response fields and status codes as state and capability evidence. |
+| Process → terminal | Names, values and the message of each change are escaped in findings, plans and outcomes, so they cannot carry terminal control sequences. The key of a change is printed as the configuration writes it. The error that ends a run or an account, and the errors of `properties sync`, are printed as received. |
 | Process → logs | Restrict retention and audience because names, private topology, current settings, and API errors can be sensitive. |
 
 Octoform `0.5` has no token configuration field, and rejects a
 credential-shaped value written into one. It does persist a plan when asked:
-`plan --out` writes a saved plan, with owner-only permissions where the
-platform supports them. That file carries no credential, but it does name
-private repositories and their settings, so it belongs to the same
+`plan --out` writes a saved plan. It creates the file with owner-only permissions
+where the platform supports them; a file that already exists keeps the permissions
+it had. A saved plan carries no credential, but it does name private repositories
+and their settings, and it is neither signed nor encrypted. It belongs to the same
 confidentiality boundary as the configuration and the console output — none of
 which is public-safe.
+
+[Risks and limits](../verification/risks-and-limits.md) lists what remains for the
+operator.
 
 Use [Security and trust](../../security/index.md) for credential selection,
 rotation, incident response, and automation controls.

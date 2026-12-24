@@ -11,7 +11,7 @@ engine and GitHub's external authority.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML system context diagram" tabindex="0" markdown>
 
-![UML system context showing operators and workflows entering through the CLI, applications entering through the ESM API, the governance engine, and the GitHub REST API](../../assets/diagrams/system-context.svg)
+![UML system context showing operators and workflows entering through the CLI, applications entering through the ESM API, the governance engine, and the GitHub REST and GraphQL APIs](../../assets/diagrams/system-context.svg)
 
 </div>
 
@@ -21,10 +21,11 @@ engine and GitHub's external authority.
 
 | Path | Request | Response |
 | --- | --- | --- |
-| Operator → CLI | Command, configuration path, filters, and optional confirmation | Human-readable findings, plan, outcomes, and process exit code |
-| Workflow → CLI | Reviewed checkout, command options, environment token, and external approval | Job log and exit code |
-| Application → ESM API | Typed configuration, services, or domain inputs | Typed results, changes, and errors |
+| Repository operator → CLI | Command, configuration path, filters, and optional confirmation | Human-readable findings, plan, outcomes, and process exit code |
+| Automation workflow → CLI | Reviewed checkout, command options, environment token, and external approval | Job log and exit code |
+| Integrating application → ESM API | Typed configuration, services, or domain inputs | Typed results, changes, and errors |
 | Governance engine → GitHub REST API | Authenticated state reads and permitted mutations | State, response headers, status codes, and errors used as evidence |
+| Governance engine → GitHub GraphQL API | The repository settings REST does not expose, and only when a policy manages one | Data and errors, reduced to the same vocabulary as a REST answer |
 
 ## System boundary
 
@@ -33,5 +34,11 @@ resolution, observation orchestration, deterministic comparison, confirmation,
 grouped mutation, and reporting. It does not own GitHub authorization, plan
 entitlements, repository history, CI approval policy, or rollback transactions.
 
-The released system resolves one owner per root configuration and uses REST
-only. These are current boundaries, not assumptions about future versions.
+One root configuration can declare several accounts under `owners`, which run one
+at a time in declaration order. A configuration with a single root `owner` keeps
+its meaning. Octoform talks to GitHub.com; there is no setting for another API
+address.
+
+The [deployment view](../software/deployment-view.md) places these elements on
+machines, and the [container view](../software/container-view.md) names the
+processes and files.

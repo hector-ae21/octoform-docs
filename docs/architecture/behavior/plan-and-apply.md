@@ -7,11 +7,11 @@ description: Sequence Octoform configuration, discovery, observation, planning, 
 
 The sequence view follows one `apply` invocation. It shows that the command
 calls the shared planning implementation once and retains its result for
-confirmation and execution.
+confirmation and execution. Several accounts repeat it, one at a time.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML plan and apply sequence diagram" tabindex="0" markdown>
 
-![UML sequence diagram of configuration loading, authentication, owner discovery, policy resolution, state reads, planning, confirmation, grouped mutation, and results](../../assets/diagrams/plan-apply-sequence.svg)
+![UML sequence diagram of an apply run across the CLI, the apply, plan and execute commands, the applier, and GitHub, from configuration loading to one outcome per change](../../assets/diagrams/plan-apply-sequence.svg)
 
 </div>
 
@@ -26,7 +26,7 @@ Declining confirmation terminates the invocation without writes.
 `octoform plan` followed by a separate `octoform apply` means two observations
 and two plans, which is the right shape interactively and the wrong one across
 a job boundary. To close that gap, `plan --out` writes the reviewed plan and
-`apply --plan` performs exactly it.
+`apply --plan` performs exactly it, or refuses.
 
 ## Saved plan verification
 
@@ -37,26 +37,63 @@ re-plan or investigate.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML activity diagram of saved plan verification" tabindex="0" markdown>
 
-![UML activity diagram checking a saved plan schema version, expiry, authenticated actor, target account identities, configuration source digests, and resolved configuration digest before applying its operations](../../assets/diagrams/saved-plan-verification.svg)
+![UML activity diagram checking a saved plan file, its version and expiry, the authenticated actor and accounts, and the configuration digests, then reading GitHub again before applying its operations](../../assets/diagrams/saved-plan-verification.svg)
 
 </div>
 
 [Open the PlantUML source](../../assets/diagrams/sources/saved-plan-verification.puml)
 
-The checks run in that order deliberately: the cheap, offline ones fail first,
-so an expired plan never spends a request. Verification performs no requests of
-its own beyond resolving the actor and each account's identity, which the
-caller gathers once.
+There are two groups of checks:
 
-The artifact's trust boundary is the filesystem's. Its digests detect a plan
-that no longer matches the world it was made in — a changed configuration, a
-renamed account, a different token — not an attacker who can rewrite files in
-the workspace. It is neither signed nor encrypted, and does not claim to be.
+1. **What the file claims.** The shape of the file is checked before anything
+   else. Octoform then resolves the actor and each account's identity, and checks
+   the schema version, the Octoform version, the expiry, the actor, the
+   identities and the two configuration digests.
+2. **What GitHub holds.** After the confirmation, every account with recorded
+   changes is read and planned again. If one recorded change would no longer be
+   sent unchanged, nothing is written for any account.
+
+[UC-09](../requirements/use-cases/apply-saved-plan.md) lists each check with the
+reason it reports.
+
+Each check detects one thing:
+
+| Check | What it detects |
+| --- | --- |
+| The two digests | A changed configuration, and nothing else |
+| The recorded login | A token of another account |
+| The recorded numeric identities | A login that now belongs to another account |
+| The second reading | A change on GitHub |
+
+An account whose login no longer exists ends the run before the checks, with exit
+`5`, because there is no identity to compare.
+
+The artifact's trust boundary is the filesystem's. No check stops an attacker who
+can rewrite files in the workspace. The artifact is neither signed nor encrypted,
+and does not claim to be.
+
+## Order of the writes
+
+Within one account, the changes to the account itself are sent first, then the
+property values that several repositories share, then the repositories, several at
+a time. A repository keeps this order:
+
+1. Unarchive, when the policy asks for it.
+2. The settings that share one request, including a rename. Later requests use the
+   new name.
+3. The settings changed through GraphQL, topics, and the security switches.
+4. The default-branch rename, then missing branches.
+5. Access, labels, milestones, property values, and environments.
+6. Classic branch protection, rulesets, and seed files.
+7. Archive, when the policy asks for it and nothing before it failed.
+
+[Owner reconciliation](owner-reconciliation.md) describes the account stage.
 
 ## Failure boundary
 
-The applier orders and groups endpoint-compatible changes. One group failure
-does not stop unrelated groups, and no distributed transaction rolls successful
+Every accepted change ends with exactly one outcome: applied, failed, or blocked
+because a prerequisite failed. A change that nothing reported on counts as
+failed. One group failure does not stop unrelated groups, and no distributed transaction rolls successful
 groups back. A fresh plan is the source of truth after partial failure.
 
 Use the [plan and apply guide](../../guides/plan-and-apply.md) for the operator
