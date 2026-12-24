@@ -20,6 +20,7 @@ update a workflow or a scheduled job.
 | Use `apply --yes` and it can remove something | Add [`--allow-destructive`](../commands/apply.md#destructive-changes). Without it nothing is applied for that account, and the run exits `4` |
 | Run `classify --apply` or `properties sync` unattended | Add `--yes`. They ask first now, and exit `1` when nobody answers |
 | Read `--format json` | Change the script as shown below |
+| Write a repository name after `plan`, `apply` or `audit` | Use `--repo <name>`. The word was ignored, and the command ran on every repository |
 | Pass an option that a command does not use | Remove it. It was ignored, and is now a usage error |
 | Declare an environment without `reviewers` to remove them | Write `reviewers: []`. Without the key the stored reviewers stay |
 | Name the same label, team member or other entry twice in one list | Remove the duplicate. The configuration does not load with it |

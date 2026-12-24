@@ -32,7 +32,7 @@ output for every command.
   [how to move a script](updating.md#scripts-that-read-the-json-output).
 - **An environment without `reviewers` keeps the stored ones.** `reviewers: []` removes
   them.
-- **An option a command does not use is an error**, and so is a list that names one entry
+- **An option or a word that a command does not use is an error**, and so is a list that names one entry
   twice.
 
 The [update procedure](updating.md#updating-to-060) has the complete list.
@@ -65,6 +65,8 @@ The [update procedure](updating.md#updating-to-060) has the complete list.
 - Text that comes from GitHub or from the configuration cannot act on the terminal.
 - An organization role held only through a team is no longer planned for revocation from
   the person.
+- `apply <name>` no longer applies to every repository. A word that a command does not take is
+  an error. Use [`--repo`](../commands/index.md#narrowing-a-run) for one repository.
 - A team that reaches a repository through an organization role is no longer planned for removal
   on every run. The change is [blocked with the reason](../configuration/access.md#access-that-does-not-come-from-the-repository).
 - A label, environment or role that differs only in case is the same one, as on GitHub.
