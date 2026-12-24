@@ -83,9 +83,11 @@ radius is larger and the evidence is elsewhere.
    reports what it would have blocked, which is also how to find out what a
    `~ALL` condition actually covers before setting it back to `active`.
 3. **A role granted too widely.** Declare the intended holders with
-   `authoritative: true` and run again. Read the plan before confirming, and
-   list users as well as teams: with only teams listed, nothing stops the run
-   from [revoking the role from the account it uses](../configuration/roles.md#authoritative-and-its-two-guards).
+   `authoritative: true` and run again. Read the plan before confirming. If the
+   account the run uses holds the role directly, list it under `users`: the
+   role is [blocked](../configuration/roles.md#authoritative-and-its-two-guards)
+   otherwise. `0.5.1` did not block it when only teams were listed, and revoked
+   the role from that account.
 4. **Somebody removed from the organization.** Re-invite them with
    [`members invite`](../commands/members.md#members-invite). Their team
    memberships do not come back with them.

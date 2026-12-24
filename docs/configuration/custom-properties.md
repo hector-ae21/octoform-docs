@@ -61,6 +61,10 @@ sends the union. That includes the `regex` a `string` property can carry in
 GitHub: no key of this file declares it, and an update sends it back as it was
 unless the property stops being a `string`.
 
+A property for which GitHub returns no editors counts as `org_actors`. Declaring
+`values_editable_by: org_actors` on it is not a change. `0.5.1` planned one on
+every run.
+
 Two consequences follow, and both are visible in a plan:
 
 - A definition that could **not** be read is a definition that cannot be

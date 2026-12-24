@@ -79,7 +79,7 @@ and `--strict` and `--fail-fast` have no effect.
     `0.5.0` left organization changes and property values out of a saved plan
     without saying so, failed every repository ruleset in it, did not read
     GitHub again, and ignored the selectors that are now refused. A plan it
-    saved has to be made again with `0.5.1`.
+    saved has to be made again with the version you run.
 
 The saved plan is trusted exactly as far as the configuration file is: both
 are ordinary files on disk. Its digests detect a plan that no longer matches

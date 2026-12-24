@@ -125,8 +125,8 @@ separately:
 
 ## 6. Probe the refusals
 
-Each of these should be **refused**, and all but one of them say why. None of
-them is an API error: GitHub performs every one of them happily.
+Each of these should be **refused**, and say why. None of them is an API error:
+GitHub performs every one of them happily.
 
 Add one at a time to the policy, run `plan`, read the reason, and take it out
 again. `plan` is read-only, so none of them needs an apply to prove.
@@ -152,9 +152,10 @@ sandbox-oncall:
     authoritative: true
 ```
 
-This is the one that says nothing. The plan has no line for the team, and nobody
-is removed from it. Put somebody on `sandbox-oncall` first, so that there is a
-person it could have removed.
+> an authoritative membership that names nobody would empty the team, which is
+> not something a blank section should say
+
+`0.5.1` ignored it, with no line in the plan.
 
 ### An authoritative membership that would remove you
 

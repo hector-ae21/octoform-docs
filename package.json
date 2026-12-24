@@ -26,7 +26,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@hector21/octoform": "0.5.1",
+    "@hector21/octoform": "0.5.2",
     "cspell": "10.7.0",
     "html-validate": "11.30.0",
     "http-server": "14.1.1",

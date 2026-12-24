@@ -70,22 +70,46 @@ Additive by default, so nobody loses a role for not being written down. The
 guards are the ones [team membership](teams.md#authoritative-and-its-two-guards)
 already needed, for the same reasons:
 
-- **The lists name nobody.** Nobody loses the role. Revoking it from everyone
-  is what a half-rendered template looks like. The plan has no line for it.
-- **`users` names somebody but not the account the run is authenticated as.**
+- **The lists name nobody.** The role is blocked and nobody loses it. Revoking
+  it from everyone is what a half-rendered template looks like. Name who should
+  hold the role, or remove `authoritative`.
+- **The role would be revoked from the account the run is authenticated as.**
   Every change to that role is blocked, because the role may be the permission
-  the account needs to grant it back. In the example at the top, the run has to
-  be authenticated as `example-auditor` or `example-lead`.
+  the account needs to grant it back. Add the account to `users` to apply the
+  rest.
 
-!!! warning "A role that lists only teams has no guard for you"
+What the second guard looks at depends on the lists:
 
-    With `authoritative: true`, `teams` and no `users`, the role is revoked from
-    everybody who holds it directly, the account the run is authenticated as
-    included. Add that account to `users` if it holds the role directly and has
-    to keep it.
+| The role lists | It is blocked when |
+| --- | --- |
+| `users`, with or without `teams` | `users` does not name the account, whether or not it holds the role today |
+| Only `teams` | GitHub lists the account among the users who hold the role today |
 
-When the token does not say which account it belongs to, grants still go ahead
-and nothing is revoked.
+In the example at the top, the run has to be authenticated as `example-auditor`
+or `example-lead`.
+
+A blocked role is listed under *not applied* with the reason, and the run exits
+`4`:
+
+```text
+1 not applied:
+
+  (example-org: the organisation itself)
+    organization.roles.Security manager: (unset) -> nobody  [skipped: an authoritative role that names nobody would revoke it from everyone, which is not something a blank section should say]
+```
+
+The guard compares accounts, not teams. Before confirming, check that a team
+losing the role is not the one that gives it to the account the run uses.
+
+When the token does not say which account it belongs to, grants still go ahead,
+and every revocation is blocked, from users and from teams.
+
+!!! warning "Fixed in 0.5.2"
+
+    `0.5.1` revoked a role that listed only `teams` from the account the run
+    was authenticated as. It ignored a role that named nobody, with no line in
+    the plan. With the account unknown, it still planned revocations from
+    teams.
 
 ## Teams the same run is creating
 
