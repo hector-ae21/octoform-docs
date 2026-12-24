@@ -40,7 +40,7 @@ defaults:
 | Area | Fields and decisions |
 | --- | --- |
 | [Repository settings](repository-settings.md) | `features`, `merge`, `repo` metadata, visibility, archive state and rename |
-| [Security settings](security-settings.md) | Dependabot, secret scanning, private reporting, CodeQL default setup, immutable releases |
+| [Security settings](security-settings.md) | Dependabot, secret scanning and its bypass, private reporting, CodeQL default setup and its options, immutable releases |
 | [Branches and rulesets](branches-and-rulesets.md) | `default_branch`, `ensure_branches`, repository rulesets and capability evidence |
 | [Ruleset rules](ruleset-rules.md) | Every target, rule and bypass actor a ruleset can carry |
 | [Classic branch protection](branch-protection.md) | `branch_protection`, and why one branch takes one mechanism |

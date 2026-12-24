@@ -31,6 +31,21 @@ defaults:
 | `code_scanning_default_setup` | Update CodeQL default setup |
 | `immutable_releases` | Enable or disable immutable releases |
 
+`0.7.0` adds these, all under `security_and_analysis`:
+
+| Field | What it turns on |
+| --- | --- |
+| `code_security` | GitHub Code Security |
+| `advanced_security` | GitHub Advanced Security, for accounts that have it as one product |
+| `secret_scanning_non_provider_patterns` | Secret scanning for patterns that belong to no provider, such as private keys |
+| `secret_scanning_ai_detection` | Detection of generic secrets with AI |
+| `secret_scanning_delegated_alert_dismissal` | Dismissing an alert needs approval |
+| `secret_scanning_delegated_bypass` | Bypassing push protection needs approval |
+
+`code_security` and `advanced_security` cannot be declared together: an account has one or the
+other. On a repository that is not public, turning either on can use paid licences. The plan marks
+it with the risk `cost`, and applying it needs the same authorization as a destructive change.
+
 Each field is tri-state. A concrete boolean manages it; `null` cancels an
 inherited value; omission contributes no policy at that layer.
 
@@ -53,6 +68,54 @@ reports a blocked change.
 The configuration never names a GitHub commercial plan. Owner kind,
 repository visibility, token permissions, returned fields, and endpoint
 responses provide the evidence used for each plan.
+
+## Options of the CodeQL default setup
+
+```yaml
+defaults:
+  security:
+    code_scanning_default_setup: true
+    code_scanning:
+      languages: [javascript-typescript, actions]
+      query_suite: extended
+      threat_model: remote
+      runner: { type: labeled, label: code-scanning }
+```
+
+!!! info "Available since 0.7.0"
+
+| Field | Value | Meaning |
+| --- | --- | --- |
+| `languages` | `actions`, `c-cpp`, `csharp`, `go`, `java-kotlin`, `javascript-typescript`, `python`, `ruby`, `swift` | What is analyzed. The list is complete |
+| `query_suite` | `default`, `extended` | How many queries run |
+| `threat_model` | `remote`, `remote_and_local` | Whether local input, such as files and arguments, is untrusted too |
+| `runner` | `type: standard`, or `type: labeled` with `label` | Where the analysis runs |
+
+The options need the default setup to be on, declared or stored. GitHub applies the change in the
+background, so a plan made right after can still show the old values.
+
+Analyzing less than before is `sensitive`: fewer languages, the `default` suite, or the `remote`
+model.
+
+## Who approves a bypass of push protection
+
+```yaml
+defaults:
+  security:
+    secret_scanning_delegated_bypass: true
+    secret_scanning_bypass_reviewers:
+      - { team: security }
+      - { role: security_manager, mode: exempt }
+```
+
+!!! info "Available since 0.7.0"
+
+Each entry names a team by its slug or an organization role by its name. `mode` is `always` when
+left out, or `exempt`. Octoform sends the mode you write; the reference of GitHub's API does not explain
+how the two differ.
+
+The list is complete: a reviewer that is not listed is removed. A name that does not exist blocks
+the change. A personal account has no teams or roles, so there the list is blocked.
 
 ## CodeQL setup boundary
 
