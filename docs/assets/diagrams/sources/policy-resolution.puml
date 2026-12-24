@@ -12,11 +12,6 @@ note right
   does not mention.
 end note
 
-partition "Document composition" {
-  :Fold in imported files, earliest first;
-  :Overlay the importing file over them;
-}
-
 partition "Per layer, widest first" {
   :Fold in the policies the layer references, in list order;
   :Overlay the layer's own keys over them;
@@ -32,10 +27,11 @@ if (repos.<name> exists?) then (yes)
 endif
 
 note right
-  Concrete scalar: replace inherited value
-  null scalar: cancel inherited value
-  omitted scalar: preserve inherited value
-  declared collection: replace inherited collection
+  Concrete value: replaces the inherited one
+  null: cancels the inherited one
+  Omitted: preserves the inherited one
+  Declared list: replaces the inherited list
+  access and properties: merged entry by entry
 end note
 
 if (Effective manage is false?) then (yes)

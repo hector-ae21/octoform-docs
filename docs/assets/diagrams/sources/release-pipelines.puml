@@ -11,15 +11,17 @@ participant "Documentation repository" as DocsRepo
 participant "Documentation CI" as DocsCI
 participant "GitHub Pages" as Pages
 
+Maintainer -> AppRepo : open pull request
+AppRepo -> AppCI : full verification on Node.js 20, 22 and 24
 Maintainer -> AppRepo : merge reviewed PR to vMAJOR.x
 AppRepo -> AppCI : protected branch push
-AppCI -> AppCI : read package version and check tag
+AppCI -> AppCI : check release metadata
 AppCI -> AppRepo : create annotated vX.Y.Z tag
 AppCI -> AppCI : dispatch release workflow on tag
-AppCI -> AppCI : validate tag, changelog, build, tests and package
+AppCI -> AppCI : check tag, package version and generated reference
 AppCI -> NPM : OIDC trusted publish with provenance
 NPM --> AppCI : immutable package version
-AppCI -> Releases : create verified-tag release
+AppCI -> Releases : create release, attach reference\nartifacts and checksums
 
 Maintainer -> DocsRepo : merge reviewed documentation to default v0.x
 DocsRepo -> DocsCI : trigger verification and publication
@@ -32,7 +34,6 @@ DocsCI -> Pages : deploy verified gh-pages artifact
 Pages --> DocsCI : deployment URL
 DocsCI -> Pages : verify documentation line and aliases over HTTPS
 DocsCI -> DocsRepo : create publication GitHub Release
-DocsCI --> Maintainer : corrected product documentation
 
 note over NPM, Pages
   Application publishing follows the version-branch merge automatically.

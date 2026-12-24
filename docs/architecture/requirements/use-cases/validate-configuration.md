@@ -1,14 +1,15 @@
 ---
-title: validateConfiguration()
+title: UC-01 validateConfiguration()
 description: Specification of the offline use case that proves an Octoform configuration loads before any credential is spent on it.
 ---
 
-# `validateConfiguration()`
+# UC-01 `validateConfiguration()`
 
 ## Use-case information
 
 | Attribute | Value |
 | --- | --- |
+| Identifier | UC-01 |
 | Name | `validateConfiguration()` |
 | Primary actor | Policy author |
 | Goal | Establish that a configuration document composes and validates, and learn which accounts it declares |
@@ -49,9 +50,13 @@ failure:
 - an import or policy cycle, with the chain that produced it;
 - a reference to a policy that was never declared;
 - a value shaped like an issued credential;
-- a declared owner that is not a GitHub account login.
+- a declared owner that is not a GitHub account login;
+- two owners, repositories, teams or people whose names differ only in case;
+- a repository entry whose `type` is not declared under `types`;
+- a seed file that cannot be read, or that lies outside the directory of the
+  file that declares it.
 
-The last check does more work than it appears to. Every declared owner is
+The owner check does more work than it appears to. Every declared owner is
 asked of the API by login, so a login carrying a path separator, a control
 character, a leading or trailing hyphen, or a homoglyph that merely resembles
 the intended account is caught here, with its reason, instead of surfacing as

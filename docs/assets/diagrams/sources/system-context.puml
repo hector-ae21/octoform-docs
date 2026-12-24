@@ -3,8 +3,8 @@
 left to right direction
 
 actor "Repository operator" as Operator
-actor "CI/CD workflow" as Automation
-actor "TypeScript application" as Application
+actor "Automation workflow" as Automation
+actor "Integrating application" as Application
 
 rectangle "Octoform system boundary" as Octoform {
   rectangle "Command-line interface\nCommands, options, confirmation, reports" as CLI
@@ -12,7 +12,7 @@ rectangle "Octoform system boundary" as Octoform {
   rectangle "Governance engine\nResolve policy, observe state, plan and apply" as Engine
 }
 
-cloud "GitHub REST API\nOwner identity, repositories, organization metadata,\nsettings and governed resources" as GitHub
+cloud "GitHub API\nREST, and GraphQL for the settings\nREST does not expose" as GitHub
 
 Operator --> CLI : audit, classify, plan, apply
 Automation --> CLI : scheduled audit, PR plan, protected apply
@@ -27,6 +27,5 @@ Engine --> API : typed values, changes and errors
 note bottom of Octoform
   One resolved configuration can target several accounts,
   which run one at a time in declaration order.
-  The released integration uses GitHub REST, not GraphQL.
 end note
 @enduml

@@ -9,21 +9,22 @@ An actor is a role, not a person. One human can be a policy author in the
 morning and a change reviewer in the afternoon; separating the roles is what
 makes it possible to say which authority each goal actually needs.
 
-## Actor catalogue
+## Actor catalog
 
 | Actor | What the role does | Authority it needs |
 | --- | --- | --- |
 | Policy author | Writes and composes the configuration, and proves it loads before anyone spends a credential on it. | None. Every goal in this role is offline. |
 | Repository operator | Chooses scope, interprets plans, and owns interactive confirmation. | A token whose reach is no broader than the operation. |
-| Change reviewer | Approves a specific plan and hands it over, so that the approval and the execution are separable. | Read access to produce the plan; whoever applies it needs write access. |
+| Change reviewer | Reviews a specific plan and hands it over, so that the approval and the execution are separable in time. | The plan and its application need the same GitHub account; applying needs write access. |
 | Automation workflow | Runs a predefined command with no ability to answer a prompt. | Whatever the platform grants it, bounded by branch and environment protections. |
 | Integrating application | Calls the exported TypeScript functions directly. | Owns authentication, invocation, and error handling itself. |
-| GitHub REST API | Supporting actor. The authority on account identity, visible repositories, current state, permissions, and the outcome of every mutation. | Not applicable; it is the system being governed. |
+| GitHub API | Supporting actor, through REST and GraphQL. The authority on account identity, visible repositories, current state, permissions, and the outcome of every mutation. | Not applicable; it is the system being governed. |
 
-The GitHub REST API is a supporting actor rather than a primary one: it never
+The GitHub API is a supporting actor rather than a primary one: it never
 initiates anything. It appears in the [system context](system-context.md) and
 in the structural views, and is left out of the goal diagrams below so the
-goals stay readable.
+goals stay readable. The [stakeholders](stakeholders.md) page relates these roles
+to the people whose concerns they carry.
 
 ## Offline configuration work
 
@@ -46,7 +47,7 @@ it has not first resolved.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML use-case diagram of GitHub-facing Octoform governance goals" tabindex="0" markdown>
 
-![UML use-case diagram connecting a repository operator and a change reviewer to observation, reviewed change, and repository typing goals](../../assets/diagrams/governance-use-cases.svg)
+![UML use-case diagram connecting a repository operator and a change reviewer to observation, reviewed change, repository typing, and organization membership goals](../../assets/diagrams/governance-use-cases.svg)
 
 </div>
 
@@ -56,19 +57,22 @@ Two relationships carry the design of the release:
 
 - `applyPlan()` **includes** `planChanges()`. Applying is never a separate
   mutation path; it plans again and shows the result first.
-- `savePlan()` **extends** `planChanges()`. Saving is optional behaviour on
+- `savePlan()` **extends** `planChanges()`. Saving is optional behavior on
   top of planning, and `applySavedPlan()` includes it because a saved plan is
   its only possible input.
 
 The membership package sits apart from both, and its three goals reach no
-planning use case at all. That is the one place in the model where a write is
-not preceded by a plan. It is argued in each specification, and summarised in
-[`octoform members`](../../commands/members.md#why-these-are-commands-and-not-policy):
+planning use case at all. It is argued in each specification, and summarized in
+[`octoform members`](../../commands/members.md):
 an invitation is addressed to a person who is emailed about it, and an
 authoritative member list would remove somebody the first time a name was
 mistyped.
 
-Note what is *not* in that package. Everything the organization holds — its
+The repository typing package writes without a plan too. `syncProperties()`
+always writes, and `classifyRepositories()` writes with `--apply`; neither asks
+first. Both reach one custom property, the one that records repository types.
+
+Note what is *not* in the membership package. Everything the organization holds — its
 profile, its member policies, its custom properties, its rulesets, its teams
 and its roles — is reached through `planChanges()` like any repository setting,
 because a change that reaches every repository an account owns should never be
@@ -91,10 +95,29 @@ that confirmation represented has to exist somewhere else: a reviewed workflow
 revision, a protected environment, and narrow repository access. See
 [automation patterns](../delivery/automation-patterns.md).
 
+## Embedding is a route, not a goal
+
+An integrating application pursues the same goals through the exported
+functions of the `@hector21/octoform` package. What changes is who answers for the parts
+the command line provides:
+
+- **Authentication, confirmation and exit handling** belong to the application.
+  An exported `apply` accepts `yes`; everything around it is the caller's.
+- **Saved plans** are available as building blocks: `buildPlanArtifact`,
+  `readPlanArtifact` and `verifyPlanArtifact`. The complete `apply --plan` command
+  is not exported. An application that applies a saved plan has to read GitHub
+  again itself, as [UC-09](use-cases/apply-saved-plan.md) does.
+
+## Tokens without a user
+
+A GitHub Actions token acts for an installation and has no user behind it. With
+such a token the read-only use cases work on what it can see. Saving a plan,
+applying one, and every command that writes need a token with a login.
+
 ## Where each goal is specified
 
 Every use case above has a specification that details its conversation and the
 states it can end on. Start from the
-[specification catalogue](use-cases/index.md), or from the
+[specification catalog](use-cases/index.md), or from the
 [operator context](operator-context.md) if you would rather navigate by what
 you are holding.

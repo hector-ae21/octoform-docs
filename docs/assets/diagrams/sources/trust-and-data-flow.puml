@@ -7,18 +7,20 @@ package "Operator-controlled boundary" {
   file "Reviewed seed files" as Seeds
   rectangle "Environment secret\nGITHUB_TOKEN / GH_TOKEN" as Secret
   component "Octoform process" as Process
+  file "Saved plan\nUnsigned JSON" as SavedPlan
   rectangle "Console and CI log" as Output
 }
 
 cloud "Network trust boundary" as Network
 package "GitHub-controlled boundary" {
-  component "GitHub REST API" as API
+  component "GitHub API\nREST and GraphQL" as API
   database "Repository and\norganization state" as State
 }
 
 Config --> Process : desired values and local paths
 Seeds --> Process : content only when policy declares it
 Secret --> Process : read into process memory
+Process <--> SavedPlan : plan --out writes;\napply --plan verifies
 Process --> Network : authenticated HTTPS request
 Network --> API : bearer credential in transit
 API --> State : authorized read or mutation
@@ -33,16 +35,15 @@ note top of Secret
   Rotate or revoke after suspected exposure.
 end note
 
-note bottom of Process
-  Tokens are read from the environment, never
-  from configuration and never from a flag.
-  A saved plan is machine-readable and carries
-  no credential, but it does name private
-  repositories and their settings.
+note as PlanNote
+  <b>Saved plan.</b> Carries no credential, but names private
+  repositories and their settings. Its digests
+  detect a world that moved, not an attacker
+  who can rewrite the file.
 end note
 
-note bottom of Output
-  Review logs before sharing them. GitHub errors
+note as LogNote
+  <b>Logs.</b> Review them before sharing. GitHub errors
   and repository names can still be sensitive even
   when the credential itself is not printed.
 end note

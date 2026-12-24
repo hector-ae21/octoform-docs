@@ -1,7 +1,7 @@
 @startuml uc-convert-member
 !include _theme.iuml
 
-state convertMember as "convertMember()" {
+state convertMember as "UC-15 convertMember()" {
 
   state " " as NamingOnePerson
   state " " as Guarding
@@ -10,7 +10,7 @@ state convertMember as "convertMember()" {
 
   [*] --> NamingOnePerson
   note on link
-  <b>Operator</b> names one member to turn into an outside
+  <b>Repository operator</b> names one member to turn into an outside
   collaborator
   end note
 
@@ -18,7 +18,8 @@ state convertMember as "convertMember()" {
   note on link
   <b>Octoform</b> applies the same two refusals a removal
   does — the last owner, and the account this run is
-  authenticated as — because leaving the organisation
+  authenticated as, or any owner when that account is
+  unknown — because leaving the organization
   is what this does, even though access remains
   end note
 
@@ -31,7 +32,7 @@ state convertMember as "convertMember()" {
 
   Asking --> Converting
   note on link
-  <b>Operator</b> is told they stop being a member and keep
+  <b>Repository operator</b> is told they stop being a member and keep
   only the repositories their current teams allow —
   and confirms
   end note
@@ -42,9 +43,15 @@ state convertMember as "convertMember()" {
   end note
 }
 
-convertMember --> CONFIGURATION_RESOLVED
+convertMember --> MEMBERSHIP_CHANGED
 note on link
-a guard or a non-member exits 4;
-declining exits 1; a refused request exits 5
+one person was converted; exit 0
+end note
+
+convertMember -[#A78BFA]-> CONFIGURATION_RESOLVED
+note on link
+a guard or a non-member exits 4 ·
+declining exits 1 · a refused request exits 5 ·
+already an outside collaborator exits 0
 end note
 @enduml

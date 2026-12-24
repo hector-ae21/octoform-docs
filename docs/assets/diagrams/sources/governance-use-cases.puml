@@ -7,31 +7,31 @@ actor "Change reviewer" as Reviewer
 
 rectangle "Octoform 0.5 · GitHub-facing governance" {
   package "Observation" {
-    usecase "inspectCapabilities()" as Capabilities
-    usecase "inspectMembers()" as Members
-    usecase "auditRepositories()" as Audit
-    usecase "planChanges()" as Plan
+    usecase "UC-04\ninspectCapabilities()" as Capabilities
+    usecase "UC-05\nauditRepositories()" as Audit
+    usecase "UC-06\nplanChanges()" as Plan
+    usecase "UC-12\ninspectMembers()" as Members
   }
   package "Reviewed change" {
-    usecase "savePlan()" as Save
-    usecase "applyPlan()" as Apply
-    usecase "applySavedPlan()" as ApplySaved
+    usecase "UC-07\nsavePlan()" as Save
+    usecase "UC-08\napplyPlan()" as Apply
+    usecase "UC-09\napplySavedPlan()" as ApplySaved
   }
   package "Repository typing" {
-    usecase "classifyRepositories()" as Classify
-    usecase "syncProperties()" as Properties
+    usecase "UC-10\nclassifyRepositories()" as Classify
+    usecase "UC-11\nsyncProperties()" as Properties
   }
-  package "Organisation membership" {
-    usecase "inviteMember()" as Invite
-    usecase "removeMember()" as Remove
-    usecase "convertMember()" as Convert
+  package "Organization membership" {
+    usecase "UC-13\ninviteMember()" as Invite
+    usecase "UC-14\nremoveMember()" as Remove
+    usecase "UC-15\nconvertMember()" as Convert
   }
 }
 
 Operator --> Capabilities
-Operator --> Members
 Operator --> Audit
 Operator --> Plan
+Operator --> Members
 Operator --> Apply
 Operator --> Classify
 Operator --> Properties
@@ -45,16 +45,18 @@ Save .> Plan : <<extend>>
 Apply .> Plan : <<include>>
 ApplySaved .> Save : <<include>>
 
-note bottom of Properties
-  Every use case here reads GitHub. Only applyPlan(),
-  applySavedPlan(), syncProperties() and classifyRepositories()
-  with --apply can write, and each one says so before it does.
+note as NoPrompt
+  <b>Writes that do not ask first</b>
+  syncProperties() always writes, and
+  classifyRepositories() writes with --apply.
+  Neither shows a confirmation prompt.
 end note
 
-note bottom of Convert
-  Membership is the one area that is not declarative.
-  Each of these takes one login, says what it will do,
-  and asks — because an invitation is an act addressed
-  to a person, not a state a schedule reconciles.
+note as Prompt
+  <b>Writes that ask first</b>
+  applyPlan(), applySavedPlan(), inviteMember(),
+  removeMember() and convertMember() ask for a
+  confirmation, which --yes replaces.
+  Membership takes one login at a time.
 end note
 @enduml

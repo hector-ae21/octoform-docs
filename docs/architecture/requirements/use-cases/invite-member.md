@@ -1,14 +1,15 @@
 ---
-title: inviteMember()
+title: UC-13 inviteMember()
 description: Specification of the confirmed write use case that invites exactly one person to an organization.
 ---
 
-# `inviteMember()`
+# UC-13 `inviteMember()`
 
 ## Use-case information
 
 | Attribute | Value |
 | --- | --- |
+| Identifier | UC-13 |
 | Name | `inviteMember()` |
 | Primary actor | Repository operator |
 | Goal | Invite one named person to the organization |
@@ -66,6 +67,16 @@ There is no diff here, so the two "already done" states carry it instead:
 - Already invited: reported **with how long they have been waiting**, exit `0`,
   nothing sent. A second invitation is not what a stale one needs.
 
+## How it ends
+
+| Exit | Meaning |
+| --- | --- |
+| `0` | The invitation was sent, or there was nothing to send |
+| `1` | Declined at the prompt |
+| `2` | The role is not one GitHub accepts, or the account is personal |
+| `4` | No GitHub account answers to the login, or it could not be looked up |
+| `5` | GitHub refused the invitation |
+
 ## Internal states
 
 | State | Description | Responsibility |
@@ -79,8 +90,8 @@ There is no diff here, so the two "already done" states carry it instead:
 
 - `CONFIGURATION_RESOLVED` → `inviteMember()` → `MEMBERSHIP_CHANGED`
 - `CONFIGURATION_RESOLVED` → `inviteMember()` → `CONFIGURATION_RESOLVED` when
-  the confirmation is declined, the login or role is refused, or GitHub refuses
-  the request
+  there was nothing to send, the confirmation is declined, the login or role is
+  refused, or GitHub refuses the request
 
 ## Vocabulary
 

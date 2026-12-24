@@ -10,7 +10,7 @@ operates field by field after document composition and type discovery.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML policy resolution activity diagram" tabindex="0" markdown>
 
-![UML activity diagram showing defaults, resolved type, named repository overlay, scalar null cancellation, collection replacement, and manage false](../../assets/diagrams/policy-resolution.svg)
+![UML activity diagram showing root and owner defaults, resolved type, named repository overlay, null cancellation, collection replacement, and manage false](../../assets/diagrams/policy-resolution.svg)
 
 </div>
 
@@ -19,12 +19,27 @@ operates field by field after document composition and type discovery.
 ## Precedence
 
 ```text
-defaults -> types.<resolved-type> -> repos.<repository-name>
+defaults -> owners.<login>.defaults -> types.<resolved-type> -> repos.<repository-name>
 ```
 
-A concrete scalar replaces its inherited value, `null` cancels an inherited
-scalar, and omission preserves it. A declared resource collection replaces the
-collection inherited from a wider layer.
+Each layer first folds in the named `policies` it lists, in list order, and then
+its own keys over them.
+
+How a value combines with the one inherited from a wider layer depends on what
+it is:
+
+| Declared | Effect on the inherited value |
+| --- | --- |
+| A single value | Replaces it |
+| `null` | Cancels it, so the field is not managed |
+| Nothing | Preserves it |
+| A list of resources, such as `rulesets` or `labels` | Replaces the whole list |
+| `access` or `properties` | Merges entry by entry; `null` cancels one entry |
+| An empty block | Says nothing, and preserves it |
+
+A repository whose type comes from a custom property that could not be read has no
+known policy. It is reported as not examined instead of being resolved without
+its type.
 
 `manage: false` terminates desired-state planning for the repository but keeps
 inventory and audit visibility. Exclusion happens earlier in repository

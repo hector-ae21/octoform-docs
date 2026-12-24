@@ -1,20 +1,21 @@
 ---
-title: syncProperties()
+title: UC-11 syncProperties()
 description: Specification of the write use case that converges an organization custom-property schema with the declared repository types.
 ---
 
-# `syncProperties()`
+# UC-11 `syncProperties()`
 
 ## Use-case information
 
 | Attribute | Value |
 | --- | --- |
+| Identifier | UC-11 |
 | Name | `syncProperties()` |
 | Primary actor | Repository operator |
 | Goal | Make the organization property schema and the explicitly declared repository values match the configuration |
 | Level | User goal |
 | Type | Secondary |
-| Precondition | The selected account is an organization; the token can write organization properties |
+| Precondition | The selected account is an organization; the configuration declares `classify.property` and at least one type; the token can write organization properties |
 | Successful postcondition | Allowed values and declared assignments converged; each write reported separately |
 | Failure postcondition | The reason is reported; nothing is assumed about unattempted writes |
 | Command | `octoform properties sync` |
@@ -34,15 +35,24 @@ description: Specification of the write use case that converges an organization 
 | Turn | Party | Exchange |
 | --- | --- | --- |
 | 1 | Repository operator | Asks for the organization property schema to match the declared types |
-| 2 | Octoform | Compares the declared type values and the explicitly declared repository assignments with the schema the organization currently carries |
-| 3 | Octoform | Converges the allowed values and the declared assignments |
+| 2 | Octoform | Reads the property definition the organization currently carries, so that the fields the configuration does not declare survive the write |
+| 3 | Octoform | Writes the allowed values, then the types declared for named repositories that differ from the recorded ones |
 | 4 | Repository operator | Receives the outcome of each write separately |
+
+## It writes without asking
+
+The use case has no preview and no confirmation prompt. Its scope is one
+property: the allowed values come from the keys of `types`, and the recorded
+values from `repos.<name>.type`. A definition that could not be read is not
+written, because GitHub replaces the whole definition and the fields nobody read
+would be lost.
 
 ## Omission is not deletion
 
 A repository the configuration does not mention keeps whatever value it has.
 The use case converges what was declared; it does not treat the configuration
-as an exhaustive inventory of the organization. This is the same boundary that
+as an exhaustive inventory of the organization. The list of allowed values is the
+exception: it is set to exactly the declared types. This is the same boundary that
 governs every other policy in Octoform, and it is stated here because a
 schema-shaped operation is exactly where a reader is most likely to expect
 otherwise.
@@ -67,6 +77,13 @@ use case does not apply to a personal account at all.
 - `CONFIGURATION_RESOLVED` → `syncProperties()` → `PROPERTY_SCHEMA_SYNCHRONIZED`
 - `CONFIGURATION_RESOLVED` → `syncProperties()` → `CONFIGURATION_RESOLVED` when
   the account cannot support it or a write fails
+
+| Exit | Meaning |
+| --- | --- |
+| `0` | The definition and the declared values converged |
+| `2` | A personal account, no `classify.property`, or no `types` |
+| `4` | The definitions or the recorded values could not be read |
+| `5` | A write failed |
 
 ## Vocabulary
 

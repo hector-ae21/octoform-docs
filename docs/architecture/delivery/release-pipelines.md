@@ -20,9 +20,13 @@ the compatible `MAJOR.MINOR` line described by that revision.
 
 ## Application release
 
-A reviewed merge to the version branch triggers version and tag checks, full
-package verification, an annotated tag, npm trusted publishing through OIDC
-with provenance, and a GitHub Release.
+The full verification runs on every pull request, on Node.js 20, 22 and 24. A
+reviewed merge to the version branch then checks the release metadata and creates
+an annotated tag. The release workflow starts on that tag: it checks that the tag
+matches the package version, that the version was not published from another
+commit, and that the generated reference files are current. It publishes to npm
+through OIDC trusted publishing with provenance, creates the GitHub Release, and
+attaches the reference files with their checksums.
 
 ## Documentation release
 

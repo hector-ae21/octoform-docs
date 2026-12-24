@@ -1,0 +1,69 @@
+@startuml policy-set-model
+!include _theme.iuml
+
+class PolicySet {
+  policies: string[]
+  manage: boolean
+  features: FeaturePolicy
+  merge: MergePolicy
+  security: SecurityPolicy
+  repo: RepoPolicy
+  default_branch: DefaultBranchPolicy
+  ensure_branches: string[]
+  properties: Map<name, value>
+}
+
+class AccessPolicy {
+  users: Map<login, level>
+  teams: Map<slug, level>
+}
+
+class RulesetPolicy {
+  name: string
+  target_branches, target_tags: string[]
+  target_pushes: boolean
+  exclude: string[]
+  enforcement: active | evaluate | disabled
+  bypass: RulesetBypass[]
+}
+
+class BranchProtectionPolicy {
+  branch: string
+  protection settings
+}
+
+class LabelPolicy {
+  name: string
+  color, description: string
+  rename_from: string[]
+  mode: present | absent
+}
+
+class MilestonePolicy {
+  title: string
+  description, due: string
+  state: open | closed
+  rename_from: string[]
+  mode: present | absent
+}
+
+class EnvironmentPolicy {
+  name: string
+  reviewers: login[]
+}
+
+class FilePolicy {
+  path: string
+  from: string
+  mode: create-if-missing
+  message, branch: string
+}
+
+PolicySet "1" *-- "0..1" AccessPolicy
+PolicySet "1" *-- "0..*" RulesetPolicy : by name
+PolicySet "1" *-- "0..*" BranchProtectionPolicy : by branch
+PolicySet "1" *-- "0..*" LabelPolicy : by name
+PolicySet "1" *-- "0..*" MilestonePolicy : by title
+PolicySet "1" *-- "0..*" EnvironmentPolicy : by name
+PolicySet "1" *-- "0..*" FilePolicy : by path
+@enduml

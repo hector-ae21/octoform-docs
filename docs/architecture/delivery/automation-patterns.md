@@ -28,9 +28,20 @@ A plan job can now hand a saved plan to a later apply job: `plan --out` writes
 a versioned artifact, and `apply --plan` performs exactly the operations it
 records or refuses with the reason. The artifact is not cryptographically
 signed, and does not try to be — it detects a plan that no longer matches the
-world it was made in, through the actor, each account's numeric identity, the
-configuration and source digests, and an expiry. It carries the same trust as
+world it was made in, through the Octoform version, the actor, each account's
+numeric identity, the configuration and source digests, an expiry, and a second
+reading of GitHub before the first write. It carries the same trust as
 the configuration file beside it: both are ordinary files on disk.
+
+Both jobs have to authenticate as the same GitHub account, because the plan
+records its actor. The token a workflow receives by default has no user behind
+it: it can run `audit` and `plan` on what it can see, but not save or apply a
+plan. Use a machine account or another token with a login for those two steps.
+
+Every job can decide on the exit class: `0` nothing to do, `1` changes or
+findings, `4` something blocked or not read, `2`, `3` and `5` a problem with the
+input, the token or the run. The
+[execution contract](../../commands/execution-contract.md) defines them.
 
 Protected apply without `--plan` still plans again in its own invocation and
 displays that plan before the workflow approval or `--yes` boundary.

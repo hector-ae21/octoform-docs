@@ -1,0 +1,107 @@
+---
+title: Use-case realizations
+description: Which Octoform 0.5 modules carry out planning, applying, applying a saved plan, and classifying, and in what order.
+---
+
+# Use-case realizations
+
+A specification says what a use case promises. A realization shows which modules
+keep the promise, and in what order they work. This page covers the four use
+cases that shape the architecture; the others combine the same modules in simpler
+ways, and the [traceability matrix](../verification/traceability-matrix.md) lists
+them.
+
+Module names are paths under `src/` in version `0.5.1`.
+
+## UC-06 `planChanges()`
+
+<div class="octoform-diagram" role="region" aria-label="Scrollable UML realization of planChanges" tabindex="0" markdown>
+
+![UML sequence diagram of the modules that plan: the CLI loads the configuration, the plan command reads GitHub through the client, the organization and repository planners compare without network access, and the report formatter prints the result](../../assets/diagrams/realization-plan.svg)
+
+</div>
+
+[Open the PlantUML source](../../assets/diagrams/sources/realization-plan.puml)
+
+| Module | Part it plays |
+| --- | --- |
+| [`cli.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/cli.ts) | Parses the options, selects accounts, runs them one at a time, and turns results into an exit class |
+| [`config/resolve.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/config/resolve.ts) | Loads and composes the files, and resolves the policy of each repository |
+| [`commands/plan.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/commands/plan.ts) | Orders the work: discovery, organization, repositories; keeps what could not be examined apart |
+| [`github/client.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/github/client.ts), [`github/graphql.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/github/graphql.ts) | Read GitHub and mark what could not be read |
+| [`core/organization.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/core/organization.ts), [`core/plan.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/core/plan.ts) | Compare desired and observed values, and decide blocked, warned or planned, without network access |
+| [`core/dependencies.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/core/dependencies.ts) | Records which change waits for which |
+| [`report/format.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/report/format.ts) | Prints each change, escaping what GitHub returned |
+
+The comparison cannot reach the network. That is what makes the same input
+produce the same plan, and what lets the tests check decisions without GitHub.
+
+[Specification](../requirements/use-cases/plan-changes.md)
+
+## UC-08 `applyPlan()`
+
+<div class="octoform-diagram" role="region" aria-label="Scrollable UML realization of applyPlan" tabindex="0" markdown>
+
+![UML sequence diagram of an apply run across the CLI, the apply, plan and execute commands, the applier, and GitHub, from configuration loading to one outcome per change](../../assets/diagrams/plan-apply-sequence.svg)
+
+</div>
+
+[Open the PlantUML source](../../assets/diagrams/sources/plan-apply-sequence.puml)
+
+| Module | Part it plays |
+| --- | --- |
+| [`commands/apply.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/commands/apply.ts) | Plans, shows the changes, asks, and passes on the same list it showed |
+| [`commands/execute.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/commands/execute.ts) | Runs the stages in order (organization, shared property values, repositories) and makes sure that each change has one outcome |
+| [`github/apply.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/github/apply.ts) | Groups the changes that share a request, sends them in dependency order, and blocks what waits for a failure |
+| [`core/properties.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/core/properties.ts), [`core/rulesets.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/core/rulesets.ts), [`core/branch-protection.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/core/branch-protection.ts) | Build the request bodies that keep what the policy does not mention |
+
+Planning and applying share one path. `apply` has no comparison of its own, so it
+cannot send something that a plan would not show.
+
+[Specification](../requirements/use-cases/apply-plan.md) ·
+[Order of the writes](../behavior/plan-and-apply.md#order-of-the-writes)
+
+## UC-09 `applySavedPlan()`
+
+<div class="octoform-diagram" role="region" aria-label="Scrollable UML realization of applySavedPlan" tabindex="0" markdown>
+
+![UML sequence diagram of the modules that apply a saved plan: the file is read and verified, the recorded selection is planned again and compared, and only then are the recorded changes executed](../../assets/diagrams/realization-apply-saved-plan.svg)
+
+</div>
+
+[Open the PlantUML source](../../assets/diagrams/sources/realization-apply-saved-plan.puml)
+
+| Module | Part it plays |
+| --- | --- |
+| [`commands/apply-plan.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/commands/apply-plan.ts) | Orders the checks, asks, compares the fresh plan with the recorded one, and starts the execution |
+| [`config/plan-artifact.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/config/plan-artifact.ts) | Reads the file, checks its shape, and verifies version, expiry, actor, identities and digests |
+| [`config/digest.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/config/digest.ts) | Computes the digests over a canonical form |
+| [`commands/plan.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/commands/plan.ts) | Plans the recorded accounts and repositories again, for comparison only |
+| [`commands/execute.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/commands/execute.ts), [`github/apply.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/github/apply.ts) | Send the recorded changes, as for UC-08 |
+
+The writes go through the same execution as `apply`, so a saved plan and a direct
+apply send the same requests in the same order.
+
+[Specification](../requirements/use-cases/apply-saved-plan.md)
+
+## UC-10 `classifyRepositories()`
+
+<div class="octoform-diagram" role="region" aria-label="Scrollable UML realization of classifyRepositories" tabindex="0" markdown>
+
+![UML sequence diagram of the modules that classify: the recorded types are read first, then the files each rule needs, the rules are evaluated without network access, and the values are written only with the apply option](../../assets/diagrams/realization-classify.svg)
+
+</div>
+
+[Open the PlantUML source](../../assets/diagrams/sources/realization-classify.puml)
+
+| Module | Part it plays |
+| --- | --- |
+| [`commands/classify.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/commands/classify.ts) | Reads what is recorded, selects what has no type, reports, and writes with `--apply` |
+| [`config/resolve.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/config/resolve.ts) | Says which repositories are excluded or already typed in the file |
+| [`core/classify.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/core/classify.ts) | Lists the files the rules need, and evaluates the rules without network access |
+| [`github/client.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/github/client.ts) | Reads values and files, and writes the values in batches |
+
+This use case writes without a plan and without a prompt. Its writes are limited
+to the custom property named in `classify.property`.
+
+[Specification](../requirements/use-cases/classify-repositories.md)

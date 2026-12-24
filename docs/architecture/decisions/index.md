@@ -1,0 +1,40 @@
+---
+title: Architecture decisions
+description: The decisions that shape Octoform 0.5, recovered from its code and public documents, with their consequences and evidence.
+---
+
+# Architecture decisions
+
+These records explain the decisions that a reader of the code would otherwise
+have to guess. Each one says what the situation was, what was decided, what
+follows from it, good and bad, and where the evidence is.
+
+| Record | Decision | In short |
+| --- | --- | --- |
+| [ADR-001](adr-001-omission-means-unmanaged.md) | Omission means unmanaged | Silence in a policy changes nothing |
+| [ADR-002](adr-002-no-local-state.md) | Keep no local state | GitHub is read in every run |
+| [ADR-003](adr-003-block-what-cannot-be-proven.md) | Block what cannot be proven | Uncertainty is reported, not attempted |
+| [ADR-004](adr-004-capability-from-evidence.md) | Decide capability from evidence | GitHub answers, not plan names |
+| [ADR-005](adr-005-bind-a-saved-plan.md) | Bind a saved plan to digests and identity | A stale file is refused; it is not signed |
+| [ADR-006](adr-006-read-again-before-writing.md) | Read GitHub again before applying a saved plan | One moved value refuses the whole plan |
+| [ADR-007](adr-007-membership-outside-the-plan.md) | Keep organization membership outside the plan | One person, one command, one confirmation |
+| [ADR-008](adr-008-order-from-prerequisites.md) | Derive apply order from prerequisites | Dependents of a failure are blocked |
+| [ADR-009](adr-009-graphql-only-where-needed.md) | Use GraphQL only where REST cannot serve | Five settings, one shared vocabulary |
+| [ADR-010](adr-010-no-rollback-command.md) | Offer no rollback command | The way back is a new plan |
+| [ADR-011](adr-011-no-ecosystem-special-cases.md) | Keep ecosystem knowledge out of the code | Types are defined by the configuration |
+
+## How these records were made
+
+They were written after the fact, from release `0.5.1`, its changelog and its
+public documents. Three things follow:
+
+- **The date of a decision is not recorded.** Each record gives the first public
+  release or document that shows it instead.
+- **A reason is given only where a public source states it.** Otherwise the
+  record says that it is not recorded. The context then describes the problem in
+  general terms and is not a claim about what the author considered.
+- **Alternatives that were considered are not recorded**, so none are listed as
+  such.
+
+A new decision gets the next number. A decision that is replaced keeps its record
+and its number, with a link to the one that replaces it.

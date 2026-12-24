@@ -1,20 +1,21 @@
 ---
-title: classifyRepositories()
+title: UC-10 classifyRepositories()
 description: Specification of the use case that proposes a repository type from ordered rules and writes it only when asked.
 ---
 
-# `classifyRepositories()`
+# UC-10 `classifyRepositories()`
 
 ## Use-case information
 
 | Attribute | Value |
 | --- | --- |
+| Identifier | UC-10 |
 | Name | `classifyRepositories()` |
 | Primary actor | Repository operator |
 | Goal | Learn which type each unclassified repository should carry, and optionally persist it |
 | Level | User goal |
 | Type | Primary, essential |
-| Precondition | A configuration resolves and declares classification rules; a token is available |
+| Precondition | A configuration resolves; a token is available |
 | Successful postcondition | A proposal is reported; with `--apply`, accepted values are written as an organization custom property |
 | Failure postcondition | Nothing is written; the reason is reported |
 | Command | `octoform classify` |
@@ -34,9 +35,9 @@ description: Specification of the use case that proposes a repository type from 
 | Turn | Party | Exchange |
 | --- | --- | --- |
 | 1 | Repository operator | Asks which type each unclassified repository should carry |
-| 2 | Octoform | Evaluates the declared classification rules in order and stops at the first that matches |
-| 3 | Octoform | Presents the proposal and writes nothing, because proposing is the default |
-| 4 | Repository operator | Accepts the proposal as a report, or asks for `--apply` to persist it |
+| 2 | Octoform | Leaves out excluded, archived and already typed repositories, then evaluates the declared rules in order and stops at the first that matches |
+| 3 | Octoform | Presents the proposal, the repositories no rule matched, and those it could not read; it writes nothing, because proposing is the default |
+| 4 | Repository operator | Accepts the proposal as a report, or runs the use case again with `--apply` to persist it |
 
 ## Order is part of the requirement
 
@@ -46,13 +47,28 @@ intend to: moving a broad rule above a narrow one silently changes what the
 narrow one classifies. The proposal is reported before anything is written
 precisely so that this is visible.
 
+## Not knowing is not a match
+
+If the recorded types cannot be read, nothing is proposed or written: which
+repositories still need a type is unknown. If a file that a rule depends on
+cannot be read, that repository is named and left out, because a later rule could
+otherwise claim it by mistake. Both cases exit `4`.
+
+## `--apply` does not ask
+
+With `--apply` the proposals are printed and then written, without a confirmation
+prompt. Asking for `--apply` is the confirmation, so review the output of a run
+without it first. A write that fails exits `5`.
+
 ## The alternate flow is account-shaped
 
 `--apply` writes the value as an organization custom property. A personal
 account does not have organization custom properties, so this alternate flow
-does not exist there. That is reported as an inapplicable declaration by
-[`inspectCapabilities()`](inspect-capabilities.md) rather than discovered as a
-failure mid-run.
+does not exist there: the proposals are printed, nothing is written, and the run
+exits `2` with the advice to copy them into the configuration. The same happens
+on an organization when no `classify.property` is declared.
+[`inspectCapabilities()`](inspect-capabilities.md) reports a declaration that
+does not apply to an account before this use case is run.
 
 A personal account can still be classified from local evidence and still use
 repository rulesets; only the persistence step is unavailable.
@@ -68,10 +84,12 @@ repository rulesets; only the persistence step is unavailable.
 ## Connection with the operator context
 
 - `CONFIGURATION_RESOLVED` → `classifyRepositories()` → `TYPES_PROPOSED`
-- `TYPES_PROPOSED` → `classifyRepositories()` → `TYPES_PROPOSED`
+- `CONFIGURATION_RESOLVED` → `classifyRepositories()` → `CONFIGURATION_RESOLVED`
+  when the recorded types cannot be read, nothing needs a type, or `--apply` is
+  asked of an account that cannot record one
 
-The self-transition is meaningful: re-running the proposal is safe because
-proposing writes nothing.
+Each run starts from the resolved configuration and reads GitHub again. Running
+the proposal repeatedly is safe, because proposing writes nothing.
 
 ## Vocabulary
 

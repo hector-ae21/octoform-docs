@@ -27,7 +27,7 @@ So a change carries its prerequisites, and the applier reads them.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML activity diagram of the Octoform owner-level dependency graph" tabindex="0" markdown>
 
-![UML activity diagram showing prerequisites collected from planned changes, attempted in dependency order, with dependents of a failed prerequisite blocked rather than attempted](../../assets/diagrams/owner-dependency-graph.svg)
+![UML activity diagram showing prerequisites collected from planned changes, attempted in dependency order, with dependents of a failed prerequisite blocked and one outcome reported per change](../../assets/diagrams/owner-dependency-graph.svg)
 
 </div>
 
@@ -47,7 +47,7 @@ work says what it was waiting for.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML sequence diagram of the order Octoform applies owner-level changes in" tabindex="0" markdown>
 
-![UML sequence diagram of owner-level apply order: organization settings, then property definitions, then teams and membership and roles ordered by dependency, then organization rulesets, then repositories](../../assets/diagrams/owner-apply-order.svg)
+![UML sequence diagram of apply order: organization settings, then property definitions, then teams and membership and roles ordered by dependency, then organization rulesets, then shared property values, then repositories](../../assets/diagrams/owner-apply-order.svg)
 
 </div>
 
@@ -56,10 +56,24 @@ work says what it was waiting for.
 | Step | Why here |
 | --- | --- |
 | Organization settings | First, so a lowered base permission is never briefly wider than the file asks for. One `PATCH` for every declared field. |
-| Property definitions | Before rulesets that select on them. Each is read before it is written, because the endpoint replaces. |
+| Property definitions | Before the rulesets that select on them and the values that answer them. Each is read before it is written, because the endpoint replaces. |
 | Teams, membership, roles | Ordered among themselves by the graph. |
 | Organization rulesets | Last of the owner-level work, because they reach furthest — including repositories no configuration names. |
-| Repositories | Only after the account agrees with the file. |
+| Shared property values | The same value for several repositories travels in one request, up to 30 at a time, so those repositories share its outcome. |
+| Repositories | After every account change was attempted, several at a time. |
+
+### Where the graph stops
+
+The graph covers teams, membership and roles, and the changes inside one
+repository. Two dependencies are ordered but not guarded:
+
+- An organization ruleset is attempted even when a property definition it selects
+  on failed.
+- A repository change is attempted even when an account change it relies on
+  failed, such as access for a team that could not be created.
+
+GitHub then refuses the second request and it is reported as failed. Correct the
+first failure and plan again.
 
 ## Reading, and the shape of not knowing
 
@@ -91,12 +105,13 @@ because the file is asking for two contradictory things:
 | --- | --- |
 | An authoritative team membership or role naming nobody | It empties the team, or revokes the role from everybody. That is what a half-rendered template looks like. |
 | An authoritative block that would remove the account the run is authenticated as | It can be the last change that account is able to make. |
-| Removing the only remaining owner | An organization with no owners cannot be administered by anybody. |
+| Taking somebody out of an authoritative team or role, or demoting a maintainer there, when the token exposes no login | Octoform cannot tell whether it would be removing itself. |
 | Deleting a team whose children the configuration declares should exist | GitHub deletes children with their parent, so the file is asking for both. |
 | A team whose parents lead back to itself | Nothing could create it. |
 | A secret team with a parent, or with children | GitHub does not keep that shape. |
 | A role name that matches no existing role | There is no endpoint that creates one, so it is a name rather than a definition. |
 | An organization ruleset selecting repositories by name *and* by property | GitHub's conditions take one repository form. |
+| A property definition that an enterprise owns | It is not the organization's to change. |
 | A `merge_queue` rule on an organization ruleset | It is not among the rules an organization ruleset can carry. |
 
 Every one of them is a line in the plan with the reason attached, not an
@@ -124,4 +139,5 @@ reached.
 - [The organization block](../../configuration/organization.md)
 - [Teams and membership](../../configuration/teams.md)
 - [Plan and apply](plan-and-apply.md)
+- [ADR-008: derive apply order from prerequisites](../decisions/adr-008-order-from-prerequisites.md)
 - [Incidents and recovery](../../security/incidents-and-recovery.md)

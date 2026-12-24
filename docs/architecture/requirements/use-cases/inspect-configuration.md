@@ -1,22 +1,23 @@
 ---
-title: inspectConfiguration()
+title: UC-03 inspectConfiguration()
 description: Specification of the offline use case that shows the fully resolved Octoform configuration for a selection.
 ---
 
-# `inspectConfiguration()`
+# UC-03 `inspectConfiguration()`
 
 ## Use-case information
 
 | Attribute | Value |
 | --- | --- |
+| Identifier | UC-03 |
 | Name | `inspectConfiguration()` |
 | Primary actor | Repository operator |
 | Goal | See what a selection will actually be governed by, without inferring it from a plan |
 | Level | User goal |
 | Type | Primary, essential |
 | Precondition | A configuration file exists and resolves |
-| Successful postcondition | The final resolved shape has been presented, with credential-shaped values redacted |
-| Failure postcondition | Nothing is presented; a configuration or selector error is reported |
+| Successful postcondition | The final resolved shape has been presented; nothing in it can be shaped like a credential |
+| Failure postcondition | Nothing is presented; a configuration or selector error is reported, and the run exits `2` |
 | Command | `octoform inspect config` |
 
 ## Specification diagram
@@ -35,7 +36,7 @@ description: Specification of the offline use case that shows the fully resolved
 | --- | --- | --- |
 | 1 | Repository operator | Asks what a repository will actually be governed by |
 | 2 | Octoform | Resolves the selection offline, with the same guarantee `validateConfiguration()` makes: no token, no network |
-| 3 | Octoform | Prints the final resolved shape, redacting credential-shaped values, optionally wrapped in the versioned JSON envelope |
+| 3 | Octoform | Prints the final resolved shape, optionally wrapped in the versioned JSON envelope |
 | 4 | Repository operator | Compares the resolved shape against what they expected to be managed |
 
 ## What this use case deliberately does not answer
@@ -51,13 +52,21 @@ the second question, read
 [selection and precedence](../../../configuration/selection-and-precedence.md)
 and trace the layers by hand.
 
+## Why nothing is redacted
+
+A configuration that contains a value or a key shaped like an issued
+credential does not load, in this use case or in any other. The refusal happens
+before there is a result to print, and it names the location without repeating
+the value. The output is therefore complete, not filtered. It still names
+private repositories, so treat it like the configuration itself.
+
 ## Internal states
 
 | State | Description | Responsibility |
 | --- | --- | --- |
 | `RequestingResolved` | The operator has asked for the resolved view | Accept a selection without contacting anything |
 | `Resolving` | Layers are being folded in | Produce exactly the shape a GitHub-facing command would use |
-| `Presenting` | The result is being shown | Redact anything shaped like a credential before it reaches a terminal or a log |
+| `Presenting` | The result is being shown | Print the shape the other commands use, without an interpretation of it |
 
 ## Connection with the operator context
 
@@ -70,7 +79,7 @@ identity has been established.
 ## Vocabulary
 
 **Repository operator** asks, compares.
-**Octoform** resolves, redacts, presents. It reports a shape, never a
+**Octoform** resolves, presents. It reports a shape, never a
 recommendation about that shape.
 
 ## References

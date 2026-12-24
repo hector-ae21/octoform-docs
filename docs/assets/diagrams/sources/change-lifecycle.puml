@@ -4,17 +4,23 @@
 [*] --> Candidate : declared field and observed state
 Candidate --> NoDrift : equivalent values
 Candidate --> Blocked : unreadable, unavailable or unsafe
-Candidate --> Executable : readable drift and capability evidence
+Candidate --> Planned : readable drift and capability evidence
 NoDrift --> [*] : omitted from report
-Blocked --> ReportedOnly : reason retained
-ReportedOnly --> [*] : never passed to applier
-Executable --> Planned : included in displayed plan
-Planned --> [*] : plan command is read-only
-Planned --> Declined : apply confirmation refused
-Planned --> Attempting : confirmed or --yes
-Declined --> [*] : no mutation
-Attempting --> Succeeded : endpoint group succeeds
-Attempting --> Failed : endpoint group fails
-Succeeded --> [*] : outcome reported
-Failed --> [*] : error reported; no automatic rollback
+Blocked --> [*] : reported with its reason;\nnever passed to the applier
+Planned --> [*] : plan is read-only
+Planned --> Declined : confirmation refused
+Planned --> Stale : saved plan no longer matches GitHub
+Planned --> Accepted : confirmed or --yes
+Declined --> [*] : no mutation, exit 1
+Stale --> [*] : whole run refused, exit 2
+Accepted --> OutcomeApplied : request succeeds
+Accepted --> OutcomeFailed : request fails, or no\noutcome was reported
+Accepted --> OutcomeBlocked : a prerequisite failed;\nno request is sent
+OutcomeApplied --> [*]
+OutcomeFailed --> [*] : exit 5; no automatic rollback
+OutcomeBlocked --> [*] : names what it waited for
+
+state "outcome: applied" as OutcomeApplied
+state "outcome: failed" as OutcomeFailed
+state "outcome: blocked" as OutcomeBlocked
 @enduml

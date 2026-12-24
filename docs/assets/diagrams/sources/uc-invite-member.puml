@@ -1,7 +1,7 @@
 @startuml uc-invite-member
 !include _theme.iuml
 
-state inviteMember as "inviteMember()" {
+state inviteMember as "UC-13 inviteMember()" {
 
   state " " as NamingOnePerson
   state " " as Resolving
@@ -10,8 +10,8 @@ state inviteMember as "inviteMember()" {
 
   [*] --> NamingOnePerson
   note on link
-  <b>Operator</b> names one login and, optionally, the
-  organisation role to offer: admin, direct_member
+  <b>Repository operator</b> names one login and, optionally, the
+  organization role to offer: admin, direct_member
   or billing_manager
   end note
 
@@ -32,7 +32,7 @@ state inviteMember as "inviteMember()" {
 
   Asking --> Sending
   note on link
-  <b>Operator</b> is told who will be invited, as what, and
+  <b>Repository operator</b> is told who will be invited, as what, and
   that they will be emailed about it — and confirms
   end note
 
@@ -43,10 +43,16 @@ state inviteMember as "inviteMember()" {
   end note
 }
 
-inviteMember --> CONFIGURATION_RESOLVED
+inviteMember --> MEMBERSHIP_CHANGED
 note on link
-declining exits 1 and sends nothing;
-an unknown login or an unknown role
-exits 4; a refused request exits 5
+one invitation was sent; exit 0
+end note
+
+inviteMember -[#A78BFA]-> CONFIGURATION_RESOLVED
+note on link
+already a member or already invited, exit 0 ·
+declining exits 1 and sends nothing · an unknown
+role exits 2 · an unknown login exits 4 ·
+a refused request exits 5
 end note
 @enduml

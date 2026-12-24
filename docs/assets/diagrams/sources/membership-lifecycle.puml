@@ -1,7 +1,7 @@
 @startuml membership-lifecycle
 !include _theme.iuml
 
-state "Not known to the organisation" as Unknown
+state "Not known to the organization" as Unknown
 state "Invited, waiting" as Invited
 state "Invitation failed" as Failed
 state "Member" as Member
@@ -16,6 +16,7 @@ note on link
   confirmed, and the person is emailed.
 end note
 
+Outside --> Invited : members invite
 Invited --> Member : the person accepts
 Invited --> Failed : GitHub records a reason
 Invited --> Unknown : members remove
@@ -33,7 +34,7 @@ note on link
   teams allow. Guarded exactly like a removal.
 end note
 
-Outside --> Unknown : members remove
+Owner --> Outside : members convert
 Member --> Unknown : members remove
 Owner --> Unknown : members remove
 
@@ -41,13 +42,6 @@ note right of Owner
   <b>Refused whatever else is true</b>
   • the only remaining owner
   • the account the run is authenticated as
-end note
-
-note bottom of Invited
-  <b>inspect members</b> reports the age in whole
-  days, which is what makes a stale invitation
-  visible at all. A pending invitation counts as
-  somebody already asked, so no run sends a
-  second one.
+  • any owner, when that account is unknown
 end note
 @enduml

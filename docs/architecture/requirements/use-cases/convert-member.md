@@ -1,14 +1,15 @@
 ---
-title: convertMember()
+title: UC-15 convertMember()
 description: Specification of the confirmed write use case that turns one organization member into an outside collaborator.
 ---
 
-# `convertMember()`
+# UC-15 `convertMember()`
 
 ## Use-case information
 
 | Attribute | Value |
 | --- | --- |
+| Identifier | UC-15 |
 | Name | `convertMember()` |
 | Primary actor | Repository operator |
 | Goal | Turn one named member into an outside collaborator |
@@ -47,7 +48,8 @@ teams give them. But they do leave the organization, and everything that
 follows from membership goes with it.
 
 So it is guarded exactly like a removal, by the same two refusals — the only
-remaining owner, and the account the run is authenticated as. Treating it as a
+remaining owner, and the account the run is authenticated as, or any owner when
+that account is unknown. Treating it as a
 softer operation because the outcome sounds softer would put the same lockout
 one command away.
 
@@ -56,6 +58,9 @@ one command away.
 - **Already an outside collaborator.** Reported, exit `0`, nothing changed.
 - **Not a member at all.** Refused, exit `4`: there is no membership to
   convert, and inventing one by inviting them would not be what was asked for.
+
+Declining at the prompt exits `1`, a guard exits `4`, and a request GitHub refuses
+exits `5`. A personal account has no members, and exits `2`.
 
 ## Internal states
 

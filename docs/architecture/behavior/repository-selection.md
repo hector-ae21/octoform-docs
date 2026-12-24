@@ -10,7 +10,7 @@ to desired-state observation. It is separate from policy comparison.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML repository selection activity diagram" tabindex="0" markdown>
 
-![UML activity diagram showing owner detection, authenticated personal discovery, exclusions, repository and type filters, archives, manage false, and observation](../../assets/diagrams/repository-selection.svg)
+![UML activity diagram showing owner detection, authenticated personal discovery, exclusions, repository and type filters, unreadable types, archives, manage false, and observation](../../assets/diagrams/repository-selection.svg)
 
 </div>
 
@@ -25,10 +25,26 @@ to desired-state observation. It is separate from policy comparison.
 - Another personal owner exposes only repositories GitHub makes public for
   that user.
 
-Exact exclusions are removed first. `--repo` and `--type` then narrow command
+Excluded names are removed first; names compare without regard to case. `--repo` and `--type` then narrow command
 scope. Type resolution uses `repos.<name>.type` before organization custom
 property evidence.
 
-Archived and `manage: false` repositories can remain visible to inventory or
-audit, but desired-state mutation is suppressed. Observation then fetches only
-the detailed settings and structures named by the effective policy.
+## What a selected repository can turn into
+
+| Situation | Result |
+| --- | --- |
+| Archived, and the policy does not set `repo.archived: false` | Named as skipped. Its details are not read, because GitHub refuses writes to it. |
+| Its type is recorded in a property that could not be read | Reported as not examined; the run ends on class `4` or worse |
+| `manage: false` | Read, but nothing is planned |
+| Anything else | Compared with the effective policy |
+
+Archived and `manage: false` repositories stay visible to `audit`, which lists
+them but reports no finding for an archived one.
+
+For every repository it examines, Octoform reads the repository object and its
+security settings. Rulesets, branch protection, environments, collaborators,
+teams, labels, milestones, property values, branches and files are read only when
+the effective policy names them.
+
+A `--repo` name that no selected account has is a usage error, exit `2`. A
+`--type` that is declared but matches nothing is not an error.

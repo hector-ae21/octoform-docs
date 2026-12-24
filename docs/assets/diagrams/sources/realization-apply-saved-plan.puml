@@ -1,0 +1,40 @@
+@startuml realization-apply-saved-plan
+!include _theme.iuml
+hide footbox
+
+actor "Change reviewer" as Reviewer
+participant "commands/apply-plan.ts" as ApplyPlan
+participant "config/plan-artifact.ts" as Artifact
+participant "github/client.ts" as Client
+participant "commands/plan.ts" as Plan
+participant "commands/execute.ts" as Execute
+participant "GitHub API" as GitHub
+
+Reviewer -> ApplyPlan : octoform apply --plan <path>
+ApplyPlan -> Artifact : readPlanArtifact(path)
+Artifact --> ApplyPlan : PlanArtifact, or a ConfigError
+ApplyPlan -> Client : identity of each account and of the actor
+Client -> GitHub : GET requests
+ApplyPlan -> Artifact : verifyPlanArtifact(artifact, identity)
+Artifact --> ApplyPlan : valid, or the reason it is not
+
+alt not valid
+  ApplyPlan --> Reviewer : refused with the reason, exit 2
+else valid
+  ApplyPlan -> Reviewer : recorded changes and a confirmation
+  Reviewer --> ApplyPlan : yes, or --yes
+  loop each account that has changes
+    ApplyPlan -> Plan : plan the recorded selection again
+    Plan -> GitHub : read current state
+    Plan --> ApplyPlan : fresh changes
+  end
+  alt a recorded change differs, is gone or cannot be read
+    ApplyPlan --> Reviewer : whole plan refused, exit 2
+  else every recorded change still holds
+    ApplyPlan -> Execute : recorded Change[], one account at a time
+    Execute -> GitHub : ordered mutations
+    Execute --> ApplyPlan : one outcome per change
+    ApplyPlan --> Reviewer : outcomes and exit class
+  end
+end
+@enduml

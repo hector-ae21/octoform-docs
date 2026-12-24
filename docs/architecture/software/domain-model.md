@@ -11,7 +11,7 @@ that change rather than mutating the desired or observed models in place.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML domain class diagram" tabindex="0" markdown>
 
-![UML class diagram connecting configuration policy, repository observation, capability evidence, planned changes, and applied outcomes](../../assets/diagrams/domain-model.svg)
+![UML class diagram connecting configuration policy, account and repository observation, capability evidence, planned changes, saved plans, and applied outcomes](../../assets/diagrams/domain-model.svg)
 
 </div>
 
@@ -21,15 +21,25 @@ that change rather than mutating the desired or observed models in place.
 
 | Concept | Definition |
 | --- | --- |
-| `Config` | Composed and validated root intent for one or more owners, including precedence layers, classification, audit, and exclusions. |
+| `Config` | One YAML document: one or more owners, named policies, precedence layers, classification, audit, and exclusions. Loading composes it into a `ResolvedConfig` with one `OwnerScope` per account. |
 | `OrganizationPolicy` | Desired state for the account itself: profile, member policies, property definitions, organization rulesets, teams and role assignments. |
-| `PolicySet` | Desired fields applicable at defaults, type, or named-repository scope. |
+| `PolicySet` | Desired fields applicable at defaults, type, or named-repository scope, or shared as a named policy. |
 | `RulesetPolicy` | One ruleset reduced to the fields Octoform manages, with its target, rules and bypass actors. |
 | `BranchProtectionPolicy` | One branch's classic protection. |
 | `AccessPolicy` | Who may reach one repository: collaborators by login, teams by slug. |
 | `LabelPolicy`, `MilestonePolicy` | One collection entry, matched by name, optionally renamed or removed. |
 | `EnvironmentPolicy` | One named environment and optional required user reviewers. |
 | `FilePolicy` | One local-to-repository `create-if-missing` file declaration. |
+
+The parts of a `PolicySet` that are resources of their own have these fields:
+
+<div class="octoform-diagram" role="region" aria-label="Scrollable UML class diagram of the Octoform repository policy set" tabindex="0" markdown>
+
+![UML class diagram of a policy set and the resources it can declare: access, rulesets, branch protection, labels, milestones, environments, and files](../../assets/diagrams/policy-set-model.svg)
+
+</div>
+
+[Open the PlantUML source](../../assets/diagrams/sources/policy-set-model.puml)
 
 The organization model has its own diagram, because the six parts of it refer
 to each other and a reader following a child team to its parent should be able
@@ -43,7 +53,7 @@ to see both: [the organization model](#the-organization-model).
 | `RepoState` | Inventory-level repository identity, visibility, archive status, default branch, metadata, and resolved type. |
 | `RepoDetail` | `RepoState` plus requested current settings and optional structural resources needed by planning. |
 | `RepoStructure` | Policy-driven observations of rulesets, protection, collaborators, invitations, team access, labels, milestones, property values, environments, branch and file existence, and workflows naming the default branch. |
-| `CapabilityEvidence` | Owner and response evidence used to decide whether an operation is available, unavailable, or still unknown. |
+| `CapabilityResult` | Whether an operation is `supported`, `unsupported`, `forbidden`, `unknown`, `not-applicable` or `temporarily-unavailable`, with the reason, the kind of evidence, and when it was observed. |
 
 An unreadable setting is distinct from `null`. `null` can be a real GitHub
 value, while unreadable means Octoform cannot establish current state safely.
@@ -56,10 +66,17 @@ exactly the same unreadable state a REST read does.
 | Concept | Definition |
 | --- | --- |
 | `Change` | One difference: the account, optionally a repository, a key, an operation kind, a risk level, its prerequisites, current and desired values, plus optional block, warning, or endpoint payload. |
-| `AppliedChange` | Success or failure outcome for an attempted executable change. |
+| `AppliedChange` | The same change with its outcome: `applied`, `failed`, or `blocked` when a prerequisite failed and nothing was sent. |
+| `PlanArtifact` | A saved plan: the changes and blocked changes of each account, with the actor, identities, digests, version and expiry that later checks need. |
 
-Blocked changes remain `Change` instances so reports preserve intent and
-reason. They have no `AppliedChange` because the applier never receives them.
+A change blocked while planning remains a `Change` with a reason, so reports
+preserve intent. It has no `AppliedChange` because the applier never receives
+it. A change that was accepted always ends with exactly one `AppliedChange`; one
+that nothing reported on counts as failed.
+
+The `risk` of a change is `normal`, `sensitive` or `destructive`. The type also
+defines `cost`, which no change uses in this release.
+
 See [state models](../behavior/state-models.md) for the lifecycle.
 
 ### A change need not belong to a repository

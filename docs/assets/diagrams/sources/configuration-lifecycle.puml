@@ -3,16 +3,20 @@
 
 [*] --> Unloaded
 Unloaded --> Loading : command or API call supplies path
-Loading --> Invalid : parse, import, owner or type error
+Loading --> Invalid : parse, shape, import, owner,\ncredential or seed-file error
 Loading --> Normalized : composition and validation succeed
-Invalid --> [*] : report ConfigError
+Invalid --> [*] : ConfigError, exit 2
 Normalized --> Resolving : repository selected
-Resolving --> InventoryOnly : excluded, archived or manage false
+Resolving --> InventoryOnly : manage false
+Resolving --> Skipped : archived, unless the policy unarchives it
+Resolving --> Unresolved : recorded type could not be read
 Resolving --> Effective : applicable policy resolved
-InventoryOnly --> [*] : audit visibility or no mutation
-Effective --> Observing : request policy-relevant GitHub state
+InventoryOnly --> [*] : audit visibility, nothing planned
+Skipped --> [*] : named as skipped
+Unresolved --> [*] : reported as not examined, exit 4
+Effective --> Observing : read the repository
 Observing --> Planned : readable or explicitly unreadable evidence captured
-Observing --> Failed : unhandled discovery or API failure
+Observing --> Unexamined : the repository itself could not be read
 Planned --> [*] : changes returned
-Failed --> [*] : command reports failure
+Unexamined --> [*] : reported as not examined, exit 4
 @enduml

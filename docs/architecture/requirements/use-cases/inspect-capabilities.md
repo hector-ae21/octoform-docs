@@ -1,14 +1,15 @@
 ---
-title: inspectCapabilities()
+title: UC-04 inspectCapabilities()
 description: Specification of the use case that reports what Octoform resolved about each account, with the evidence behind every answer.
 ---
 
-# `inspectCapabilities()`
+# UC-04 `inspectCapabilities()`
 
 ## Use-case information
 
 | Attribute | Value |
 | --- | --- |
+| Identifier | UC-04 |
 | Name | `inspectCapabilities()` |
 | Primary actor | Repository operator |
 | Goal | Learn what each selected account is and supports, with evidence, before planning against it |
@@ -35,7 +36,7 @@ description: Specification of the use case that reports what Octoform resolved a
 | --- | --- | --- |
 | 1 | Repository operator | Asks what Octoform believes each selected account supports |
 | 2 | Octoform | Asks GitHub, because that is where the evidence is, and resolves each account by login |
-| 3 | Octoform | Reports the account kind, its numeric identity, whether organization-wide rulesets are available, and every declaration that does not apply to this kind of account, each with its reason |
+| 3 | Octoform | Reports the account kind, its numeric identity, whether organization-wide rulesets are available, and every declaration that does not apply to this kind of account, each with its reason; with `--repo`, also whether that repository can use rulesets |
 | 4 | Repository operator | Corrects the declaration, or accepts that it will be reported on every run |
 
 ## Evidence, not assumption
@@ -46,8 +47,10 @@ Every line this use case produces is an observation:
   configuration is written;
 - the **numeric identity** is stable across renames, and is what a
   [saved plan](save-plan.md) verifies against;
-- **ruleset availability** is reported as available, unavailable, or unknown,
-  and unknown is never treated as available;
+- **organization-wide ruleset availability** is reported as available, not
+  available, or unknown, and unknown is never treated as available;
+- **one repository's ruleset availability**, asked for with `--repo`, is reported
+  with its status, its reason, and the kind of evidence behind it;
 - an **inapplicable declaration** is reported with the reason it does not
   apply, and is never silently ignored.
 
@@ -69,7 +72,8 @@ from a commercial plan name.
   when the token cannot authenticate
 
 This is the first use case in the context that leaves the offline region, and
-therefore the first that can fail with exit `3`.
+therefore the first that can fail with exit `3`. A repository that
+does not exist is a selection error and exits `2`.
 
 ## Vocabulary
 

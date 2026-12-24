@@ -1,14 +1,15 @@
 ---
-title: removeMember()
+title: UC-14 removeMember()
 description: Specification of the confirmed write use case that removes one person from an organization, or withdraws the invitation they never answered.
 ---
 
-# `removeMember()`
+# UC-14 `removeMember()`
 
 ## Use-case information
 
 | Attribute | Value |
 | --- | --- |
+| Identifier | UC-14 |
 | Name | `removeMember()` |
 | Primary actor | Repository operator |
 | Goal | Take one named person out of the organization |
@@ -47,12 +48,14 @@ Both are about leaving nobody able to undo the change.
 administered by anybody, including the people trying to fix it.
 
 **The account this run is authenticated as.** It could not put itself back,
-whatever it was allowed to do a moment earlier.
+whatever it was allowed to do a moment earlier. When the token exposes no login,
+Octoform cannot tell whether the person is that account, so it refuses to remove
+any owner.
 
 Neither is an API error. GitHub performs both happily, which is exactly why
 they are decisions taken here rather than failures reported back. The same two
 guards protect an authoritative
-[team membership](../../../configuration/teams.md#authoritative-and-its-two-guards)
+[team membership](../../../configuration/teams.md)
 and an authoritative [role](../../../configuration/roles.md).
 
 ## One endpoint, two states
@@ -68,6 +71,16 @@ Membership held through an enterprise team survives this. The request looks
 like it did more than it did, so that is stated afterwards rather than left for
 somebody to discover.
 
+## How it ends
+
+| Exit | Meaning |
+| --- | --- |
+| `0` | Removed or withdrawn, or the person was neither a member nor invited |
+| `1` | Declined at the prompt |
+| `2` | The account is personal |
+| `4` | A guard refused it |
+| `5` | GitHub refused the request |
+
 ## Internal states
 
 | State | Description | Responsibility |
@@ -81,8 +94,8 @@ somebody to discover.
 
 - `CONFIGURATION_RESOLVED` → `removeMember()` → `MEMBERSHIP_CHANGED`
 - `CONFIGURATION_RESOLVED` → `removeMember()` → `CONFIGURATION_RESOLVED` when a
-  guard refuses it, the confirmation is declined, or the person is neither a
-  member nor invited
+  guard refuses it, the confirmation is declined, GitHub refuses the request, or
+  the person is neither a member nor invited
 
 ## Vocabulary
 

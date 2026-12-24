@@ -1,14 +1,15 @@
 ---
-title: auditRepositories()
+title: UC-05 auditRepositories()
 description: Specification of the read-only use case that reports which repositories fail the declared audit rules.
 ---
 
-# `auditRepositories()`
+# UC-05 `auditRepositories()`
 
 ## Use-case information
 
 | Attribute | Value |
 | --- | --- |
+| Identifier | UC-05 |
 | Name | `auditRepositories()` |
 | Primary actor | Repository operator |
 | Goal | Learn which selected repositories fail the declared audit rules |
@@ -16,7 +17,7 @@ description: Specification of the read-only use case that reports which reposito
 | Type | Primary, essential |
 | Precondition | A configuration resolves and declares audit rules; a token is available |
 | Successful postcondition | Every finding is reported against the repository that produced it; nothing was attempted |
-| Failure postcondition | Discovery or observation failed and is reported |
+| Failure postcondition | Discovery or observation failed and is reported; what could not be checked is never reported as clean |
 | Command | `octoform audit` |
 
 ## Specification diagram
@@ -35,7 +36,7 @@ description: Specification of the read-only use case that reports which reposito
 | --- | --- | --- |
 | 1 | Repository operator | Asks which selected repositories fail the declared audit rules |
 | 2 | Octoform | Discovers the selection and reads repository metadata, declaring no desired value for any of it |
-| 3 | Octoform | Reports each finding against the repository that produced it |
+| 3 | Octoform | Reports each finding against the repository that produced it, names the archived repositories it skipped, and says when recorded types could not be read |
 | 4 | Repository operator | Reads the findings as evidence, not as a plan |
 
 ## A finding is not a change
@@ -65,7 +66,16 @@ rewrite the report around it.
 - `CONFIGURATION_RESOLVED` → `auditRepositories()` → `FINDINGS_REPORTED`
 
 The state is reached whether or not anything was found. What differs is the
-exit class: findings exit `1`, a clean audit exits `0`.
+exit class:
+
+| Exit | Meaning |
+| --- | --- |
+| `0` | Every rule was checked and nothing was found |
+| `1` | There are findings |
+| `4` | The recorded types could not be read, so whether a repository lacks one is unknown |
+
+When findings and an unchecked rule happen together, `4` prevails: it is the more
+severe class.
 
 !!! warning "This changed in 0.4"
 

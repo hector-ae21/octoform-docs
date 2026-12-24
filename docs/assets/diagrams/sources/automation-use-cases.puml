@@ -5,18 +5,17 @@ left to right direction
 actor "Automation workflow" as Automation
 actor "Integrating application" as Application
 
-rectangle "Octoform 0.4 · non-interactive use" {
+rectangle "Octoform 0.5 · non-interactive use" {
   package "Reachable without a prompt" {
-    usecase "validateConfiguration()" as Validate
-    usecase "auditRepositories()" as Audit
-    usecase "planChanges()" as Plan
-    usecase "savePlan()" as Save
+    usecase "UC-01\nvalidateConfiguration()" as Validate
+    usecase "UC-05\nauditRepositories()" as Audit
+    usecase "UC-06\nplanChanges()" as Plan
+    usecase "UC-07\nsavePlan()" as Save
   }
   package "Reachable only with --yes" {
-    usecase "applyPlan()" as Apply
-    usecase "applySavedPlan()" as ApplySaved
+    usecase "UC-08\napplyPlan()" as Apply
+    usecase "UC-09\napplySavedPlan()" as ApplySaved
   }
-  usecase "embedGovernanceServices()" as Embed
 }
 
 Automation --> Validate
@@ -25,19 +24,18 @@ Automation --> Plan
 Automation --> Save
 Automation --> Apply
 Automation --> ApplySaved
-Application --> Embed
+Application --> Validate
+Application --> Audit
+Application --> Plan
+Application --> Apply
 
-Apply ..> Plan : <<include>>
-ApplySaved ..> Save : <<include>>
 
-note bottom of Embed
-  An automation workflow is the same actor role as an operator
-  minus the ability to answer a prompt. It reaches the same use
-  cases; --yes replaces the confirmation step, so the review it
-  represents has to exist outside Octoform.
+note as Boundary
+  --yes replaces the confirmation, not the review:
+  the review has to exist outside Octoform.
 
-  An integrating application calls exported functions directly
-  and therefore owns authentication, invocation and error
-  handling around them.
+  An integrating application calls exported functions,
+  so it owns authentication, confirmation and errors.
+  The saved-plan command is not exported as one call.
 end note
 @enduml

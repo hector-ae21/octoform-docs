@@ -15,7 +15,7 @@ state "MEMBERSHIP_REPORTED" as MembershipReported
 state "MEMBERSHIP_CHANGED" as MembershipChanged
 
 [*] --> NoConfig
-NoConfig --> NoConfig : validateConfiguration()
+NoConfig --> NoConfig : validateConfiguration()\nmigrateConfiguration()
 NoConfig --> Resolved : validateConfiguration()
 NoConfig --> Resolved : migrateConfiguration()
 

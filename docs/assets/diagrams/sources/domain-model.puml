@@ -2,20 +2,22 @@
 !include _theme.iuml
 
 class Config {
+  version: number
+  imports: string[]
+  policies: Map
   owner: string
   owners: Map
-  imports: string[]
   organization: OrganizationPolicy
   defaults: PolicySet
   types: Map
   repos: Map
   classify: ClassifyConfig
   audit: AuditConfig
+  exclude: ExcludeConfig
 }
 
 class OrganizationPolicy {
-  profile: OrganizationProfile
-  members: OrganizationMemberPolicy
+  profile, members
   properties: Map
   rulesets: OrganizationRulesetPolicy[]
   teams: Map
@@ -24,58 +26,7 @@ class OrganizationPolicy {
 
 class PolicySet {
   manage: boolean
-  features: FeaturePolicy
-  merge: MergePolicy
-  security: SecurityPolicy
-  repo: RepoPolicy
-  default_branch: DefaultBranchPolicy
-  ensure_branches: string[]
-  access: AccessPolicy
-  properties: Map
-}
-
-class AccessPolicy {
-  users: Map
-  teams: Map
-}
-
-class BranchProtectionPolicy {
-  branch: string
-  enforce_admins: boolean
-  required_approvals: number
-  restrict_pushes: BranchRestrictions
-}
-
-class LabelPolicy {
-  name: string
-  color: string
-  rename_from: string[]
-  mode: present | absent
-}
-
-class MilestonePolicy {
-  title: string
-  due: date
-  state: open | closed
-  mode: present | absent
-}
-
-class RulesetPolicy {
-  name: string
-  target_branches: string[]
-  required_approvals: number
-  required_checks: string[]
-}
-
-class EnvironmentPolicy {
-  name: string
-  reviewers: string[]
-}
-
-class FilePolicy {
-  path: string
-  from: string
-  mode: create-if-missing
+  settings and resources
 }
 
 class RepoState {
@@ -95,27 +46,6 @@ class RepoStructure {
   rulesets: ExistingRuleset[]
   files: Map
   branches: Map
-  workflowsNamingDefaultBranch: string[]
-}
-
-class CapabilityEvidence {
-  ownerKind: org | user
-  authenticatedOwner: boolean
-  rulesets: available | unavailable | unknown
-}
-
-class Change {
-  owner: string
-  repo: string [0..1]
-  key: string
-  operation: create | update | attach | detach | delete
-  risk: normal | sensitive | destructive | cost
-  prerequisites: string[]
-  from: unknown
-  to: unknown
-  blocked: string
-  warning: string
-  payload: unknown
 }
 
 class OrganizationState {
@@ -126,30 +56,50 @@ class OrganizationState {
   rulesets: ExistingRuleset[]
 }
 
+class CapabilityResult {
+  status: CapabilityStatus
+  reason: string
+  source: CapabilitySource
+  observedAt: string
+}
+
+class Change {
+  id: string
+  owner: string
+  repo: string [0..1]
+  key: string
+  operation: create | update | attach | detach | delete
+  risk: normal | sensitive | destructive | cost
+  prerequisites: string[]
+  from, to: unknown
+  blocked, warning: string [0..1]
+}
+
 class AppliedChange {
-  outcome: success | failed
-  error: string
+  outcome: applied | failed | blocked
+  error: string [0..1]
+}
+
+class PlanArtifact {
+  schemaVersion, octoformVersion
+  actor: string
+  observedAt, expiresAt: string
+  configDigest: string
+  sourceDigests: Map
 }
 
 Config "1" *-- "0..1" OrganizationPolicy : one per account
 Config "1" *-- "0..*" PolicySet : precedence layers
-PolicySet "1" *-- "0..*" RulesetPolicy
-PolicySet "1" *-- "0..*" BranchProtectionPolicy
-PolicySet "1" *-- "0..1" AccessPolicy
-PolicySet "1" *-- "0..*" LabelPolicy
-PolicySet "1" *-- "0..*" MilestonePolicy
-PolicySet "1" *-- "0..*" EnvironmentPolicy
-PolicySet "1" *-- "0..*" FilePolicy
 RepoState <|-- RepoDetail
 RepoDetail "1" *-- "0..1" RepoStructure
-RepoDetail "1" o-- "0..1" CapabilityEvidence
 OrganizationPolicy ..> Change : desired values
 OrganizationState ..> Change : observed values
 PolicySet ..> Change : desired values
 RepoDetail ..> Change : observed values
-CapabilityEvidence ..> Change : availability
+CapabilityResult ..> Change : availability
 Change "0..*" --> "0..*" Change : prerequisites
-Change "1" --> "0..1" AppliedChange : attempted as
+PlanArtifact "1" *-- "0..*" Change : recorded per account
+Change <|-- AppliedChange
 
 note bottom of Change
   <b>repo</b> is optional. A change to the account
