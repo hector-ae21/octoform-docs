@@ -35,7 +35,7 @@ to every one of them, and each account's own block
 [combines with it key by key](document-composition.md#how-layers-combine).
 Declare it under the account when it is about one specific organization.
 
-The block has six parts. This page covers the first two; each of the others has
+The block has seven parts. This page covers the first two; each of the others has
 its own page.
 
 | Key | What it declares |
@@ -46,6 +46,7 @@ its own page.
 | [`rulesets`](organization-rulesets.md) | Rulesets aimed at repositories the organization selects |
 | [`teams`](teams.md) | Teams, their nesting, and who is on them |
 | [`roles`](roles.md) | Who holds each organization role |
+| [`actions`](organization-actions.md) | How GitHub Actions works in the whole organization |
 
 ## It is planned, not commanded
 

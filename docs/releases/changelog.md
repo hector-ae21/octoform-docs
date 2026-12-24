@@ -65,6 +65,8 @@ The [update procedure](updating.md#updating-to-060) has the complete list.
 - Text that comes from GitHub or from the configuration cannot act on the terminal.
 - An organization role held only through a team is no longer planned for revocation from
   the person.
+- A team that reaches a repository through an organization role is no longer planned for removal
+  on every run. The change is [blocked with the reason](../configuration/access.md#access-that-does-not-come-from-the-repository).
 - A label, environment or role that differs only in case is the same one, as on GitHub.
 - Rulesets, team access, files and branch protection wait for the property, team or branch
   that the same run creates.
