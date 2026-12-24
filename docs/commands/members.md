@@ -36,6 +36,12 @@ converge on. Organization membership is not, for three reasons:
 So each command takes one login, says what it is about to do, asks, and does it
 once.
 
+!!! warning "Name the account when you declare more than one"
+
+    Without `--owner`, the three write commands run for every declared account
+    in turn, asking for each. With `--yes` nothing asks. Pass `--owner`
+    whenever the configuration declares several.
+
 ## `inspect members`
 
 Read-only. It changes nothing and needs only `read:org` on a classic token.
@@ -78,7 +84,7 @@ on. The sources are:
 - `access.users` in `defaults`, in any `types.<type>`, and in any `repos.<name>`
 
 A revocation is not a grant, so `access.users` entries set to `none` are not
-counted as naming anybody.
+counted as naming anybody. Logins match in any case, as they do on GitHub.
 
 An outside collaborator counts as known: having repository access without being
 a member is a legitimate arrangement, not an omission. Somebody already invited
@@ -91,7 +97,8 @@ useful question is whether something has been sitting there for a fortnight,
 not how many seconds ago it was sent, and a stale invitation is not visible at
 all without it.
 
-Failed invitations carry GitHub's own reason rather than a paraphrase.
+Failed invitations carry GitHub's own reason rather than a paraphrase. A person
+whose invitation failed counts as not in the organization.
 
 ### Two-factor authentication
 
@@ -115,7 +122,7 @@ octoform members invite --user example-newcomer --role direct_member
 | --- | --- |
 | `--user <login>` | The one person. Required. |
 | `--role <role>` | `admin`, `direct_member` or `billing_manager`. Defaults to `direct_member`. |
-| `--owner <login>` | Which declared account, when the configuration names more than one |
+| `--owner <login>` | Which declared account. All of them when omitted. |
 | `--yes`, `-y` | Skip the confirmation |
 
 The command stops early, successfully, in two cases: the person is already a
@@ -139,7 +146,7 @@ octoform members remove --user example-leaver
 | Option | Meaning |
 | --- | --- |
 | `--user <login>` | The one person. Required. |
-| `--owner <login>` | Which declared account |
+| `--owner <login>` | Which declared account. All of them when omitted. |
 | `--yes`, `-y` | Skip the confirmation |
 
 One endpoint removes an active member and cancels a pending invitation, so one
@@ -173,7 +180,10 @@ true:
 - **The account the run is authenticated as.** It could not put itself back,
   whatever it was allowed to do a moment earlier.
 
-Neither is an API error. GitHub performs both happily; these are decisions
+When the token does not say which account it belongs to, no owner can be removed
+or converted, because it might be the account running the command.
+
+None of these is an API error. GitHub performs them happily; they are decisions
 taken here rather than failures reported back.
 
 ```console
@@ -186,16 +196,21 @@ The same two guards protect
 and [role holders](../configuration/roles.md#authoritative-and-its-two-guards),
 where they take the form of a refused authoritative block.
 
+!!! info "Changed in 0.5.1"
+
+    The guards recognize an account in any letter case. In `0.5.0`,
+    `Example-Lead` and `example-lead` were compared as two different people.
+
 ## Exit codes
 
 | Code | When |
 | --- | --- |
 | `0` | The change was made, or there was nothing to do |
 | `1` | The confirmation was declined; nothing was sent |
-| `2` | The command line or the configuration could not be understood |
-| `3` | The token is missing, lacks a scope, or was rejected |
-| `4` | A guard refused it, or the login or role does not exist |
-| `5` | GitHub refused the request |
+| `2` | The command line or the configuration could not be understood, the role is not one of the three, or the account is a personal one |
+| `3` | The token is missing, lacks a scope, or was rejected. The three write commands also need a token with a user behind it |
+| `4` | A guard refused it, the login does not exist or could not be read, or the person to convert is not a member |
+| `5` | GitHub refused the change, or the run itself failed |
 
 ## Permissions
 

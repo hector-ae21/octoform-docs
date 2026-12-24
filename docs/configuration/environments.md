@@ -22,7 +22,14 @@ environments:
 | Field | Required | Meaning |
 | --- | --- | --- |
 | `name` | Yes | Exact GitHub environment name. |
-| `reviewers` | No | GitHub user logins required to approve deployment. |
+| `reviewers` | No | GitHub user logins required to approve deployment. Omitted means none. |
+
+!!! warning "Declaring an environment also declares its reviewers"
+
+    `reviewers` is not left unmanaged when it is omitted. An existing
+    environment that has user reviewers, declared here with only its `name`, is
+    planned as `no required reviewers`. List the reviewers it should keep, or
+    leave the environment out of the policy.
 
 ## Observation and comparison
 
@@ -34,6 +41,21 @@ A missing environment produces a creation change. An existing environment
 with different user reviewers produces a correction change. Each declared
 login is resolved to a GitHub user ID before mutation; an unresolved login
 fails the complete environment change instead of applying fewer reviewers.
+Logins match in any case, and environment names exactly.
+
+## What an update keeps
+
+Octoform manages the existence of an environment and its user reviewers, and
+nothing else. When it changes the reviewers it sends back the rest of the
+stored protection: the wait timer, whether self-review is prevented, and the
+deployment branch policy. If that protection could not be read, the change is
+blocked, because there would be nothing to send back.
+
+!!! warning "Fixed in 0.5.1"
+
+    `0.5.0` sent only the reviewers, so those settings were not part of its
+    request. It also read only the first page of environments, and planned the
+    others as new.
 
 ## Team-reviewer boundary
 

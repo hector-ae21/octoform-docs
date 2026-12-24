@@ -35,7 +35,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: npx --yes @hector21/octoform@0.5.0 audit --config octoform.yml
+      - run: npx --yes @hector21/octoform@0.5.1 audit --config octoform.yml
         env:
           GITHUB_TOKEN: ${{ secrets.OCTOFORM_AUDIT_TOKEN }}
 ```
@@ -43,15 +43,26 @@ jobs:
 `audit` exits `1` when it reports findings, so the scheduled job fails on
 drift and the failure is the notification. On the `0.3` line it exited `0`
 regardless; a job carried over from that line starts failing the first time it
-finds something, which is the intended behaviour rather than a regression.
+finds something, which is the intended behavior rather than a regression. A `4`
+means that repository types were needed and could not be read, and a `3` or a `5`
+that the audit did not finish. See [exit codes](../commands/audit.md#exit-codes).
 
 ## Credential selection
 
 | Credential | Appropriate use | Boundary |
 | --- | --- | --- |
-| Workflow `GITHUB_TOKEN` | Repositories visible to that workflow's repository token | Usually insufficient for an owner-wide inventory |
-| Fine-grained PAT | Initial or narrowly scoped automation | Long-lived secret; restrict repositories and permissions |
-| GitHub App installation token | Production owner-wide automation | Short-lived and installation-scoped; preferred |
+| Workflow `GITHUB_TOKEN` | `audit` and `plan` of what that workflow's token can see | Read-only commands only; usually insufficient for an owner-wide inventory |
+| GitHub App installation token | Owner-wide `audit` and `plan` | Read-only commands only; short-lived and installation-scoped |
+| Fine-grained PAT | Anything that writes: `apply`, `classify --apply`, `properties sync`, `members`. Also `plan --out` | Long-lived secret; restrict repositories, permissions and lifetime |
+
+The first two have no user behind them, and Octoform refuses to write without
+knowing which account it is running as. See
+[tokens without a user](../getting-started/authentication.md#tokens-without-a-user).
+
+!!! info "Changed in 0.5.1"
+
+    In `0.5.0`, `audit`, `plan`, `classify` and `inspect members` also stopped
+    with a `403` when given one of those tokens.
 
 Never print the token, enable shell tracing around it, or expose private
 repository names through a public workflow log.
@@ -61,9 +72,18 @@ repository names through a public workflow log.
 Octoform `0.5` can hand a reviewed plan from one job to another. `plan --out`
 writes a versioned artifact and `apply --plan` performs exactly the operations
 it records, refusing with a named reason when the actor, an account's numeric
-identity, the configuration digest, a source digest, or the expiry no longer
-match. This is the shape to prefer: the job that mutates applies what was
-reviewed, rather than re-deriving it and hoping the two agree.
+identity, the configuration digest, a source digest, the Octoform version, or
+the expiry no longer match. It also reads GitHub again and refuses when a saved
+change is no longer what would be planned. This is the shape to prefer: the job
+that mutates applies what was reviewed, rather than re-deriving it and hoping
+the two agree.
+
+For the hand-over to work, both jobs need:
+
+- a token of the **same account**, although the first one can be read-only;
+- the same Octoform version;
+- the same revision of the configuration and its imports, at the same absolute
+  path.
 
 The artifact is not cryptographically signed and does not try to be. It
 detects a plan that no longer matches the world it was made in, not an
@@ -78,9 +98,11 @@ Use all of these controls:
 
 - manual `workflow_dispatch`, never an unreviewed pull-request workflow;
 - a protected environment with required reviewers;
-- a GitHub App or narrowly scoped token stored only in that environment;
+- a narrowly scoped token of a user, stored only in that environment;
 - a pinned Octoform patch;
-- an explicit `--repo` or reviewed `--type` selector;
+- an explicit `--repo` or reviewed `--type` selector, or a saved plan. Either
+  selector leaves organization changes out, so those need a saved plan or a run
+  without a selector;
 - concurrency that prevents simultaneous governance runs;
 - retained logs with secret masking and restricted access.
 
@@ -112,7 +134,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: npx --yes @hector21/octoform@0.5.0 apply --yes --config octoform.yml --repo "$TARGET_REPOSITORY"
+      - run: npx --yes @hector21/octoform@0.5.1 apply --yes --config octoform.yml --repo "$TARGET_REPOSITORY"
         env:
           GITHUB_TOKEN: ${{ secrets.OCTOFORM_APPLY_TOKEN }}
           TARGET_REPOSITORY: ${{ inputs.repository }}
@@ -123,12 +145,14 @@ policy may additionally pin Actions to reviewed commit SHAs.
 
 !!! note "Patch shown in commands"
 
-    The documentation line is `0.5`. Executable examples pin `0.5.0`, the
+    The documentation line is `0.5`. Executable examples pin `0.5.1`, the
     latest patch verified by this publication. Review the
     [changelog](../releases/changelog.md) before adopting a later patch.
 
 ## Failure and recovery
 
-If apply exits non-zero, assume partial success is possible. Preserve the log,
+If apply exits non-zero, assume partial success is possible: other accounts, or
+the changes that were not blocked, may have been applied. A saved plan that is
+refused writes nothing. Preserve the log,
 run a fresh read-only plan, and reconcile the remaining state. Do not blindly
 rerun a failed workflow before reviewing the new plan.

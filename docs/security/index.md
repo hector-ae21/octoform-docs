@@ -30,8 +30,8 @@ operational information may appear in plans and logs.
 
 ## Credentials and permissions
 
-Choose between personal access tokens and GitHub App installation tokens, then
-grant only the permission families required by the policy.
+Choose between a personal access token and a token without a user behind it,
+then grant only the permission families required by the policy.
 
 [Select a credential](credentials-and-permissions.md)
 
@@ -76,7 +76,7 @@ and report suspected vulnerabilities through a private channel.
 | Unsupported capability | Reported from owner, repository, token, and API evidence when available |
 | Files | Create-if-missing; no overwrite or deletion |
 | Removal | Never implied by an omission. Every removable resource has a word that has to be written. |
-| Lockout | Refused: not the only organization owner, and not the account the run is authenticated as |
+| Lockout | Refused: removing the only organization owner, removing the account the run is authenticated as, or lowering that account's own `admin` access. When that account is unknown, nobody's is taken. [An authoritative role that lists only teams](../configuration/roles.md#authoritative-and-its-two-guards) is not covered |
 
 ## Governing the account is not the same as governing its repositories
 

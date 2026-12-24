@@ -76,8 +76,8 @@ sides:
 2 not applied:
 
   example-service
-    branch_protection.main: (unset) -> left as it is  [skipped: the ruleset "protect-main" both govern "main"; GitHub applies both and the stricter wins per rule, so neither block describes what is enforced]
-    rulesets.protect-main: (unset) -> left as it is  [skipped: branch_protection both govern "main"; GitHub applies both and the stricter wins per rule, so neither block describes what is enforced]
+    branch_protection.main: (unset) -> admins included  [skipped: the ruleset "protect-main" both govern "main"; GitHub applies both and the stricter wins per rule, so neither block describes what is enforced]
+    rulesets.protect-main: (unset) -> branch: main; no deletion  [skipped: branch_protection both govern "main"; GitHub applies both and the stricter wins per rule, so neither block describes what is enforced]
 ```
 
 GitHub applies both mechanisms, and the stricter of the two wins per rule. The
@@ -102,11 +102,28 @@ the intended way to put a floor under repositories that manage themselves.
 
 GitHub takes a bare boolean for each switch and answers with `{ enabled: true }`;
 it takes a restriction as plain logins and answers with objects. Both halves are
-right about their own direction, and octoform bridges them, so a declared value
+right about their own direction, and Octoform bridges them, so a declared value
 reads back as the value that was declared.
 
+## What an update keeps
+
 An omitted member of this body is read by GitHub as an instruction to remove
-it, which is why the request always carries every modelled field.
+it, which is why the request always carries every modeled field: the declared
+ones as declared, and the others as they are stored. The plan line describes the
+result, not only what changes.
+
+- A required check that is bound to one GitHub App stays bound to it while its
+  name is still required. A check you add is bound to none, so any app can
+  report it. The policy has no key for the binding.
+- `require_pull_request: false` removes the pull request rule together with the
+  review settings that depend on it.
+- `require_signatures` has its own endpoint and is touched only when declared.
+
+!!! warning "Fixed in 0.5.1"
+
+    `0.5.0` dropped the app a required check was bound to, which let any app
+    satisfy the check. It is not restored automatically: check the branches an
+    earlier release updated.
 
 ## Risk
 

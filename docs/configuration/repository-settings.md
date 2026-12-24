@@ -10,7 +10,8 @@ update operation. Octoform groups compatible changes into one request per
 repository.
 
 Four of these settings exist only in GitHub's GraphQL API and are read and
-written there; they are marked below and explained under
+written there, and `features.discussions` is written there; they are marked
+below and explained under
 [settings that only GraphQL exposes](#settings-that-only-graphql-exposes).
 
 ## `features`
@@ -31,7 +32,7 @@ defaults:
 | `issues` | `has_issues` | REST repository update |
 | `wiki` | `has_wiki` | REST repository update |
 | `projects` | `has_projects` | REST repository update |
-| `discussions` | `has_discussions` | REST repository update |
+| `discussions` | `has_discussions` | Read through REST, changed through GraphQL |
 | `sponsorships` | `hasSponsorshipsEnabled` | GraphQL |
 | `pull_requests` | `hasPullRequestsEnabled` | GraphQL |
 
@@ -86,6 +87,9 @@ merge:
 ```
 
 The values are GitHub's own spelling, in capitals, and are sent unchanged.
+GitHub accepts a message only together with its title, so declare
+`squash_title` with `squash_message` and `merge_commit_title` with
+`merge_commit_message`. A message declared alone is a blocked change.
 
 `plan` reports each field separately even when `apply` bundles them into one
 repository update. If that request fails, every bundled field receives the
@@ -136,8 +140,8 @@ accepted but would converge every selected repository on the same metadata.
 ## The four guarded changes
 
 `visibility`, `archived`, `template` and the repository rename are not ordinary
-metadata. Each is reported as `sensitive`, and the order they are applied in is
-part of the contract.
+metadata. All but `template` are reported as `sensitive`, and the order they are
+applied in is part of the contract.
 
 ### `visibility`
 
@@ -150,15 +154,18 @@ repos:
 
 Making a repository public exposes everything in its history, and making it
 private hides it from anybody who is not a collaborator, including forks and
-stars. `internal` is not an accepted value and a repository that currently has
-it is blocked rather than converted.
+stars. `internal` is not an accepted value. Changing a repository that is
+`internal` today is planned with a warning, because GitHub does not accept
+`internal` as a value to set and the change cannot be undone from the
+configuration.
 
 ### `archived`
 
 An archived repository is read-only. Octoform respects that everywhere: an
-archived repository receives no planned mutation at all.
+archived repository is reported as skipped and receives no planned mutation,
+unless its policy declares `archived: false`.
 
-That creates an ordering requirement, and octoform follows it:
+That creates an ordering requirement, and Octoform follows it:
 
 - **Unarchiving is sent first**, and every other change to that repository
   waits for it. There is no point planning work against a repository that is
@@ -180,10 +187,19 @@ repos:
 Renaming a repository changes every URL that names it. GitHub redirects, but
 nothing rewrites a workflow, a submodule or a package reference.
 
-`rename_from` is a safety condition, exactly as it is for the
-[default branch](branches-and-rulesets.md#default_branch): when the current
-name is not in the list, the plan reports a blocked rename rather than renaming
-an unanticipated repository.
+`rename_from` is a safety condition, and here it is required: a `name` without
+it is a blocked change. When the current name is not in the list, the plan
+reports a blocked rename rather than renaming an unanticipated repository. For
+the [default branch](branches-and-rulesets.md#default_branch) the same key is
+optional.
+
+The rest of the repository's changes are applied after the rename, under the new
+name.
+
+!!! warning "Fixed in 0.5.1"
+
+    `0.5.0` kept using the old name after renaming a repository, so the changes
+    that followed in the same run could fail.
 
 The rename is keyed against the repository the policy layer selected, so a
 `repo.name` in `defaults` would try to converge every selected repository on
@@ -198,8 +214,9 @@ Four settings have no REST representation:
 - `repo.issue_creation`
 - `repo.pull_request_creation`
 
-They are asked for only when a policy manages one of them, so a configuration
-that does not mention any of the four never makes a GraphQL request at all.
+They are asked for only when a policy manages one of them. A configuration that
+mentions none of the four, and does not change `features.discussions`, never
+makes a GraphQL request at all.
 They need a token GraphQL accepts, and a change to one is blocked rather than
 attempted when the repository's node identity could not be read.
 

@@ -44,22 +44,34 @@ Organisation: example-org (id 12345678) — team plan
 Personal account: example-personal (id 87654321)
   organisation-wide rulesets: not available
   declarations that do not apply to this owner:
-    classify.property: custom properties are an organisation feature
+    classify.property: "example-personal" is a personal account, so "classify.property" does not apply: custom properties are an organisation-only feature, so repository types come from the "repos" entries in the configuration file instead.
 ```
 
 Each line is evidence, not a guess:
 
-- the account kind — organisation or personal — resolved from the API rather
+- the account kind — organization or personal — resolved from the API rather
   than assumed from the configuration;
 - GitHub's numeric identity for the account, which is stable across renames
   and is what a [saved plan](plan.md#saving-a-plan) verifies against;
-- whether organisation-wide rulesets are available;
+- whether organization-wide rulesets are available: `available`,
+  `not available`, or `unknown` when GitHub did not give an answer that settles
+  it;
 - every declaration in the configuration that does not apply to this kind of
   account, with the reason it does not.
 
-A declaration that does not apply is reported, never silently ignored. Pass
-`--strict` to any GitHub-facing command to turn those reports into a failed
-run instead.
+### Declarations that do not apply
+
+One declaration can be **not applicable**: `classify.property` on a personal
+account, because custom properties exist only for organizations. It is reported,
+never silently ignored, and it does not affect the rest of the run.
+
+`--strict` turns that report into exit code `2`, before anything is written. It
+is accepted by `audit`, `plan`, `apply`, `classify` and `properties sync`.
+
+Everything else that only an organization can have — an `organization` block,
+`access.teams`, `properties` — is planned as a **blocked change** on a personal
+account instead, with its reason, and the run exits `4`. `--strict` does not
+change that.
 
 ### One repository at a time
 
@@ -90,4 +102,6 @@ All three support `--format json`, wrapping their result in the versioned
 envelope described in the
 [execution contract](execution-contract.md#json-output). All three exit `0` on
 success and `2` on a configuration or selector error; `inspect capabilities`
-and `inspect members` exit `3` when the token cannot authenticate.
+and `inspect members` exit `3` when the token cannot authenticate and `5` when
+GitHub fails. `inspect members` exits `2` for a personal account, which has no
+members.

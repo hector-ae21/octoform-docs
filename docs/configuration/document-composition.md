@@ -45,9 +45,11 @@ owners:
 ```
 
 Each key is one account. Everything at the root — `defaults`, `types`,
-`policies` — is shared by all of them, and each account's block states only
-what differs. The account's own layer wins key by key, so
-`example-personal` above keeps every root default except `issues`.
+`policies`, `classify`, `audit`, `exclude`, `organization` — is shared by all of
+them, and each account's block states only what differs. The account's own layer
+wins key by key, so `example-personal` above keeps every root default except
+`issues`. An account with nothing under it is valid, and takes only what the
+root shares.
 
 Accounts are resolved, planned, and applied in the order they are declared,
 one at a time, so their reports never interleave. A failure in one does not
@@ -153,6 +155,9 @@ import additional files, which allows a preset directory to remain portable.
 3. The importing file overrides every imported value.
 4. Repository policy precedence runs after document composition.
 
+Each step combines the two documents as [described below](#how-layers-combine):
+blocks key by key, lists as a whole.
+
 An imported preset may omit `owner` and `owners` entirely, which is what makes
 it portable: a preset directory can be shared by unrelated accounts because it
 names none of them. An import may also declare `owners` for a file that
@@ -176,6 +181,81 @@ Remove the import or cancel individual inherited scalar fields with `null` at
 a narrower layer. Removing an import stops managing values that only came from
 that file; it does not revert settings already applied to GitHub.
 
+## How layers combine
+
+Imports, named policies, root defaults, an account's own defaults, types and
+repository entries all combine by the same rules. What decides is the kind of
+field, not the layer:
+
+| Kind of field | How a narrower layer combines | Examples |
+| --- | --- | --- |
+| Single value | Replaces the wider value | `features.wiki`, `merge.allow_squash`, one level in `access.teams` |
+| Block or map | Combines key by key | `features`, `merge`, `access`, `properties`, `organization`, `owners`, `repos` |
+| List | Replaces the whole list | `rulesets`, `environments`, `files`, `labels`, `milestones`, `branch_protection`, `repo.topics`, `ensure_branches` |
+| `exclude.repos` | Adds to the names already excluded | |
+| `classify.rules` | Keeps every rule, and tries the narrower layer's rules first | |
+
+`audit.require_description` and `audit.require_topics` are blocks that are
+replaced as a whole.
+
+```yaml
+version: 1
+
+defaults:
+  access:
+    teams:
+      platform: maintain
+
+types:
+  service:
+    access:
+      users:
+        example-dev: write
+    properties:
+      tier: gold
+
+owners:
+  example-org:
+    repos:
+      example-service:
+        type: service
+        access:
+          teams:
+            docs: read
+```
+
+`example-service` gives `maintain` to `platform`, `read` to `docs` and `write`
+to `example-dev`, and sets `tier` to `gold`. Naming one team does not drop the
+grants that came from the wider layers.
+
+!!! warning "Fixed in 0.5.1"
+
+    In `0.5.0`, `access` and `properties` were replaced by the narrower layer
+    instead of combining with it, so a repository that added one grant lost
+    every grant it inherited. Inherited grants and values can therefore appear
+    in the first `0.5.1` plan of a file nobody edited.
+
+### Empty is not null
+
+An empty block says nothing, so what it inherits stands. It makes no difference
+whether it is written `access:`, `access: {}` or `access: null`. The same holds
+for `exclude.repos` and `classify.rules`.
+
+`null` cancels one of these three, and nothing wider:
+
+- a single value: `features.wiki: null`;
+- a list that is replaced as a whole: `rulesets: null`;
+- one entry of a map: `access.users.example-dev: null`.
+
+To cancel everything a block inherits, cancel each entry. Canceling a grant
+stops managing it; it does not take the access away, which is written
+[`none`](access.md).
+
+!!! info "Changed in 0.5.1"
+
+    In `0.5.0` an empty block canceled everything it inherited, and an account
+    declared with nothing under it ended the run with an error.
+
 ## `exclude.repos`
 
 **Shape:** optional string array nested under `exclude`.
@@ -187,10 +267,12 @@ exclude:
     - retired-prototype
 ```
 
-Excluded repositories are removed from inventory, audit, plan, apply, and
-counts. The names are exact repository names, and an exclusion belongs to the
+Excluded repositories are left out of findings, plans, applies, and counts.
+`audit` names them on one line and says nothing else about them. Names match
+whole repository names in any letter case, and an exclusion belongs to the
 account that declares it: excluding `scratch` under one account never hides a
-repository of the same name under another.
+repository of the same name under another. Names excluded at the root apply to
+every account.
 
 Use [`manage: false`](selection-and-precedence.md#manage) when the repository
 should remain visible in audit output but receive no desired-state changes.

@@ -23,7 +23,7 @@ An apply workflow should have:
 - a new read-only plan after any failure.
 
 See [CI/CD automation](../automation/index.md) for supported `0.5` examples
-and its important immutable-plan limitation.
+and for how one job hands a reviewed plan to another.
 
 ## Threats and mitigations
 
@@ -31,19 +31,27 @@ and its important immutable-plan limitation.
 | --- | --- |
 | Malicious policy change | Protected branch, CODEOWNERS, and reviewed diff |
 | Pull request exfiltrates a token | No apply secrets or write permissions in pull-request workflows |
-| Token can see too many repositories | Fine-grained selection or GitHub App installation scope |
+| Token can see too many repositories | Fine-grained repository selection; for read-only jobs, a GitHub App installation scope |
 | Unreadable state causes overwrite | Planning block; never infer an absent value |
 | Concurrent applies race | Owner and repository concurrency group |
-| Plan becomes stale | Apply immediately after review and re-plan after failure |
+| Plan becomes stale | `apply --plan` refuses it; re-plan after a refusal or a failure |
 | Public logs reveal private inventory | Private workflows, private artifacts, and sanitized support reports |
 | Dependency compromise | Exact Octoform patch, lockfiles, provenance, and dependency review |
 
 ## Plan freshness
 
-Octoform `0.5` does not consume a separately approved immutable plan artifact.
-The apply command plans again immediately before confirmation. Protect the
-configuration revision and apply environment, and review the plan displayed by
-that authorized run.
+There are two ways to make sure that what runs is what was reviewed:
+
+- **Apply a saved plan.** `plan --out` writes the plan, a person reviews it, and
+  [`apply --plan`](../commands/apply.md#applying-a-saved-plan) applies exactly
+  that. It refuses the file when the configuration, the account, the Octoform
+  version or the state on GitHub is no longer what was reviewed.
+- **Review the run itself.** Without `--plan`, `apply` plans again and shows the
+  result before asking. Review the plan displayed by that authorized run.
+
+A saved plan is not signed. It detects a world that changed, not somebody who
+can rewrite the file, so protect the artifact, the configuration revision and
+the apply environment alike.
 
 Use [Incidents and recovery](incidents-and-recovery.md) when a workflow fails
 after one or more mutations have succeeded.

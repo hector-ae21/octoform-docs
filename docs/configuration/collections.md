@@ -80,10 +80,10 @@ already exists leaves `a` alone rather than collapsing two entries into one.
 An entry that matches neither the declared name nor any name in the list is
 created, because as far as the file is concerned it is not there.
 
-## Colours and dates
+## Colors and dates
 
-A label colour is compared with the leading `#` and the case removed, so
-`#D73A4A`, `D73A4A` and `d73a4a` are the same colour and none of them drifts
+A label color is compared with the leading `#` and the case removed, so
+`#D73A4A`, `D73A4A` and `d73a4a` are the same color and none of them drifts
 from the others.
 
 A milestone `due` is a calendar day. GitHub stores it as a timestamp and picks
@@ -117,7 +117,7 @@ exhaustive inventory of the repository.
 ## Recovery
 
 - A renamed entry: declare the old name and put the new one in `rename_from`.
-- A changed colour, description, due date or state: declare the previous value.
+- A changed color, description, due date or state: declare the previous value.
 - A deleted label: recreating it restores the label. It does not restore its
   place on the issues it marked, which GitHub did not keep.
 - A deleted milestone: recreating it restores the milestone, not the issues'

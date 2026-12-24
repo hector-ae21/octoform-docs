@@ -21,11 +21,19 @@ octoform plan --config octoform.yml --out plan.json --expires-in 30
 ## Selection
 
 `--owner` limits the run to the named accounts and is repeatable. `--repo`
-selects one exact discovered repository, and accepts a qualified `owner/name`
-when the same repository name exists under more than one selected account.
-`--type` selects every repository with one resolved type. Supplying none of
-them evaluates the complete managed set after exclusions. Use a narrow
-selector for initial rollout and incident diagnosis.
+selects one discovered repository, and accepts a qualified `owner/name` when
+the same repository name exists under more than one selected account. `--type`
+selects every repository with one resolved type. Supplying none of them
+evaluates the complete managed set after exclusions. Use a narrow selector for
+initial rollout and incident diagnosis.
+
+A run narrowed by `--repo` or `--type`
+[leaves organization changes out](index.md#narrowing-a-run) and says so.
+
+Archived repositories are reported by name as skipped, and are neither read nor
+counted as scanned. The exception is one whose policy declares
+[`repo.archived: false`](../configuration/repository-settings.md#the-four-guarded-changes),
+which is planned so that it can be unarchived.
 
 ## What a plan covers
 
@@ -36,7 +44,7 @@ mistaken for a repository name — a repository really can be called the same
 thing as the organization that owns it:
 
 ```text
-3 change(s) across 2 repositories:
+3 change(s) across 1 repositories:
 
   (example-org: the organisation itself)
     organization.members.base_permission: write -> read
@@ -46,8 +54,17 @@ thing as the organization that owns it:
     access.teams.platform: (unset) -> maintain
 ```
 
+The heading counts repositories only, so the organization's own group is not
+included in that number.
+
 Owner-level work is planned and applied before any repository, so a change to
 the floor under every repository is never briefly wider than the file asks for.
+
+!!! warning "Fixed in 0.5.1"
+
+    `0.5.0` accepted an `organization` block and planned nothing from it. The
+    first `0.5.1` plan of an unchanged configuration can therefore show
+    organization changes that were never applied.
 
 ## Operation identity
 
@@ -65,18 +82,16 @@ object identity.
 
 !!! info "Changed in 0.5.0"
 
-    `attach`, `detach` and `delete` are new operation kinds, and `destructive`
-    is a new risk level. A change belonging to the account itself has **no**
-    repository at all: `Change.repo` is optional, and inventing a value for it
-    would make the change group and count as though it belonged to a
-    repository. Programmatic callers that read `change.repo` as a string have
-    to handle its absence.
+    A change belonging to the account itself has **no** repository at all:
+    `Change.repo` is optional, and inventing a value for it would make the
+    change group and count as though it belonged to a repository. Programmatic
+    callers that read `change.repo` as a string have to handle its absence.
 
 ### Risk levels
 
 | Level | What it means | Examples |
 | --- | --- | --- |
-| `normal` | Metadata | A description, a label colour, a team's notification setting |
+| `normal` | Metadata | A description, a label color, a team's notification setting |
 | `sensitive` | It affects access, merge safety, or reaches beyond what the file names | `base_permission`, an organization ruleset, an organization role, any `access` grant, branch protection, visibility, a repository property value |
 | `destructive` | Something is removed and GitHub does not keep it | A deleted team, a deleted property definition, a revoked grant, a deleted label |
 | `cost` | It has a billing consequence | Nothing Octoform manages today |
@@ -96,9 +111,10 @@ one account; it defaults to `4`. Accounts themselves run one at a time, in the
 order the configuration declares them, so their reports never interleave.
 
 A failure inside one account does not stop another: by default the run
-continues and reports every account's outcome. `--fail-fast` stops at the
-first account that fails instead. A repository whose plan cannot be computed
-at all is reported as a distinct failure and never treated as "no changes".
+continues and reports every account's outcome. `--fail-fast`
+[stops after the first account that fails](index.md#stopping-at-the-first-failure)
+instead. A repository that cannot be read is named and counted as failed in the
+summary, and is never treated as "no changes".
 
 ## Plan categories
 
@@ -123,7 +139,8 @@ converted into a guessed current value.
 ## Reading the summary
 
 The per-account counts put each repository in exactly one bucket, so they sum
-to the number scanned. A repository that has both an executable change and a
+to the number scanned. Archived repositories that were skipped are counted
+separately. A repository that has both an executable change and a
 blocked one is therefore counted as changed.
 
 !!! info "Available since 0.4.1"
@@ -151,7 +168,21 @@ time, an expiry, and the operations themselves.
 
 `--expires-in <minutes>` sets that expiry; it defaults to `60`.
 [`apply --plan`](apply.md#applying-a-saved-plan) re-checks every one of those
-claims before it touches anything.
+claims, and reads GitHub again, before it touches anything.
+
+Nothing is saved when an account cannot be planned: a file that silently left
+one out would look like a complete review. The run names the account instead. A
+repository that could not be read does not prevent saving; the run names it and
+says that the file has no changes for it.
+
+The file records absolute paths, so apply it on a machine where the
+configuration is at the same path. It also records who planned it, so saving a
+plan needs a token with a user behind it, and the same account has to apply it.
+
+!!! warning "Fixed in 0.5.1"
+
+    `0.5.0` could save a file that was missing an account it failed to plan, and
+    a file that `apply --plan` could not apply in full.
 
 The plan file is exactly as sensitive as the configuration it came from: it
 names private repositories and their settings. It carries no credential.
@@ -162,10 +193,12 @@ names private repositories and their settings. It carries no credential.
 | --- | --- |
 | Nothing to do | `0` |
 | Executable changes found | `1` |
-| One or more changes blocked | `4` |
-| One or more repositories could not be examined | `5` |
+| One or more changes blocked, or a repository could not be read | `4` |
 | Configuration or selector error | `2` |
 | Authentication or permission failure | `3` |
+| GitHub API or unexpected failure | `5` |
+
+Blocked or unread outranks executable changes, so a plan with both exits `4`.
 
 Text output is human-oriented; do not depend on its layout as a stable machine
 API. Use `--format json` for a versioned envelope instead, described in the

@@ -80,11 +80,12 @@ actually has:
 ```
 
 Those are the grants that will turn into invitations. An invitation nobody
-accepts is access that never arrives while the file goes on claiming it does —
-and somebody who is not in the organization at all cannot be put on one of its
-teams, so that line will block until they are.
+accepts is access that never arrives while the file goes on claiming it does.
 
-Adding them is [a command](../commands/members.md), one person at a time:
+Applying the first line emails `example-dev-b` an invitation to the
+*organization*, because nobody can be on one of its teams without belonging to
+it. If you prefer to invite people deliberately and before anything else, there
+is [a command](../commands/members.md) for one person at a time:
 
 ```console
 octoform members invite --user example-dev-b --role direct_member
@@ -98,8 +99,8 @@ Nothing in this file removes anybody by omission.
   the line would only stop managing it.
 - `membership.authoritative: false` — the default — means the membership lists
   add people and never remove them. Setting it to `true` is what asks for
-  removal, and it is refused if the lists name nobody, or if it would remove
-  the account the run is authenticated as.
+  removal. Even then, lists that name nobody remove nobody, and lists that leave
+  out the account the run is authenticated as are blocked.
 
 Both revocations are reported as `destructive`. Taking somebody off a team
 takes them out of every repository that team reached.

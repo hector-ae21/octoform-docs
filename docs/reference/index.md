@@ -63,7 +63,7 @@ The package root exports the same building blocks used by the CLI:
 | Organization | `getOrganizationDetail`, `readTeams`, `readOrganizationPeople` |
 | Planning | `planRepo`, `planOrganization`, `plan`, `summarizePlan` |
 | Classification | `classifyRepo`, `pathsUsedBy`, `classify` |
-| Apply | `applyRepoChanges`, `applyOrganizationChanges`, `propertiesSync` |
+| Apply | `applyRepoChanges`, `applyOrganizationChanges`, `applyPropertyValues`, `propertiesSync` |
 | Membership | `inviteMember`, `removeMember`, `convertMember` |
 | Inspection | `inspectConfig`, `inspectCapabilities`, `inspectMembers` |
 | Saved plans | `buildPlanArtifact`, `readPlanArtifact`, `verifyPlanArtifact` |
@@ -88,16 +88,39 @@ permission, and API manifests.
   text-only.
 - Exit codes: six frozen classes, documented in the
   [execution contract](../commands/execution-contract.md#exit-codes).
-- REST API version header: pinned and sent on every request.
-- GraphQL transport: used for four repository settings only, and requested only
-  when a policy manages one of them.
-- Documentation line: `0.5`; latest verified application patch: `0.5.0`.
+- REST API version header: `2022-11-28`, sent on every request.
+- GraphQL transport: used to read and write four repository settings, and to
+  write `features.discussions`; requested only when a policy manages one of
+  them.
+- Documentation line: `0.5`; latest verified application patch: `0.5.1`.
+
+## What changed in `0.5.1`
+
+`0.5.1` is a corrective release, and an unchanged configuration can plan new
+changes. [Moving from `0.5.0` to `0.5.1`](../releases/index.md#moving-from-050-to-051)
+says what to check first. These are the changes for programmatic callers:
+
+- **Rulesets.** The lookup table that a ruleset change carries in
+  `payload.context` is a plain object instead of a `Map`, so it survives being
+  saved as JSON.
+- **Selection.** `PlanSelector` accepts `repos`, a list of names, and
+  `organization`.
+- **Saved plans.** `PlanIdentity` accepts `octoformVersion`, and a plan can be
+  rejected with `octoform-version-mismatch`.
+- **Reads that fail.** `readPropertyValues` returns `undefined` when the values
+  are refused. `readRepoFile` and `authenticatedLogin` raise on a failure that is
+  not an answer. Access levels and classification results can be `UNREADABLE`,
+  and `orgRulesets` can be `null`, which means unknown.
+- **Results.** `ExistingEnvironment` carries `protection`. Plan and apply results
+  can carry `skipped` and `unread`. `classify` and `propertiesSync` return the
+  [exit codes](../commands/execution-contract.md#exit-codes) of the command line
+  instead of `0` or `1`.
 
 ## What changed in `0.5.0`
 
 Every existing configuration file keeps working and produces the plans it
 produced on `0.4.x` — with the exception described under
-[fixed behaviour](#fixed-behaviour).
+[fixed behavior](#fixed-behavior).
 
 Two exported shapes moved, which is what makes this a minor bump rather than a
 patch:
@@ -112,15 +135,16 @@ patch:
   a body built by the caller, because a definition has to be read before it is
   written.
 
-`Change` also gained the operation kinds `attach`, `detach` and `delete`, the
-risk level `destructive`, and `prerequisites`. Adding an enum member is a
-compatible change; a caller that exhaustively switched on the old sets is the
+The types of `Change` already had the operation kinds `attach`, `detach` and
+`delete`, the risk level `destructive`, and `prerequisites`. `0.5.0` is the
+first release that produces them, so a caller that never handled them is the
 case to check.
 
-### Fixed behaviour
+### Fixed behavior
 
-Three fixes change what a run does to a configuration you have not edited. Each
-is a correction, and each is worth knowing before the first `0.5` apply:
+Several fixes change what a run does to a configuration you have not edited; the
+[changelog](../releases/changelog.md) lists all of them. These three are worth
+knowing before the first `0.5` apply:
 
 - **Ruleset updates no longer delete the rules Octoform does not model, or the
   ones the policy does not mention.** Rules lost to an earlier release are not
@@ -137,4 +161,4 @@ The [0.3.1 behavior baseline](v0.3.1-baseline.md) remains the audited
 implementation evidence for the `0.3` line, which stays published. Consult the
 [changelog](../releases/changelog.md) for patch-level availability.
 
-[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v0.5.0/api.json
+[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v0.5.1/api.json

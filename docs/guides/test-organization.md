@@ -53,8 +53,8 @@ gh repo create example-sandbox/example-sandbox-service --public --add-readme
 gh repo create example-sandbox/example-sandbox-tool    --public --add-readme
 ```
 
-Public repositories on purpose. Organization rulesets and some security
-settings are unavailable to a Free organization's private repositories, and a
+Public repositories on purpose. Repository rulesets and some security settings
+are unavailable to a Free organization's private repositories, and a
 verification run should be measuring Octoform rather than a plan tier.
 
 ## 3. Find out what this organization supports
@@ -67,7 +67,7 @@ octoform inspect members      --config octoform.yml
 Record both. They are the baseline the rest of the run is read against, and the
 first one decides how much of the policy can converge at all:
 
-- **Organization rulesets unavailable.** Expected on some plans. That part of
+- **Organization rulesets unavailable.** Expected on the Free plan. That part of
   the policy will report as blocked with the reason, which is a correct
   observation rather than a failure. Note it and continue.
 - **Organization roles unavailable.** The same. Roles are probed in step 6
@@ -109,8 +109,10 @@ repository.
 2 repositories match the configuration. Nothing to do.
 ```
 
-Anything still listed is drift that a run just created, and each family has a
-different cause worth naming separately:
+A blocked change, such as an organization ruleset on the Free plan, stays listed
+under *not applied* and the run exits `4`. Any *change* still listed is drift
+that a run just created, and each family has a different cause worth naming
+separately:
 
 | Still reported on the second run | What it means |
 | --- | --- |
@@ -119,11 +121,11 @@ different cause worth naming separately:
 | A membership | A pending invitation is not being counted as somebody already asked |
 | An access grant | The permission level is being compared in one of GitHub's other spellings |
 | A ruleset | A rule is being read back in a different shape from the one that was sent |
-| A label | The colour comparison is not normalizing the leading `#` or the case |
+| A label | The color comparison is not normalizing the leading `#` or the case |
 
 ## 6. Probe the refusals
 
-Each of these should be **refused**, and the reason should say why. None of
+Each of these should be **refused**, and all but one of them say why. None of
 them is an API error: GitHub performs every one of them happily.
 
 Add one at a time to the policy, run `plan`, read the reason, and take it out
@@ -150,8 +152,9 @@ sandbox-oncall:
     authoritative: true
 ```
 
-> an authoritative membership that names nobody would empty the team, which is
-> not something a blank section should say
+This is the one that says nothing. The plan has no line for the team, and nobody
+is removed from it. Put somebody on `sandbox-oncall` first, so that there is a
+person it could have removed.
 
 ### An authoritative membership that would remove you
 
@@ -240,16 +243,20 @@ organization:
 
 ## 7. Probe the personal-account boundary
 
-The same policy, pointed at a personal account, must classify every
-organization-only declaration as not applicable **before** any mutating call:
+The same policy, pointed at a personal account, must block every
+organization-only declaration **before** any mutating call:
 
 ```console
 octoform plan --config personal.octoform.yml
-octoform plan --config personal.octoform.yml --strict
 ```
 
-Without `--strict`, each one is reported and the run continues. With it, the
-run fails. Neither should reach an endpoint.
+Each part of the `organization` block, each `access.teams` grant and each
+property value is listed under *not applied*, with a reason that names the
+personal account or says that the feature does not exist there. The labels are
+still planned. The run exits `4`.
+
+`--strict` changes nothing here. It concerns one declaration this policy does
+not make, [`classify.property`](../commands/inspect.md#declarations-that-do-not-apply).
 
 ## 8. Record what the plan tier decided
 

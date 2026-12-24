@@ -31,7 +31,17 @@ repos:
 | `access.teams` | Team slug | A permission level |
 
 Both maps merge by key across precedence layers, so a narrower layer adds
-grants rather than replacing the set.
+grants rather than replacing the set. `example-service` above ends up with four
+grants. To stop managing an inherited one, set that entry to `null`.
+
+!!! warning "Fixed in 0.5.1"
+
+    `0.5.0` replaced the inherited grants instead. In the example,
+    `example-service` would have lost `platform` and `security` from its policy,
+    so they can appear in the first plan after the upgrade.
+
+Logins and team slugs match in any case. Two spellings of the same one in the
+same map are an error.
 
 ## Levels
 
@@ -47,7 +57,7 @@ grants rather than replacing the set.
 
 GitHub has three vocabularies for the same five levels — the grant endpoints
 take `pull` and `push`, invitations take `read` and `write`, and a collaborator
-reads back as `role_name`. A policy writes one spelling and octoform sends
+reads back as `role_name`. A policy writes one spelling and Octoform sends
 whichever each endpoint wants, so a grant does not read as drift on the next
 run.
 
@@ -68,9 +78,15 @@ access:
 `none` is the instruction. It is reported as `destructive`, because the person
 loses the repository.
 
-One revocation is refused: taking admin access away from the account octoform
-is authenticated as, on a repository it is being run against. That would lock
-the run out of the repository it is in the middle of governing.
+One change is refused: removing or lowering the `admin` access of the account
+Octoform is authenticated as. That would lock the run out of the repository it
+is in the middle of governing. When the token does not say which account it
+belongs to, nobody's `admin` access is removed or lowered.
+
+!!! info "Changed in 0.5.1"
+
+    `0.5.0` blocked removing that access but not lowering it, and compared the
+    login exactly.
 
 ## Pending invitations are read
 
@@ -100,8 +116,8 @@ Two places to declare a single grant would be two places for them to
 contradict each other, so there is deliberately no team-side spelling of the
 same thing.
 
-There are no teams on a personal repository, and a `access.teams` declaration
-under one is reported as not applicable.
+There are no teams on a personal repository, and an `access.teams` declaration
+under one is a blocked change.
 
 ## Risk
 
@@ -117,7 +133,8 @@ either way, and what changes is whether they are linked to this repository.
 
 - Collaborators and invitations that could not be read block, rather than
   granting access on top of a state nobody saw.
-- Teams whose access could not be read block the same way.
+- Teams whose access could not be read block the same way, and so does a level
+  that GitHub returned in a form Octoform does not recognize.
 - An archived repository receives no access changes, like every other change.
 
 ## Recovery

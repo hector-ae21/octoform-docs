@@ -2,7 +2,7 @@
 # every repository the owner has, nothing else managed.
 #
 # `org-name` is a placeholder, not a real account — replace it with your own
-# organisation or personal account before running this:
+# organization or personal account before running this:
 #   export GITHUB_TOKEN=...
 #   octoform plan --config octoform.yml
 

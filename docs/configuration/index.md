@@ -6,8 +6,8 @@ description: Navigate every field and policy block accepted by Octoform 0.5.
 # Configuration reference
 
 An Octoform configuration declares the GitHub state the operator intends to
-manage. The root file requires only `owner`; every omitted policy value remains
-unmanaged.
+manage. The root file requires only `owner`, or `version` and `owners` for
+several accounts; every omitted policy value remains unmanaged.
 
 ```yaml title="octoform.yml"
 owner: your-account
@@ -73,7 +73,10 @@ Scalar policy values are tri-state:
 
 After resolution, `null` and omission both mean that the effective field is
 unmanaged. Lists such as `rulesets`, `environments`, and `files` are compared
-according to their resource-specific rules; they are not scalar toggles.
+according to their resource-specific rules; they are not scalar toggles. An
+empty block, such as `access:` with nothing under it,
+[says nothing](document-composition.md#empty-is-not-null): it does not cancel
+what it inherits.
 
 Because `null` is already taken, every resource that can be *removed* has its
 own word for it, and each one has to be written:
@@ -91,8 +94,8 @@ the [plan command](../commands/plan.md) for interpreting the resulting diff.
 
 ## Global boundaries
 
-- Archived repositories are observed but receive no planned mutations, unless
-  the policy is unarchiving them.
+- Archived repositories are reported as skipped and receive no planned
+  mutations, unless the policy is unarchiving them.
 - An unreadable current value produces a blocked change, not an assumed value.
 - Octoform `0.5` never deletes an undeclared ruleset, environment, branch, team,
   property definition, or repository file. Removal happens only where a policy
@@ -100,4 +103,6 @@ the [plan command](../commands/plan.md) for interpreting the resulting diff.
 - Owner plan names are not configuration. Availability is inferred from owner
   kind, visibility, permissions, and GitHub responses.
 - A declaration that does not apply to the kind of account that declared it is
-  reported, not silently ignored. `--strict` turns that report into a failure.
+  reported, not silently ignored. Most are blocked changes;
+  [`classify.property`](../commands/inspect.md#declarations-that-do-not-apply)
+  is a note that `--strict` turns into a failure.

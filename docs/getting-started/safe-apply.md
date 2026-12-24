@@ -34,11 +34,12 @@ octoform apply --plan plan.json
 ```
 
 `apply --plan` performs exactly the operations the file records. Before it
-touches anything it re-checks the schema version, the expiry, the
-authenticated actor, each account's numeric identity, every configuration
-source file, and the resolved configuration itself — and refuses, naming which
-check failed, if any of them moved. A stale plan fails; it is never silently
-repaired or re-planned.
+touches anything it re-checks the schema version, the Octoform version, the
+expiry, the authenticated actor, each account's numeric identity, every
+configuration source file, and the resolved configuration itself. Then it reads
+GitHub again and compares. If anything moved, it refuses, names what did, and
+changes nothing. A stale plan fails; it is never silently repaired or replaced
+by a new one.
 
 The saved plan expires after an hour by default; `--expires-in <minutes>`
 changes that. It carries no credential, but it does name private repositories

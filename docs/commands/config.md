@@ -58,37 +58,36 @@ octoform config migrate --config octoform.yml
 
 `--write` updates the file in place. Comments, ordering, and formatting are
 preserved — the conversion moves blocks, it does not re-serialize the
-document. Because it rewrites a file you are expected to keep under version
-control, it refuses to run when that file has uncommitted changes in a git
-working tree, so the conversion is always reviewable as a diff.
+document. Because it rewrites files you are expected to keep under version
+control, it refuses to run when any of them has uncommitted changes in a git
+working tree, so the conversion is always reviewable as a diff. Nothing is
+written unless every file can be.
 
 A file that already declares `owners` needs no migration and is reported as
-such.
+such, with exit code `2`.
 
-!!! warning "Available since 0.4.1 — imports that bind bare repository names"
+### Imports that bind bare repository names
 
-    Only the file you name is converted. A `repos` block at the root of an
-    imported file therefore stays where it is, and that block is accepted
-    beside `owner` but rejected beside `owners`: a bare repository name
-    identifies nothing once more than one account can be in scope.
+A `repos` block at the root of an imported file is accepted beside `owner` but
+rejected beside `owners`: a bare repository name identifies nothing once more
+than one account can be in scope. The migration therefore converts those
+imports too, moving the block under the account the root file declares. The
+preview prints every file it would change, each under a `# <path>` heading.
 
-    Converting the root alone would leave a configuration that no longer
-    loads, so the migration refuses and names the files to move first:
+Imports that keep repositories out of their root — declaring `types`,
+`classify`, `audit` or `defaults` instead — are left as they are. An import
+that declares both `owners` and a root `repos` is refused, because which account
+those repositories belong to cannot be told; move that block by hand.
 
-    ```console
-    $ octoform config migrate --config octoform.yml
-    octoform.yml cannot be migrated automatically. metadata.yml,
-    overrides.yml declare "repos" at the root, and only the file you named
-    is converted. [...] Move those entries under the account they belong
-    to, then migrate again.
-    ```
+!!! info "Changed in 0.5.0"
 
-    Move each entry under the account's own `repos`, then migrate again.
-    Imports that keep repositories out of their root — declaring `types`,
-    `classify`, `audit` or `defaults` instead — are unaffected.
+    `0.4.1` refused the whole migration when an import declared `repos` at its
+    root, and `0.4.0` produced a file that failed to load.
 
-    In `0.4.0` this case was not detected, and the conversion produced a file
-    that failed to load on the next command.
+!!! warning "Fixed in 0.5.1"
+
+    An `organization` block at the root moves under the account with the other
+    account-level keys. `0.5.0` left it at the root.
 
 Migration is optional. A single-owner file keeps its exact meaning in this
 release and produces the same plans; see

@@ -43,25 +43,33 @@ needs:
 
 | Command | Classic scopes |
 | --- | --- |
-| `audit`, `plan`, `apply`, `classify`, `inspect capabilities` | `repo` |
-| `properties sync` | `repo`, `admin:org` |
+| `audit`, `plan`, `apply`, `classify` | `repo` |
+| `classify --apply`, `properties sync` | `repo`, `admin:org` |
 | `inspect members` | `read:org` |
 | `members invite`, `members remove`, `members convert` | `admin:org` |
 
-Those coarse scopes do not describe minimum fine-grained permissions.
+Those coarse scopes do not describe minimum fine-grained permissions. Applying
+an [`organization` block](../configuration/organization.md) also takes
+`admin:org`, which the preflight does not check: GitHub refuses the individual
+writes instead.
 
 ## Automated operation
 
-Prefer a GitHub App installation token because it provides:
+What the job does decides the credential:
 
-- installation-scoped repository access;
-- a short lifetime;
-- centrally reviewable permissions;
-- no long-lived personal credential;
-- revocation independent from an employee account.
+- **Jobs that only read** — `audit`, `plan`, `inspect` — can use a GitHub App
+  installation token or the token GitHub Actions provides. Prefer them: they
+  are short-lived, their access is limited to an installation or a repository,
+  and they belong to nobody's account.
+- **Jobs that write**, and `plan --out`, need a token with a user behind it.
+  Octoform has to know which account it runs as, so that it can refuse a change
+  that would lock that account out. Use a fine-grained personal access token of
+  an account dedicated to automation, with the shortest useful lifetime, stored
+  in a protected environment.
 
-Use an environment secret only as a transitional mechanism. Never accept a
-credential from a pull-request payload or configuration file.
+See [tokens without a user](../getting-started/authentication.md#tokens-without-a-user)
+for what each command does with one. Never accept a credential from a
+pull-request payload or configuration file.
 
 ## Permission families
 
@@ -80,11 +88,13 @@ and no `access.teams` needs none of the organization families at all.
 
 ### The generated permission model
 
-`reference/permissions.json` ships inside the published package and states, per
-route and per capability, which classic scope or fine-grained profile it needs,
-and whether the route is a read or a write.
+`permissions.json` is attached to every
+[application Release](https://github.com/hector-ae21/octoform/releases/tag/v0.5.1)
+and states, per route and per capability, which classic scope or fine-grained
+profile it needs, and whether the route is a read or a write. It is not part of
+the npm package.
 
-It is generated from the same register the behaviour is tested against, so it
+It is generated from the same register the behavior is tested against, so it
 is the authority rather than this page: duplicating it in prose would only
 create somewhere for the two to disagree. Read it before deciding what a token
 should be allowed to do.

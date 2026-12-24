@@ -19,7 +19,7 @@ If you use the pinned on-demand invocation instead, place the command after the
 package name:
 
 ```console
-npx --yes @hector21/octoform@0.5.0 plan --config octoform.yml --repo sample-repository
+npx --yes @hector21/octoform@0.5.1 plan --config octoform.yml --repo sample-repository
 ```
 
 ## When the configuration names several accounts
@@ -44,7 +44,7 @@ about it:
 octoform inspect capabilities --config octoform.yml --owner example-org
 ```
 
-That prints the account kind, its numeric identity, whether organisation-wide
+That prints the account kind, its numeric identity, whether organization-wide
 rulesets are available, and any declaration that does not apply to this kind
 of account — each with the evidence behind it rather than an assumption.
 
@@ -61,6 +61,10 @@ A plan can contain several kinds of evidence:
 
 A blocked operation is not a completed operation and is not silently skipped.
 Octoform will not ask `apply` to execute it.
+
+A plan narrowed by `--repo` covers that repository only. If the file has an
+[`organization` block](../configuration/organization.md), the run notes that its
+changes were left out; plan without `--repo` to see them.
 
 ## Review the boundary
 
@@ -79,8 +83,8 @@ If the plan is unexpectedly broad, stop and narrow the selector or policy.
 
 A plan that finds nothing to do exits `0`. A plan that finds executable
 changes exits `1` — the command succeeded, and the class reports that drift
-exists and was not applied. Blocked work exits `4`, and a run that failed
-exits `5`.
+exists and was not applied. Blocked work, or a repository that could not be
+read, exits `4`, and a run that failed exits `5`.
 
 That distinction matters the moment the command goes into a pipeline: `plan`
 is read-only, but a non-zero exit from it is not automatically a failure to

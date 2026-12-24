@@ -30,6 +30,10 @@ organization:
 **Shape:** an optional list under `organization.rulesets`. Each entry is a
 [ruleset](ruleset-rules.md) plus one extra key: `repositories`.
 
+GitHub offers organization rulesets on paid organization plans.
+[`inspect capabilities`](../commands/inspect.md#inspect-capabilities) shows
+whether they are available for an account and token.
+
 ## `repositories`
 
 Which repositories the ruleset reaches. This is the only thing an organization
@@ -69,7 +73,7 @@ can declare; see [custom properties](custom-properties.md).
 
 GitHub's ruleset conditions take one repository form beside the refs. A ruleset
 declaring both a name condition and a property condition is a question the API
-has already answered by refusing it, so octoform refuses it while planning and
+has already answered by refusing it, so Octoform refuses it while planning and
 says which two keys disagree.
 
 `protected` is a field of the *name* condition, which is why it cannot be asked
@@ -95,11 +99,14 @@ So every organization ruleset change — creating one, updating one, widening on
 — is reported as `sensitive`, whatever the rules inside it happen to be.
 
 ```text
-1 change(s) across 1 repositories:
+1 change(s) across 0 repositories:
 
   (example-org: the organisation itself)
-    organization.rulesets.no-force-push-anywhere: (unset) -> active on ~DEFAULT_BRANCH; block force push, block deletion; every repository except example-sandbox
+    organization.rulesets.no-force-push-anywhere: (unset) -> branch: ~DEFAULT_BRANCH; no force-push; no deletion; repositories ~ALL, except example-sandbox
 ```
+
+The line states the target, every rule that is on, and which repositories are
+reached. An enforcement other than `active` is named after the target.
 
 ## What an organization ruleset cannot carry
 
@@ -121,7 +128,12 @@ including bypass actors, required workflows and the pattern rules.
 - Organization rulesets are applied last of the owner-level work, after teams,
   membership and roles, because they reach furthest.
 - A personal account has no rulesets of its own to aim at repositories, and a
-  declaration under one is reported as not applicable.
+  declaration under one is a blocked change.
+
+An update keeps the parts of the stored ruleset that the policy does not
+mention, as [for a repository ruleset](ruleset-rules.md#what-an-update-keeps).
+`repositories` is the exception to keep in mind: when it is declared, it
+replaces the stored condition as a whole.
 
 ## Interaction with repository rulesets
 

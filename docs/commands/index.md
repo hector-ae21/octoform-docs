@@ -10,15 +10,15 @@ explicit commands. Start with a read-only command and narrow the account and
 repository set before introducing writes.
 
 ```text
-octoform audit      [--config <path>] [--owner <login>]
+octoform audit      [--config <path>] [--owner <login>] [--repo <name>] [--fail-fast]
 octoform plan       [--config <path>] [--owner <login>] [--repo <name>] [--type <type>]
                     [--concurrency <n>] [--fail-fast] [--format <text|json>]
                     [--out <path>] [--expires-in <minutes>]
 octoform apply      [--config <path>] [--owner <login>] [--repo <name>] [--type <type>]
                     [--concurrency <n>] [--fail-fast] [--yes]
 octoform apply      --plan <path> [--yes]
-octoform classify   [--config <path>] [--owner <login>] [--apply]
-octoform properties sync [--config <path>] [--owner <login>]
+octoform classify   [--config <path>] [--owner <login>] [--apply] [--fail-fast]
+octoform properties sync [--config <path>] [--owner <login>] [--fail-fast]
 octoform config validate [--config <path>]
 octoform config migrate  [--config <path>] [--write]
 octoform inspect config       [--config <path>] [--owner <login>] [--format <text|json>]
@@ -60,17 +60,17 @@ Organization membership is deliberately not declarative; see
 | --- | --- | --- |
 | `--config <path>` | All | Root configuration; defaults to `octoform.yml` in the working directory. |
 | `--owner <login>` | All GitHub-facing commands, `inspect config` | Limit the run to the named account. Repeatable. A login the configuration does not declare is an error, never a silent no-op. |
-| `--repo <name>` | `plan`, `apply`, `inspect capabilities` | Limit to one exact repository. Accepts a qualified `owner/name`. |
+| `--repo <name>` | `audit`, `plan`, `apply`, `inspect capabilities` | Limit to one repository. Accepts a qualified `owner/name`. |
 | `--type <type>` | `plan`, `apply` | Limit policy evaluation to repositories with one resolved type. |
 | `--user <login>` | `members invite`, `remove`, `convert` | The one person the command is about. Required. |
 | `--role <role>` | `members invite` | `admin`, `direct_member` or `billing_manager`. Defaults to `direct_member`. |
 | `--concurrency <n>` | `plan`, `apply` | Repositories worked on at once within an account. Defaults to `4`. |
-| `--fail-fast` | `plan`, `apply`, `classify`, `properties sync` | Stop at the first account that fails, instead of continuing through the rest. |
+| `--fail-fast` | `audit`, `plan`, `apply`, `classify`, `properties sync` | [Stop at the first account that fails](#stopping-at-the-first-failure), instead of continuing through the rest. |
 | `--format <text\|json>` | `plan`, `inspect config`, `inspect capabilities`, `inspect members` | Output shape. Defaults to `text`. |
 | `--out <path>` | `plan` | Save the reviewed plan for a later `apply --plan`. |
 | `--expires-in <minutes>` | `plan --out` | How long the saved plan stays valid. Defaults to `60`. |
-| `--plan <path>` | `apply` | Apply exactly a previously saved plan instead of planning again. |
-| `--strict` | All GitHub-facing commands | Fail the run when a declaration does not apply to the account that declared it. |
+| `--plan <path>` | `apply` | Apply exactly a previously saved plan. Cannot be combined with `--owner`, `--repo` or `--type`. |
+| `--strict` | `audit`, `plan`, `apply`, `classify`, `properties sync` | Fail the run when [`classify.property` is declared for a personal account](inspect.md#declarations-that-do-not-apply). |
 | `--write` | `config migrate` | Update the file in place instead of previewing. |
 | `--yes`, `-y` | `apply`, `members invite`, `members remove`, `members convert` | Skip interactive confirmation. |
 | `--apply` | `classify` | Persist proposals instead of printing them only. |
@@ -89,6 +89,45 @@ matches repositories under more than one selected account is rejected, and the
 error lists the qualified forms that would resolve it. A qualified selector
 that contradicts an explicit `--owner` is rejected rather than silently
 preferring one of the two.
+
+Account logins and repository names match in any case, as they do on GitHub.
+Types are exact.
+
+## Narrowing a run
+
+`--repo` has to name a repository that a selected account has, and `--type` a
+type the configuration declares or uses. Anything else is a usage error. When
+the repository exists but is excluded or archived, the run says so instead.
+
+A run narrowed by `--repo` or `--type` covers repositories only. Changes to the
+organization itself are left out, and the run says it:
+
+```text
+Note: organization changes are left out of a run narrowed by --repo or --type.
+```
+
+To see them, run `plan` without either option. Without them, an organization is
+planned even when no repository matches.
+
+!!! info "Changed in 0.5.1"
+
+    `0.5.0` accepted a `--repo` or a `--type` that matched nothing and reported
+    an empty result, and `audit` ignored `--repo`.
+
+## Stopping at the first failure
+
+By default, an account that fails is reported and the rest of the selection
+continues. With `--fail-fast` the run stops after the first account that ends
+with status `5` (something failed) or `3` (the token was refused), and names the
+accounts it did not run. An account that only has blocked changes, status `4`,
+does not stop it.
+
+!!! info "Changed in 0.5.1"
+
+    `0.5.0` stopped only after an account that could not be reached at all, not
+    after one whose changes failed.
+
+## Usage errors
 
 Options unknown to the released CLI, missing option values, and invalid
 command or subcommand forms are usage errors. See the

@@ -2,7 +2,7 @@
 title: Releases
 description: Choose the correct Octoform documentation, understand compatibility, and trace immutable releases.
 application_line: "0.5"
-validated_application_version: "0.5.0"
+validated_application_version: "0.5.1"
 ---
 
 # Releases
@@ -52,7 +52,7 @@ produce a narrow plan, and retain a recovery path.
 
 ## Verify publication
 
-See the checks, immutable artefacts, tags, releases, aliases, and GitHub Pages
+See the checks, immutable artifacts, tags, releases, aliases, and GitHub Pages
 deployment produced from the default branch.
 
 [Review publication guarantees](publication.md)
@@ -65,7 +65,7 @@ deployment produced from the default branch.
 
 | Documentation | Compatible packages | Latest verified patch | Runtime |
 | --- | --- | --- | --- |
-| [`0.5`](versioning.md) | `0.5.x` subject to availability notices | [`0.5.0`](https://github.com/hector-ae21/octoform/releases/tag/v0.5.0) | Node.js 20 or newer |
+| [`0.5`](versioning.md) | `0.5.x` subject to availability notices | [`0.5.1`](https://github.com/hector-ae21/octoform/releases/tag/v0.5.1) | Node.js 20 or newer |
 | `0.4` (version selector) | `0.4.x`, no longer receiving documentation updates | [`0.4.1`](https://github.com/hector-ae21/octoform/releases/tag/v0.4.1) | Node.js 20 or newer |
 | `0.3` (version selector) | `0.3.x`, no longer receiving documentation updates | [`0.3.2`](https://github.com/hector-ae21/octoform/releases/tag/v0.3.2) | Node.js 20 or newer |
 
@@ -76,12 +76,37 @@ when operating those lines. Within a line, a notice such as
 `0.5.0`. Changes that would make the line-wide instructions incompatible
 require a new minor documentation version instead.
 
+## Moving from `0.5.0` to `0.5.1`
+
+An unchanged configuration can plan new changes. Before the first apply:
+
+1. **Expect organization changes.** `0.5.0` validated an
+   [`organization` block](../configuration/organization.md) and never applied
+   it. `0.5.1` plans it, so settings declared months ago can appear now.
+2. **Expect inherited grants and values.** `access` and `properties` now
+   [combine across layers](../configuration/document-composition.md#how-layers-combine),
+   and an empty block no longer cancels what it inherits. If a repository was
+   relying on that to drop a grant, cancel the entry with `null` or revoke it
+   with `none`.
+3. **Discard saved plans.** A file saved by `0.5.0` is refused.
+4. **Check scripts that branch on exit codes or parse JSON.** An unreadable
+   repository exits `4`, an unexpected error exits `5`, and a run over several
+   owners prints one JSON document. See
+   [exit codes](../commands/execution-contract.md#exit-codes) and
+   [JSON output](../commands/execution-contract.md#json-output).
+5. **Check the rulesets `0.5.0` updated.** Rule parameters Octoform does not
+   model, and the application a required check was bound to, could be lost. They
+   are not restored automatically.
+
+Then run `octoform plan` and read every change. The
+[changelog](changelog.md) lists every fix.
+
 ## Moving from `0.4` to `0.5`
 
-Every existing configuration file keeps working. Read
-[what changed in `0.5.0`](../reference/index.md#what-changed-in-050) before the
-first apply: two exported shapes moved, and three fixes change what a run does
-to a file you have not edited.
+Existing configuration files keep working. Read
+[what changed in `0.5.0`](../reference/index.md#what-changed-in-050) as well as
+the section above before the first apply: two exported shapes moved, and
+several fixes change what a run does to a file you have not edited.
 
 If you have ever run `properties sync`, check each definition's description,
 default value and editor setting. Earlier releases reset all three on every
@@ -94,8 +119,8 @@ run.
 - [Application changelog](https://github.com/hector-ae21/octoform/blob/v0.x/CHANGELOG.md)
   records Octoform behavior changes and upgrade notes.
 - [npm package versions](https://www.npmjs.com/package/@hector21/octoform?activeTab=versions)
-  identify immutable published application artefacts.
-- The [0.5.0 SHA-256 manifest][checksums] verifies the generated references
+  identify immutable published application artifacts.
+- The [0.5.1 SHA-256 manifest][checksums] verifies the generated references
   attached to the latest application Release.
 
-[checksums]: https://github.com/hector-ae21/octoform/releases/download/v0.5.0/SHA256SUMS
+[checksums]: https://github.com/hector-ae21/octoform/releases/download/v0.5.1/SHA256SUMS

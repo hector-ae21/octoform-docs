@@ -29,7 +29,7 @@ defaults:
 | `secret_scanning` | Repository update under `security_and_analysis` |
 | `secret_scanning_push_protection` | Repository update under `security_and_analysis` |
 | `code_scanning_default_setup` | Update CodeQL default setup |
-| `immutable_releases` | Repository update |
+| `immutable_releases` | Enable or disable immutable releases |
 
 Each field is tri-state. A concrete boolean manages it; `null` cancels an
 inherited value; omission contributes no policy at that layer.
@@ -37,7 +37,8 @@ inherited value; omission contributes no policy at that layer.
 `immutable_releases` stops a published release and its assets from being
 changed after the fact. It is an ordinary managed setting, and turning it on is
 the direction that is hard to reverse in practice: releases published while it
-was on cannot be edited afterwards.
+was on cannot be edited afterwards. When the account enforces immutable releases
+across its repositories, a change to it is blocked with that reason.
 
 ## Capability evidence
 
@@ -72,11 +73,6 @@ without either side reporting a failure: the uploads simply stop arriving.
 
 Workflow files that could not be read produce their own warning, saying so,
 rather than an assurance that there was nothing to disable.
-
-A second consequence is reported the same way: a repository whose visibility is
-`internal` warns that GitHub does not accept `internal` as a visibility to
-*set*, so changing away from it cannot be undone by changing the configuration
-back.
 
 ## Plan and apply behavior
 

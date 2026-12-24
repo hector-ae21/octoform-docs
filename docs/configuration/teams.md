@@ -80,6 +80,9 @@ each with the reason:
 Two privacy constraints come from GitHub and are checked the same way: a team
 with a parent cannot be secret, and neither can a team that has children.
 
+Slugs match in any case, and `rename_from` is safe to keep after the rename:
+once a team answers to the declared slug, that is the one used.
+
 ### Creation order is derived, not written
 
 A child whose parent this run is also creating waits for that parent. The wait
@@ -114,6 +117,16 @@ rather than picking whichever came last.
 Promoting somebody to `maintainer` is reported as `sensitive`. Adding an
 ordinary member is `normal`.
 
+Logins match in any case. In `0.5.0`, a member written `Example-Dev` who is
+`example-dev` on GitHub was planned as one addition and one removal.
+
+### Naming somebody who is not in the organization
+
+Adding a person who is not a member of the organization sends them an
+invitation to it, by email. Nothing in the plan line says that they are not a
+member. Run [`inspect members`](../commands/members.md#inspect-members) first:
+it lists the people the file names who are in no part of the organization.
+
 ### A pending invitation counts as somebody already asked
 
 Team membership is read including invitations that have not been answered.
@@ -132,17 +145,22 @@ By default, membership is additive: nobody is removed for not appearing in a
 file, for the reason absence means "not managed" everywhere else. Deleting a
 line from a configuration file should not quietly take somebody's access away.
 
-`authoritative: true` asks for the other behaviour, and is refused in two
-cases:
+`authoritative: true` asks for the other behavior, with two guards:
 
-- **The lists name nobody.** An authoritative membership naming nobody empties
-  the team. That is what a half-rendered template looks like, and never what
-  anyone means by leaving a section blank.
-- **It would remove the account the run is authenticated as.** That can be the
-  last change the account is able to make to the team.
+- **The lists name nobody.** Nobody is removed. An authoritative membership
+  naming nobody would empty the team, which is what a half-rendered template
+  looks like, and never what anyone means by leaving a section blank. The plan
+  has no line for it, so an empty list looks like a team that already matches.
+- **The lists do not name the account the run is authenticated as.** Every
+  change to that team's membership is blocked, whether or not the account is on
+  the team today. Removing it can be the last change the account is able to
+  make to the team.
 
-Neither refusal comes from GitHub. Both are decisions taken here, because
-GitHub performs both happily.
+When the token does not say which account it belongs to, additions still go
+ahead, and every removal and every demotion of a maintainer is blocked.
+
+None of this comes from GitHub. These are decisions taken here, because GitHub
+performs all of it happily.
 
 ### Removal is destructive
 
@@ -175,9 +193,10 @@ Teams grant repository access from the *repository* side, under
 [`access.teams`](access.md). One grant, one place to read it: two places to
 declare it would be two places for them to contradict each other.
 
-Team *membership of the organization* is separate again. Somebody has to be in
-the organization before they can be on one of its teams, and
-[that is a command](../commands/members.md), not a declaration.
+Membership of the *organization* is separate again.
+[It has its own commands](../commands/members.md) rather than a declaration.
+Adding an outsider to a team invites them, but taking somebody off a team never
+takes them out of the organization.
 
 ## Recovery
 

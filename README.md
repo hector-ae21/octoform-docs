@@ -9,10 +9,11 @@ Source for the professional, versioned documentation of
 governance tool for GitHub repositories.
 
 The published site is available at
-<https://hector-ae21.github.io/octoform-docs/>. Documentation is versioned by
-complete `MAJOR.MINOR.PATCH`. Documentation and Octoform share `MAJOR.MINOR`,
-while their patch numbers advance independently. Every version identifies the
-exact application patch it describes.
+<https://hector-ae21.github.io/octoform-docs/>. The site has one version per
+Octoform `MAJOR.MINOR` line, such as `0.5`. Publication tags share that
+`MAJOR.MINOR`, while their patch number advances independently of the package.
+Every publication identifies the exact application patch it was validated
+against.
 
 ## Local development
 
@@ -45,8 +46,8 @@ security boundaries, and the pull-request workflow.
 
 Every revision merged into the default `v0.x` branch passes the complete verification suite,
 receives the next immutable editorial publication tag and GitHub Release, and
-updates the Pages path named after the exact Octoform version it documents. The
-matching `MAJOR.MINOR`, `latest`, and `stable` aliases move only after the pushed
+updates the Pages path named after the Octoform `MAJOR.MINOR` line it documents.
+The exact-patch, `latest`, and `stable` redirects move only after the pushed
 Pages tree matches the generated site.
 
 ## Privacy
@@ -55,7 +56,7 @@ The site has no analytics, advertising, cookie banner, remote font request, or
 third-party diagram renderer. Fonts use the reader's system stack and PlantUML
 diagrams are rendered locally to static SVG during verification.
 
-## Licence
+## License
 
 Documentation source and supporting code are available under the
 [MIT License](LICENSE).

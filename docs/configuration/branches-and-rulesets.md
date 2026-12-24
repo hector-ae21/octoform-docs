@@ -82,7 +82,7 @@ documented on one page, because a repository ruleset and an
 
 **[Ruleset rules →](ruleset-rules.md)**
 
-`0.5.0` completed that surface. Earlier releases modelled branch targets,
+`0.5.0` completed that surface. Earlier releases modeled branch targets,
 approvals, checks and two restrictions; a ruleset can now declare tags, pushes,
 the merge queue, pattern rules, file restrictions, required workflows, code
 scanning thresholds and bypass actors.
@@ -91,16 +91,15 @@ scanning thresholds and bypass actors.
 
 Octoform compares only the fields a policy declares. A rule it does not model,
 and a rule the policy does not mention, both survive an update untouched:
-before sending, it reads the existing ruleset and keeps what the policy is
-silent about.
+before sending, it reads the existing ruleset and
+[keeps what the policy is silent about](ruleset-rules.md#what-an-update-keeps).
 
 !!! warning "Fixed in 0.5.0"
 
     Earlier releases did not preserve those rules. GitHub's update endpoint
     replaces the whole rule list, and what was not sent back was removed with
     nothing in the plan to say so. See
-    [what an update replaces](ruleset-rules.md#what-an-update-replaces) for the
-    three related defects fixed together.
+    [what an update keeps](ruleset-rules.md#what-an-update-keeps).
 
 Undeclared rulesets are never deleted.
 
