@@ -5,6 +5,7 @@ top to bottom direction
 package "Operator-controlled boundary" {
   file "Reviewed policy\nand seed files" as Config
   rectangle "Environment secret\nGITHUB_TOKEN / GH_TOKEN\nleast permission, rotated" as Secret
+  rectangle "Secret values\nOCTOFORM_SECRET_*\nonly where apply runs" as Values
   component "Octoform process" as Process
   file "Saved plan\nunsigned JSON" as SavedPlan
   rectangle "Console\nand CI log" as Output
@@ -19,6 +20,7 @@ package "GitHub-controlled boundary" {
 
 Config --> Process : desired values\nand paths
 Secret --> Process : read into\nmemory
+Values --> Process : read when their\nchange is applied
 Process <-> SavedPlan : written, and\nread back
 Output <- Process : findings, plans\nand outcomes
 Process <--> Network : authenticated HTTPS requests;\nobserved values and evidence

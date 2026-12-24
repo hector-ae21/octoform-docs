@@ -147,6 +147,14 @@ A personal account has no organization secrets. There the changes are blocked.
 
 ## How a value is protected
 
+<div class="octoform-diagram" role="region" aria-label="Scrollable UML secret lifecycle sequence diagram" tabindex="0" markdown>
+
+![UML sequence diagram of a secret: the plan compares only names and dates, and apply reads the value from a variable, blocks the change when it is missing, encrypts it with the public key of GitHub, sends it once and hides it in everything it prints](../assets/diagrams/secret-lifecycle.svg)
+
+</div>
+
+[Open the PlantUML source](../assets/diagrams/sources/secret-lifecycle.puml)
+
 - Only the variables that a planned change names are read, when it is applied.
 - The value is encrypted on your machine with the public key of the repository,
   environment or organization, just before it is sent. Only GitHub can decrypt it. The secret
