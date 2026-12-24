@@ -66,7 +66,7 @@ and report suspected vulnerabilities through a private channel.
 | --- | --- |
 | Configuration | Desired state and local source paths; never credential values |
 | Token input | `GITHUB_TOKEN`, then `GH_TOKEN`; never part of policy or plan |
-| Secret input | Only variables named `OCTOFORM_SECRET_*` that the policy names; read by `apply`, encrypted before they are sent, never part of policy, plan or output |
+| Secret input | Only variables named `OCTOFORM_SECRET_*` that the policy names; read by `apply`, never part of policy, plan or output, and encrypted before they are sent, except the secret of a webhook |
 | `audit` | Read-only inventory and findings |
 | `plan` | Read-only observation and deterministic comparison |
 | `apply` | Displays its plan, confirms, then sends ordered mutations |

@@ -161,6 +161,7 @@ nav:
           - Environments: configuration/environments.md
           - Secrets: configuration/secrets.md
           - Dependabot access: configuration/dependabot.md
+          - Webhooks: configuration/webhooks.md
           - Files: configuration/files.md
       - Command line:
           - Command overview: commands/index.md

@@ -30,7 +30,7 @@ environment variable that holds the value when `apply` runs.
 | `updated_since` | Date | [Send the value again](#rotate-a-secret) if GitHub holds an older one |
 | `mode` | `present`, `absent` | `absent` removes the secret and takes no other key |
 
-The same form works in five places:
+The same form works in six places:
 
 | Secrets of | Key |
 | --- | --- |
@@ -39,6 +39,7 @@ The same form works in five places:
 | A repository, for Dependabot | `dependabot.secrets` |
 | An organization, for Actions | `organization.actions.secrets` |
 | An organization, for Dependabot | `organization.dependabot.secrets` |
+| A webhook | [`webhooks[].secret`](webhooks.md#the-secret) |
 
 Octoform leaves the secrets you do not name alone. GitHub ignores case in names, and so
 does Octoform.
@@ -148,7 +149,8 @@ A personal account has no organization secrets. There the changes are blocked.
 
 - Only the variables that a planned change names are read, when it is applied.
 - The value is encrypted on your machine with the public key of the repository,
-  environment or organization, just before it is sent. Only GitHub can decrypt it.
+  environment or organization, just before it is sent. Only GitHub can decrypt it. The secret
+  of a webhook is the exception: GitHub takes it as text, so only HTTPS protects it.
 - Everything Octoform prints is searched for the values it has read, and `[secret]` takes
   their place. A value of fewer than four characters is not searched for.
 
@@ -170,6 +172,7 @@ the value back; `apply` needs
 | Dependabot secrets of a repository | Dependabot secrets, on the repository |
 | Actions secrets of an organization | Secrets, on the organization |
 | Dependabot secrets of an organization | Dependabot secrets, on the organization |
+| Secret of a webhook | [Webhooks](webhooks.md#permissions) |
 
 Reading is enough to plan. A classic token needs `repo`, and `admin:org` for the secrets of
 an organization.

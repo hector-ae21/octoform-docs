@@ -32,6 +32,7 @@ defaults:
 | [Teams and membership](teams.md) | `organization.teams`, nesting, and who is on each one |
 | [Organization Actions settings](organization-actions.md) | `organization.actions`, runner groups, variables and secrets |
 | [Dependabot access](dependabot.md) | `organization.dependabot`, the repositories it may read and its secrets |
+| [Webhooks](webhooks.md) | `organization.webhooks` |
 | [Organization roles](roles.md) | `organization.roles`, granted to users and teams |
 
 ### The repository
@@ -49,6 +50,7 @@ defaults:
 | [Environments](environments.md) | `environments`: creation, protection, variables and secrets |
 | [Secrets](secrets.md) | Where the value of a secret comes from, and how to rotate it |
 | [Dependabot access](dependabot.md) | `dependabot.secrets` |
+| [Webhooks](webhooks.md) | `webhooks`: events, format and secret of each one |
 | [Files](files.md) | Safe `create-if-missing` repository file seeding |
 
 Organization membership is the one area that is deliberately not declarative.
@@ -89,7 +91,7 @@ own word for it, and each one has to be written:
 | To remove | Write |
 | --- | --- |
 | A collaborator or team grant | `none` |
-| A label, milestone, team, property definition, environment, variable or secret | `mode: absent` |
+| A label, milestone, team, property definition, environment, variable, secret or webhook | `mode: absent` |
 | A repository custom property value | `''` or `[]` |
 
 Deleting a line from the file never removes anything.

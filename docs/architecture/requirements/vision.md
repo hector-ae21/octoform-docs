@@ -67,7 +67,7 @@ settings it can manage are listed in the
 | Overwrite files | A seed file is created when it is missing and never updated. |
 | Decide who belongs to an organization from a file | Membership is changed by a command, one person at a time. |
 | Run as a service | There is no server, database or schedule. A pipeline provides the schedule. |
-| Manage what it does not list | Secrets, webhooks, security products and many other areas are outside this release. The [API surface](../../reference/github-api-surface.md) records each operation. |
+| Manage what it does not list | Webhook deliveries, packages, projects and many other areas are outside this release. The [API surface](../../reference/github-api-surface.md) records each operation. |
 
 ## Constraints
 

@@ -86,6 +86,7 @@ these are the ones Octoform can need:
 | Secrets | Actions secrets of a repository |
 | Dependabot secrets | Dependabot secrets of a repository |
 | Environments | Variables and secrets of an environment |
+| Webhooks | Webhooks of a repository |
 | Custom properties | Writing property values |
 
 | Organization permission | What takes it |
@@ -98,6 +99,7 @@ these are the ones Octoform can need:
 | Variables | Variables of the organization |
 | Secrets | Actions secrets of the organization |
 | Dependabot secrets | Dependabot secrets of the organization |
+| Webhooks | Webhooks of the organization |
 
 GitHub may also ask for the account permission *Private repository invitations* (read) to
 list pending invitations.
