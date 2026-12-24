@@ -218,7 +218,7 @@ nav:
               - Decision overview: architecture/decisions/index.md
               - ADR-001 Omission means unmanaged: architecture/decisions/adr-001-omission-means-unmanaged.md
               - ADR-002 No local state: architecture/decisions/adr-002-no-local-state.md
-              - ADR-003 Block what is not proven: architecture/decisions/adr-003-block-what-cannot-be-proven.md
+              - ADR-003 Block what cannot be proven: architecture/decisions/adr-003-block-what-cannot-be-proven.md
               - ADR-004 Capability from evidence: architecture/decisions/adr-004-capability-from-evidence.md
               - ADR-005 Bind a saved plan: architecture/decisions/adr-005-bind-a-saved-plan.md
               - ADR-006 Read again before writing: architecture/decisions/adr-006-read-again-before-writing.md

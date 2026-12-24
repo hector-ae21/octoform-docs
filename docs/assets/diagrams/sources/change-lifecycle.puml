@@ -1,24 +1,25 @@
 @startuml change-lifecycle
 !include _theme.iuml
+hide empty description
 
-[*] --> Candidate : declared field and observed state
+[*] --> Candidate : declared field\nand observed state
 Candidate --> NoDrift : equivalent values
-Candidate --> Blocked : unreadable, unavailable or unsafe
-Candidate --> Planned : readable drift and capability evidence
+Candidate --> Blocked : unreadable,\nunavailable or unsafe
+Candidate --> Planned : readable drift\nand evidence
 NoDrift --> [*] : omitted from report
 Blocked --> [*] : reported with its reason;\nnever passed to the applier
 Planned --> [*] : plan is read-only
-Planned --> Declined : confirmation refused
-Planned --> Stale : saved plan no longer matches GitHub
+Planned --> Declined : declined at\nthe prompt
+Planned --> Stale : a saved plan fails\na check, or\nGitHub moved
 Planned --> Accepted : confirmed or --yes
-Declined --> [*] : no mutation, exit 1
-Stale --> [*] : whole run refused, exit 2
+Declined --> [*] : nothing written,\nexit 1
+Stale --> [*] : whole run\nrefused, exit 2
 Accepted --> OutcomeApplied : request succeeds
 Accepted --> OutcomeFailed : request fails, or no\noutcome was reported
 Accepted --> OutcomeBlocked : a prerequisite failed;\nno request is sent
 OutcomeApplied --> [*]
-OutcomeFailed --> [*] : exit 5; no automatic rollback
-OutcomeBlocked --> [*] : names what it waited for
+OutcomeFailed --> [*] : exit 5;\nno rollback
+OutcomeBlocked --> [*] : names what\nit waited for
 
 state "outcome: applied" as OutcomeApplied
 state "outcome: failed" as OutcomeFailed

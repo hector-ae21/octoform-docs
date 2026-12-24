@@ -17,7 +17,7 @@ follows from it, good and bad, and where the evidence is.
 | [ADR-004](adr-004-capability-from-evidence.md) | Decide capability from evidence | GitHub answers, not plan names |
 | [ADR-005](adr-005-bind-a-saved-plan.md) | Bind a saved plan to digests and identity | A stale file is refused; it is not signed |
 | [ADR-006](adr-006-read-again-before-writing.md) | Read GitHub again before applying a saved plan | One moved value refuses the whole plan |
-| [ADR-007](adr-007-membership-outside-the-plan.md) | Keep organization membership outside the plan | One person, one command, one confirmation |
+| [ADR-007](adr-007-membership-outside-the-plan.md) | Keep organization membership outside the plan | One person per command, never from a file |
 | [ADR-008](adr-008-order-from-prerequisites.md) | Derive apply order from prerequisites | Dependents of a failure are blocked |
 | [ADR-009](adr-009-graphql-only-where-needed.md) | Use GraphQL only where REST cannot serve | Five settings, one shared vocabulary |
 | [ADR-010](adr-010-no-rollback-command.md) | Offer no rollback command | The way back is a new plan |
@@ -25,7 +25,7 @@ follows from it, good and bad, and where the evidence is.
 
 ## How these records were made
 
-They were written after the fact, from release `0.5.1`, its changelog and its
+They were written after the fact, from release `0.5.2`, its changelog and its
 public documents. Three things follow:
 
 - **The date of a decision is not recorded.** Each record gives the first public

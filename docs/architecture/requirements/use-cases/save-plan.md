@@ -13,8 +13,6 @@ description: Specification of the use case that turns a reviewed plan into a ver
 | Name | `savePlan()` |
 | Primary actor | Change reviewer |
 | Goal | Turn a plan into an artifact that can be reviewed now and carried out later, unchanged |
-| Level | User goal |
-| Type | Primary, essential |
 | Precondition | A plan can be produced for the selection |
 | Successful postcondition | An artifact exists on disk recording the operations and the identity they were produced under |
 | Failure postcondition | No artifact is written, and the account that could not be planned is named |
@@ -60,7 +58,7 @@ The content of the [seed files](../../../configuration/files.md) that a policy
 copies is not recorded or covered by a digest: the plan names their paths only.
 
 The file is neither signed nor encrypted, and it holds no key. The digests show
-that something moved since the plan was made. They do not prove who wrote the
+that the configuration changed since the plan was made. They do not prove who wrote the
 file, and somebody who can rewrite it can also recompute them.
 
 ## What is saved, and when nothing is
@@ -71,8 +69,10 @@ file, and somebody who can rewrite it can also recompute them.
 | An account could not be planned | Nothing is written, and the account is named |
 | A repository could not be read | The artifact is written without changes for it, and the repository is named |
 | The token exposes no login | Nothing is written: there is no actor to bind the plan to |
+| The path cannot be written | Nothing is saved, and the error is reported |
 
-Saving does not change the exit class: the run ends on the class of the plan.
+The run ends on the class of the plan, with two exceptions. A token that exposes no
+login ends it on `2`, and a path that cannot be written ends it on `5`.
 
 ## Why the problem is worth an artifact
 
@@ -84,7 +84,8 @@ anything the first did not describe.
 ## Handling
 
 The artifact carries no credential, and is created readable by its owner only
-where the platform supports file modes. It does name private repositories and
+where the platform supports file modes. A file that already exists at that path
+keeps the permissions it had, so prefer a new path. The artifact does name private repositories and
 their settings, so it deserves the same care as the configuration: it is not
 a build log attachment.
 

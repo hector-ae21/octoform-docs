@@ -33,8 +33,8 @@ state convertMember as "UC-15 convertMember()" {
   Asking --> Converting
   note on link
   <b>Repository operator</b> is told they stop being a member and keep
-  only the repositories their current teams allow —
-  and confirms
+  only the repositories their current teams allow,
+  and confirms, unless --yes already did
   end note
 
   Converting --> [*]
@@ -51,7 +51,8 @@ end note
 convertMember -[#A78BFA]-> CONFIGURATION_RESOLVED
 note on link
 a guard or a non-member exits 4 ·
-declining exits 1 · a refused request exits 5 ·
+declining exits 1 · no token, or a refused one,
+exits 3 · a refused request exits 5 ·
 already an outside collaborator exits 0
 end note
 @enduml

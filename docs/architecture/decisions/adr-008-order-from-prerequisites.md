@@ -7,8 +7,8 @@ description: Why Octoform changes carry what they wait for, and why a dependent 
 
 | Attribute | Value |
 | --- | --- |
-| Status | In force in `0.5.1` |
-| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.5.1/CHANGELOG.md), `0.5.0`, 2026-08-16 |
+| Status | In force in `0.5.2` |
+| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.5.2/CHANGELOG.md), `0.5.0`, 2026-08-16 |
 | Decision date | Not recorded |
 | Reason | Stated in the changelog and the source comments |
 
@@ -30,13 +30,16 @@ everything else in it, and archiving comes last.
 
 - The order depends on what the run contains, not on how the file is written.
 - A failure is reported once, and its consequences as consequences.
-- The graph covers teams, membership and roles, and the changes inside one
-  repository. Between stages there is an order without a guard: an organization
-  ruleset is attempted after a failed property definition, and a repository after
-  a failed team.
+- Only the prerequisites that the planner records are guarded. An organization
+  ruleset is attempted after a failed property definition, a repository change after
+  a failed team, and a seed file after the branch it belongs on could not be
+  created. [Where the graph stops](../behavior/owner-reconciliation.md#where-the-graph-stops)
+  lists them all.
+- A change that cannot even be planned before another one succeeds, such as classic
+  protection for a branch that does not exist yet, needs a second run.
 
 ## Evidence
 
-- [`dependencies.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/test/dependencies.test.ts): "ordering puts a prerequisite before what needs it, whatever order it was planned in"; "a failed rename stops the ruleset that was going to name the new branch"
-- [`teams.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/test/teams.test.ts): "a child waits for a parent the same run is creating, and only then"
-- [`src/core/dependencies.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/core/dependencies.ts)
+- [`dependencies.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/test/dependencies.test.ts): "ordering puts a prerequisite before what needs it, whatever order it was planned in"; "a failed rename stops the ruleset that was going to name the new branch"
+- [`teams.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/test/teams.test.ts): "a child waits for a parent the same run is creating, and only then"
+- [`src/core/dependencies.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/core/dependencies.ts)

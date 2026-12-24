@@ -13,8 +13,6 @@ description: Specification of the offline use case that converts a single-owner 
 | Name | `migrateConfiguration()` |
 | Primary actor | Policy author |
 | Goal | Convert a document that names its account in a root `owner` field into the `owners` shape, as a reviewable diff |
-| Level | User goal |
-| Type | Secondary, optional |
 | Precondition | A configuration file exists, resolves, and names its account in a root `owner` field |
 | Successful postcondition | Every converted file has been shown, or written in place with comments and ordering preserved |
 | Failure postcondition | No file is written; the reason is reported and the run exits `2` |

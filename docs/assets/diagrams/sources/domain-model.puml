@@ -82,28 +82,30 @@ class AppliedChange {
 
 class PlanArtifact {
   schemaVersion, octoformVersion
+  configPath: string
   actor: string
   observedAt, expiresAt: string
   configDigest: string
   sourceDigests: Map
 }
 
-Config "1" *-- "0..1" OrganizationPolicy : one per account
+class PlanArtifactOwner {
+  login: string
+  id: number
+}
+
+Config "1" *-- "0..*" OrganizationPolicy : one per account
 Config "1" *-- "0..*" PolicySet : precedence layers
 RepoState <|-- RepoDetail
 RepoDetail "1" *-- "0..1" RepoStructure
 OrganizationPolicy ..> Change : desired values
-OrganizationState ..> Change : observed values
+Change <.. OrganizationState : observed values
 PolicySet ..> Change : desired values
 RepoDetail ..> Change : observed values
-CapabilityResult ..> Change : availability
+Change <.. CapabilityResult : availability
 Change "0..*" --> "0..*" Change : prerequisites
-PlanArtifact "1" *-- "0..*" Change : recorded per account
+PlanArtifact "1" *-- "1..*" PlanArtifactOwner
+PlanArtifactOwner "1" *-- "0..*" Change : changes
+PlanArtifactOwner "1" *-- "0..*" Change : blocked
 Change <|-- AppliedChange
-
-note bottom of Change
-  <b>repo</b> is optional. A change to the account
-  itself has no repository to name, and inventing
-  one would make it group and count as though it did.
-end note
 @enduml

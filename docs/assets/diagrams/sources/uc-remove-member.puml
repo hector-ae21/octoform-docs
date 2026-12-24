@@ -34,7 +34,7 @@ state removeMember as "UC-14 removeMember()" {
 
   Asking --> Removing
   note on link
-  <b>Repository operator</b> confirms
+  <b>Repository operator</b> confirms, unless --yes already did
   end note
 
   Removing --> [*]
@@ -54,7 +54,8 @@ end note
 removeMember -[#A78BFA]-> CONFIGURATION_RESOLVED
 note on link
 a guard exits 4 and nothing is attempted ·
-declining exits 1 · a refused request exits 5 ·
+declining exits 1 · no token, or a refused one,
+exits 3 · a refused request exits 5 ·
 somebody who is neither a member nor invited
 is reported and exits 0
 end note

@@ -4,23 +4,23 @@ hide footbox
 
 actor "Repository operator" as Operator
 participant "cli.ts" as CLI
-participant "commands/apply.ts" as Apply
-participant "commands/plan.ts" as Plan
-participant "commands/execute.ts" as Execute
-participant "github/apply.ts" as Applier
+participant "commands/\napply.ts" as Apply
+participant "commands/\nplan.ts" as Plan
+participant "commands/\nexecute.ts" as Execute
+participant "github/\napply.ts" as Applier
 participant "GitHub API" as GitHub
 
 Operator -> CLI : octoform apply [filters]
-CLI -> CLI : load and validate the configuration
-CLI -> GitHub : check the token and its classic scopes
+CLI -> CLI : load and validate\nthe configuration
+CLI -> GitHub : check the token\nand its classic scopes
 
 loop each selected account, in declaration order
   CLI -> Apply : apply(scope, options)
   Apply -> Plan : plan(scope, filter)
-  Plan -> GitHub : discover, then read the account\nand each selected repository
-  GitHub --> Plan : observed state or unreadable evidence
-  Plan --> Apply : changes, blocked, not examined, skipped
-  Apply -> Operator : show what will be sent, and what will not
+  Plan -> GitHub : discover, then read\nthe account and each\nselected repository
+  GitHub --> Plan : observed state, or\nunreadable evidence
+  Plan --> Apply : changes, blocked,\nnot examined, skipped
+  Apply -> Operator : show what will be sent,\nand how many are blocked
 
   alt no executable change
     Apply --> CLI : nothing to apply
@@ -30,11 +30,11 @@ loop each selected account, in declaration order
   else confirmed, or --yes
     Operator --> Apply : y
     Apply -> Execute : the displayed Change[]
-    Execute -> Applier : account, shared property values, repositories
-    Applier -> GitHub : ordered, endpoint-grouped mutations
+    Execute -> Applier : account, shared property\nvalues, repositories
+    Applier -> GitHub : ordered writes,\ngrouped by endpoint
     GitHub --> Applier : success or API error
     Applier --> Execute : results
-    Execute --> Apply : exactly one outcome per change
+    Execute --> Apply : one outcome per change
     Apply -> Operator : outcomes
   end
 end

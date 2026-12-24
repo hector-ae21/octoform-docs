@@ -59,8 +59,8 @@ Each term has one meaning in these pages. Names in `code` are types of the
 | Change | One difference Octoform would correct, with its key, current value, desired value, operation and risk. |
 | Blocked | A change that is reported and not sent, with the reason: it could not be proven available or safe, or something it waits for failed. |
 | Warning | A known consequence of a change that can still be applied. |
-| Sensitive | A risk level: the change affects access, merge safety, or repositories beyond the one it names. |
-| Destructive | A risk level: the change removes something, and GitHub may not be able to give it back. |
+| Sensitive | A risk level: the change affects access, merge safety, or repositories beyond the one it names. Revoking an organization role and clearing a property value are sensitive. |
+| Destructive | A risk level: the change deletes a team, a property definition, a label or a milestone, takes somebody off a team, or revokes access to a repository. |
 | Prerequisite | A change that has to succeed before another one is attempted. |
 | Not examined | A repository that could not be read, or whose type could not be. Nothing is planned for it. |
 | Skipped | An archived repository that the policy does not unarchive. |

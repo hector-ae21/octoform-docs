@@ -11,7 +11,7 @@ invoked through its CLI or imported as an ESM library.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML container diagram" tabindex="0" markdown>
 
-![UML container diagram showing the Octoform process, configuration, seed files, environment credential, saved plan, Octokit and GraphQL transports, console output, and GitHub state](../../assets/diagrams/container-view.svg)
+![UML container diagram showing the Octoform process with its policy files, environment credential, saved plan and output, and the Octokit and GraphQL transports that reach the two GitHub APIs](../../assets/diagrams/container-view.svg)
 
 </div>
 
@@ -66,7 +66,7 @@ There is no Octoform server, database, or queue in `0.5`. The only thing that
 outlives the process is a plan the operator asked for with `plan --out`: a
 file, not a service, which a later `apply --plan` verifies before acting on.
 The [deployment view](deployment-view.md) shows where each element runs.
-Without it, process exit loses the computed plan and a later invocation
+Without a saved plan, process exit loses the computed plan and a later invocation
 observes and plans again. Configuration history belongs in version control,
 while applied state and mutation audit evidence belong to GitHub.
 

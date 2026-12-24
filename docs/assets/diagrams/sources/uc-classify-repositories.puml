@@ -53,6 +53,7 @@ classifyRepositories -[#A78BFA]-> CONFIGURATION_RESOLVED
 note on link
 the recorded types could not be read, so nothing
 was proposed; exit 4 · --apply on an account that
-cannot record them, exit 2
+cannot record them, exit 2 · no token, or a
+refused one, exit 3
 end note
 @enduml

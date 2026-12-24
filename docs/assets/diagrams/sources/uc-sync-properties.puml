@@ -43,7 +43,8 @@ end note
 syncProperties -[#A78BFA]-> CONFIGURATION_RESOLVED
 note on link
 a personal account, no declared property or no
-types, exit 2 · unreadable definitions, exit 4 ·
+types, exit 2 · no token, or a refused one,
+exit 3 · unreadable definitions, exit 4 ·
 a failed write, exit 5
 end note
 @enduml

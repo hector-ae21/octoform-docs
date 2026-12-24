@@ -14,13 +14,13 @@ never run a command and still depend on what one does.
 | Stakeholder | Acts as | Main concern | Answered by |
 | --- | --- | --- | --- |
 | Maintainer of several repositories | Policy author, repository operator | One policy for all of them, without fighting settings changed on purpose | [BR-01](supplementary-specification.md#business-rules), [BR-03](supplementary-specification.md#business-rules) |
-| Organization owner | Policy author, repository operator, change reviewer | A change that reaches the whole organization is seen before it is made, and never locks everybody out | [SAF-06, SAF-08](supplementary-specification.md#safety) |
+| Organization owner | Policy author, repository operator, change reviewer | A change that reaches the whole organization is seen before it is made, and does not lock everybody out | [SAF-06, SAF-08](supplementary-specification.md#safety) |
 | Reviewer of a change | Change reviewer | What is executed is what was approved | [SAF-05](supplementary-specification.md#safety) |
 | Platform or CI engineer | Automation workflow | Exit classes and output that a job can rely on, without prompts | [USA-01, USA-02](supplementary-specification.md#usability) |
 | Security team | None | Least privilege, no credential in files or output, and evidence of what happened | [Security requirements](supplementary-specification.md#security), [trust and data flow](../trust/trust-and-data-flow.md) |
 | Repository contributor | None | Settings, access and branch rules do not change without a reason somebody can point to | [BR-04](supplementary-specification.md#business-rules), [UC-06](use-cases/plan-changes.md) |
-| Organization member, or person invited | None | Membership changes are deliberate, not the side effect of a schedule | [BR-13](supplementary-specification.md#business-rules), [ADR-007](../decisions/adr-007-membership-outside-the-plan.md) |
-| Developer of an integrating application | Integrating application | A typed interface, stable between patch releases | [SUP-05](supplementary-specification.md#supportability) |
+| Organization member, or person invited | None | Membership changes are deliberate, not the side effect of a line in a file | [BR-13](supplementary-specification.md#business-rules), [ADR-007](../decisions/adr-007-membership-outside-the-plan.md) |
+| Developer of an integrating application | Integrating application | A typed interface that is documented, and stable between patch releases | [SUP-05](supplementary-specification.md#supportability) for the documentation. No requirement covers the stability: `0.5.1` changed the behavior and the types of some exports. |
 | Octoform maintainer and contributors | None | The code stays free of special cases, and a change in GitHub's API is noticed | [SUP-01, SUP-04](supplementary-specification.md#supportability) |
 
 GitHub is not a stakeholder here. It is the governed system and the supporting

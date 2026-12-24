@@ -41,9 +41,8 @@ The parts of a `PolicySet` that are resources of their own have these fields:
 
 [Open the PlantUML source](../../assets/diagrams/sources/policy-set-model.puml)
 
-The organization model has its own diagram, because the six parts of it refer
-to each other and a reader following a child team to its parent should be able
-to see both: [the organization model](#the-organization-model).
+The organization model has diagrams of its own, in
+[the organization model](#the-organization-model).
 
 ## Observed-state concepts
 
@@ -67,7 +66,8 @@ exactly the same unreadable state a REST read does.
 | --- | --- |
 | `Change` | One difference: the account, optionally a repository, a key, an operation kind, a risk level, its prerequisites, current and desired values, plus optional block, warning, or endpoint payload. |
 | `AppliedChange` | The same change with its outcome: `applied`, `failed`, or `blocked` when a prerequisite failed and nothing was sent. |
-| `PlanArtifact` | A saved plan: the changes and blocked changes of each account, with the actor, identities, digests, version and expiry that later checks need. |
+| `PlanArtifact` | A saved plan, with the configuration path, actor, digests, version and expiry that later checks need. |
+| `PlanArtifactOwner` | One account in a saved plan: its login, its numeric identity, its changes and its blocked changes. |
 
 A change blocked while planning remains a `Change` with a reason, so reports
 preserve intent. It has no `AppliedChange` because the applier never receives
@@ -96,15 +96,26 @@ exist. See [owner reconciliation](../behavior/owner-reconciliation.md).
 
 ## The organization model
 
-<div class="octoform-diagram" role="region" aria-label="Scrollable UML class diagram of the Octoform organization policy model" tabindex="0" markdown>
+<div class="octoform-diagram" role="region" aria-label="Scrollable UML class diagram of the Octoform organization settings model" tabindex="0" markdown>
 
-![UML class diagram of the organization policy: profile, member policies, property definitions, organization rulesets, teams with nesting and membership, and role holders](../../assets/diagrams/organization-domain-model.svg)
+![UML class diagram of the settings in an organization policy: profile, member policies, property definitions, and organization rulesets with the repositories they reach](../../assets/diagrams/organization-domain-model.svg)
 
 </div>
 
 [Open the PlantUML source](../../assets/diagrams/sources/organization-domain-model.puml)
 
-Three relationships in that diagram carry decisions worth stating.
+Teams, roles and repository access refer to each other, so they have a diagram of
+their own:
+
+<div class="octoform-diagram" role="region" aria-label="Scrollable UML class diagram of Octoform teams, roles, and access" tabindex="0" markdown>
+
+![UML class diagram of teams with a parent and a membership, role holders that grant a role to teams, and the access policy of a repository that grants it to teams](../../assets/diagrams/organization-people-model.svg)
+
+</div>
+
+[Open the PlantUML source](../../assets/diagrams/sources/organization-people-model.puml)
+
+Three relationships in these diagrams carry decisions worth stating.
 
 **A team names its parent by slug**, which is why teams are a map keyed by slug
 rather than a list. A list would make the reference point at a position instead

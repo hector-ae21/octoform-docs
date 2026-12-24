@@ -11,7 +11,7 @@ operator holds; each transition is a use case with its own
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML state diagram of the Octoform operator context" tabindex="0" markdown>
 
-![UML state diagram whose states are what an Octoform operator holds and whose transitions are named use cases](../../assets/diagrams/operator-context.svg)
+![UML state diagram whose states are what an Octoform operator holds and whose transitions are named use cases, with one ending for each group of states](../../assets/diagrams/operator-context.svg)
 
 </div>
 
@@ -40,7 +40,7 @@ runs the command: any primary actor of the
 
 ## Why most states are terminal
 
-Almost every state leads to the final state rather than back to
+Every state leads to the final state, and none leads back to
 `CONFIGURATION_RESOLVED`. That is the honest shape for a command-line tool:
 the process exits, and nothing is retained between invocations except what was
 written to disk.
@@ -65,7 +65,7 @@ not saved cannot be applied later.
 Three transitions reach it, and none of them goes through `PLAN_PRESENTED`.
 That is a design decision rather than an omission: an invitation is an act
 addressed to a person who is emailed about it, so it is confirmed one login at
-a time rather than reconciled by a schedule. See
+a time, at the prompt or with `--yes`, rather than reconciled from a file. See
 [`octoform members`](../../commands/members.md).
 
 Two other transitions write without a plan, and without asking:
@@ -99,7 +99,8 @@ Use this model as the index. Follow a transition to its specification for the
 conversation inside it, and follow a specification's outgoing arrows back to
 the state they land on here.
 
-The transition to the final state is labeled with the exit class rather than
-a use case, because ending is not a goal an actor pursues. The classes are
-frozen for the whole `v0` line and are listed in the
+A run can end in any state, and every command stops there: the diagram draws that
+ending once for each group of states. The exit class says how it ended. Each
+specification lists the classes of its use case, because they differ. Their
+meanings are frozen for the whole `v0` line and are listed in the
 [execution contract](../../commands/execution-contract.md).

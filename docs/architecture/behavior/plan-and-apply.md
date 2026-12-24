@@ -56,10 +56,21 @@ There are two groups of checks:
 [UC-09](../requirements/use-cases/apply-saved-plan.md) lists each check with the
 reason it reports.
 
-The artifact's trust boundary is the filesystem's. Its digests detect a plan
-that no longer matches the world it was made in — a changed configuration, a
-renamed account, a different token — not an attacker who can rewrite files in
-the workspace. It is neither signed nor encrypted, and does not claim to be.
+Each check detects one thing:
+
+| Check | What it detects |
+| --- | --- |
+| The two digests | A changed configuration, and nothing else |
+| The recorded login | A token of another account |
+| The recorded numeric identities | A login that now belongs to another account |
+| The second reading | A change on GitHub |
+
+An account whose login no longer exists ends the run before the checks, with exit
+`5`, because there is no identity to compare.
+
+The artifact's trust boundary is the filesystem's. No check stops an attacker who
+can rewrite files in the workspace. The artifact is neither signed nor encrypted,
+and does not claim to be.
 
 ## Order of the writes
 

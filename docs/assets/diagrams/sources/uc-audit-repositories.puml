@@ -10,7 +10,8 @@ state auditRepositories as "UC-05 auditRepositories()" {
   [*] --> RequestingAudit
   note on link
   <b>Repository operator</b> asks which selected repositories fail the
-  declared audit rules
+  audit rules: a missing type always counts, unless
+  the configuration turns that rule off
   end note
 
   RequestingAudit --> Observing
@@ -37,7 +38,9 @@ state auditRepositories as "UC-05 auditRepositories()" {
 auditRepositories --> FINDINGS_REPORTED
 note on link
 findings were reported; exit 1 · the recorded
-types could not be read, exit 4
+types could not be read, exit 4 · no token, or
+GitHub refused it, exit 3 · an account could not
+be read, exit 5
 end note
 
 auditRepositories -[#A78BFA]-> FINDINGS_REPORTED

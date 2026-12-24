@@ -1,6 +1,6 @@
 ---
 title: UC-05 auditRepositories()
-description: Specification of the read-only use case that reports which repositories fail the declared audit rules.
+description: Specification of the read-only use case that reports which repositories fail the audit rules.
 ---
 
 # UC-05 `auditRepositories()`
@@ -12,10 +12,8 @@ description: Specification of the read-only use case that reports which reposito
 | Identifier | UC-05 |
 | Name | `auditRepositories()` |
 | Primary actor | Repository operator |
-| Goal | Learn which selected repositories fail the declared audit rules |
-| Level | User goal |
-| Type | Primary, essential |
-| Precondition | A configuration resolves and declares audit rules; a token is available |
+| Goal | Learn which selected repositories fail the audit rules |
+| Precondition | A configuration resolves; a token is available. No audit rule has to be declared. |
 | Successful postcondition | Every finding is reported against the repository that produced it; nothing was attempted |
 | Failure postcondition | Discovery or observation failed and is reported; what could not be checked is never reported as clean |
 | Command | `octoform audit` |
@@ -34,10 +32,22 @@ description: Specification of the read-only use case that reports which reposito
 
 | Turn | Party | Exchange |
 | --- | --- | --- |
-| 1 | Repository operator | Asks which selected repositories fail the declared audit rules |
+| 1 | Repository operator | Asks which selected repositories fail the audit rules |
 | 2 | Octoform | Discovers the selection and reads repository metadata, declaring no desired value for any of it |
 | 3 | Octoform | Reports each finding against the repository that produced it, names the archived repositories it skipped, and says when recorded types could not be read |
 | 4 | Repository operator | Reads the findings as evidence, not as a plan |
+
+## What is checked
+
+| Rule under `audit` | Finding | When it applies |
+| --- | --- | --- |
+| `require_type` | No type recorded | Always, unless it is `false` |
+| `require_description` | No description | When declared, for the visibility it names |
+| `require_topics` | No topics | When declared, for the visibility it names |
+| `max_topics` | More topics than the limit | When declared |
+
+A configuration without an `audit` block therefore still reports repositories
+without a type, and exits `1` when there are any.
 
 ## A finding is not a change
 
@@ -50,7 +60,7 @@ unless a policy separately declares a desired value for that field.
 
 Repository names, descriptions, and topics arrive from GitHub and are
 controlled by whoever can edit them. Control characters in those values are
-escaped before they reach a terminal, so a crafted repository name cannot
+escaped in the report, so a crafted repository name cannot
 rewrite the report around it.
 
 ## Internal states
@@ -58,7 +68,7 @@ rewrite the report around it.
 | State | Description | Responsibility |
 | --- | --- | --- |
 | `RequestingAudit` | The operator has asked, nothing has been read | Establish the selection |
-| `Observing` | Repository metadata is being read | Read only what the declared rules are about |
+| `Observing` | Repository metadata is being read | Read only what the rules are about |
 | `Reporting` | Findings are being presented | Attribute every finding to its repository, and escape values GitHub controls |
 
 ## Connection with the operator context
@@ -72,7 +82,10 @@ exit class:
 | --- | --- |
 | `0` | Every rule was checked and nothing was found |
 | `1` | There are findings |
+| `2` | The configuration or the selection is not valid |
+| `3` | There is no token, it lacks a scope, or GitHub refused it |
 | `4` | The recorded types could not be read, so whether a repository lacks one is unknown |
+| `5` | An account could not be read for another reason |
 
 When findings and an unchecked rule happen together, `4` prevails: it is the more
 severe class.

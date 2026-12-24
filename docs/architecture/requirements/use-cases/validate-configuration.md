@@ -13,8 +13,6 @@ description: Specification of the offline use case that proves an Octoform confi
 | Name | `validateConfiguration()` |
 | Primary actor | Policy author |
 | Goal | Establish that a configuration document composes and validates, and learn which accounts it declares |
-| Level | User goal |
-| Type | Primary, essential |
 | Precondition | A configuration file exists and is readable |
 | Successful postcondition | The document is proven to resolve; its accounts are known |
 | Failure postcondition | Nothing is established; the first error is reported with its file and YAML path |

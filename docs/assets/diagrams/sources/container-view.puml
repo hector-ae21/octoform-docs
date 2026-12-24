@@ -1,48 +1,35 @@
 @startuml container-view
 !include _theme.iuml
-left to right direction
+top to bottom direction
 
 actor "Repository operator" as Operator
 actor "Automation workflow" as Automation
 component "Integrating application" as Consumer
 
-package "Trusted workstation or CI runner" {
+package "Trusted workstation or CI runner                                                                                     " {
+  file "Policy files\nroot YAML, imports, seed files" as Config
   component "Octoform Node.js process\nCLI adapter and ESM library" as Process
+  file "Saved plan\nunsigned JSON" as SavedPlan
+  rectangle "Output\ntext report or JSON" as Console
   component "Octokit client\nREST transport" as Octokit
-  component "GraphQL transport\nNormalized to the same vocabulary" as GraphQLClient
-  file "Root YAML and imports\nDeclared desired state" as Config
-  file "Local seed files\nCreate-if-missing content" as Seeds
-  file "Saved plan\nJSON written by plan --out" as SavedPlan
+  component "GraphQL transport" as GraphQLClient
   rectangle "Process environment\nGITHUB_TOKEN or GH_TOKEN" as Token
-  rectangle "Standard output and error\nText report or JSON document" as Console
 }
 
-package "GitHub.com boundary" {
+package "GitHub.com" {
   component "REST API" as REST
   component "GraphQL API" as GraphQL
-  database "Owner and repository state" as State
 }
 
-Operator --> Process : command, filters and confirmation
-Automation --> Process : command and protected inputs
-Consumer --> Process : ESM imports and function calls
-Config --> Process : configuration composition
-Seeds --> Process : declared file content
-Process <--> SavedPlan : written by plan,\nread by apply --plan
-Token --> Octokit : bearer credential in memory
-Token --> GraphQLClient : the same credential
-Process <--> Octokit : observation and mutation requests
-Process <--> GraphQLClient : the settings REST\ncannot read or write
-Octokit <--> REST : authenticated HTTPS
-GraphQLClient <--> GraphQL : authenticated HTTPS
-REST <--> State : read or authorized mutation
-GraphQL <--> State : read or authorized mutation
-Process --> Console : findings, plans and outcomes
-
-note bottom of GraphQLClient
-  A partial GraphQL answer never reads as a complete
-  one: what arrived is reported alongside what failed,
-  and a value that could not be read is the same
-  unreadable value whichever transport failed.
-end note
+Operator --> Process : commands\nand answers
+Automation --> Process : commands
+Consumer --> Process : ESM calls
+Config -> Process : read
+Process <-> SavedPlan : written, and\nread back
+Process --> Octokit
+Process --> GraphQLClient : settings REST\ndoes not expose
+Process --> Console
+Token -up-> Process : read into\nmemory
+Octokit --> REST : HTTPS
+GraphQLClient --> GraphQL : HTTPS
 @enduml

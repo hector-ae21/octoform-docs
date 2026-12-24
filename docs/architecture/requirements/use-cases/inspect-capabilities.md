@@ -13,8 +13,6 @@ description: Specification of the use case that reports what Octoform resolved a
 | Name | `inspectCapabilities()` |
 | Primary actor | Repository operator |
 | Goal | Learn what each selected account is and supports, with evidence, before planning against it |
-| Level | User goal |
-| Type | Primary, essential |
 | Precondition | A configuration resolves, and a token is available |
 | Successful postcondition | Each account's kind, identity, ruleset availability, and inapplicable declarations are known |
 | Failure postcondition | Nothing is established; a configuration error exits `2`, an authentication failure exits `3` |

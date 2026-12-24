@@ -33,7 +33,8 @@ state inviteMember as "UC-13 inviteMember()" {
   Asking --> Sending
   note on link
   <b>Repository operator</b> is told who will be invited, as what, and
-  that they will be emailed about it — and confirms
+  that they will be emailed about it, and confirms,
+  unless --yes already did
   end note
 
   Sending --> [*]
@@ -52,7 +53,8 @@ inviteMember -[#A78BFA]-> CONFIGURATION_RESOLVED
 note on link
 already a member or already invited, exit 0 ·
 declining exits 1 and sends nothing · an unknown
-role exits 2 · an unknown login exits 4 ·
+role exits 2 · no token, or a refused one, exits 3 ·
+an unknown login exits 4 ·
 a refused request exits 5
 end note
 @enduml

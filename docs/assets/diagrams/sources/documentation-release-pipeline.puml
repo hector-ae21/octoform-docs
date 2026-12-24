@@ -1,0 +1,21 @@
+@startuml documentation-release-pipeline
+!include _theme.iuml
+hide footbox
+
+actor Maintainer
+participant "Documentation\nrepository" as DocsRepo
+participant "Documentation CI" as DocsCI
+participant "GitHub Pages" as Pages
+
+Maintainer -> DocsRepo : merge reviewed documentation\nto the default branch v0.x
+DocsRepo -> DocsCI : start verification and publication
+DocsCI -> DocsCI : lint, build, examples, UML,\nlinks, privacy, WCAG
+DocsCI -> DocsCI : read the exact Octoform\npackage version
+DocsCI -> DocsCI : resolve the independent\neditorial patch
+DocsCI -> DocsRepo : create annotated\npublication vX.Y.Z tag
+DocsCI -> DocsRepo : mike deploys the MAJOR.MINOR line\nand the latest and stable aliases
+DocsCI -> Pages : deploy the verified gh-pages artifact
+Pages --> DocsCI : deployment URL
+DocsCI -> Pages : check the line and the\naliases over HTTPS
+DocsCI -> DocsRepo : create the publication\nGitHub Release
+@enduml

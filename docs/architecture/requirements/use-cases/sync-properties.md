@@ -13,8 +13,6 @@ description: Specification of the write use case that converges an organization 
 | Name | `syncProperties()` |
 | Primary actor | Repository operator |
 | Goal | Make the organization property schema and the explicitly declared repository values match the configuration |
-| Level | User goal |
-| Type | Secondary |
 | Precondition | The selected account is an organization; the configuration declares `classify.property` and at least one type; the token can write organization properties |
 | Successful postcondition | Allowed values and declared assignments converged; each write reported separately |
 | Failure postcondition | The reason is reported; nothing is assumed about unattempted writes |
@@ -82,8 +80,9 @@ use case does not apply to a personal account at all.
 | --- | --- |
 | `0` | The definition and the declared values converged |
 | `2` | A personal account, no `classify.property`, or no `types` |
+| `3` | There is no token, it lacks a scope or a user, or GitHub refused it |
 | `4` | The definitions or the recorded values could not be read |
-| `5` | A write failed |
+| `5` | A write failed, or the account could not be read |
 
 ## Vocabulary
 

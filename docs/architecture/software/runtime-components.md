@@ -17,6 +17,11 @@ path between the CLI and an integrating application explicit.
 
 [Open the PlantUML source](../../assets/diagrams/sources/runtime-components.puml)
 
+The diagram leaves out some dependencies to stay readable. The CLI also loads the
+configuration, opens the GitHub client and checks the token before it calls a
+command service. The public exports also reach the configuration, the plan
+artifact, the observer and the applier directly.
+
 ## Interface adapters
 
 - **CLI parser and dispatcher** validates arguments, selects a command, checks
@@ -80,16 +85,16 @@ nothing above this layer can tell which one observed a value it could not read.
 
 | Component | Source |
 | --- | --- |
-| CLI parser and dispatcher | [`src/cli.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/cli.ts), [`src/cli-contract.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/cli-contract.ts), [`src/exit-status.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/exit-status.ts) |
-| Public ESM exports | [`src/index.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/index.ts) |
-| Report formatter | [`src/report/format.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/report/format.ts) |
-| Command services | [`src/commands/`](https://github.com/hector-ae21/octoform/tree/v0.5.1/src/commands) |
-| Configuration | [`src/config/`](https://github.com/hector-ae21/octoform/tree/v0.5.1/src/config) |
-| Plan artifact | [`src/config/plan-artifact.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/config/plan-artifact.ts), [`src/config/digest.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/config/digest.ts) |
-| Desired-state planner | [`src/core/plan.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/core/plan.ts), [`src/core/organization.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/core/organization.ts) |
-| Dependency graph | [`src/core/dependencies.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/core/dependencies.ts) |
-| Observer and capability probes | [`src/github/client.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/github/client.ts), [`src/github/capabilities.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/github/capabilities.ts) |
-| Change applier | [`src/github/apply.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/github/apply.ts) |
-| GraphQL transport | [`src/github/graphql.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/github/graphql.ts) |
+| CLI parser and dispatcher | [`src/cli.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/cli.ts), [`src/cli-contract.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/cli-contract.ts), [`src/exit-status.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/exit-status.ts) |
+| Public ESM exports | [`src/index.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/index.ts) |
+| Report formatter | [`src/report/format.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/report/format.ts) |
+| Command services | [`src/commands/`](https://github.com/hector-ae21/octoform/tree/v0.5.2/src/commands) |
+| Configuration | [`src/config/`](https://github.com/hector-ae21/octoform/tree/v0.5.2/src/config) |
+| Plan artifact | [`src/config/plan-artifact.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/config/plan-artifact.ts), [`src/config/digest.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/config/digest.ts) |
+| Desired-state planner | [`src/core/plan.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/core/plan.ts), [`src/core/organization.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/core/organization.ts) |
+| Dependency graph | [`src/core/dependencies.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/core/dependencies.ts) |
+| Observer and capability probes | [`src/github/client.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/github/client.ts), [`src/github/capabilities.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/github/capabilities.ts) |
+| Change applier | [`src/github/apply.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/github/apply.ts) |
+| GraphQL transport | [`src/github/graphql.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/github/graphql.ts) |
 
 The [use-case realizations](use-case-realizations.md) show these modules at work.

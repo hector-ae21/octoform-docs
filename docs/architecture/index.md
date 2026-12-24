@@ -7,7 +7,7 @@ description: Navigate the requirements, software structure, behavior, state, tru
 
 These views explain how Octoform `0.5` turns reviewed YAML into observable,
 planned, and explicitly confirmed GitHub operations. They describe the released
-system, at version `0.5.1`, which governs an account as well as its repositories.
+system, at version `0.5.2`, which governs an account as well as its repositories.
 Environments are covered as far as this release manages them: creating them and
 setting the people who must review. GitHub Actions settings, secrets and webhooks
 are not managed.
@@ -30,7 +30,7 @@ code to an external diagram service.
 
 | Artifact | Purpose |
 | --- | --- |
-| [Requirements overview](requirements/index.md) | Explain how the requirements artifacts are recorded and why they are required to agree with each other. |
+| [Requirements overview](requirements/index.md) | List the requirements pages, what each one answers, and an order to read them in. |
 | [Vision](requirements/vision.md) | State the problem, the audience, the features, what is left out, and the constraints. |
 | [Stakeholders](requirements/stakeholders.md) | Relate the people with an interest in the outcome to the requirement that answers it. |
 | [Glossary](requirements/glossary.md) | Define each term once. |
@@ -89,10 +89,14 @@ code to an external diagram service.
 6. Endpoint groups can fail independently; successful groups are not rolled
    back automatically.
 7. Undeclared rulesets, environments, branches, files, teams, property
-   definitions, labels and milestones are not deleted. Removal is stated.
+   definitions, labels and milestones are not deleted. Removal is stated. GitHub
+   makes one exception: deleting a team deletes its child teams, and the plan does
+   not name the ones that the configuration does not declare under it.
 8. A change whose prerequisite failed is blocked, not attempted.
-9. Nothing removes the last person able to undo the change: not the only
-   organization owner, and not the account the run is authenticated as.
+9. Some removals are refused because they could leave nobody able to undo them:
+   the only organization owner, and several kinds of access of the account the run
+   is authenticated as. [The account the run uses](behavior/owner-reconciliation.md#the-account-the-run-uses)
+   lists what is guarded and what is not.
 10. Every accepted change ends with one outcome: applied, failed, or blocked.
 
 The [supplementary specification](requirements/supplementary-specification.md)

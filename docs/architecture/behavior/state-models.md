@@ -20,8 +20,8 @@ organization.
 [Open the PlantUML source](../../assets/diagrams/sources/configuration-lifecycle.puml)
 
 A configuration becomes normalized only after composition and validation.
-Resolution repeats for each repository. Inventory-only paths retain intentional
-visibility without entering mutation planning. An archived repository is skipped
+Resolution repeats for each repository. A repository with `manage: false` is read
+and stays visible, and nothing is planned for it. An archived repository is skipped
 and named, unless its policy unarchives it. Observation can preserve an explicit
 unreadable value inside a valid plan: that blocks the change it belongs to. A
 repository that cannot be read at all is reported as not examined, and the rest
@@ -40,8 +40,8 @@ of the run continues.
 A candidate becomes executable only when current state is readable, drift
 exists, and capability evidence supports the operation. Blocked changes end as
 reported-only evidence. A planned change can end after read-only planning, after
-a declined confirmation, or because a saved plan no longer matches GitHub. Once
-accepted, it ends with exactly one outcome.
+a declined confirmation, or because its saved plan is stale: a check on the file
+failed, or GitHub moved. Once accepted, it ends with exactly one outcome.
 
 "Blocked" therefore appears twice, with the same meaning at two moments: while
 planning, because the change cannot be proven safe, and while applying, because
@@ -61,7 +61,8 @@ change, and a new invocation must observe and plan again.
 [Open the PlantUML source](../../assets/diagrams/sources/membership-lifecycle.puml)
 
 The three member commands cause some of these moves; the person or GitHub causes
-the others. Octoform holds no copy of this state and reads it again each time.
+the others. Each command asks first, unless `--yes` replaces the question. After a
+failed invitation, `members invite` can send a new one. Octoform holds no copy of this state and reads it again each time.
 `inspect members` reports it, with the age of each waiting invitation. A person
 who is already invited is not invited again.
 

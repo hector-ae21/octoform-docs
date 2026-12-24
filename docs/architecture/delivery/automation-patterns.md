@@ -43,7 +43,9 @@ findings, `4` something blocked or not read, `2`, `3` and `5` a problem with the
 input, the token or the run. The
 [execution contract](../../commands/execution-contract.md) defines them.
 
-Protected apply without `--plan` still plans again in its own invocation and
-displays that plan before the workflow approval or `--yes` boundary.
+`apply` without `--plan` makes a new plan in its own run. With `--yes` it prints
+that plan and writes at once, and the approval of an environment comes before the
+job starts. Nobody reviews what is written. Use `apply --plan` when a person has to
+approve the exact changes.
 
 Copy the supported workflows from the [CI/CD automation guide](../../automation/index.md).

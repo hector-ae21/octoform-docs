@@ -48,7 +48,8 @@ end note
 
 savePlan -[#A78BFA]-> CONFIGURATION_RESOLVED
 note on link
-an account could not be planned, or the token
-exposes no login: no file is written
+no file is written: an account could not be planned,
+exit 3 or 5 · the token exposes no login, exit 2 ·
+the path cannot be written, exit 5
 end note
 @enduml

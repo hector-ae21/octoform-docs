@@ -6,57 +6,37 @@ actor "Repository operator" as Operator
 actor "Change reviewer" as Reviewer
 
 rectangle "Octoform 0.5 · GitHub-facing governance" {
-  package "Observation" {
+  package "Reads only" as Observation {
     usecase "UC-04\ninspectCapabilities()" as Capabilities
     usecase "UC-05\nauditRepositories()" as Audit
-    usecase "UC-06\nplanChanges()" as Plan
     usecase "UC-12\ninspectMembers()" as Members
   }
-  package "Reviewed change" {
-    usecase "UC-07\nsavePlan()" as Save
+  package "Reviewed change" as Reviewed {
     usecase "UC-08\napplyPlan()" as Apply
+    usecase "UC-06\nplanChanges()" as Plan
     usecase "UC-09\napplySavedPlan()" as ApplySaved
+    usecase "UC-07\nsavePlan()" as Save
   }
-  package "Repository typing" {
+  package "Repository typing, without a prompt" as Typing {
     usecase "UC-10\nclassifyRepositories()" as Classify
     usecase "UC-11\nsyncProperties()" as Properties
   }
-  package "Organization membership" {
+  package "Membership, one login at a time" as Membership {
     usecase "UC-13\ninviteMember()" as Invite
     usecase "UC-14\nremoveMember()" as Remove
     usecase "UC-15\nconvertMember()" as Convert
   }
 }
 
-Operator --> Capabilities
-Operator --> Audit
+Operator --> Observation
 Operator --> Plan
-Operator --> Members
 Operator --> Apply
-Operator --> Classify
-Operator --> Properties
-Operator --> Invite
-Operator --> Remove
-Operator --> Convert
-Reviewer --> Save
-Reviewer --> ApplySaved
+Operator --> Typing
+Operator --> Membership
+ApplySaved <-- Reviewer
+Save <-- Reviewer
 
-Save .> Plan : <<extend>>
-Apply .> Plan : <<include>>
-ApplySaved .> Save : <<include>>
-
-note as NoPrompt
-  <b>Writes that do not ask first</b>
-  syncProperties() always writes, and
-  classifyRepositories() writes with --apply.
-  Neither shows a confirmation prompt.
-end note
-
-note as Prompt
-  <b>Writes that ask first</b>
-  applyPlan(), applySavedPlan(), inviteMember(),
-  removeMember() and convertMember() ask for a
-  confirmation, which --yes replaces.
-  Membership takes one login at a time.
-end note
+Plan <. Apply : <<include>>
+Plan <.. ApplySaved : <<include>>
+Plan <.. Save : <<extend>>
 @enduml

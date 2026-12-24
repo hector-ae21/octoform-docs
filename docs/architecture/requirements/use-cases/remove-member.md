@@ -13,8 +13,6 @@ description: Specification of the confirmed write use case that removes one pers
 | Name | `removeMember()` |
 | Primary actor | Repository operator |
 | Goal | Take one named person out of the organization |
-| Level | User goal |
-| Type | Secondary |
 | Precondition | The selected account is an organization; the token can administer its membership |
 | Successful postcondition | Exactly one membership was removed or one invitation withdrawn, and what survives it was stated |
 | Failure postcondition | Nothing was removed, and the reason is either a guard or GitHub's refusal |
@@ -37,7 +35,7 @@ description: Specification of the confirmed write use case that removes one pers
 | 1 | Repository operator | Names one login |
 | 2 | Octoform | Refuses the only remaining owner, and refuses the account this run is authenticated as |
 | 3 | Octoform | States which of the two states it found — an active membership or an unanswered invitation — and what will be lost |
-| 4 | Repository operator | Confirms |
+| 4 | Repository operator | Confirms, or has already done so with `--yes` |
 | 5 | Octoform | Removes them, and states that any membership held through an enterprise team is unaffected |
 
 ## The two guards
@@ -53,10 +51,15 @@ Octoform cannot tell whether the person is that account, so it refuses to remove
 any owner.
 
 Neither is an API error. GitHub performs both happily, which is exactly why
-they are decisions taken here rather than failures reported back. The same two
-guards protect an authoritative
-[team membership](../../../configuration/teams.md)
-and an authoritative [role](../../../configuration/roles.md).
+they are decisions taken here rather than failures reported back.
+
+Only the second guard has a counterpart in the plan: an authoritative
+[team membership](../../../configuration/teams.md) or
+[role](../../../configuration/roles.md) that would take the running account out is
+blocked. So is an authoritative list that names nobody. Neither looks at who owns
+the organization.
+[The account the run uses](../../behavior/owner-reconciliation.md#the-account-the-run-uses)
+lists what is guarded.
 
 ## One endpoint, two states
 
@@ -78,6 +81,7 @@ somebody to discover.
 | `0` | Removed or withdrawn, or the person was neither a member nor invited |
 | `1` | Declined at the prompt |
 | `2` | The account is personal |
+| `3` | There is no token, it lacks a scope or a user, or GitHub refused it |
 | `4` | A guard refused it |
 | `5` | GitHub refused the request |
 

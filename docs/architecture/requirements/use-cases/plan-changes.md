@@ -13,8 +13,6 @@ description: Specification of the read-only use case that compares resolved poli
 | Name | `planChanges()` |
 | Primary actor | Repository operator |
 | Goal | Learn what would change, for an explicit policy and a deliberately narrow selection |
-| Level | User goal |
-| Type | Primary, essential |
 | Precondition | A configuration resolves; a token is available |
 | Successful postcondition | Every candidate is sorted into exactly one category and presented; GitHub is unchanged |
 | Failure postcondition | Discovery or observation failed; the run reports it and applies nothing |
@@ -106,8 +104,9 @@ prevails:
 | --- | --- |
 | `0` | Nothing needs doing |
 | `1` | Executable changes were found |
+| `2` | The configuration or the selection is not valid |
+| `3` | There is no token, it lacks a scope, or GitHub refused it for an account |
 | `4` | Something is blocked, or a repository could not be examined |
-| `3` | GitHub refused the token for an account |
 | `5` | An account could not be planned for another reason |
 
 ## Vocabulary

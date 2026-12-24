@@ -13,8 +13,6 @@ description: Specification of the confirmed-write use case that plans again, ask
 | Name | `applyPlan()` |
 | Primary actor | Repository operator |
 | Goal | Converge a selection the operator has already planned and understood |
-| Level | User goal |
-| Type | Primary, essential |
 | Precondition | A configuration resolves; a token with sufficient permission is available |
 | Successful postcondition | Every executable change ended with exactly one reported outcome |
 | Failure postcondition | Declined, blocked, or failed; what succeeded is not rolled back |
@@ -54,11 +52,14 @@ approval already do the work the prompt was doing.
 
 Octoform groups settings that share a GitHub endpoint, so those settings
 succeed or fail together in one request. A default-branch rename runs before
-resources that name branches, so rulesets and created files target the
-declared branch name.
+rulesets, missing branches and seed files, so they use the declared branch name.
+Classic protection for a branch that does not exist yet is blocked in the plan and
+needs a second run.
 
-A change whose prerequisite failed is not attempted, and is reported as blocked
-with what it waited for. Independent groups are attempted even when another group
+A change whose recorded prerequisite failed is not attempted, and is reported as
+blocked with what it waited for.
+[Where the graph stops](../../behavior/owner-reconciliation.md#where-the-graph-stops)
+lists the prerequisites. Independent groups are attempted even when another group
 fails. A failure
 therefore does not imply that everything was rolled back — there is no
 rollback. Recovery is to plan again, observe the resulting state, and decide
@@ -85,9 +86,10 @@ The first transition happens inside a single invocation: `applyPlan()` includes
 | --- | --- |
 | `0` | Every change was applied, or there was nothing to apply |
 | `1` | Declined at the prompt |
+| `2` | The configuration or the selection is not valid |
+| `3` | There is no token, it lacks a scope or a user, or GitHub refused it |
 | `4` | Something was blocked, or a repository could not be examined |
-| `3` | GitHub refused the token |
-| `5` | A change failed |
+| `5` | A change failed, or an account could not be planned |
 
 When several apply, the most severe prevails, in the order `5`, `3`, `2`, `4`, `1`,
 `0`.

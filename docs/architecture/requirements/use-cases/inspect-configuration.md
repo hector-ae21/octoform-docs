@@ -13,8 +13,6 @@ description: Specification of the offline use case that shows the fully resolved
 | Name | `inspectConfiguration()` |
 | Primary actor | Repository operator |
 | Goal | See what a selection will actually be governed by, without inferring it from a plan |
-| Level | User goal |
-| Type | Primary, essential |
 | Precondition | A configuration file exists and resolves |
 | Successful postcondition | The final resolved shape has been presented; nothing in it can be shaped like a credential |
 | Failure postcondition | Nothing is presented; a configuration or selector error is reported, and the run exits `2` |

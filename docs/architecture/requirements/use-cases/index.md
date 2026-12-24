@@ -43,9 +43,9 @@ when a use case is withdrawn.
 `plan` and `apply` cover every declared setting. Five use cases write without
 going through that plan. UC-10 and UC-11 record repository types in one custom
 property, and do not ask for a confirmation. UC-13, UC-14 and UC-15 change who is
-in the organization, one person at a time, and do ask. That is deliberate and is
+in the organization, one person at a time, and do ask, unless `--yes` replaces the question. That is deliberate and is
 argued in each specification: an invitation is an act addressed to a person, not
-a state a schedule reconciles.
+a state that a file describes.
 
 Everything the organization itself *holds* — its profile, member policies,
 properties, rulesets, teams and roles — is planned like any other change, by
@@ -53,24 +53,20 @@ properties, rulesets, teams and roles — is planned like any other change, by
 
 ## How to read a specification
 
-Every page carries the same sections, so they can be compared:
+Every page has the same sections:
 
-- **Use-case information** fixes the actor, the goal, the level, and the pre-
-  and postconditions.
-- **Specification diagram** shows the conversation as a state machine. The
-  interior states are deliberately unnamed: the notes on the transitions carry
-  the exchange, and the state names live in the table below the diagram.
-- **Detailed conversation** repeats the exchange as a table, so it can be read
-  without the drawing.
-- **Connection with the context** names the transition the use case implements.
-- **References** lead to the command and configuration reference.
-- **Vocabulary** lists the verbs used for the actor and for the system, because
-  a specification that mixes vocabulary hides who is responsible for what.
+| Section | What you find there |
+| --- | --- |
+| Use-case information | Who starts it, the command, what has to be true before, and what is true after it succeeds or fails |
+| Specification diagram | The exchange from the request to the result, drawn as states |
+| Detailed conversation | The same exchange as a table, turn by turn |
+| Internal states | What Octoform is responsible for at each step |
+| Connection with the operator context | What the operator holds before and after |
+| Vocabulary | What the person does, and what Octoform does |
+| References | The command and the configuration it needs |
 
-## The one rule that governs all of them
+Most pages also list the exit classes they can end on.
 
-In every conversation, the actor requests and decides; Octoform observes,
-reports, and asks. Octoform never decides on the operator's behalf, and never
-converts an omission into an instruction. That constraint is why the
-specifications are worth having: the moment a conversation shows Octoform
-choosing something the actor did not ask for, the requirement is wrong.
+In every conversation, the person requests and decides; Octoform observes,
+reports, and asks. It never decides for the operator, and never treats an omission
+as an instruction.

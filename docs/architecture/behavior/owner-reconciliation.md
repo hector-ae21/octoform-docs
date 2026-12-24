@@ -64,16 +64,33 @@ work says what it was waiting for.
 
 ### Where the graph stops
 
-The graph covers teams, membership and roles, and the changes inside one
-repository. Two dependencies are ordered but not guarded:
+These are all the prerequisites a change can have, when the same run plans both:
 
-- An organization ruleset is attempted even when a property definition it selects
-  on failed.
-- A repository change is attempted even when an account change it relies on
-  failed, such as access for a team that could not be created.
+| Change | Waits for |
+| --- | --- |
+| A new child team | The creation of its parent |
+| Somebody joining a new team | The creation of the team |
+| A role granted to a new team | The creation of the team |
+| A ruleset, a missing branch, or a seed file | The default-branch rename |
+| Any change in an archived repository | Unarchiving it |
+| Archiving a repository | Every other change in it |
 
-GitHub then refuses the second request and it is reported as failed. Correct the
-first failure and plan again.
+Other dependencies are not guarded. The second change is attempted even when the
+first one failed:
+
+- An organization ruleset, after a property definition it selects on.
+- A repository change, after an account change it relies on, such as access for a
+  team that could not be created.
+- A seed file on a branch, after `ensure_branches` was asked to create that branch.
+- An existing team that moves under a parent created in the same run. Here not even
+  the order is certain: teams without a prerequisite follow the order of the file.
+
+GitHub then normally refuses the second request and it is reported as failed.
+Correct the first failure and plan again.
+
+Classic protection for a branch that does not exist yet is blocked in the plan,
+also when the same run would create the branch or rename another one to that name.
+It needs a second run.
 
 ## Reading, and the shape of not knowing
 
@@ -88,8 +105,12 @@ not, and each failure blocks only what depended on it:
 | One team's membership | That team's membership only |
 | The roles | Every declared assignment |
 | One role's holders | That role only |
+| The organization rulesets | Every declared organization ruleset |
 
-The second row is the interesting one, and it is a consequence of the endpoint
+A team that is blocked, or that could not be read, has one line in the plan. The
+membership declared for it is not planned, and has no line of its own.
+
+The row about property definitions is the interesting one, and it is a consequence of the endpoint
 rather than a choice. GitHub's property-definition write replaces the whole
 definition. Writing one without the definition that currently stands is not an
 uninformed change to one field; it is an uninformed change to all of them. So a
@@ -104,9 +125,10 @@ because the file is asking for two contradictory things:
 | Refused | Because |
 | --- | --- |
 | An authoritative team membership or role naming nobody | It empties the team, or revokes the role from everybody. That is what a half-rendered template looks like. |
-| An authoritative block that would remove the account the run is authenticated as | It can be the last change that account is able to make. |
-| Taking somebody out of an authoritative team or role, or demoting a maintainer there, when the token exposes no login | Octoform cannot tell whether it would be removing itself. |
-| Deleting a team whose children the configuration declares should exist | GitHub deletes children with their parent, so the file is asking for both. |
+| An authoritative team membership that does not name the account the run is authenticated as | It can be the last change that account is able to make to the team. |
+| An authoritative role that would be revoked from that account | It can be the permission needed to grant the role back. Add the account to `users`. |
+| Taking somebody out of an authoritative team, demoting a maintainer there, or revoking an authoritative role from a person or a team, when the token exposes no login | Octoform cannot tell whether it would be removing itself. |
+| Deleting a team when the configuration declares a team with it as `parent` | GitHub deletes children with their parent, so the file is asking for both. |
 | A team whose parents lead back to itself | Nothing could create it. |
 | A secret team with a parent, or with children | GitHub does not keep that shape. |
 | A role name that matches no existing role | There is no endpoint that creates one, so it is a name rather than a definition. |
@@ -117,6 +139,44 @@ because the file is asking for two contradictory things:
 Every one of them is a line in the plan with the reason attached, not an
 exception thrown partway through an apply.
 
+!!! info "This changed in 0.5.2"
+
+    `0.5.1` ignored an authoritative team or role that named nobody, without a
+    line in the plan, and revoked a role that listed only teams from the account
+    of the run.
+
+!!! warning "Child teams that the file does not declare"
+
+    The refusal looks only at the teams that name the deleted one as `parent` in
+    the configuration. GitHub deletes every other child team too, and the plan does
+    not name them. Look at the team on GitHub before you declare it absent.
+
+## The account the run uses
+
+Several refusals protect the account behind the token from locking itself out.
+They cover these cases and no others:
+
+| Case | When the account is known | When the token exposes no login |
+| --- | --- | --- |
+| Direct `admin` access to a repository | The account's own is not removed or lowered | Nobody's is |
+| Authoritative team membership | Blocked unless a list names the account | Nobody is removed, and no maintainer is demoted |
+| Authoritative role that lists `users` | Blocked unless `users` names the account, whether or not it holds the role today | The role is revoked from no person and no team |
+| Authoritative role that lists only `teams` | Blocked when the account holds the role directly today | The role is revoked from no person and no team |
+| `members remove` and `members convert` | Refused for the account | Refused for every organization owner |
+
+The two member commands also refuse the only organization owner, whoever runs
+them.
+
+These cases are planned like any other change, and the plan does not warn that the
+account is its own:
+
+- its direct access to a repository, when it is lower than `admin`;
+- its change from maintainer to member, when `members` names it;
+- the deletion of a team it belongs to;
+- a role or an access level that it has only through a team.
+
+Look for that account in the plan before you confirm.
+
 ## Where the risk levels come from
 
 Reach, not effort. A setting is `sensitive` when it decides something about
@@ -125,14 +185,21 @@ repositories beyond the ones the plan names:
 - The base permission and the creation switches: every repository the
   organization owns, including ones no policy mentions.
 - An organization ruleset: whatever its condition matched.
-- An organization role: the whole organization.
-- A repository custom property value: which organization rulesets reach that
-  repository.
+- An organization role, granted or revoked: the whole organization.
+- A repository custom property value, set or cleared: which organization rulesets
+  reach that repository.
 
-And `destructive` when GitHub does not keep what was removed — a deleted team
-and its children, a deleted property definition and every value repositories
-held for it, somebody taken off a team and therefore out of every repository it
-reached.
+These changes are `destructive`:
+
+- a deleted team, and its children with it;
+- a deleted property definition, and every value repositories held for it;
+- somebody taken off a team, and therefore out of every repository it reached;
+- a person or a team whose access to a repository is revoked with `none`;
+- a deleted label or milestone.
+
+Not every removal is on that list. Revoking an organization role and clearing a
+property value are `sensitive`, so read both levels when you look for what a plan
+takes away.
 
 ## Related
 

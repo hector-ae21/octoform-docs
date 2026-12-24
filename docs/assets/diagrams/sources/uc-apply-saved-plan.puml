@@ -60,7 +60,9 @@ applySavedPlan -[#A78BFA]-> CONFIGURATION_RESOLVED
 note on link
 a check failed or GitHub moved: the whole run
 refuses, names why, and exits 2 · declined at
-the prompt, exit 1 · a stale plan is never
-silently repaired or re-planned
+the prompt, exit 1 · no token, or a refused one,
+exit 3 · an account that no longer exists, exit 5 ·
+a stale plan is never silently repaired or
+re-planned
 end note
 @enduml

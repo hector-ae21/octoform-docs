@@ -1,39 +1,36 @@
 @startuml deployment-view
 !include _theme.iuml
-left to right direction
+top to bottom direction
 skinparam node {
   BackgroundColor #0B1D35
   BorderColor #A78BFA
   FontColor #F8FAFC
 }
 
+cloud "npm registry\n@hector21/octoform" as Registry
+
 node "Operator workstation\nNode.js 20 or later" as Workstation {
+  file "Policy, imports, seed\nfiles and saved plans" as LocalFiles
+  rectangle "Token in the\nenvironment" as LocalToken
   component "octoform CLI\nNode.js process" as LocalCLI
-  file "Policy, imports, seed files\nand saved plans" as LocalFiles
-  rectangle "Token in the environment" as LocalToken
 }
 
 node "CI runner\nNode.js 20 or later" as Runner {
-  component "octoform CLI\nNode.js process" as RunnerCLI
   file "Checked-out policy\nand handed-over plan" as RunnerFiles
   rectangle "Token from a\nprotected secret" as RunnerToken
+  component "octoform CLI\nNode.js process" as RunnerCLI
 }
 
-cloud "npm registry\n@hector21/octoform" as Registry
-
-node "GitHub.com" as GitHubCloud {
-  component "REST API\napi.github.com" as REST
-  component "GraphQL API\napi.github.com/graphql" as GraphQL
+node "GitHub.com                                        " as GitHubCloud {
+  component "REST API  api.github.com\nGraphQL API  api.github.com/graphql" as APIs
 }
 
-LocalFiles --> LocalCLI : file system
-LocalToken --> LocalCLI : process environment
-RunnerFiles --> RunnerCLI : file system
-RunnerToken --> RunnerCLI : process environment
-LocalCLI <.. Registry : install over HTTPS
-RunnerCLI <.. Registry : install over HTTPS
-LocalCLI --> REST : HTTPS, bearer token
-LocalCLI --> GraphQL : HTTPS, bearer token
-RunnerCLI --> REST : HTTPS, bearer token
-RunnerCLI --> GraphQL : HTTPS, bearer token
+Registry ..> Workstation : install over HTTPS
+Registry ..> Runner : install over HTTPS
+LocalFiles --> LocalCLI
+LocalToken --> LocalCLI
+RunnerFiles --> RunnerCLI
+RunnerToken --> RunnerCLI
+LocalCLI --> APIs : HTTPS, bearer token
+RunnerCLI --> APIs : HTTPS, bearer token
 @enduml

@@ -45,21 +45,25 @@ it has not first resolved.
 
 ## GitHub-facing governance
 
+An arrow to a group means that the actor reaches every use case in it.
+
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML use-case diagram of GitHub-facing Octoform governance goals" tabindex="0" markdown>
 
-![UML use-case diagram connecting a repository operator and a change reviewer to observation, reviewed change, repository typing, and organization membership goals](../../assets/diagrams/governance-use-cases.svg)
+![UML use-case diagram connecting a repository operator and a change reviewer to four groups of goals: reads only, reviewed change, repository typing, and membership](../../assets/diagrams/governance-use-cases.svg)
 
 </div>
 
 [Open the PlantUML source](../../assets/diagrams/sources/governance-use-cases.puml)
 
-Two relationships carry the design of the release:
+Three relationships connect planning and applying:
 
 - `applyPlan()` **includes** `planChanges()`. Applying is never a separate
   mutation path; it plans again and shows the result first.
 - `savePlan()` **extends** `planChanges()`. Saving is optional behavior on
-  top of planning, and `applySavedPlan()` includes it because a saved plan is
-  its only possible input.
+  top of planning.
+- `applySavedPlan()` **includes** `planChanges()`. It plans the recorded selection
+  again and compares, before it writes. It reads a file that `savePlan()` wrote
+  earlier, and never writes one.
 
 The membership package sits apart from both, and its three goals reach no
 planning use case at all. It is argued in each specification, and summarized in
@@ -72,6 +76,9 @@ The repository typing package writes without a plan too. `syncProperties()`
 always writes, and `classifyRepositories()` writes with `--apply`; neither asks
 first. Both reach one custom property, the one that records repository types.
 
+The five use cases that apply a plan or change a membership ask for a
+confirmation, which `--yes` replaces.
+
 Note what is *not* in the membership package. Everything the organization holds — its
 profile, its member policies, its custom properties, its rulesets, its teams
 and its roles — is reached through `planChanges()` like any repository setting,
@@ -82,17 +89,17 @@ the one thing nobody saw a diff for.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML use-case diagram of non-interactive Octoform use" tabindex="0" markdown>
 
-![UML use-case diagram connecting an automation workflow and an integrating application to the goals each can reach](../../assets/diagrams/automation-use-cases.svg)
+![UML use-case diagram connecting an automation workflow and an integrating application to the ten use cases that need no prompt and the five that need --yes](../../assets/diagrams/automation-use-cases.svg)
 
 </div>
 
 [Open the PlantUML source](../../assets/diagrams/sources/automation-use-cases.puml)
 
 An automation workflow is not given its own set of goals, because it does not
-have any. It reaches the same use cases as an operator, minus the ability to
-answer a prompt. `--yes` replaces the confirmation step, which means the review
-that confirmation represented has to exist somewhere else: a reviewed workflow
-revision, a protected environment, and narrow repository access. See
+have any. It reaches every use case an operator does, minus the ability to
+answer a prompt. The five that ask need `--yes`, which replaces the confirmation.
+The review that confirmation represented then has to exist somewhere else: a
+reviewed workflow revision, a protected environment, and narrow repository access. See
 [automation patterns](../delivery/automation-patterns.md).
 
 ## Embedding is a route, not a goal

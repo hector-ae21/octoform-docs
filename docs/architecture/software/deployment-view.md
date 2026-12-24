@@ -57,6 +57,6 @@ means checking out the same revision in the same directory in both jobs.
 
 ## Evidence
 
-[`src/github/client.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/github/client.ts), [`src/config/plan-artifact.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/config/plan-artifact.ts),
-[`src/commands/config.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/src/commands/config.ts), [`package.json`](https://github.com/hector-ae21/octoform/blob/v0.5.1/package.json) and
-[`.github/workflows/release.yml`](https://github.com/hector-ae21/octoform/blob/v0.5.1/.github/workflows/release.yml).
+[`src/github/client.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/github/client.ts), [`src/config/plan-artifact.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/config/plan-artifact.ts),
+[`src/commands/config.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/commands/config.ts), [`package.json`](https://github.com/hector-ae21/octoform/blob/v0.5.2/package.json) and
+[`.github/workflows/release.yml`](https://github.com/hector-ae21/octoform/blob/v0.5.2/.github/workflows/release.yml).

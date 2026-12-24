@@ -13,11 +13,9 @@ description: Specification of the use case that verifies a saved plan, reads Git
 | Name | `applySavedPlan()` |
 | Primary actor | Change reviewer |
 | Goal | Carry out exactly the plan that was approved, or refuse and say why |
-| Level | User goal |
-| Type | Primary, essential |
 | Precondition | A saved plan exists; the configuration it was made from is still at the recorded path; a token of the same actor, with sufficient permission, is available |
 | Successful postcondition | Every recorded change ended with exactly one reported outcome |
-| Failure postcondition | Nothing is written for any account; the failing check, or what moved on GitHub, is named and the run exits `2` |
+| Failure postcondition | Nothing is written for any account when a check fails or GitHub moved: the reason is named and the run exits `2`. Declining exits `1`; a refused token exits `3`; an account whose login no longer exists exits `5`. |
 | Command | `octoform apply --plan <path>` |
 
 ## Specification diagram
@@ -46,8 +44,9 @@ description: Specification of the use case that verifies a saved plan, reads Git
 
 A file that cannot be read, or that does not have the shape of a saved plan, is
 refused before GitHub is contacted. Octoform then asks GitHub who the token
-belongs to and which numeric identity each account has, and runs these checks in
-order:
+belongs to and which numeric identity each account has. A login that no longer
+exists ends the run there, with exit `5`, because there is no identity to compare.
+Then these checks run in order:
 
 | Check | Reason reported | What a failure means |
 | --- | --- | --- |
@@ -128,10 +127,10 @@ artifact is what makes it possible.
 | --- | --- |
 | `0` | Every recorded change was applied, or the plan had none |
 | `1` | Declined at the prompt |
-| `2` | The plan was refused, and nothing was written |
-| `3` | GitHub refused the token |
+| `2` | The plan was refused, and nothing was written. A token without a login is refused here, because the recorded actor does not match. |
+| `3` | There is no token, or GitHub refused it |
 | `4` | The plan holds blocked changes, or a change was not attempted because its prerequisite failed |
-| `5` | A change failed |
+| `5` | A change failed; or an account no longer exists or could not be read, and nothing was written |
 
 ## Vocabulary
 
@@ -143,5 +142,6 @@ check.
 ## References
 
 - [`octoform apply`](../../../commands/apply.md)
-- [`savePlan()`](save-plan.md), which this use case includes
+- [`savePlan()`](save-plan.md), which writes the file this use case reads
+- [`planChanges()`](plan-changes.md), which this use case includes to compare
 - [Apply and verify](../../../getting-started/safe-apply.md)

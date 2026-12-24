@@ -52,4 +52,11 @@ Applier --> GraphQL
 Observer --> GitHub : REST reads
 Applier --> GitHub : REST writes
 GraphQL --> GitHub : HTTPS
+
+note as Omitted
+  <b>Not drawn, to keep the picture readable</b>
+  The CLI also loads the configuration and opens
+  the GitHub client. The public exports also reach
+  Configuration, Plan artifact, Observer and Applier.
+end note
 @enduml

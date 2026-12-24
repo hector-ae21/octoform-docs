@@ -1,25 +1,27 @@
 @startuml operator-context
-left to right direction
 !include _theme.iuml
+left to right direction
+hide empty description
 
 state "NO_CONFIGURATION" as NoConfig
 state "CONFIGURATION_RESOLVED" as Resolved
-state "CAPABILITIES_ESTABLISHED" as Capabilities
-state "FINDINGS_REPORTED" as Findings
-state "PLAN_PRESENTED" as PlanPresented
-state "PLAN_SAVED" as PlanSaved
-state "CHANGES_APPLIED" as Applied
-state "TYPES_PROPOSED" as Types
-state "PROPERTY_SCHEMA_SYNCHRONIZED" as Properties
-state "MEMBERSHIP_REPORTED" as MembershipReported
-state "MEMBERSHIP_CHANGED" as MembershipChanged
 
-[*] --> NoConfig
-NoConfig --> NoConfig : validateConfiguration()\nmigrateConfiguration()
-NoConfig --> Resolved : validateConfiguration()
-NoConfig --> Resolved : migrateConfiguration()
+state "Results of online runs" as Results {
+  state "CAPABILITIES_ESTABLISHED" as Capabilities
+  state "FINDINGS_REPORTED" as Findings
+  state "PLAN_PRESENTED" as PlanPresented
+  state "PLAN_SAVED" as PlanSaved
+  state "CHANGES_APPLIED" as Applied
+  state "TYPES_PROPOSED" as Types
+  state "PROPERTY_SCHEMA_SYNCHRONIZED" as Properties
+  state "MEMBERSHIP_REPORTED" as MembershipReported
+  state "MEMBERSHIP_CHANGED" as MembershipChanged
+}
 
-Resolved --> Resolved : inspectConfiguration()
+[*] -> NoConfig
+NoConfig -> Resolved : \nvalidateConfiguration()                                            \nmigrateConfiguration()                                            \n
+Resolved -> Resolved : \ninspectConfiguration()                                              \n
+
 Resolved --> Capabilities : inspectCapabilities()
 Resolved --> Findings : auditRepositories()
 Resolved --> PlanPresented : planChanges()
@@ -27,20 +29,12 @@ Resolved --> PlanSaved : savePlan()
 Resolved --> Types : classifyRepositories()
 Resolved --> Properties : syncProperties()
 Resolved --> MembershipReported : inspectMembers()
-Resolved --> MembershipChanged : inviteMember()
-Resolved --> MembershipChanged : removeMember()
-Resolved --> MembershipChanged : convertMember()
+Resolved --> MembershipChanged : inviteMember()\nremoveMember()\nconvertMember()
 
 PlanPresented --> Applied : applyPlan()
 PlanSaved --> Applied : applySavedPlan()
 
-Capabilities --> [*] : exit class 0-5
-Findings --> [*] : exit class 0-5
-PlanPresented --> [*] : exit class 0-5
-PlanSaved --> [*] : exit class 0-5
-Applied --> [*] : exit class 0-5
-Types --> [*] : exit class 0-5
-Properties --> [*] : exit class 0-5
-MembershipReported --> [*] : exit class 0-5
-MembershipChanged --> [*] : exit class 0-5
+NoConfig --> [*]
+Resolved --> [*]
+Results --> [*]
 @enduml

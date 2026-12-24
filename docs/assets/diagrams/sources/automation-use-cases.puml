@@ -6,36 +6,37 @@ actor "Automation workflow" as Automation
 actor "Integrating application" as Application
 
 rectangle "Octoform 0.5 · non-interactive use" {
-  package "Reachable without a prompt" {
-    usecase "UC-01\nvalidateConfiguration()" as Validate
-    usecase "UC-05\nauditRepositories()" as Audit
-    usecase "UC-06\nplanChanges()" as Plan
-    usecase "UC-07\nsavePlan()" as Save
+  package "Without a prompt" as Free {
+    usecase "UC-01\nvalidateConfiguration()" as U1
+    usecase "UC-02\nmigrateConfiguration()" as U2
+    usecase "UC-03\ninspectConfiguration()" as U3
+    usecase "UC-04\ninspectCapabilities()" as U4
+    usecase "UC-05\nauditRepositories()" as U5
+    usecase "UC-06\nplanChanges()" as U6
+    usecase "UC-07\nsavePlan()" as U7
+    usecase "UC-10\nclassifyRepositories()" as U10
+    usecase "UC-11\nsyncProperties()" as U11
+    usecase "UC-12\ninspectMembers()" as U12
   }
-  package "Reachable only with --yes" {
-    usecase "UC-08\napplyPlan()" as Apply
-    usecase "UC-09\napplySavedPlan()" as ApplySaved
+  package "Only with --yes" as Yes {
+    usecase "UC-08\napplyPlan()" as U8
+    usecase "UC-09\napplySavedPlan()" as U9
+    usecase "UC-13\ninviteMember()" as U13
+    usecase "UC-14\nremoveMember()" as U14
+    usecase "UC-15\nconvertMember()" as U15
   }
 }
 
-Automation --> Validate
-Automation --> Audit
-Automation --> Plan
-Automation --> Save
-Automation --> Apply
-Automation --> ApplySaved
-Application --> Validate
-Application --> Audit
-Application --> Plan
-Application --> Apply
+U1 -[hidden]-> U2
+U3 -[hidden]-> U4
+U5 -[hidden]-> U6
+U7 -[hidden]-> U10
+U11 -[hidden]-> U12
+U8 -[hidden]-> U9
+U13 -[hidden]-> U14
 
-
-note as Boundary
-  --yes replaces the confirmation, not the review:
-  the review has to exist outside Octoform.
-
-  An integrating application calls exported functions,
-  so it owns authentication, confirmation and errors.
-  The saved-plan command is not exported as one call.
-end note
+Automation --> Free
+Automation --> Yes
+Application --> Free
+Application --> Yes
 @enduml

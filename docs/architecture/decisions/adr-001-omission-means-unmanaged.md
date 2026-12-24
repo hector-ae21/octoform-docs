@@ -9,8 +9,8 @@ description: Why a setting that an Octoform policy does not mention is left alon
 
 | Attribute | Value |
 | --- | --- |
-| Status | In force in `0.5.1` |
-| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.5.1/CHANGELOG.md), `0.1.0`, 2026-08-09 |
+| Status | In force in `0.5.2` |
+| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.5.2/CHANGELOG.md), `0.1.0`, 2026-08-09 |
 | Decision date | Not recorded |
 | Reason | Stated in the README and the source comments |
 
@@ -34,13 +34,15 @@ Removing a resource needs an explicit word: `none` for an access grant,
 - A policy can be adopted one setting at a time.
 - Deleting a line stops managing something. It does not undo it, which surprises
   readers who expect the file to be an inventory.
-- `audit` does not report settings that nobody declared.
+- `audit` reports what its rules look for, not every setting. One rule applies
+  without being declared: a repository without a type is a finding, unless
+  `audit.require_type` is `false`.
 - Where GitHub replaces a whole resource, Octoform has to read and send back what
   the policy does not mention.
 
 ## Evidence
 
-- [`plan.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/test/plan.test.ts): "an unmanaged setting is never a change, however different"
-- [`collection-boundaries.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/test/collection-boundaries.test.ts): "an entry the policy does not name is left alone"
-- [`preserve-unmodelled.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.1/test/preserve-unmodelled.test.ts): "keeps them through a write, on a repository and an organisation"
-- [`README.md`](https://github.com/hector-ae21/octoform/blob/v0.5.1/README.md), "Why Octoform"
+- [`plan.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/test/plan.test.ts): "an unmanaged setting is never a change, however different"
+- [`collection-boundaries.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/test/collection-boundaries.test.ts): "an entry the policy does not name is left alone"
+- [`preserve-unmodelled.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/test/preserve-unmodelled.test.ts): "keeps them through a write, on a repository and an organisation"
+- [`README.md`](https://github.com/hector-ae21/octoform/blob/v0.5.2/README.md), "Why Octoform"

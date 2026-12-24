@@ -13,8 +13,6 @@ description: Specification of the use case that proposes a repository type from 
 | Name | `classifyRepositories()` |
 | Primary actor | Repository operator |
 | Goal | Learn which type each unclassified repository should carry, and optionally persist it |
-| Level | User goal |
-| Type | Primary, essential |
 | Precondition | A configuration resolves; a token is available |
 | Successful postcondition | A proposal is reported; with `--apply`, accepted values are written as an organization custom property |
 | Failure postcondition | Nothing is written; the reason is reported |
@@ -59,6 +57,18 @@ otherwise claim it by mistake. Both cases exit `4`.
 With `--apply` the proposals are printed and then written, without a confirmation
 prompt. Asking for `--apply` is the confirmation, so review the output of a run
 without it first. A write that fails exits `5`.
+
+## How it ends
+
+| Exit | Meaning |
+| --- | --- |
+| `0` | The proposals were printed, or written with `--apply`; or no repository needs a type |
+| `2` | `--apply` cannot record a type for this account, or the configuration is not valid |
+| `3` | There is no token, it lacks a scope or a user, or GitHub refused it |
+| `4` | The recorded types, or a file that a rule needs, could not be read |
+| `5` | A write failed, or the account could not be read for another reason |
+
+Without `--apply`, a token that has no user is enough.
 
 ## The alternate flow is account-shaped
 
