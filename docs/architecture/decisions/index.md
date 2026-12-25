@@ -1,6 +1,6 @@
 ---
 title: Architecture decisions
-description: The decisions that shape Octoform 0.7, recovered from its code and public documents, with their consequences and evidence.
+description: The decisions that shape Octoform 0.8, recovered from its code and public documents, with their consequences and evidence.
 ---
 
 # Architecture decisions
@@ -23,6 +23,7 @@ follows from it, good and bad, and where the evidence is.
 | [ADR-010](adr-010-no-rollback-command.md) | Offer no rollback command | The way back is a new plan |
 | [ADR-011](adr-011-no-ecosystem-special-cases.md) | Keep ecosystem knowledge out of the code | Types are defined by the configuration |
 | [ADR-012](adr-012-one-adapter-per-resource.md) | One adapter for each resource family | Reading, comparing and writing a resource live together |
+| [ADR-013](adr-013-operations-outside-the-plan.md) | Keep operations outside the plan | An event is a command, never a line of a policy |
 
 ## How these records were made
 

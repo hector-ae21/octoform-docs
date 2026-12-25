@@ -16,6 +16,8 @@ state "Results of online runs" as Results {
   state "PROPERTY_SCHEMA_SYNCHRONIZED" as Properties
   state "MEMBERSHIP_REPORTED" as MembershipReported
   state "MEMBERSHIP_CHANGED" as MembershipChanged
+  state "INSTALLATIONS_REPORTED" as AppsReported
+  state "OPERATION_DONE" as OperationDone
 }
 
 [*] -> NoConfig
@@ -30,6 +32,8 @@ Resolved --> Types : classifyRepositories()
 Resolved --> Properties : syncProperties()
 Resolved --> MembershipReported : inspectMembers()
 Resolved --> MembershipChanged : inviteMember()\nremoveMember()\nconvertMember()
+Resolved --> AppsReported : inspectApps()
+Resolved --> OperationDone : runOperation()
 
 PlanPresented --> Applied : applyPlan()
 PlanSaved --> Applied : applySavedPlan()

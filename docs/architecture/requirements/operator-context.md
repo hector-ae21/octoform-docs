@@ -1,6 +1,6 @@
 ---
 title: Operator context
-description: The states an Octoform 0.7 operator holds, and the use case that moves them between each one.
+description: The states an Octoform 0.8 operator holds, and the use case that moves them between each one.
 ---
 
 # Operator context
@@ -37,6 +37,8 @@ runs the command: any primary actor of the
 | `PROPERTY_SCHEMA_SYNCHRONIZED` | An organization property schema converged with the declared types. |
 | `MEMBERSHIP_REPORTED` | Who is in the organization, and which of the people the configuration names are not. |
 | `MEMBERSHIP_CHANGED` | One person invited, removed, or converted. Never more than one. |
+| `INSTALLATIONS_REPORTED` | Which GitHub Apps are installed in the organization. |
+| `OPERATION_DONE` | One action sent once to one target. |
 
 ## Why most states are terminal
 
@@ -67,6 +69,9 @@ That is a design decision rather than an omission: an invitation is an act
 addressed to a person who is emailed about it, so it is confirmed one login at
 a time, at the prompt or with `--yes`, rather than reconciled from a file. See
 [`octoform members`](../../commands/members.md).
+
+`runOperation()` reaches `OPERATION_DONE` for a similar reason: running a workflow again is an event,
+and no file describes it.
 
 Two other transitions write without a plan: `syncProperties()`, and
 `classifyRepositories()` with `--apply`. Both write one custom property and nothing

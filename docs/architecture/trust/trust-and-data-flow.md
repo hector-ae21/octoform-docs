@@ -30,7 +30,7 @@ network, and GitHub-controlled boundaries.
 | Process → terminal | Names, values and the message of each change are escaped in findings, plans and outcomes, so they cannot carry terminal control sequences. The key of a change is printed as the configuration writes it. The error that ends a run or an account, and the errors of `properties sync`, are printed as received. |
 | Process → logs | Restrict retention and audience because names, private topology, current settings, and API errors can be sensitive. |
 
-Octoform `0.7` has no token configuration field, and rejects a
+Octoform `0.8` has no token configuration field, and rejects a
 credential-shaped value written into one. It does persist a plan when asked:
 `plan --out` writes a saved plan. It creates the file with owner-only permissions
 where the platform supports them; a file that already exists keeps the permissions
