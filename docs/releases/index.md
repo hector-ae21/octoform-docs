@@ -1,13 +1,13 @@
 ---
 title: Releases
 description: Choose the correct Octoform documentation, understand compatibility, and trace immutable releases.
-application_line: "0.9"
-validated_application_version: "0.9.1"
+application_line: "1.0"
+validated_application_version: "1.0.0"
 ---
 
 # Releases
 
-This site documents the Octoform `0.9` release line. The version selector uses
+This site documents the Octoform `1.0` release line. The version selector uses
 `MAJOR.MINOR`; exact package patches appear in the changelog and in
 availability notices where behavior begins after the first patch in a line.
 Separate immutable tags and GitHub Releases identify each approved editorial
@@ -23,6 +23,17 @@ Understand product versions, publication revisions, aliases, stable URLs, and
 the version selector.
 
 [Read versioning and URLs](versioning.md)
+
+</div>
+
+<div class="octoform-card octoform-card--linked" markdown>
+
+## Know what will not change
+
+See which parts of Octoform keep working in every `1.x`, and how long older
+versions are supported.
+
+[Read the compatibility promise](compatibility.md)
 
 </div>
 
@@ -65,7 +76,8 @@ deployment produced from the default branch.
 
 | Documentation | Compatible packages | Latest verified patch | Runtime |
 | --- | --- | --- | --- |
-| [`0.9`](versioning.md) | `0.9.x` subject to availability notices | [`0.9.1`](https://github.com/hector-ae21/octoform/releases/tag/v0.9.1) | Node.js 22 or newer |
+| [`1.0`](versioning.md) | `1.0.x` subject to availability notices | [`1.0.0`](https://github.com/hector-ae21/octoform/releases/tag/v1.0.0) | Node.js 22 or newer |
+| `0.9` (version selector) | `0.9.x`, [security fixes only](compatibility.md#older-versions) | [`0.9.1`](https://github.com/hector-ae21/octoform/releases/tag/v0.9.1) | Node.js 22 or newer |
 | `0.8` (version selector) | `0.8.x`, no longer receiving documentation updates | [`0.8.1`](https://github.com/hector-ae21/octoform/releases/tag/v0.8.1) | Node.js 22 or newer |
 | `0.7` (version selector) | `0.7.x`, no longer receiving documentation updates | [`0.7.0`](https://github.com/hector-ae21/octoform/releases/tag/v0.7.0) | Node.js 22 or newer |
 | `0.6` (version selector) | `0.6.x`, no longer receiving documentation updates | [`0.6.0`](https://github.com/hector-ae21/octoform/releases/tag/v0.6.0) | Node.js 22 or newer |
@@ -76,9 +88,13 @@ deployment produced from the default branch.
 The documentation of earlier lines stays published at its own path and in the
 version selector; it is not removed when a newer line appears. Use the selector
 when operating those lines. Within a line, a notice such as
-**Available since 0.9.1** means that the surrounding behavior does not apply to
-`0.9.0`. Changes that would make the line-wide instructions incompatible
-require a new minor documentation version instead.
+**Available since 1.0.1** means that the surrounding behavior does not apply to
+`1.0.0`. A new minor version gets documentation of its own.
+
+## Moving from `0.9` to `1.0`
+
+Configuration files, commands and scripts keep working. A program that uses the library may import a
+function that is gone. The [update procedure](updating.md#updating-to-100) lists what to check.
 
 ## Moving from `0.8` to `0.9`
 
@@ -157,11 +173,11 @@ run.
 
 - [Documentation publications](https://github.com/hector-ae21/octoform-docs/releases)
   record each approved source revision and the Octoform version it documents.
-- [Application changelog](https://github.com/hector-ae21/octoform/blob/v0.x/CHANGELOG.md)
+- [Application changelog](https://github.com/hector-ae21/octoform/blob/v1.x/CHANGELOG.md)
   records Octoform behavior changes and upgrade notes.
 - [npm package versions](https://www.npmjs.com/package/@hector21/octoform?activeTab=versions)
   identify immutable published application artifacts.
-- The [0.9.1 SHA-256 manifest][checksums] verifies the generated references
+- The [1.0.0 SHA-256 manifest][checksums] verifies the generated references
   attached to the latest application Release.
 
-[checksums]: https://github.com/hector-ae21/octoform/releases/download/v0.9.1/SHA256SUMS
+[checksums]: https://github.com/hector-ae21/octoform/releases/download/v1.0.0/SHA256SUMS

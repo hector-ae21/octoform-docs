@@ -6,10 +6,47 @@ description: What changed in each version of Octoform, and from which version a 
 # Changelog
 
 Each entry names the exact version that introduced a change. A page marked **Available since
-0.9.1** applies to `0.9.1` and to every later `0.9.x`, but not to `0.9.0`.
+1.0.1** applies to `1.0.1` and to every later `1.0.x`, but not to `1.0.0`.
 
 Earlier lines keep their own published documentation; the `0.4` and `0.3`
 entries below remain here as the patch index for those lines.
+
+## 1.0.0 — 2026-12-25
+
+**Applies from:** `1.0.0`  
+**Compatibility:** configurations, commands and output from `0.9` keep working. Sixteen exports of the
+library are gone.
+
+From this version, [what works keeps working](compatibility.md) in every `1.x`.
+
+### Before upgrading
+
+- **If you use the library,** check that you do not import a removed function. The
+  [update guide](updating.md#updating-to-100) says what to use instead.
+
+### Added
+
+- [What stays the same in `1.x`](compatibility.md), and how long older versions are supported.
+- `cli.json`, attached to each release, lists the values an option accepts and its default.
+
+### Changed
+
+- `0.x` gets security fixes for one year, as patches of `0.9`.
+
+### Fixed
+
+- **A token that stops working during a run stops the run.** Nothing more is sent, and the report says what
+  was not attempted. See [how to continue](../security/incidents-and-recovery.md#a-token-that-stops-working-during-a-run).
+- `edit` refuses a read-only configuration file on Linux and macOS too. It used to replace it.
+- `inspect capabilities` fails when the token is refused or the request limit is spent while it reads. It
+  used to report what it could not read as unknown, and end with `0`.
+
+### Removed
+
+- The library exports that were deprecated in `0.6.0`.
+
+The [1.0.0 application Release][release-100] contains the package evidence and
+[SHA-256 manifest][checksums-100].
 
 ## 0.9.1 — 2026-12-25
 
@@ -719,13 +756,15 @@ line instead of silently changing the `0.5` contract.
 [checksums-032]: https://github.com/hector-ae21/octoform/releases/download/v0.3.2/SHA256SUMS
 [checksums-052]: https://github.com/hector-ae21/octoform/releases/download/v0.5.2/SHA256SUMS
 [checksums-090]: https://github.com/hector-ae21/octoform/releases/download/v0.9.0/SHA256SUMS
-[release-091]: https://github.com/hector-ae21/octoform/releases/tag/v0.9.1
-[checksums-091]: https://github.com/hector-ae21/octoform/releases/download/v0.9.1/SHA256SUMS
 [checksums-081]: https://github.com/hector-ae21/octoform/releases/download/v0.8.1/SHA256SUMS
 [release-081]: https://github.com/hector-ae21/octoform/releases/tag/v0.8.1
 [checksums-080]: https://github.com/hector-ae21/octoform/releases/download/v0.8.0/SHA256SUMS
 [checksums-070]: https://github.com/hector-ae21/octoform/releases/download/v0.7.0/SHA256SUMS
 [checksums-060]: https://github.com/hector-ae21/octoform/releases/download/v0.6.0/SHA256SUMS
+[release-100]: https://github.com/hector-ae21/octoform/releases/tag/v1.0.0
+[checksums-100]: https://github.com/hector-ae21/octoform/releases/download/v1.0.0/SHA256SUMS
+[release-091]: https://github.com/hector-ae21/octoform/releases/tag/v0.9.1
+[checksums-091]: https://github.com/hector-ae21/octoform/releases/download/v0.9.1/SHA256SUMS
 [release-090]: https://github.com/hector-ae21/octoform/releases/tag/v0.9.0
 [release-080]: https://github.com/hector-ae21/octoform/releases/tag/v0.8.0
 [release-070]: https://github.com/hector-ae21/octoform/releases/tag/v0.7.0

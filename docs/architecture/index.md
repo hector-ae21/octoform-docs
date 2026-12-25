@@ -1,13 +1,13 @@
 ---
 title: Architecture
-description: Navigate the requirements, software structure, behavior, state, trust, and delivery views of Octoform 0.9.
+description: Navigate the requirements, software structure, behavior, state, trust, and delivery views of Octoform 1.0.
 ---
 
 # Architecture
 
-These views explain how Octoform `0.9` turns reviewed YAML into observable,
+These views explain how Octoform `1.0` turns reviewed YAML into observable,
 planned, and explicitly confirmed GitHub operations. They describe the released
-system, at version `0.9.1`, which governs an account as well as its repositories.
+system, at version `1.0.0`, which governs an account as well as its repositories.
 GitHub Actions settings, environments, secrets and webhooks are managed too.
 
 Every diagram is rendered locally from versioned PlantUML source. The public

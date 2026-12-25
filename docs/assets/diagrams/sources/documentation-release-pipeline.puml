@@ -7,7 +7,7 @@ participant "Documentation\nrepository" as DocsRepo
 participant "Documentation CI" as DocsCI
 participant "GitHub Pages" as Pages
 
-Maintainer -> DocsRepo : merge reviewed documentation\nto the default branch v0.x
+Maintainer -> DocsRepo : merge reviewed documentation\nto the default branch v1.x
 DocsRepo -> DocsCI : start verification and publication
 DocsCI -> DocsCI : lint, build, examples, UML,\nlinks, privacy, WCAG
 DocsCI -> DocsCI : read the exact Octoform\npackage version

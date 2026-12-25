@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: Diagnose configuration, authentication, capability, planning, and apply failures in Octoform 0.9.
+description: Diagnose configuration, authentication, capability, planning, and apply failures in Octoform 1.0.
 ---
 
 # Troubleshooting

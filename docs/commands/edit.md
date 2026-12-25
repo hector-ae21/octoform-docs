@@ -170,6 +170,7 @@ Nothing is written, in the file or on GitHub, when:
 | The value goes through an anchor, an alias or a merge key | Edit the file by hand |
 | The setting is declared in several files | Edit them by hand |
 | A change is [blocked](../reference/codes.md) | Read the reason, as in a plan |
+| The file is read-only | Make it writable |
 | The file changed while the question was open | Run the command again |
 | GitHub changed while the question was open | Run the command again |
 

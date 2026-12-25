@@ -1,11 +1,11 @@
 ---
 title: Reference
-description: Audited behavior, public programmatic exports, and GitHub API coverage for Octoform 0.9.
+description: Audited behavior, public programmatic exports, and GitHub API coverage for Octoform 1.0.
 ---
 
 # Reference
 
-Reference pages describe the Octoform `0.9` contract. Guides explain how to
+Reference pages describe the Octoform `1.0` contract. Guides explain how to
 operate it; this section records the contract, patch availability, and
 evidence.
 
@@ -75,7 +75,7 @@ That table names the entry point of each area rather than every export. The
 list.
 
 Prefer the CLI unless an integration already owns authentication, complete
-repository observation, output, and error handling. The latest verified `0.9`
+repository observation, output, and error handling. The latest verified `1.0`
 patch publishes that reference and checksummed configuration, CLI, capability,
 permission, and API manifests.
 
@@ -91,7 +91,19 @@ permission, and API manifests.
 - GraphQL transport: used to read and write four repository settings, and to
   write `features.discussions`; requested only when a policy manages one of
   them.
-- Documentation line: `0.9`; latest verified application patch: `0.9.1`.
+- Documentation line: `1.0`; latest verified application patch: `1.0.0`.
+
+## What changed in `1.0.0`
+
+For programmatic callers:
+
+- **Removed.** The sixteen exports that were deprecated in `0.6.0`, and the types `Applicability`,
+  `MergeSemantics`, `PlanLimits`, `RepoSelector` and `SemanticsEntry`. The
+  [update procedure](../releases/updating.md#updating-to-100) says what to use instead.
+- **Refused token.** Once GitHub refuses a token that worked, the client sends nothing more. Create a new
+  client with a valid token.
+- **Stable.** The package root keeps its names and arguments in every `1.x`. See
+  [what stays the same](../releases/compatibility.md).
 
 ## What changed in `0.9.0`
 
@@ -221,4 +233,4 @@ The [0.3.1 behavior baseline](v0.3.1-baseline.md) remains the audited
 implementation evidence for the `0.3` line, which stays published. Consult the
 [changelog](../releases/changelog.md) for patch-level availability.
 
-[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v0.9.1/api.json
+[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v1.0.0/api.json

@@ -4,7 +4,7 @@ site_author: Hector Arrechea
 site_url: &documentation_root https://hector-ae21.github.io/octoform-docs/
 repo_name: hector-ae21/octoform-docs
 repo_url: https://github.com/hector-ae21/octoform-docs
-edit_uri: edit/v0.x/docs/
+edit_uri: edit/v1.x/docs/
 copyright: Copyright &copy; 2026 Hector Arrechea
 strict: true
 
@@ -252,6 +252,7 @@ nav:
               - ADR-012 One adapter for each resource: architecture/decisions/adr-012-one-adapter-per-resource.md
               - ADR-013 Operations outside the plan: architecture/decisions/adr-013-operations-outside-the-plan.md
               - ADR-014 Edit the file first: architecture/decisions/adr-014-edit-the-file-first.md
+              - ADR-015 Compare the contract: architecture/decisions/adr-015-compare-the-contract.md
           - Traceability matrix: architecture/verification/traceability-matrix.md
           - Risks and limits: architecture/verification/risks-and-limits.md
   - Security:
@@ -263,6 +264,7 @@ nav:
   - Releases:
       - Release overview: releases/index.md
       - Changelog: releases/changelog.md
+      - What stays the same in 1.x: releases/compatibility.md
       - Versioning and URLs: releases/versioning.md
       - Update Octoform: releases/updating.md
       - Publication guarantees: releases/publication.md

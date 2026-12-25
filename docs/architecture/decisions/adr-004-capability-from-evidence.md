@@ -7,8 +7,8 @@ description: Why Octoform asks GitHub whether a feature is available instead of 
 
 | Attribute | Value |
 | --- | --- |
-| Status | In force in `0.9.1` |
-| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.9.1/CHANGELOG.md), `0.3.1`, 2026-08-12 |
+| Status | In force in `1.0.0` |
+| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.3.1`, 2026-08-12 |
 | Decision date | Not recorded |
 | Reason | Stated in the changelog and the README |
 
@@ -39,6 +39,6 @@ kind of evidence and the time. An answer that proves nothing is `unknown`, and
 
 ## Evidence
 
-- [`github-client.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.1/test/github-client.test.ts): "an existing branch protection proves private rulesets are available"; "an opaque not-found response is reported as unknown, not guessed as unavailable"
-- [`no-plan-names-in-planning.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.1/test/no-plan-names-in-planning.test.ts): "pure planning modules never import the GitHub transport"
-- [`src/github/capabilities.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.1/src/github/capabilities.ts)
+- [`github-client.test.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/test/github-client.test.ts): "an existing branch protection proves private rulesets are available"; "an opaque not-found response is reported as unknown, not guessed as unavailable"
+- [`no-plan-names-in-planning.test.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/test/no-plan-names-in-planning.test.ts): "pure planning modules never import the GitHub transport"
+- [`src/github/capabilities.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/github/capabilities.ts)

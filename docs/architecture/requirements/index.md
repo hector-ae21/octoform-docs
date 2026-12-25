@@ -1,6 +1,6 @@
 ---
 title: Requirements
-description: What Octoform 0.9 is asked to do, who asks for it, and where each requirement is described.
+description: What Octoform 1.0 is asked to do, who asks for it, and where each requirement is described.
 ---
 
 # Requirements
@@ -58,7 +58,7 @@ defining them again.
 
 ## Where the requirements come from
 
-These requirements were recovered from the released `0.9.1` package: its source,
+These requirements were recovered from the released `1.0.0` package: its source,
 its tests, its public documents and its changelog. They describe what the product
 does. Where a reason or a date is not public, the page says that it is not
 recorded. The

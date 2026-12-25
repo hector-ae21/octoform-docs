@@ -1,6 +1,6 @@
 ---
 title: Operator context
-description: The states an Octoform 0.9 operator holds, and the use case that moves them between each one.
+description: The states an Octoform 1.0 operator holds, and the use case that moves them between each one.
 ---
 
 # Operator context

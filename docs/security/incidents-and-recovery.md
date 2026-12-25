@@ -27,6 +27,25 @@ partial apply does not cascade: a child team is not sent to sit under a parent
 that was never created, and a member is not added to a team that does not
 exist. Blocked work says what it was waiting for.
 
+## A token that stops working during a run
+
+When GitHub refuses the token in the middle of a run, because it expired or was revoked, Octoform stops.
+Nothing more is read or written.
+
+| When it happens | Exit status |
+| --- | --- |
+| Before anything was sent to be written | `3` |
+| After something was sent to be written | `5` |
+
+The report says what was done, and what was not attempted. The code is
+[`auth.rejected`](../reference/codes.md).
+
+1. Get a valid token.
+2. Run `plan`. It shows only what is missing.
+3. Apply it.
+
+A saved plan is refused as stale, because part of it was already done. Make a new one.
+
 ## There is no rollback command
 
 Adding one would be a lie. GitHub does not keep the previous value of most of
@@ -69,6 +88,15 @@ Two more are recoverable in form but not in effect:
    words that mean removal, since deleting a line reverses nothing.
 6. Review and apply the new plan through the normal protected path.
 7. Verify with another read-only plan.
+
+## Going back to an earlier version of Octoform
+
+Octoform keeps nothing between runs, so there is no data to convert. Install the
+[exact version](../getting-started/installation.md) you had, and:
+
+1. Run `octoform config validate`. An earlier version refuses a key that it does not know.
+2. Make saved plans again. A plan is applied only by the version that saved it.
+3. Read a fresh `plan` before you apply.
 
 ## Recovering from an owner-level change
 
