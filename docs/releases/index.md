@@ -77,7 +77,7 @@ deployment produced from the default branch.
 | Documentation | Compatible packages | Latest verified patch | Runtime |
 | --- | --- | --- | --- |
 | [`1.0`](versioning.md) | `1.0.x` subject to availability notices | [`1.0.0`](https://github.com/hector-ae21/octoform/releases/tag/v1.0.0) | Node.js 22 or newer |
-| `0.9` (version selector) | `0.9.x`, [security fixes only](compatibility.md#older-versions) | [`0.9.0`](https://github.com/hector-ae21/octoform/releases/tag/v0.9.0) | Node.js 22 or newer |
+| `0.9` (version selector) | `0.9.x`, [security fixes only](compatibility.md#older-versions) | [`0.9.1`](https://github.com/hector-ae21/octoform/releases/tag/v0.9.1) | Node.js 22 or newer |
 | `0.8` (version selector) | `0.8.x`, no longer receiving documentation updates | [`0.8.1`](https://github.com/hector-ae21/octoform/releases/tag/v0.8.1) | Node.js 22 or newer |
 | `0.7` (version selector) | `0.7.x`, no longer receiving documentation updates | [`0.7.0`](https://github.com/hector-ae21/octoform/releases/tag/v0.7.0) | Node.js 22 or newer |
 | `0.6` (version selector) | `0.6.x`, no longer receiving documentation updates | [`0.6.0`](https://github.com/hector-ae21/octoform/releases/tag/v0.6.0) | Node.js 22 or newer |

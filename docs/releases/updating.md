@@ -36,6 +36,10 @@ These exports were deprecated in `0.6.0` and are gone, with the types that only 
 | `setPropertyValues` | `applyPropertyValues` with the changes of a plan |
 | `putPropertySchema`, `deletePropertySchema` | `applyOrganizationChanges` with the changes of a plan |
 
+## Updating to `0.9.1`
+
+Nothing has to change. Make saved plans again.
+
 ## Updating to `0.9.0`
 
 Run the new version once with `octoform config validate`. If it says that the configuration is valid,
@@ -174,11 +178,11 @@ Coming from `0.5.0`, read
 Install an exact version in a reviewed branch or isolated workspace:
 
 ```console
-npm install --save-exact @hector21/octoform@0.9.0
+npm install --save-exact @hector21/octoform@1.0.0
 ```
 
-This command shows the latest patch verified by the current `0.9`
-documentation publication. Replace it only with another `0.9.x` patch after
+This command shows the latest patch verified by the current `1.0`
+documentation publication. Replace it only with another `1.0.x` patch after
 reviewing its changelog entry.
 
 Run project tests and load every root configuration used in production. If a

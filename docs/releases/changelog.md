@@ -38,6 +38,8 @@ From this version, [what works keeps working](compatibility.md) in every `1.x`.
 - **A token that stops working during a run stops the run.** Nothing more is sent, and the report says what
   was not attempted. See [how to continue](../security/incidents-and-recovery.md#a-token-that-stops-working-during-a-run).
 - `edit` refuses a read-only configuration file on Linux and macOS too. It used to replace it.
+- `inspect capabilities` fails when the token is refused or the request limit is spent while it reads. It
+  used to report what it could not read as unknown, and end with `0`.
 
 ### Removed
 
@@ -45,6 +47,29 @@ From this version, [what works keeps working](compatibility.md) in every `1.x`.
 
 The [1.0.0 application Release][release-100] contains the package evidence and
 [SHA-256 manifest][checksums-100].
+
+## 0.9.1 — 2026-12-25
+
+**Applies from:** `0.9.1`  
+**Compatibility:** configurations, commands and output are the same as in `0.9.0`.
+
+A security fix for Windows, and a fix for listings that could read as empty. Update to it from any earlier
+version.
+
+### Security
+
+- **On Windows, [`config migrate --write`](../commands/config.md#config-migrate) runs the `git` found in `PATH`.**
+  Before, a `git.exe` in the folder of the configuration could run in its place. If you ran the command on
+  files that somebody else gave you, check that they had no such program beside them.
+
+### Fixed
+
+- **A page that GitHub sends empty is never an empty list.** A read whose answer arrives without its body is
+  repeated, and then fails. Before, repositories or property values could be missing from a plan without a
+  word.
+
+The [0.9.1 application Release][release-091] contains the package evidence and
+[SHA-256 manifest][checksums-091].
 
 ## 0.9.0 — 2026-12-25
 
@@ -738,6 +763,8 @@ line instead of silently changing the `0.5` contract.
 [checksums-060]: https://github.com/hector-ae21/octoform/releases/download/v0.6.0/SHA256SUMS
 [release-100]: https://github.com/hector-ae21/octoform/releases/tag/v1.0.0
 [checksums-100]: https://github.com/hector-ae21/octoform/releases/download/v1.0.0/SHA256SUMS
+[release-091]: https://github.com/hector-ae21/octoform/releases/tag/v0.9.1
+[checksums-091]: https://github.com/hector-ae21/octoform/releases/download/v0.9.1/SHA256SUMS
 [release-090]: https://github.com/hector-ae21/octoform/releases/tag/v0.9.0
 [release-080]: https://github.com/hector-ae21/octoform/releases/tag/v0.8.0
 [release-070]: https://github.com/hector-ae21/octoform/releases/tag/v0.7.0
