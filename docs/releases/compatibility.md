@@ -62,6 +62,8 @@ Three more changes can arrive without a major version:
 
 ## Older versions
 
-The newest `1.x` gets features and fixes. `0.x` gets security fixes for one year after `1.0.0`, as
-patches of `0.9`. The
-[security policy](https://github.com/hector-ae21/octoform/blob/v1.0.0/.github/SECURITY.md) has the details.
+The newest `1.x` gets features and fixes. `0.x` gets no more fixes, not even security ones:
+[update to `1.0`](updating.md#updating-to-100). Configurations, commands and output from `0.9` need no change.
+
+The [security policy](https://github.com/hector-ae21/octoform/blob/v1.x/.github/SECURITY.md) says which versions
+are supported. The files published with `1.0.0` announced one more year for `0.x`. That is no longer so.

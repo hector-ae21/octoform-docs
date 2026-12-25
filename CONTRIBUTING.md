@@ -57,7 +57,7 @@ The published site has one version per Octoform `MAJOR.MINOR` line, such as
 publication tag and GitHub Release, and updates that line in place. The tag
 shares the line's `MAJOR.MINOR`; its patch advances independently of the npm
 package. Exact-patch, `latest`, and `stable` URLs are redirects; the last two follow the
-highest line. The `v0.x` branch publishes `0.9`. For an earlier
+highest line. For an earlier
 snapshot of the text, use its publication tag. See
 [versioning and URLs](docs/releases/versioning.md).
 

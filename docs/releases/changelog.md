@@ -31,7 +31,7 @@ From this version, [what works keeps working](compatibility.md) in every `1.x`.
 
 ### Changed
 
-- `0.x` gets security fixes for one year, as patches of `0.9`.
+- `0.x` gets [no more fixes](compatibility.md#older-versions).
 
 ### Fixed
 
