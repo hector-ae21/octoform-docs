@@ -1,14 +1,12 @@
 ---
 title: Changelog
-description: Review Octoform 0.5 changes by exact package patch and identify when guidance becomes applicable.
+description: What changed in each version of Octoform, and from which version a page applies.
 ---
 
 # Changelog
 
-The documentation selector remains `0.5` for compatible `0.5.x` packages.
-Entries below identify the exact patch that introduced each change. A page
-marked **Available since 0.5.1** applies to `0.5.1` and every later `0.5.x`
-patch, but not to `0.5.0`.
+Each entry names the exact version that introduced a change. A page marked **Available since
+0.7.1** applies to `0.7.1` and to every later `0.7.x`, but not to `0.7.0`.
 
 Earlier lines keep their own published documentation; the `0.4` and `0.3`
 entries below remain here as the patch index for those lines.
