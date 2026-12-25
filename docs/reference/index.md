@@ -1,11 +1,11 @@
 ---
 title: Reference
-description: Audited behavior, public programmatic exports, and GitHub API coverage for Octoform 0.6.
+description: Audited behavior, public programmatic exports, and GitHub API coverage for Octoform 0.7.
 ---
 
 # Reference
 
-Reference pages describe the Octoform `0.6` contract. Guides explain how to
+Reference pages describe the Octoform `0.7` contract. Guides explain how to
 operate it; this section records the contract, patch availability, and
 evidence.
 
@@ -75,7 +75,7 @@ That table names the entry point of each area rather than every export. The
 list.
 
 Prefer the CLI unless an integration already owns authentication, complete
-repository observation, output, and error handling. The latest verified `0.6`
+repository observation, output, and error handling. The latest verified `0.7`
 patch publishes that reference and checksummed configuration, CLI, capability,
 permission, and API manifests.
 
@@ -91,7 +91,17 @@ permission, and API manifests.
 - GraphQL transport: used to read and write four repository settings, and to
   write `features.discussions`; requested only when a policy manages one of
   them.
-- Documentation line: `0.6`; latest verified application patch: `0.6.0`.
+- Documentation line: `0.7`; latest verified application patch: `0.7.0`.
+
+## What changed in `0.7.0`
+
+No exported function changed its arguments. For programmatic callers:
+
+- **Risk.** A change can have the risk `cost`. It is authorized like a destructive one.
+- **Blocked at apply time.** `apply` can block a change that the plan did not, with the code
+  `secret.unavailable`, when the variable of a secret is missing.
+- **Types.** The package exports the types of secrets, webhooks, autolinks, deploy keys, Pages,
+  Dependabot access, code scanning and organization security.
 
 ## What changed in `0.6.0`
 
@@ -193,4 +203,4 @@ The [0.3.1 behavior baseline](v0.3.1-baseline.md) remains the audited
 implementation evidence for the `0.3` line, which stays published. Consult the
 [changelog](../releases/changelog.md) for patch-level availability.
 
-[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v0.6.0/api.json
+[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v0.7.0/api.json

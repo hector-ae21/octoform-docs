@@ -1,6 +1,6 @@
 ---
 title: Branches and rulesets
-description: Rename default branches, ensure branches, and manage repository rulesets safely with Octoform 0.6.
+description: Rename default branches, ensure branches, and manage repository rulesets safely with Octoform 0.7.
 ---
 
 # Branches and rulesets
@@ -54,7 +54,7 @@ source default branch is unavailable, creation is blocked or fails without
 inventing a commit.
 
 Recovery is manual deletion in GitHub after checking open pull requests and
-downstream automation; Octoform `0.6` does not model branch deletion.
+downstream automation; Octoform `0.7` does not model branch deletion.
 
 ## `rulesets`
 

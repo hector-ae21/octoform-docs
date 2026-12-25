@@ -1,6 +1,6 @@
 ---
 title: Repository files
-description: Seed missing repository files without overwriting existing content in Octoform 0.6.
+description: Seed missing repository files without overwriting existing content in Octoform 0.7.
 ---
 
 # Repository files

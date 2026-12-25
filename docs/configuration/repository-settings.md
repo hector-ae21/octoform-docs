@@ -1,6 +1,6 @@
 ---
 title: Repository settings
-description: Manage GitHub repository features, merge behavior, metadata, visibility and archive state with Octoform 0.6.
+description: Manage GitHub repository features, merge behavior, metadata, visibility and archive state with Octoform 0.7.
 ---
 
 # Repository settings
@@ -163,8 +163,9 @@ Making a repository public is [destructive](../commands/apply.md#destructive-cha
 after the planned rulesets, branch protection, access and environments of the repository, and it
 is not sent when one of them fails.
 
-Secret scanning, private vulnerability reporting, the default code scanning setup and the
-approval of fork pull requests follow it, because GitHub can refuse them on a private repository.
+Secret scanning, private vulnerability reporting, the default code scanning setup, the approval of
+fork pull requests and the [Pages site](pages.md) follow it, because GitHub can refuse them on a
+private repository. If the repository does not become public, they are not sent.
 
 A protection that the plan reports as blocked does not stop it. Some of them exist only on
 public repositories in the plan of the account, and the next run applies them. Read the blocked

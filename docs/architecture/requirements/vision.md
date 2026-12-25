@@ -1,6 +1,6 @@
 ---
 title: Vision
-description: The problem Octoform 0.6 solves, who it serves, what it does and does not do, and the constraints it works under.
+description: The problem Octoform 0.7 solves, who it serves, what it does and does not do, and the constraints it works under.
 ---
 
 # Vision
@@ -67,7 +67,7 @@ settings it can manage are listed in the
 | Overwrite files | A seed file is created when it is missing and never updated. |
 | Decide who belongs to an organization from a file | Membership is changed by a command, one person at a time. |
 | Run as a service | There is no server, database or schedule. A pipeline provides the schedule. |
-| Manage what it does not list | Secrets, webhooks, security products and many other areas are outside this release. The [API surface](../../reference/github-api-surface.md) records each operation. |
+| Manage what it does not list | Webhook deliveries, packages, projects and many other areas are outside this release. The [API surface](../../reference/github-api-surface.md) records each operation. |
 
 ## Constraints
 
@@ -81,5 +81,5 @@ settings it can manage are listed in the
 
 ## Sources
 
-[`README.md`](https://github.com/hector-ae21/octoform/blob/v0.6.0/README.md), [`CONTRIBUTING.md`](https://github.com/hector-ae21/octoform/blob/v0.6.0/CONTRIBUTING.md), [`.github/SECURITY.md`](https://github.com/hector-ae21/octoform/blob/v0.6.0/.github/SECURITY.md),
-[`package.json`](https://github.com/hector-ae21/octoform/blob/v0.6.0/package.json) and [`src/cli-contract.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/cli-contract.ts) at version `0.6.0`.
+[`README.md`](https://github.com/hector-ae21/octoform/blob/v0.7.0/README.md), [`CONTRIBUTING.md`](https://github.com/hector-ae21/octoform/blob/v0.7.0/CONTRIBUTING.md), [`.github/SECURITY.md`](https://github.com/hector-ae21/octoform/blob/v0.7.0/.github/SECURITY.md),
+[`package.json`](https://github.com/hector-ae21/octoform/blob/v0.7.0/package.json) and [`src/cli-contract.ts`](https://github.com/hector-ae21/octoform/blob/v0.7.0/src/cli-contract.ts) at version `0.7.0`.

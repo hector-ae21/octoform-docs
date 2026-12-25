@@ -5,7 +5,7 @@ left to right direction
 actor "Repository operator" as Operator
 actor "Change reviewer" as Reviewer
 
-rectangle "Octoform 0.6 · GitHub-facing governance" {
+rectangle "Octoform 0.7 · GitHub-facing governance" {
   package "Reads only" as Observation {
     usecase "UC-04\ninspectCapabilities()" as Capabilities
     usecase "UC-05\nauditRepositories()" as Audit

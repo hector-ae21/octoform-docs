@@ -1,17 +1,52 @@
 ---
 title: Changelog
-description: Review Octoform 0.5 changes by exact package patch and identify when guidance becomes applicable.
+description: What changed in each version of Octoform, and from which version a page applies.
 ---
 
 # Changelog
 
-The documentation selector remains `0.5` for compatible `0.5.x` packages.
-Entries below identify the exact patch that introduced each change. A page
-marked **Available since 0.5.1** applies to `0.5.1` and every later `0.5.x`
-patch, but not to `0.5.0`.
+Each entry names the exact version that introduced a change. A page marked **Available since
+0.7.1** applies to `0.7.1` and to every later `0.7.x`, but not to `0.7.0`.
 
 Earlier lines keep their own published documentation; the `0.4` and `0.3`
 entries below remain here as the patch index for those lines.
+
+## 0.7.0 — 2026-12-25
+
+**Applies from:** `0.7.0`  
+**Compatibility:** configuration files of `0.6` keep working and plan the same changes. Only a
+plan saved by `0.6` has to be made again.
+
+Secrets, webhooks, GitHub Pages and the security settings of a whole organization.
+
+### Added
+
+- [Secrets](../configuration/secrets.md) of repositories, environments, organizations and
+  Dependabot. The configuration names an environment variable, never the value, and
+  `updated_since` sends the value again.
+- [Dependabot access](../configuration/dependabot.md): which private repositories of an
+  organization it may read.
+- [Webhooks](../configuration/webhooks.md) of a repository and of an organization.
+- [Autolinks](../configuration/autolinks.md) and [deploy keys](../configuration/deploy-keys.md).
+- [GitHub Pages](../configuration/pages.md): how the site is built, its domain and HTTPS.
+- [Options of the CodeQL default setup](../configuration/security-settings.md#options-of-the-codeql-default-setup),
+  more secret scanning settings, and who approves a bypass of push protection.
+- [Organization security settings](../configuration/organization-security.md): security
+  configurations, immutable releases and push protection patterns.
+- The risk level [`cost`](../commands/plan.md), for a change that can use paid licences. Applying
+  it needs the same authorization as a destructive change.
+
+### Changed
+
+- **Breaking:** opening an environment from `deploy_from: protected_branches` to `any` is
+  destructive, as opening it from a list of branches already was.
+- Making a public repository private is `cost` when `code_security` or `advanced_security` is on
+  or declared.
+- [Making a repository public](../configuration/repository-settings.md#visibility) no longer waits
+  for the variables of its environments. Its Pages site and more security settings come after it.
+
+The [0.7.0 application Release][release-070] contains the package evidence and
+[SHA-256 manifest][checksums-070].
 
 ## 0.6.0 — 2026-12-25
 
@@ -565,7 +600,9 @@ line instead of silently changing the `0.5` contract.
 
 [checksums-032]: https://github.com/hector-ae21/octoform/releases/download/v0.3.2/SHA256SUMS
 [checksums-052]: https://github.com/hector-ae21/octoform/releases/download/v0.5.2/SHA256SUMS
+[checksums-070]: https://github.com/hector-ae21/octoform/releases/download/v0.7.0/SHA256SUMS
 [checksums-060]: https://github.com/hector-ae21/octoform/releases/download/v0.6.0/SHA256SUMS
+[release-070]: https://github.com/hector-ae21/octoform/releases/tag/v0.7.0
 [release-060]: https://github.com/hector-ae21/octoform/releases/tag/v0.6.0
 [release-052]: https://github.com/hector-ae21/octoform/releases/tag/v0.5.2
 [checksums-051]: https://github.com/hector-ae21/octoform/releases/download/v0.5.1/SHA256SUMS

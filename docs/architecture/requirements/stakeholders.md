@@ -1,6 +1,6 @@
 ---
 title: Stakeholders
-description: Who has a stake in Octoform 0.6, what concerns them, and which requirement answers each concern.
+description: Who has a stake in Octoform 0.7, what concerns them, and which requirement answers each concern.
 ---
 
 # Stakeholders

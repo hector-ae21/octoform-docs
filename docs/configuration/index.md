@@ -1,6 +1,6 @@
 ---
 title: Configuration reference
-description: Navigate every field and policy block accepted by Octoform 0.6.
+description: Navigate every field and policy block accepted by Octoform 0.7.
 ---
 
 # Configuration reference
@@ -30,6 +30,10 @@ defaults:
 | [Custom properties](custom-properties.md) | `organization.properties` definitions and repository `properties` values |
 | [Organization rulesets](organization-rulesets.md) | `organization.rulesets` and the repositories they select |
 | [Teams and membership](teams.md) | `organization.teams`, nesting, and who is on each one |
+| [Organization Actions settings](organization-actions.md) | `organization.actions`, runner groups, variables and secrets |
+| [Organization security settings](organization-security.md) | `organization.security`: security configurations, immutable releases, push protection patterns |
+| [Dependabot access](dependabot.md) | `organization.dependabot`, the repositories it may read and its secrets |
+| [Webhooks](webhooks.md) | `organization.webhooks` |
 | [Organization roles](roles.md) | `organization.roles`, granted to users and teams |
 
 ### The repository
@@ -37,13 +41,20 @@ defaults:
 | Area | Fields and decisions |
 | --- | --- |
 | [Repository settings](repository-settings.md) | `features`, `merge`, `repo` metadata, visibility, archive state and rename |
-| [Security settings](security-settings.md) | Dependabot, secret scanning, private reporting, CodeQL default setup, immutable releases |
+| [Security settings](security-settings.md) | Dependabot, secret scanning and its bypass, private reporting, CodeQL default setup and its options, immutable releases |
 | [Branches and rulesets](branches-and-rulesets.md) | `default_branch`, `ensure_branches`, repository rulesets and capability evidence |
 | [Ruleset rules](ruleset-rules.md) | Every target, rule and bypass actor a ruleset can carry |
 | [Classic branch protection](branch-protection.md) | `branch_protection`, and why one branch takes one mechanism |
 | [Repository access](access.md) | `access.users`, `access.teams`, and stating a revocation |
 | [Labels and milestones](collections.md) | `labels`, `milestones`, `rename_from`, `mode: absent` |
-| [Environments](environments.md) | Environment creation and required user reviewers |
+| [Repository Actions settings](actions.md) | `actions`: what may run, with which access, and how long results are kept |
+| [Environments](environments.md) | `environments`: creation, protection, variables and secrets |
+| [Secrets](secrets.md) | Where the value of a secret comes from, and how to rotate it |
+| [Dependabot access](dependabot.md) | `dependabot.secrets` |
+| [Webhooks](webhooks.md) | `webhooks`: events, format and secret of each one |
+| [Autolinks](autolinks.md) | `autolinks`: references that link to another system |
+| [Deploy keys](deploy-keys.md) | `deploy_keys`: public keys that reach one repository |
+| [GitHub Pages](pages.md) | `pages`: how the site is built, its domain and HTTPS |
 | [Files](files.md) | Safe `create-if-missing` repository file seeding |
 
 Organization membership is the one area that is deliberately not declarative.
@@ -84,7 +95,7 @@ own word for it, and each one has to be written:
 | To remove | Write |
 | --- | --- |
 | A collaborator or team grant | `none` |
-| A label, milestone, team, or property definition | `mode: absent` |
+| A label, milestone, team, property definition, environment, variable, secret, webhook, autolink, deploy key or Pages site | `mode: absent` |
 | A repository custom property value | `''` or `[]` |
 
 Deleting a line from the file never removes anything.
@@ -97,7 +108,7 @@ the [plan command](../commands/plan.md) for interpreting the resulting diff.
 - Archived repositories are reported as skipped and receive no planned
   mutations, unless the policy is unarchiving them.
 - An unreadable current value produces a blocked change, not an assumed value.
-- Octoform `0.6` never deletes an undeclared ruleset, environment, branch, team,
+- Octoform `0.7` never deletes an undeclared ruleset, environment, branch, team,
   property definition, or repository file. Removal happens only where a policy
   states it.
 - Owner plan names are not configuration. Availability is inferred from owner

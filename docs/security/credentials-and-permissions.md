@@ -29,6 +29,9 @@ and never repeats the value, so it is safe to paste into a bug report. Mapping
 keys are checked as well, so a token pasted where a login or a repository name
 belongs is caught and reported against its parent.
 
+The secrets that a policy sets on GitHub are not in the configuration either. It names the
+variable that holds each one; see [how a value is protected](../configuration/secrets.md#how-a-value-is-protected).
+
 Tokens are held in memory for the life of the process. Nothing writes one to a
 plan, a log, or an artifact.
 
@@ -74,23 +77,30 @@ these are the ones Octoform can need:
 | Repository permission | What takes it |
 | --- | --- |
 | Metadata (read) | Every command: the repository, its collaborators and its property values |
-| Administration | Settings, security, rulesets, branch protection, environments, collaborators, team access, most Actions settings |
+| Administration | Settings, security, rulesets, branch protection, environments, collaborators, team access, autolinks, deploy keys, most Actions settings |
 | Contents | Reading branches and files, creating them, and renaming the default branch |
 | Workflows (write) | Creating a branch or a file that contains workflow files |
 | Issues or Pull requests | Labels and milestones. Either is enough |
 | Actions | Reading environments and the cache size; the OpenID Connect subject |
 | Variables | Variables of a repository |
-| Environments | Variables of an environment |
+| Secrets | Actions secrets of a repository |
+| Dependabot secrets | Dependabot secrets of a repository |
+| Environments | Variables and secrets of an environment |
+| Webhooks | Webhooks of a repository |
+| Pages | The GitHub Pages site. Writing also takes Administration |
 | Custom properties | Writing property values |
 
 | Organization permission | What takes it |
 | --- | --- |
-| Administration | The profile, member policies, Actions settings and rulesets. Rulesets take write even to read them |
+| Administration | The profile, member policies, Actions settings, Dependabot access and rulesets. Rulesets take write even to read them |
 | Members | Teams, their members, role assignment, team reviewers and the `members` commands |
 | Custom organization roles (read) | Role assignment |
 | Custom properties | Property definitions take admin access |
 | Self-hosted runners | Runner groups |
 | Variables | Variables of the organization |
+| Secrets | Actions secrets of the organization |
+| Dependabot secrets | Dependabot secrets of the organization |
+| Webhooks | Webhooks of the organization |
 
 GitHub may also ask for the account permission *Private repository invitations* (read) to
 list pending invitations.
@@ -105,7 +115,7 @@ environment reviewers that are teams still take Members (read).
 ### The generated permission model
 
 `permissions.json` is attached to every
-[application Release](https://github.com/hector-ae21/octoform/releases/tag/v0.6.0)
+[application Release](https://github.com/hector-ae21/octoform/releases/tag/v0.7.0)
 and states, per route and per capability, which classic scope or fine-grained
 profile it needs, and whether the route is a read or a write. It is not part of
 the npm package.

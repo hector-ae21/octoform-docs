@@ -7,8 +7,8 @@ description: Why Octoform has no built-in idea of what a library, a plugin or an
 
 | Attribute | Value |
 | --- | --- |
-| Status | In force in `0.6.0` |
-| First public evidence | [`CONTRIBUTING.md`](https://github.com/hector-ae21/octoform/blob/v0.6.0/CONTRIBUTING.md), first in `0.1.0`, 2026-08-09 |
+| Status | In force in `0.7.0` |
+| First public evidence | [`CONTRIBUTING.md`](https://github.com/hector-ae21/octoform/blob/v0.7.0/CONTRIBUTING.md), first in `0.1.0`, 2026-08-09 |
 | Decision date | Not recorded |
 | Reason | Stated in the contribution guide |
 
@@ -36,6 +36,6 @@ expressed, the configuration model is extended instead.
 
 ## Evidence
 
-- [`CONTRIBUTING.md`](https://github.com/hector-ae21/octoform/blob/v0.6.0/CONTRIBUTING.md), "The one rule about the codebase"
-- [`classify.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/test/classify.test.ts): "a rule with an empty condition is a catch-all"
-- [`src/core/classify.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/core/classify.ts)
+- [`CONTRIBUTING.md`](https://github.com/hector-ae21/octoform/blob/v0.7.0/CONTRIBUTING.md), "The one rule about the codebase"
+- [`classify.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.7.0/test/classify.test.ts): "a rule with an empty condition is a catch-all"
+- [`src/core/classify.ts`](https://github.com/hector-ae21/octoform/blob/v0.7.0/src/core/classify.ts)

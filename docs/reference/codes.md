@@ -121,6 +121,7 @@ A blocked change has `blocked`, the reason in words, and `blockedCode`. A change
 | `reference.not-found` | A declared name matches nothing that exists or can be seen. |
 | `dependency.blocked` | It waits for a change that is blocked. |
 | `dependency.failed` | A change it depends on was not applied. |
+| `secret.unavailable` | The environment variable that holds the value is not set or is empty. Since `0.7.0`. |
 | `conflict.current-name` | The current name is not one the configuration renames from. |
 | `conflict.state` | What GitHub holds makes the change impossible as it stands. |
 
@@ -145,3 +146,10 @@ A change with a warning can be applied, and has a consequence to know first. It 
 | `rename.preserved` | The rename keeps what the old name is attached to. |
 | `workflow.affected` | Workflows of the repository stop working as they did. |
 | `change.irreversible` | Changing the configuration back does not undo it. |
+| `deploy-key.writes` | A deploy key that can write has the access of an admin member. Since `0.7.0`. |
+| `deploy-key.replaced` | A deploy key is removed and added again to change it. Since `0.7.0`. |
+| `pages.may-be-public` | A site of a repository that is not public may be public. Since `0.7.0`. |
+| `pages.no-certificate` | HTTPS cannot be enforced until the domain has a certificate. Since `0.7.0`. |
+| `security-configuration.moves` | Attaching takes repositories from another configuration. Since `0.7.0`. |
+| `webhook.plain-http` | A webhook delivers without encryption. Since `0.7.0`. |
+| `webhook.unverified-tls` | A webhook delivers without verifying the certificate of the receiver. Since `0.7.0`. |

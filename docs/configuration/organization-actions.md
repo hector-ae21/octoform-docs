@@ -134,14 +134,23 @@ exists, the short form is enough: `REGION: eu-west-1`.
 
 !!! danger "Variables are not secrets"
 
-    Plans, logs and saved plans show their values. Never put a credential in a variable.
+    Plans, logs and saved plans show their values. Put a credential in a
+    [secret](secrets.md) instead.
+
+## Secrets
+
+`organization.actions.secrets` holds the secrets of the organization, with the repositories
+that may use each one. See
+[secrets of an organization](secrets.md#secrets-of-an-organization).
+
+!!! info "Available since 0.7.0"
 
 ## Risk
 
 `retention_days` and changing only the value of a variable are ordinary changes. These are
 destructive, and need the matching authorization to apply:
 
-- removing a runner group or a variable
+- removing a runner group, a variable or a secret
 - lifting the workflow restriction of a runner group
 
 Everything else is sensitive, because it decides what code runs and with which access.
@@ -155,8 +164,9 @@ change. Octoform then reports that change as blocked and continues with the othe
 
 | To manage | Organization permission of the token |
 | --- | --- |
-| Everything except the next two | Administration |
+| Everything except the next three | Administration |
 | Runner groups | Self-hosted runners |
 | Variables | Variables |
+| Secrets | Secrets |
 
 A classic token needs `admin:org`.

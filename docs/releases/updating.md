@@ -9,6 +9,20 @@ Treat an Octoform update as a governance-tool change: review behavior first,
 validate configuration against the exact package, and observe a narrow scope
 before permitting mutation.
 
+## Updating to `0.7.0`
+
+From `0.6`, nothing in the configuration has to change. What is new is managed only when you
+declare it.
+
+| If you | Then |
+| --- | --- |
+| Saved a plan with an earlier version | Plan again |
+| Declare a secret scanning setting that your GitHub plan does not include | The change is reported as blocked and the run exits `4`. It was reported as applied and came back on the next run |
+| Change `deploy_from` of an environment from `protected_branches` to `any` with `apply --yes` | Add `--allow-destructive`. The change is destructive now |
+| Make a repository public and give it a Pages site in one run | Nothing. The site is made after the repository is public |
+| Want to manage secrets | Give the job the `OCTOFORM_SECRET_*` variables, and the token the [permission for secrets](../configuration/secrets.md#permissions) |
+| Want to manage webhooks of an organization | A classic token also needs [`admin:org_hook`](../configuration/webhooks.md#permissions) |
+
 ## Updating to `0.6.0`
 
 Configuration files keep working. Automation can need changes: check this list before you
@@ -102,11 +116,11 @@ Coming from `0.5.0`, read
 Install an exact version in a reviewed branch or isolated workspace:
 
 ```console
-npm install --save-exact @hector21/octoform@0.6.0
+npm install --save-exact @hector21/octoform@0.7.0
 ```
 
-This command shows the latest patch verified by the current `0.6`
-documentation publication. Replace it only with another `0.6.x` patch after
+This command shows the latest patch verified by the current `0.7`
+documentation publication. Replace it only with another `0.7.x` patch after
 reviewing its changelog entry.
 
 Run project tests and load every root configuration used in production. If a

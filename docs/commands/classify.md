@@ -1,6 +1,6 @@
 ---
 title: octoform classify
-description: Propose and optionally persist missing repository types with Octoform 0.6.
+description: Propose and optionally persist missing repository types with Octoform 0.7.
 ---
 
 # `octoform classify`

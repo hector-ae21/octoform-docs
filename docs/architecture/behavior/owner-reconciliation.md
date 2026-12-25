@@ -78,14 +78,19 @@ These are all the prerequisites a change can have, when the same run plans both:
 | A selection of actions or of repositories | The setting that allows a selection |
 | A ruleset, a missing branch, or a seed file | The default-branch rename |
 | Classic protection of a branch, or a seed file on it | The creation of the branch |
-| A pattern, app or variable of an environment | The creation of the environment |
+| A pattern, app, variable or secret of an environment | The creation of the environment |
+| A secret of an environment | The protection of that environment, and the branch protection and rulesets of the repository when only protected branches can deploy |
+| The Pages site of a repository | The creation of its branch |
+| Removing a security configuration | The changes that put another one in its place |
 | Any change in an archived repository | Unarchiving it |
 | Making a repository public | Its rulesets, branch protection, access and environments |
+| Its Pages site, and the settings GitHub takes only on a public repository | Making the repository public |
 | Archiving a repository | Every other change in it |
 
 If planning blocks one of those creations, what waits for it is blocked in the plan too.
 Making a repository public is the exception: it waits only for the protections that the run
-applies, because some of them exist only on public repositories.
+applies, because some of them exist only on public repositories. It does not wait for the variables
+and secrets of its environments, which protect nothing.
 
 One order is not guarded: an existing team that moves under a parent created in the same
 run. GitHub can refuse the move, and it is then reported as failed. Plan again.
