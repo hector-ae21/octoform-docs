@@ -25,3 +25,19 @@ test('builds publication artifacts without repeating browser verification', () =
   assert.match(publishWorkflow, /scripts\/validate-deployment\.mjs/u);
   assert.match(publishWorkflow, /scripts\/verify-pages\.mjs/u);
 });
+
+test('moves the current aliases and the latest release only for the highest line', () => {
+  const gated = publishWorkflow.match(
+    /if \[ "\$HIGHEST_LINE" = "true" \]; then\s+LINE_ALIASES=\(latest stable\)\s+fi/gu,
+  ) ?? [];
+  assert.equal(gated.length, 3);
+  assert.equal(publishWorkflow.match(/latest stable/gu)?.length, 3);
+  assert.match(
+    publishWorkflow,
+    /if \[ "\$HIGHEST_LINE" = "true" \]; then\s+mike set-default --branch gh-pages latest\s+fi/u,
+  );
+  assert.match(
+    publishWorkflow,
+    /if \[ "\$HIGHEST_LINE" = "true" \]; then\s+LATEST_FLAG="--latest"\s+fi/u,
+  );
+});

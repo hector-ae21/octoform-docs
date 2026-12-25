@@ -16,6 +16,21 @@ test('accepts an older immutable tree without moving current aliases', async (co
   await assert.doesNotReject(() => validateDeployment(fixture));
 });
 
+test('accepts a lower line published with its patch redirects only', async (context) => {
+  const fixture = await createFixture(context, { aliases: ['0.3.0'] });
+  await supersede(fixture);
+  await writeFile(
+    resolve(fixture.publishedDirectory, 'versions.json'),
+    JSON.stringify([
+      { version: '1.0', title: '1.0', aliases: ['latest', 'stable'] },
+      { version: fixture.version, title: fixture.version, aliases: fixture.aliases },
+    ]),
+  );
+  await mkdir(resolve(fixture.publishedDirectory, '1.0'));
+  await writeFile(resolve(fixture.publishedDirectory, '1.0', 'index.html'), 'Octoform');
+  await assert.doesNotReject(() => validateDeployment(fixture));
+});
+
 test('rejects a superseded line whose exit stays inside that line', async (context) => {
   const fixture = await createFixture(context, {
     aliases: [],

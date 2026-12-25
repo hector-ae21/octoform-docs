@@ -28,6 +28,7 @@ jobs:
       publication_tag: ${{ steps.release.outputs.publication_tag }}
       publication_version: ${{ steps.release.outputs.publication_version }}
       publish_documentation_line: ${{ steps.release.outputs.publish_documentation_line }}
+      highest_line: ${{ steps.redirects.outputs.highest_line }}
     steps:
       - name: Check out complete history
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -98,6 +99,7 @@ jobs:
         run: git fetch origin gh-pages:gh-pages
 
       - name: Convert exact patch paths to release-line redirects
+        id: redirects
         if: steps.release.outputs.publish_documentation_line == 'true'
         env:
           APPLICATION_LINE: ${{ steps.release.outputs.application_line }}
@@ -105,12 +107,13 @@ jobs:
         run: |
           git show gh-pages:versions.json > "$RUNNER_TEMP/versions.json"
           node --input-type=module --eval '
-            import { readFileSync, writeFileSync } from "node:fs";
-            import { collectPatchDocumentationPaths } from "./scripts/release-version.mjs";
+            import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
+            import { collectPatchDocumentationPaths, isHighestLine } from "./scripts/release-version.mjs";
             const versions = JSON.parse(readFileSync(process.argv[1], "utf8"));
             const paths = collectPatchDocumentationPaths(versions, process.argv[2]);
             const versionLines = paths.versions.join("\n");
             writeFileSync(process.argv[3], versionLines.length === 0 ? "" : `${versionLines}\n`);
+            appendFileSync(process.env.GITHUB_OUTPUT, `highest_line=${isHighestLine(versions, process.argv[2])}\n`);
             for (const redirect of paths.redirects) console.log(redirect);
           ' "$RUNNER_TEMP/versions.json" "$APPLICATION_LINE" \
             "$RUNNER_TEMP/legacy-patch-versions.txt" \
@@ -131,11 +134,18 @@ jobs:
         if: steps.release.outputs.publish_documentation_line == 'true'
         env:
           APPLICATION_LINE: ${{ steps.release.outputs.application_line }}
+          HIGHEST_LINE: ${{ steps.redirects.outputs.highest_line }}
         run: |
           mapfile -t PATCH_REDIRECTS < "$RUNNER_TEMP/legacy-patch-paths.txt"
+          LINE_ALIASES=()
+          if [ "$HIGHEST_LINE" = "true" ]; then
+            LINE_ALIASES=(latest stable)
+          fi
           mike deploy --branch gh-pages --alias-type redirect --update-aliases \
-            "$APPLICATION_LINE" "${PATCH_REDIRECTS[@]}" latest stable
-          mike set-default --branch gh-pages latest
+            "$APPLICATION_LINE" "${PATCH_REDIRECTS[@]}" "${LINE_ALIASES[@]}"
+          if [ "$HIGHEST_LINE" = "true" ]; then
+            mike set-default --branch gh-pages latest
+          fi
           git push origin gh-pages:gh-pages
 
       - name: Export the pushed Pages tree
@@ -149,10 +159,15 @@ jobs:
         if: steps.release.outputs.publish_documentation_line == 'true'
         env:
           APPLICATION_LINE: ${{ steps.release.outputs.application_line }}
+          HIGHEST_LINE: ${{ steps.redirects.outputs.highest_line }}
         run: |
           mapfile -t PATCH_REDIRECTS < "$RUNNER_TEMP/legacy-patch-paths.txt"
+          LINE_ALIASES=()
+          if [ "$HIGHEST_LINE" = "true" ]; then
+            LINE_ALIASES=(latest stable)
+          fi
           node scripts/validate-deployment.mjs site "$RUNNER_TEMP/octoform-pages" \
-            "$APPLICATION_LINE" "${PATCH_REDIRECTS[@]}" latest stable
+            "$APPLICATION_LINE" "${PATCH_REDIRECTS[@]}" "${LINE_ALIASES[@]}"
 
       - name: Configure GitHub Pages
         if: steps.release.outputs.publish_documentation_line == 'true'
@@ -212,10 +227,15 @@ jobs:
         env:
           APPLICATION_LINE: ${{ needs.build.outputs.application_line }}
           APPLICATION_VERSION: ${{ needs.build.outputs.application_version }}
+          HIGHEST_LINE: ${{ needs.build.outputs.highest_line }}
           PAGE_URL: ${{ needs.deploy.outputs.page_url }}
         run: |
+          LINE_ALIASES=()
+          if [ "$HIGHEST_LINE" = "true" ]; then
+            LINE_ALIASES=(latest stable)
+          fi
           node scripts/verify-pages.mjs "$PAGE_URL" "$APPLICATION_LINE" \
-            "$APPLICATION_VERSION" latest stable
+            "$APPLICATION_VERSION" "${LINE_ALIASES[@]}"
 
       - name: Create GitHub Release
         env:
@@ -223,14 +243,14 @@ jobs:
           APPLICATION_LINE: ${{ needs.build.outputs.application_line }}
           PUBLICATION_TAG: ${{ needs.build.outputs.publication_tag }}
           PUBLICATION_VERSION: ${{ needs.build.outputs.publication_version }}
-          PUBLISH_DOCUMENTATION_LINE: ${{ needs.build.outputs.publish_documentation_line }}
+          HIGHEST_LINE: ${{ needs.build.outputs.highest_line }}
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "$PUBLICATION_TAG" > /dev/null 2>&1; then
             echo "Release $PUBLICATION_TAG already exists."
           else
             LATEST_FLAG="--latest=false"
-            if [ "$PUBLISH_DOCUMENTATION_LINE" = "true" ]; then
+            if [ "$HIGHEST_LINE" = "true" ]; then
               LATEST_FLAG="--latest"
             fi
             gh release create "$PUBLICATION_TAG" --verify-tag --generate-notes \
