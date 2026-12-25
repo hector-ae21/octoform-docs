@@ -2548,6 +2548,8 @@
       
         
       
+        
+      
     
     
     
@@ -2603,6 +2605,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../init/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Init
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -2875,6 +2905,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="inspect config">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-each-value-comes-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where each value comes from
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3654,6 +3701,8 @@
       
         
       
+        
+      
     
     
     
@@ -4199,6 +4248,34 @@
     
   
     UC-18 editConfiguration()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/requirements/use-cases/init-configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UC-19 initConfiguration()
   
 
     
@@ -6125,6 +6202,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="inspect config">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-each-value-comes-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where each value comes from
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -6224,10 +6318,11 @@
 inferring the answer from a plan. None of them mutates anything.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">octoform inspect config       --config octoform.yml</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">octoform inspect config       --config octoform.yml --owner example-org --format json</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">octoform inspect capabilities --config octoform.yml</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="go">octoform inspect capabilities --config octoform.yml --repo example-service</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="go">octoform inspect members      --config octoform.yml</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="go">octoform inspect apps         --config octoform.yml</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">octoform inspect config       --config octoform.yml --repo example-service</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="go">octoform inspect capabilities --config octoform.yml</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="go">octoform inspect capabilities --config octoform.yml --repo example-service</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="go">octoform inspect members      --config octoform.yml</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="go">octoform inspect apps         --config octoform.yml</span>
 </span></code></pre></div>
 <h2 id="inspect-config"><code>inspect config</code><a class="headerlink" href="#inspect-config" title="Permanent link">&para;</a></h2>
 <p>Prints the fully resolved configuration for the selected accounts: imports
@@ -6236,21 +6331,43 @@ guarantee <a href="../config/"><code>config validate</code></a> makes — it nee
 <p>Use it when a repository is getting a setting you did not expect, or is not
 getting one you did. The resolved shape shows which values survived
 precedence, without having to trace the layers by hand.</p>
-<p>It shows the final resolved shape only. Which layer each value came from —
-root defaults, an account's own defaults, a type, a repository entry — is not
-reported in this release: the resolver does not track that per field.</p>
+<h3 id="where-each-value-comes-from">Where each value comes from<a class="headerlink" href="#where-each-value-comes-from" title="Permanent link">&para;</a></h3>
+<div class="admonition info">
+<p class="admonition-title">Available since 1.1.0</p>
+</div>
+<p><code>--repo &lt;name&gt;</code> shows the policy of one repository, and which layer and file decided each value:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">octoform inspect config --config octoform.yml --repo example-service</span>
+</span></code></pre></div>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>=== example-org ===
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>Repository: example-service
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  type: library
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>  merge.allow_rebase: false              from types.library in shared.yml
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>  merge.delete_branch_on_merge: true     from owners.example-org.defaults in octoform.yml
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>  repo.homepage: (unset)                 canceled by owners.example-org.repos.example-service in octoform.yml
+</span></code></pre></div>
+<ul>
+<li>To change a value, edit the layer it names, or declare it in a layer that
+  <a href="../../configuration/selection-and-precedence/">wins over it</a>.</li>
+<li><code>canceled by</code> means that a <code>null</code> there stops managing what a wider layer declared.</li>
+<li>A list has one line, because a layer replaces it whole.</li>
+</ul>
+<p>The command stays offline, so it does not know a type that is only stored on GitHub. When the configuration does not say
+the type of the repository, give it with <code>--type</code>:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="go">octoform inspect config --config octoform.yml --repo example-service --type library</span>
+</span></code></pre></div>
+<p>With several accounts, choose one with <code>--owner</code>, or write <code>--repo owner/name</code>.</p>
 <h2 id="inspect-capabilities"><code>inspect capabilities</code><a class="headerlink" href="#inspect-capabilities" title="Permanent link">&para;</a></h2>
 <p>Prints, for each selected account, what Octoform resolved about it and what it
 can therefore do. This one does contact GitHub, because that is where the
 evidence is.</p>
-<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Organization: example-org (id 12345678) — team plan
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  organization-wide rulesets: available
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  no declarations that do not apply to this owner
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>Personal account: example-personal (id 87654321)
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>  organization-wide rulesets: not available
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>  declarations that do not apply to this owner:
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    classify.property: &quot;example-personal&quot; is a personal account, so &quot;classify.property&quot; does not apply: custom properties are an organization-only feature, so repository types come from the &quot;repos&quot; entries in the configuration file instead.
+<div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Organization: example-org (id 12345678) — team plan
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  organization-wide rulesets: available
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  no declarations that do not apply to this owner
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>Personal account: example-personal (id 87654321)
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>  organization-wide rulesets: not available
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>  declarations that do not apply to this owner:
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    classify.property: &quot;example-personal&quot; is a personal account, so &quot;classify.property&quot; does not apply: custom properties are an organization-only feature, so repository types come from the &quot;repos&quot; entries in the configuration file instead.
 </span></code></pre></div>
 <p>Each line is evidence, not a guess:</p>
 <ul>
@@ -6277,7 +6394,7 @@ change that.</p>
 <h3 id="one-repository-at-a-time">One repository at a time<a class="headerlink" href="#one-repository-at-a-time" title="Permanent link">&para;</a></h3>
 <p><code>--repo &lt;name&gt;</code> narrows the ruleset question to one repository and reports what
 answered it:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="go">octoform inspect capabilities --config octoform.yml --repo example-service</span>
+<div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="go">octoform inspect capabilities --config octoform.yml --repo example-service</span>
 </span></code></pre></div>
 <p>Private-repository ruleset availability is decided per repository from a
 read-only probe of the default branch's protection, so asking about the account
@@ -6295,12 +6412,12 @@ no part of it.</p>
 </div>
 <p>Lists the GitHub Apps installed in the organization: the repositories each one reaches, its
 permissions, its events, when it was installed, and whether it is suspended.</p>
-<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Organization: example-org
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  example-deployer (installation 12345678)
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    repositories: selected
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    permissions: contents: read, deployments: write
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    events: deployment
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    installed 2026-03-02T09:14:00Z, updated 2026-11-20T16:40:00Z
+<div class="highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Organization: example-org
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>  example-deployer (installation 12345678)
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    repositories: selected
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    permissions: contents: read, deployments: write
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    events: deployment
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    installed 2026-03-02T09:14:00Z, updated 2026-11-20T16:40:00Z
 </span></code></pre></div>
 <p>Octoform does not install, change or remove apps. A classic token needs <code>admin:org</code>.</p>
 <h2 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h2>

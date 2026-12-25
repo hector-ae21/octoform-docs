@@ -1,11 +1,13 @@
 [
   {
     "version": "1.x",
-    "title": "1.x (1.0.1)",
+    "title": "1.x (1.1.0)",
     "aliases": [
       "1.0.1",
-      "latest",
-      "stable"
+      "1.1",
+      "stable",
+      "1.1.0",
+      "latest"
     ]
   },
   {

@@ -18,7 +18,7 @@
         <link rel="prev" href="../configuration/files/">
       
       
-        <link rel="next" href="audit/">
+        <link rel="next" href="init/">
       
       
         
@@ -2548,6 +2548,8 @@
       
         
       
+        
+      
     
     
     
@@ -2603,6 +2605,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="init/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Init
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3524,6 +3554,8 @@
       
         
       
+        
+      
     
     
     
@@ -4069,6 +4101,34 @@
     
   
     UC-18 editConfiguration()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/requirements/use-cases/init-configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UC-19 initConfiguration()
   
 
     
@@ -6076,39 +6136,40 @@
 <p>Octoform separates observation, planning, confirmation, and mutation into
 explicit commands. Start with a read-only command and narrow the account and
 repository set before introducing writes.</p>
-<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>octoform audit      [--config &lt;path&gt;] [--owner &lt;login&gt;]... [--repo &lt;name&gt;] [--strict] [--fail-fast]
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>octoform plan       [--config &lt;path&gt;] [--owner &lt;login&gt;]... [--repo &lt;name&gt;] [--type &lt;type&gt;] [--strict]
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>                    [--concurrency &lt;n&gt;] [--fail-fast] [--out &lt;path&gt;] [--expires-in &lt;minutes&gt;]
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>octoform apply      [--config &lt;path&gt;] [--owner &lt;login&gt;]... [--repo &lt;name&gt;] [--type &lt;type&gt;] [--yes]
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>                    [--allow-destructive] [--strict] [--concurrency &lt;n&gt;] [--fail-fast]
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>octoform apply      --plan &lt;path&gt; [--config &lt;path&gt;] [--yes] [--allow-destructive] [--concurrency &lt;n&gt;]
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>octoform edit set   &lt;key&gt; [&lt;value&gt;] [--from &lt;file&gt;] [--repo &lt;name&gt;]
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>octoform edit unset &lt;key&gt; [--repo &lt;name&gt;]
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>octoform edit team     &lt;create|update|delete|add|remove&gt; --team &lt;slug&gt;
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>octoform edit role     &lt;grant|revoke&gt; --role &lt;role&gt; (--user &lt;login&gt; | --team &lt;slug&gt;)
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>octoform edit access   &lt;grant|revoke&gt; --repo &lt;name&gt; (--user &lt;login&gt; | --team &lt;slug&gt;)
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>octoform edit property &lt;set|unset|define|delete&gt; --property &lt;name&gt;
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>octoform edit ruleset  &lt;create|update&gt; --ruleset &lt;name&gt; --from &lt;file&gt; [--repo &lt;name&gt;]
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>octoform classify   [--config &lt;path&gt;] [--owner &lt;login&gt;]... [--apply] [--yes] [--strict] [--fail-fast]
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>octoform properties sync [--config &lt;path&gt;] [--owner &lt;login&gt;]... [--yes] [--strict] [--fail-fast]
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>octoform config validate [--config &lt;path&gt;]
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>octoform config migrate  [--config &lt;path&gt;] [--write]
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>octoform inspect config       [--config &lt;path&gt;] [--owner &lt;login&gt;]...
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>octoform inspect capabilities [--config &lt;path&gt;] [--owner &lt;login&gt;]... [--repo &lt;name&gt;] [--strict] [--fail-fast]
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>octoform inspect members      [--config &lt;path&gt;] [--owner &lt;login&gt;]... [--strict] [--fail-fast]
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>octoform inspect apps         [--config &lt;path&gt;] [--owner &lt;login&gt;]... [--strict] [--fail-fast]
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>octoform members invite  --user &lt;login&gt; [--role &lt;role&gt;] [--config &lt;path&gt;] [--owner &lt;login&gt;] [--yes] [--strict]
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>octoform members remove  --user &lt;login&gt; [--config &lt;path&gt;] [--owner &lt;login&gt;] [--yes] [--allow-destructive]
-</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>                         [--strict]
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>octoform members convert --user &lt;login&gt; [--config &lt;path&gt;] [--owner &lt;login&gt;] [--yes] [--allow-destructive]
-</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>                         [--strict]
-</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>octoform ops members   &lt;invite|remove|convert|withdraw&gt; --user &lt;login&gt;
-</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>octoform ops workflow  &lt;dispatch|enable|disable&gt; --repo &lt;name&gt; --workflow &lt;file|id&gt; [--ref &lt;ref&gt;]
-</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>                       [--input &lt;name=value&gt;]...
-</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>octoform ops run       &lt;cancel|rerun&gt; --repo &lt;name&gt; --run &lt;id&gt; [--failed]
-</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>octoform ops runners   &lt;list|remove&gt; [--repo &lt;name&gt;] [--runner &lt;name&gt;]
-</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>octoform ops webhooks  &lt;deliveries|redeliver&gt; --url &lt;address&gt; [--repo &lt;name&gt;] [--delivery &lt;id&gt;]
-</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>octoform ops interactions &lt;show|limit|clear&gt; [--repo &lt;name&gt;] [--to &lt;group&gt;] [--for &lt;duration&gt;]
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>octoform init       --owner &lt;login&gt; [--repo &lt;name&gt;]... [--out &lt;path&gt;] [--include &lt;labels|milestones&gt;]...
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>octoform audit      [--config &lt;path&gt;] [--owner &lt;login&gt;]... [--repo &lt;name&gt;] [--strict] [--fail-fast]
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>octoform plan       [--config &lt;path&gt;] [--owner &lt;login&gt;]... [--repo &lt;name&gt;] [--type &lt;type&gt;] [--strict]
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>                    [--concurrency &lt;n&gt;] [--fail-fast] [--out &lt;path&gt;] [--expires-in &lt;minutes&gt;]
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>octoform apply      [--config &lt;path&gt;] [--owner &lt;login&gt;]... [--repo &lt;name&gt;] [--type &lt;type&gt;] [--yes]
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>                    [--allow-destructive] [--strict] [--concurrency &lt;n&gt;] [--fail-fast]
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>octoform apply      --plan &lt;path&gt; [--config &lt;path&gt;] [--yes] [--allow-destructive] [--concurrency &lt;n&gt;]
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>octoform edit set   &lt;key&gt; [&lt;value&gt;] [--from &lt;file&gt;] [--repo &lt;name&gt;]
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>octoform edit unset &lt;key&gt; [--repo &lt;name&gt;]
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>octoform edit team     &lt;create|update|delete|add|remove&gt; --team &lt;slug&gt;
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>octoform edit role     &lt;grant|revoke&gt; --role &lt;role&gt; (--user &lt;login&gt; | --team &lt;slug&gt;)
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>octoform edit access   &lt;grant|revoke&gt; --repo &lt;name&gt; (--user &lt;login&gt; | --team &lt;slug&gt;)
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>octoform edit property &lt;set|unset|define|delete&gt; --property &lt;name&gt;
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>octoform edit ruleset  &lt;create|update&gt; --ruleset &lt;name&gt; --from &lt;file&gt; [--repo &lt;name&gt;]
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>octoform classify   [--config &lt;path&gt;] [--owner &lt;login&gt;]... [--apply] [--yes] [--strict] [--fail-fast]
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>octoform properties sync [--config &lt;path&gt;] [--owner &lt;login&gt;]... [--yes] [--strict] [--fail-fast]
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>octoform config validate [--config &lt;path&gt;]
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>octoform config migrate  [--config &lt;path&gt;] [--write]
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>octoform inspect config       [--config &lt;path&gt;] [--owner &lt;login&gt;]... [--repo &lt;name&gt;] [--type &lt;type&gt;]
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>octoform inspect capabilities [--config &lt;path&gt;] [--owner &lt;login&gt;]... [--repo &lt;name&gt;] [--strict] [--fail-fast]
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>octoform inspect members      [--config &lt;path&gt;] [--owner &lt;login&gt;]... [--strict] [--fail-fast]
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>octoform inspect apps         [--config &lt;path&gt;] [--owner &lt;login&gt;]... [--strict] [--fail-fast]
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>octoform members invite  --user &lt;login&gt; [--role &lt;role&gt;] [--config &lt;path&gt;] [--owner &lt;login&gt;] [--yes] [--strict]
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>octoform members remove  --user &lt;login&gt; [--config &lt;path&gt;] [--owner &lt;login&gt;] [--yes] [--allow-destructive]
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>                         [--strict]
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>octoform members convert --user &lt;login&gt; [--config &lt;path&gt;] [--owner &lt;login&gt;] [--yes] [--allow-destructive]
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>                         [--strict]
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>octoform ops members   &lt;invite|remove|convert|withdraw&gt; --user &lt;login&gt;
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>octoform ops workflow  &lt;dispatch|enable|disable&gt; --repo &lt;name&gt; --workflow &lt;file|id&gt; [--ref &lt;ref&gt;]
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>                       [--input &lt;name=value&gt;]...
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>octoform ops run       &lt;cancel|rerun&gt; --repo &lt;name&gt; --run &lt;id&gt; [--failed]
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>octoform ops runners   &lt;list|remove&gt; [--repo &lt;name&gt;] [--runner &lt;name&gt;]
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>octoform ops webhooks  &lt;deliveries|redeliver&gt; --url &lt;address&gt; [--repo &lt;name&gt;] [--delivery &lt;id&gt;]
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>octoform ops interactions &lt;show|limit|clear&gt; [--repo &lt;name&gt;] [--to &lt;group&gt;] [--for &lt;duration&gt;]
 </span></code></pre></div>
 <p>Every command also takes <code>--format &lt;text|json&gt;</code>. The operations of <code>ops</code> also take <code>--config</code>,
 <code>--owner</code>, <code>--strict</code> and, when they write, <code>--yes</code>. The <code>edit</code> commands also take <code>--config</code>,
@@ -6124,6 +6185,11 @@ repository set before introducing writes.</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="init/"><code>init</code></a></td>
+<td>Write a configuration from what an account already has</td>
+<td>Never</td>
+</tr>
 <tr>
 <td><a href="audit/"><code>audit</code></a></td>
 <td>Inventory repositories and report compliance findings</td>
@@ -6166,7 +6232,7 @@ repository set before introducing writes.</p>
 </tr>
 <tr>
 <td><a href="inspect/"><code>inspect config</code></a></td>
-<td>Print the fully resolved configuration for the selection</td>
+<td>Print the fully resolved configuration, or where each value of a repository comes from</td>
 <td>Never</td>
 </tr>
 <tr>

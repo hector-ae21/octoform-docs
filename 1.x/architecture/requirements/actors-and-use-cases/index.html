@@ -2538,6 +2538,8 @@
       
         
       
+        
+      
     
     
     
@@ -2590,6 +2592,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../commands/init/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Init
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3642,6 +3672,8 @@
       
         
       
+        
+      
     
     
     
@@ -4187,6 +4219,34 @@
     
   
     UC-18 editConfiguration()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use-cases/init-configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UC-19 initConfiguration()
   
 
     
@@ -6277,9 +6337,11 @@ it has not first resolved.</p>
 <h2 id="github-facing-governance">GitHub-facing governance<a class="headerlink" href="#github-facing-governance" title="Permanent link">&para;</a></h2>
 <p>An arrow to a group means that the actor reaches every use case in it.</p>
 <div aria-label="Scrollable UML use-case diagram of GitHub-facing Octoform governance goals" class="octoform-diagram" role="region" tabindex="0">
-<p><img alt="UML use-case diagram connecting a repository operator and a change reviewer to five groups of goals: reads only, planned change, repository typing, membership, and operations" src="../../../assets/diagrams/governance-use-cases.svg" /></p>
+<p><img alt="UML use-case diagram connecting a repository operator and a change reviewer to five groups of goals: reads only, among them writing a first configuration, planned change, repository typing, membership, and operations" src="../../../assets/diagrams/governance-use-cases.svg" /></p>
 </div>
 <p><a href="../../../assets/diagrams/sources/governance-use-cases.puml">Open the PlantUML source</a></p>
+<p><code>initConfiguration()</code> belongs to the group that only reads, because GitHub does not change. It writes one local
+file, and it plans that file before it does.</p>
 <p>Four relationships connect planning and applying:</p>
 <ul>
 <li><code>applyPlan()</code> <strong>includes</strong> <code>planChanges()</code>. Applying is never a separate
@@ -6316,7 +6378,7 @@ because a change that reaches every repository an account owns should never be
 the one thing nobody saw a diff for.</p>
 <h2 id="non-interactive-use">Non-interactive use<a class="headerlink" href="#non-interactive-use" title="Permanent link">&para;</a></h2>
 <div aria-label="Scrollable UML use-case diagram of non-interactive Octoform use" class="octoform-diagram" role="region" tabindex="0">
-<p><img alt="UML use-case diagram connecting an automation workflow and an integrating application to the ten use cases that run without a prompt, classifyRepositories() among them while it only proposes, and the eight that need --yes" src="../../../assets/diagrams/automation-use-cases.svg" /></p>
+<p><img alt="UML use-case diagram connecting an automation workflow and an integrating application to the eleven use cases that run without a prompt, classifyRepositories() among them while it only proposes, and the eight that need --yes" src="../../../assets/diagrams/automation-use-cases.svg" /></p>
 </div>
 <p><a href="../../../assets/diagrams/sources/automation-use-cases.puml">Open the PlantUML source</a></p>
 <p>An automation workflow is not given its own set of goals, because it does not

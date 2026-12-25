@@ -165,6 +165,10 @@
          <lastmod>2026-12-25</lastmod>
     </url>
     <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/init-configuration/</loc>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
          <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/inspect-apps/</loc>
          <lastmod>2026-12-25</lastmod>
     </url>
@@ -290,6 +294,10 @@
     </url>
     <url>
          <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/execution-contract/</loc>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
+         <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/init/</loc>
          <lastmod>2026-12-25</lastmod>
     </url>
     <url>

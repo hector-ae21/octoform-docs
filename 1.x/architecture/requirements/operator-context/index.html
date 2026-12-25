@@ -2538,6 +2538,8 @@
       
         
       
+        
+      
     
     
     
@@ -2590,6 +2592,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../commands/init/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Init
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3622,6 +3652,8 @@
       
         
       
+        
+      
     
     
     
@@ -4167,6 +4199,34 @@
     
   
     UC-18 editConfiguration()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use-cases/init-configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UC-19 initConfiguration()
   
 
     
@@ -6282,6 +6342,8 @@ changed too. It plans before it asks, and applies only what the edit causes.</p>
 its properties, rulesets, teams and roles — does go through
 <code>PLAN_PRESENTED</code>, because a setting that reaches every repository an account
 owns should never be the one thing nobody saw a diff for.</p>
+<p><code>initConfiguration()</code> is the only one that needs GitHub to reach <code>CONFIGURATION_RESOLVED</code>. The others work on a file that
+somebody wrote.</p>
 <h2 id="self-transitions-are-not-idle">Self-transitions are not idle<a class="headerlink" href="#self-transitions-are-not-idle" title="Permanent link">&para;</a></h2>
 <p>Three transitions return to the state they left, and each says something.</p>
 <ul>

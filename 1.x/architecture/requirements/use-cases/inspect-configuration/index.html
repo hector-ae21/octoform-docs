@@ -2538,6 +2538,8 @@
       
         
       
+        
+      
     
     
     
@@ -2590,6 +2592,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../commands/init/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Init
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3520,6 +3550,8 @@
       
         
       
+        
+      
     
     
     
@@ -3730,10 +3762,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-this-use-case-deliberately-does-not-answer" class="md-nav__link">
+  <a href="#two-questions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What this use case deliberately does not answer
+        Two questions
       
     </span>
   </a>
@@ -4211,6 +4243,34 @@
     
   
     UC-18 editConfiguration()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../init-configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UC-19 initConfiguration()
   
 
     
@@ -6174,10 +6234,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-this-use-case-deliberately-does-not-answer" class="md-nav__link">
+  <a href="#two-questions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What this use case deliberately does not answer
+        Two questions
       
     </span>
   </a>
@@ -6340,16 +6400,11 @@
 </tr>
 </tbody>
 </table>
-<h2 id="what-this-use-case-deliberately-does-not-answer">What this use case deliberately does not answer<a class="headerlink" href="#what-this-use-case-deliberately-does-not-answer" title="Permanent link">&para;</a></h2>
-<p>It shows the final resolved shape only. Which layer contributed each value —
-root defaults, an account's own defaults, a type, a repository entry — is not
-reported in this release, because the resolver does not track provenance per
-field.</p>
-<p>That limit is recorded here rather than hidden, because it changes how the use
-case is used. It answers "what will apply?" but not "why did this win?". For
-the second question, read
-<a href="../../../../configuration/selection-and-precedence/">selection and precedence</a>
-and trace the layers by hand.</p>
+<h2 id="two-questions">Two questions<a class="headerlink" href="#two-questions" title="Permanent link">&para;</a></h2>
+<p>"What will apply?" is answered for a whole account. "Why did this win?" is answered for one repository, since
+<code>1.1.0</code>: with <code>--repo</code>, each value names the layer and the file that decided it.</p>
+<p>It stays offline, so it does not know a type that is only stored on GitHub. The operator can give it. See
+<a href="../../../../commands/inspect/#where-each-value-comes-from">where each value comes from</a>.</p>
 <h2 id="why-nothing-is-redacted">Why nothing is redacted<a class="headerlink" href="#why-nothing-is-redacted" title="Permanent link">&para;</a></h2>
 <p>A configuration that contains a value or a key shaped like an issued
 credential does not load, in this use case or in any other. The refusal happens
