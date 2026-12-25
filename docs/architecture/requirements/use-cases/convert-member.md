@@ -13,7 +13,7 @@ description: Specification of the confirmed write use case that turns one organi
 | Name | `convertMember()` |
 | Primary actor | Repository operator |
 | Goal | Turn one named member into an outside collaborator |
-| Precondition | The selected account is an organization; the named person is a member; the token can administer its membership |
+| Precondition | One organization is selected; the named person is a member; the token can administer its membership |
 | Successful postcondition | Exactly one membership was converted, and what the person keeps was stated |
 | Failure postcondition | Nothing was converted, and the reason is a guard, a non-member, or GitHub's refusal |
 | Command | `octoform members convert --user <login>` |
@@ -36,7 +36,7 @@ description: Specification of the confirmed write use case that turns one organi
 | 2 | Octoform | Applies the same two refusals a removal does |
 | 3 | Octoform | Refuses somebody who is not a member, and reports somebody who is already an outside collaborator without changing anything |
 | 4 | Octoform | States that they stop being a member and keep only the repositories their current teams allow |
-| 5 | Repository operator | Confirms, or has already done so with `--yes` |
+| 5 | Repository operator | Types the login of the account, or has already authorized it with `--yes --allow-destructive` |
 | 6 | Octoform | Converts them and reports the outcome |
 
 ## A narrowing that is still a departure

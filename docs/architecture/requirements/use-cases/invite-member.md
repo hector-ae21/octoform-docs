@@ -13,7 +13,7 @@ description: Specification of the confirmed write use case that invites exactly 
 | Name | `inviteMember()` |
 | Primary actor | Repository operator |
 | Goal | Invite one named person to the organization |
-| Precondition | The selected account is an organization; the token can administer its membership |
+| Precondition | One organization is selected; the token can administer its membership |
 | Successful postcondition | Exactly one invitation was sent, or the person was already a member or already invited |
 | Failure postcondition | Nothing was sent, and the reason names the login, the role, or GitHub's refusal |
 | Command | `octoform members invite --user <login> [--role <role>]` |

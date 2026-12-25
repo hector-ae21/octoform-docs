@@ -9,6 +9,18 @@ Treat an Octoform update as a governance-tool change: review behavior first,
 validate configuration against the exact package, and observe a narrow scope
 before permitting mutation.
 
+## Updating to `0.8.0`
+
+Configuration files need no change, and nothing new is managed until you declare it.
+
+| If you… | Then |
+| --- | --- |
+| Declare several accounts and use a `members` command that writes | Name one with `--owner` |
+| Run `members remove` or `members convert` with `--yes` | Add `--allow-destructive` |
+| Call `removeMember` or `convertMember` from a program | Pass `allowDestructive` beside `yes` |
+| Use saved plans | Make them again |
+| Want to run a workflow, remove a runner or limit interactions | See the [operations](../commands/ops.md) |
+
 ## Updating to `0.7.0`
 
 From `0.6`, nothing in the configuration has to change. What is new is managed only when you
@@ -116,11 +128,11 @@ Coming from `0.5.0`, read
 Install an exact version in a reviewed branch or isolated workspace:
 
 ```console
-npm install --save-exact @hector21/octoform@0.7.0
+npm install --save-exact @hector21/octoform@0.8.0
 ```
 
-This command shows the latest patch verified by the current `0.7`
-documentation publication. Replace it only with another `0.7.x` patch after
+This command shows the latest patch verified by the current `0.8`
+documentation publication. Replace it only with another `0.8.x` patch after
 reviewing its changelog entry.
 
 Run project tests and load every root configuration used in production. If a

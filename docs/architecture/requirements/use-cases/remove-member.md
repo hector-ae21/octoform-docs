@@ -13,7 +13,7 @@ description: Specification of the confirmed write use case that removes one pers
 | Name | `removeMember()` |
 | Primary actor | Repository operator |
 | Goal | Take one named person out of the organization |
-| Precondition | The selected account is an organization; the token can administer its membership |
+| Precondition | One organization is selected; the token can administer its membership |
 | Successful postcondition | Exactly one membership was removed or one invitation withdrawn, and what survives it was stated |
 | Failure postcondition | Nothing was removed, and the reason is either a guard or GitHub's refusal |
 | Command | `octoform members remove --user <login>` |
@@ -35,7 +35,7 @@ description: Specification of the confirmed write use case that removes one pers
 | 1 | Repository operator | Names one login |
 | 2 | Octoform | Refuses the only remaining owner, and refuses the account this run is authenticated as |
 | 3 | Octoform | States which of the two states it found — an active membership or an unanswered invitation — and what will be lost |
-| 4 | Repository operator | Confirms, or has already done so with `--yes` |
+| 4 | Repository operator | Types the login of the account, or has already authorized it with `--yes --allow-destructive` |
 | 5 | Octoform | Removes them, and states that any membership held through an enterprise team is unaffected |
 
 ## The two guards

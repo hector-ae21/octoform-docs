@@ -49,7 +49,10 @@ needs:
 | `audit`, `plan`, `apply`, `classify` | `repo` |
 | `classify --apply`, `properties sync` | `repo`, `admin:org` |
 | `inspect members` | `read:org` |
-| `members invite`, `members remove`, `members convert` | `admin:org` |
+| `inspect apps`, `members`, `ops members` | `admin:org` |
+| `ops` on a repository | `repo` |
+| `ops runners`, `ops interactions` on an organization | `admin:org` |
+| `ops webhooks` on an organization | `admin:org_hook` |
 
 Those coarse scopes do not describe minimum fine-grained permissions. Applying
 an [`organization` block](../configuration/organization.md) also takes
@@ -115,7 +118,7 @@ environment reviewers that are teams still take Members (read).
 ### The generated permission model
 
 `permissions.json` is attached to every
-[application Release](https://github.com/hector-ae21/octoform/releases/tag/v0.7.0)
+[application Release](https://github.com/hector-ae21/octoform/releases/tag/v0.8.0)
 and states, per route and per capability, which classic scope or fine-grained
 profile it needs, and whether the route is a read or a write. It is not part of
 the npm package.

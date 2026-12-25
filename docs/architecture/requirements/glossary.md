@@ -1,6 +1,6 @@
 ---
 title: Glossary
-description: One precise definition for each term used by the Octoform 0.7 documentation.
+description: One precise definition for each term used by the Octoform 0.8 documentation.
 ---
 
 # Glossary
@@ -71,6 +71,7 @@ Each term has one meaning in these pages. Names in `code` are types of the
 | Outcome | The end of an accepted change: `applied`, `failed` or `blocked`. |
 | Exit class | The number a command ends with, from `0` to `5`. The [execution contract](../../commands/execution-contract.md) defines each one. |
 | Convergence | Planning again after an apply finds nothing to do. |
+| Operation | Something done once because a person asked for it, such as running a workflow. It is not a change: no plan holds it, and `apply` never does it. |
 
 ## Organization
 
@@ -82,6 +83,6 @@ Each term has one meaning in these pages. Names in `code` are types of the
 | Custom property | A field the organization defines and each repository answers. The definition and the value are declared in different places. |
 | Ruleset | A named set of rules for branches, tags or pushes, on one repository or across the organization. |
 | Runner group | A named set of self-hosted runners, with the repositories and workflows that can use it. |
-| Secret | A value that workflows or Dependabot can use and nobody can read back from GitHub. |
+| Secret | A value that workflows, Dependabot or Codespaces can use and nobody can read back from GitHub. |
 | Variable | A value that is not secret and that workflows can read, on a repository, an environment or the organization. |
 | Base permission | What every member can do in every repository of the organization. |

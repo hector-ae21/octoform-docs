@@ -34,7 +34,8 @@ state removeMember as "UC-14 removeMember()" {
 
   Asking --> Removing
   note on link
-  <b>Repository operator</b> confirms, unless --yes already did
+  <b>Repository operator</b> types the login of the account,
+  unless --allow-destructive already did
   end note
 
   Removing --> [*]

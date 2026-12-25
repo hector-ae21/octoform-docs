@@ -1,11 +1,11 @@
 ---
 title: Reference
-description: Audited behavior, public programmatic exports, and GitHub API coverage for Octoform 0.7.
+description: Audited behavior, public programmatic exports, and GitHub API coverage for Octoform 0.8.
 ---
 
 # Reference
 
-Reference pages describe the Octoform `0.7` contract. Guides explain how to
+Reference pages describe the Octoform `0.8` contract. Guides explain how to
 operate it; this section records the contract, patch availability, and
 evidence.
 
@@ -75,7 +75,7 @@ That table names the entry point of each area rather than every export. The
 list.
 
 Prefer the CLI unless an integration already owns authentication, complete
-repository observation, output, and error handling. The latest verified `0.7`
+repository observation, output, and error handling. The latest verified `0.8`
 patch publishes that reference and checksummed configuration, CLI, capability,
 permission, and API manifests.
 
@@ -91,7 +91,15 @@ permission, and API manifests.
 - GraphQL transport: used to read and write four repository settings, and to
   write `features.discussions`; requested only when a policy manages one of
   them.
-- Documentation line: `0.7`; latest verified application patch: `0.7.0`.
+- Documentation line: `0.8`; latest verified application patch: `0.8.0`.
+
+## What changed in `0.8.0`
+
+For programmatic callers:
+
+- **Members.** `removeMember` and `convertMember` need `allowDestructive` beside `yes`.
+- **Types.** The package exports the types of the operations, Copilot code review and the pull
+  request cap.
 
 ## What changed in `0.7.0`
 
@@ -203,4 +211,4 @@ The [0.3.1 behavior baseline](v0.3.1-baseline.md) remains the audited
 implementation evidence for the `0.3` line, which stays published. Consult the
 [changelog](../releases/changelog.md) for patch-level availability.
 
-[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v0.7.0/api.json
+[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v0.8.0/api.json

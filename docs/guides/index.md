@@ -84,6 +84,7 @@ owner and repositories you intend to govern.
 | When you need to... | Continue with... |
 | --- | --- |
 | Install Octoform and produce a first read-only plan | [Quick start](../getting-started/index.md) |
+| Run a workflow, cancel a run or remove a runner | [`octoform ops`](../commands/ops.md) |
 | Add or remove one person from an organization | [`octoform members`](../commands/members.md) |
 | Understand omission, precedence, and blocked changes | [Core concepts](../concepts/index.md) |
 | Diagnose an unexpected result | [Troubleshooting](../troubleshooting/index.md) |

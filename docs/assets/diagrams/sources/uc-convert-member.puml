@@ -34,7 +34,8 @@ state convertMember as "UC-15 convertMember()" {
   note on link
   <b>Repository operator</b> is told they stop being a member and keep
   only the repositories their current teams allow,
-  and confirms, unless --yes already did
+  and types the login of the account,
+  unless --allow-destructive already did
   end note
 
   Converting --> [*]

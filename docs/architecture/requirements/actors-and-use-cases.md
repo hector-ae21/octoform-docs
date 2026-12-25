@@ -1,6 +1,6 @@
 ---
 title: Actors and use cases
-description: The roles that interact with Octoform 0.7 and the individual goals each one can reach.
+description: The roles that interact with Octoform 0.8 and the individual goals each one can reach.
 ---
 
 # Actors and use cases
@@ -49,7 +49,7 @@ An arrow to a group means that the actor reaches every use case in it.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML use-case diagram of GitHub-facing Octoform governance goals" tabindex="0" markdown>
 
-![UML use-case diagram connecting a repository operator and a change reviewer to four groups of goals: reads only, reviewed change, repository typing, and membership](../../assets/diagrams/governance-use-cases.svg)
+![UML use-case diagram connecting a repository operator and a change reviewer to five groups of goals: reads only, reviewed change, repository typing, membership, and operations](../../assets/diagrams/governance-use-cases.svg)
 
 </div>
 
@@ -76,8 +76,11 @@ The repository typing package writes without a plan too: `syncProperties()`
 always, and `classifyRepositories()` with `--apply`. Both reach one custom property,
 the one that records repository types.
 
+The operations package acts once on something that is not a state, such as a workflow run. It
+never belongs to a plan.
+
 Every use case that writes to GitHub asks for a confirmation, which `--yes` replaces.
-Applying a plan that removes something needs `--allow-destructive` too.
+Removing something needs `--allow-destructive` too.
 
 Note what is *not* in the membership package. Everything the organization holds — its
 profile, its member policies, its custom properties, its rulesets, its teams
@@ -89,7 +92,7 @@ the one thing nobody saw a diff for.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML use-case diagram of non-interactive Octoform use" tabindex="0" markdown>
 
-![UML use-case diagram connecting an automation workflow and an integrating application to the nine use cases that run without a prompt, classifyRepositories() among them while it only proposes, and the six that need --yes](../../assets/diagrams/automation-use-cases.svg)
+![UML use-case diagram connecting an automation workflow and an integrating application to the ten use cases that run without a prompt, classifyRepositories() among them while it only proposes, and the seven that need --yes](../../assets/diagrams/automation-use-cases.svg)
 
 </div>
 

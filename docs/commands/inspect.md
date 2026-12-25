@@ -5,7 +5,7 @@ description: See the configuration Octoform resolved, and what it believes each 
 
 # `octoform inspect`
 
-Three read-only commands for answering "why did it decide that?" without
+Four read-only commands for answering "why did it decide that?" without
 inferring the answer from a plan. None of them mutates anything.
 
 ```console
@@ -14,6 +14,7 @@ octoform inspect config       --config octoform.yml --owner example-org --format
 octoform inspect capabilities --config octoform.yml
 octoform inspect capabilities --config octoform.yml --repo example-service
 octoform inspect members      --config octoform.yml
+octoform inspect apps         --config octoform.yml
 ```
 
 ## `inspect config`
@@ -96,12 +97,30 @@ no part of it.
 It has its own page alongside the three commands that change a membership:
 **[`octoform members`](members.md)**.
 
+## `inspect apps`
+
+!!! info "Available since 0.8.0"
+
+Lists the GitHub Apps installed in the organization: the repositories each one reaches, its
+permissions, its events, when it was installed, and whether it is suspended.
+
+```text
+Organization: example-org
+  example-deployer (installation 12345678)
+    repositories: selected
+    permissions: contents: read, deployments: write
+    events: deployment
+    installed 2026-03-02T09:14:00Z, updated 2026-11-20T16:40:00Z
+```
+
+Octoform does not install, change or remove apps. A classic token needs `admin:org`.
+
 ## Output
 
-All three support `--format json`, wrapping their result in the versioned
+All of them support `--format json`, wrapping their result in the versioned
 envelope described in the
-[execution contract](execution-contract.md#json-output). All three exit `0` on
-success and `2` on a configuration or selector error; `inspect capabilities`
-and `inspect members` exit `3` when the token cannot authenticate and `5` when
-GitHub fails. `inspect members` exits `2` for a personal account, which has no
-members.
+[execution contract](execution-contract.md#json-output). They all exit `0` on
+success and `2` on a configuration or selector error; `inspect capabilities`,
+`inspect members` and `inspect apps` exit `3` when the token cannot authenticate and `5` when
+GitHub fails. `inspect members` and `inspect apps` exit `2` for a personal
+account, which has neither.
