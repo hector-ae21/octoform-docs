@@ -5,7 +5,7 @@ description: Complete reviewed disposition of relevant REST operations and Graph
 
 # GitHub API surface disposition register
 
-This page summarizes the register published with Octoform `1.0.1`. The complete
+This page summarizes the register published with Octoform `1.2.0`. The complete
 operation-level data is in [`github-api-surface.json`](github-api-surface.json),
 a copy of the file that `scripts/generate-api-surface.mjs` generates in the
 [application repository](https://github.com/hector-ae21/octoform). The tables
@@ -43,9 +43,9 @@ queries that read those settings are not part of it.
 
 | Status | Operations | Meaning |
 | --- | ---: | --- |
-| Implemented | 278 | A released version sends it |
+| Implemented | 286 | A released version sends it |
 | Planned | 0 | A later release has it as a target |
-| Not planned | 1139 | Reviewed, with the reason in the register. No release promises it |
+| Not planned | 1131 | Reviewed, with the reason in the register. No release promises it |
 | Excluded | 12 | Octoform will never send it |
 
 | Release | Implemented | Planned |
@@ -55,6 +55,7 @@ queries that read those settings are not part of it.
 | `0.6.0` | 73 | 0 |
 | `0.7.0` | 62 | 0 |
 | `0.8.0` | 49 | 0 |
+| `1.2.0` | 8 | 0 |
 
 ## REST families
 
@@ -139,6 +140,10 @@ queries that read those settings are not part of it.
 | `v0.6.0` | PUT | `/orgs/{org}/actions/permissions/self-hosted-runners/repositories` | `actions/set-selected-repositories-self-hosted-runners-organization` | sensitive-declarative |
 | `v0.6.0` | GET | `/orgs/{org}/actions/permissions/workflow` | `actions/get-github-actions-default-workflow-permissions-organization` | observational |
 | `v0.6.0` | PUT | `/orgs/{org}/actions/permissions/workflow` | `actions/set-github-actions-default-workflow-permissions-organization` | sensitive-declarative |
+| `v1.2.0` | GET | `/orgs/{org}/actions/policies` | `actions/get-org-actions-policies` | observational |
+| `v1.2.0` | POST | `/orgs/{org}/actions/policies` | `actions/create-org-actions-policy` | sensitive-declarative |
+| `v1.2.0` | GET | `/orgs/{org}/actions/policies/{policy_id}` | `actions/get-org-actions-policy` | observational |
+| `v1.2.0` | PUT | `/orgs/{org}/actions/policies/{policy_id}` | `actions/update-org-actions-policy` | sensitive-declarative |
 | `v0.6.0` | GET | `/orgs/{org}/actions/runner-groups` | `actions/list-self-hosted-runner-groups-for-org` | observational |
 | `v0.6.0` | POST | `/orgs/{org}/actions/runner-groups` | `actions/create-self-hosted-runner-group-for-org` | sensitive-declarative |
 | `v0.6.0` | DELETE | `/orgs/{org}/actions/runner-groups/{runner_group_id}` | `actions/delete-self-hosted-runner-group-from-org` | sensitive-declarative |
@@ -267,6 +272,10 @@ queries that read those settings are not part of it.
 | `v0.6.0` | PUT | `/repos/{owner}/{repo}/actions/permissions/selected-actions` | `actions/set-allowed-actions-repository` | sensitive-declarative |
 | `v0.6.0` | GET | `/repos/{owner}/{repo}/actions/permissions/workflow` | `actions/get-github-actions-default-workflow-permissions-repository` | observational |
 | `v0.6.0` | PUT | `/repos/{owner}/{repo}/actions/permissions/workflow` | `actions/set-github-actions-default-workflow-permissions-repository` | sensitive-declarative |
+| `v1.2.0` | GET | `/repos/{owner}/{repo}/actions/policies` | `actions/get-repo-actions-policies` | observational |
+| `v1.2.0` | POST | `/repos/{owner}/{repo}/actions/policies` | `actions/create-repo-actions-policy` | sensitive-declarative |
+| `v1.2.0` | GET | `/repos/{owner}/{repo}/actions/policies/{policy_id}` | `actions/get-repo-actions-policy` | observational |
+| `v1.2.0` | PUT | `/repos/{owner}/{repo}/actions/policies/{policy_id}` | `actions/update-repo-actions-policy` | sensitive-declarative |
 | `v0.8.0` | GET | `/repos/{owner}/{repo}/actions/runners` | `actions/list-self-hosted-runners-for-repo` | observational |
 | `v0.8.0` | DELETE | `/repos/{owner}/{repo}/actions/runners/{runner_id}` | `actions/delete-self-hosted-runner-from-repo` | operational |
 | `v0.8.0` | GET | `/repos/{owner}/{repo}/actions/runs/{run_id}` | `actions/get-workflow-run` | observational |
