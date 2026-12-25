@@ -267,6 +267,16 @@ To cancel everything a block inherits, cancel each entry. Canceling a grant
 stops managing it; it does not take the access away, which is written
 [`none`](access.md).
 
+A field with no value inside an entry of a list, such as `required_approvals:`
+in a ruleset, means that the field is not managed.
+
+!!! warning "Fixed in 1.0.1"
+
+    Earlier versions could read such a field as zero, as an empty list or as
+    "remove". An empty `required_approvals:` lowered the approvals to 0, and an
+    empty `bypass:` removed every exception. If your lists hold empty fields,
+    update before you run `apply`.
+
 !!! info "Changed in 0.5.1"
 
     In `0.5.0` an empty block canceled everything it inherited, and an account

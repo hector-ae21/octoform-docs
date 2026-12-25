@@ -9,7 +9,7 @@ hide:
 
 <div class="octoform-hero-copy" markdown>
 
-<p class="octoform-eyebrow">Declarative GitHub governance · Octoform 1.0</p>
+<p class="octoform-eyebrow">Declarative GitHub governance · Octoform 1.x</p>
 
 # Make GitHub policy visible before it becomes real
 
@@ -151,7 +151,7 @@ surfaces the block instead of inventing a safe-looking answer.
 
 ## The account, not only its repositories
 
-<p class="octoform-section-intro">Octoform 1.0 governs the organization above
+<p class="octoform-section-intro">Octoform 1.x governs the organization above
 the repositories: its profile, what members may do, its GitHub Actions settings, its
 custom properties, the rulesets it aims at repositories it selects, its teams and its
 roles. All of it appears in the same plan, and all of it is confirmed the same way.</p>
@@ -198,8 +198,7 @@ stops managing something; it never destroys it.
 
 <div class="octoform-callout" markdown>
 
-**Current documentation:** this site describes Octoform `1.0`. Use the version
-selector when operating another release line so commands, configuration, and
-permissions remain aligned with the package you installed.
+**Current documentation:** this site covers every Octoform `1.x`. What arrived after `1.0.0` says since
+which version it works. See [what each version brings](releases/index.md#what-each-version-brings).
 
 </div>

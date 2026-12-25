@@ -32,7 +32,8 @@ organization custom property in which to store them.
 The mode requires an organization, a configured property name, and write
 permission. It shows what it would write and asks first; `--yes` skips the question. It
 exits `2` on a personal account, or without a property name,
-instead of pretending to save the proposals.
+instead of pretending to save the proposals. A repository with `manage: false` or
+one that is archived is shown and not written.
 
 !!! warning "Changed in 0.6.0"
 

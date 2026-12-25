@@ -1,6 +1,6 @@
 ---
 title: State models
-description: Follow configuration processing and planned changes through complete Octoform 1.0 lifecycles.
+description: Follow configuration processing and planned changes through complete Octoform 1.x lifecycles.
 ---
 
 # State models

@@ -54,7 +54,7 @@ source default branch is unavailable, creation is blocked or fails without
 inventing a commit.
 
 Recovery is manual deletion in GitHub after checking open pull requests and
-downstream automation; Octoform `1.0` does not model branch deletion.
+downstream automation; Octoform `1.x` does not model branch deletion.
 
 ## `rulesets`
 
@@ -102,6 +102,14 @@ before sending, it reads the existing ruleset and
     [what an update keeps](ruleset-rules.md#what-an-update-keeps).
 
 Undeclared rulesets are never deleted.
+
+Only the rulesets of the repository itself are compared. One it inherits from
+the organization is left alone, even when it has the same name.
+
+!!! info "Fixed in 1.0.1"
+
+    An inherited ruleset with the name of a declared one was taken for it. A
+    full ref name, such as `refs/heads/main`, was planned again on every run.
 
 ### One branch, one mechanism
 

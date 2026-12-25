@@ -90,6 +90,12 @@ A milestone `due` is a calendar day. GitHub stores it as a timestamp and picks
 the time itself, so the comparison is on the UTC day rather than the instant —
 a milestone does not read as drifted because GitHub chose a different hour.
 
+!!! info "Fixed in 1.0.1"
+
+    `1.0.0` sent midnight UTC, which GitHub stores as the day before, so the
+    milestone was planned again on every run. A `due` that is not a date now
+    blocks that milestone only.
+
 ## Removing an entry
 
 ```yaml

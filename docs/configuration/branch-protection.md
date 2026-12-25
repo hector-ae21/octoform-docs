@@ -76,14 +76,17 @@ sides:
 2 not applied:
 
   example-service
-    branch_protection.main: (unset) -> admins included  [skipped: the ruleset "protect-main" both govern "main"; GitHub applies both and the stricter wins per rule, so neither block describes what is enforced]
-    rulesets.protect-main: (unset) -> branch: main; no deletion  [skipped: branch_protection both govern "main"; GitHub applies both and the stricter wins per rule, so neither block describes what is enforced]
+    branch_protection.main: (unset) -> admins included  [skipped: the ruleset "protect-main" also governs "main"; GitHub applies both and the stricter wins per rule, so neither block describes what is enforced]
+    rulesets.protect-main: (unset) -> branch: main; no deletion  [skipped: branch_protection also governs "main"; GitHub applies both and the stricter wins per rule, so neither block describes what is enforced]
 ```
 
 GitHub applies both mechanisms, and the stricter of the two wins per rule. The
 effective protection on that branch is therefore neither of the two things the
 file says — and each run would report whichever half it was looking at as
 correct.
+
+A ruleset that is `disabled`, or that leaves the branch out with `exclude`, does
+not govern it, so there is no conflict.
 
 **Both** sides are blocked rather than one, because there is no basis for
 deciding which of the two the author meant. Delete one of them from the policy.

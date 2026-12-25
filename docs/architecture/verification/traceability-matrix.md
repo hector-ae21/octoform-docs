@@ -1,6 +1,6 @@
 ---
 title: Traceability matrix
-description: From each Octoform 1.0 use case and requirement to its command, source modules, and tests, with the gaps shown.
+description: From each Octoform 1.x use case and requirement to its command, source modules, and tests, with the gaps shown.
 ---
 
 <!-- cspell:words unmodelled -->

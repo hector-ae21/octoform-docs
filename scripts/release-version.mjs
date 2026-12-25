@@ -1,5 +1,5 @@
 const COMPLETE_VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
-const RELEASE_LINE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+const DOCUMENTATION_VERSION = /^(0|[1-9]\d*)\.(x|0|[1-9]\d*)$/;
 
 /**
  * Parses a complete stable semantic version.
@@ -23,68 +23,129 @@ export function parseCompleteVersion(value, label = 'Version') {
 }
 
 /**
- * Parses a stable semantic-version release line.
+ * Parses a published documentation version: a `MAJOR.x` edition or a
+ * `MAJOR.MINOR` release line. An edition ranks above every line of its major,
+ * so its `minor` is `Infinity`.
  *
- * @param {string} value Version line without a `v` prefix.
+ * @param {string} value Documentation version without a `v` prefix.
  * @param {string} [label] Value name used in validation errors.
- * @returns {{major: number, minor: number, version: string}}
+ * @returns {{major: number, minor: number, edition: boolean, version: string}}
  */
-export function parseReleaseLine(value, label = 'Release line') {
-  const match = RELEASE_LINE.exec(value ?? '');
-  if (!match) throw new Error(`${label} must be a complete MAJOR.MINOR release line`);
+export function parseDocumentationVersion(value, label = 'Documentation version') {
+  const match = DOCUMENTATION_VERSION.exec(value ?? '');
+  if (!match) throw new Error(`${label} must be a MAJOR.x edition or a MAJOR.MINOR release line`);
   const [, major, minor] = match;
-  return { major: Number(major), minor: Number(minor), version: `${major}.${minor}` };
+  const edition = minor === 'x';
+  return {
+    major: Number(major),
+    minor: edition ? Number.POSITIVE_INFINITY : Number(minor),
+    edition,
+    version: `${major}.${minor}`,
+  };
 }
 
 /**
- * Finds exact patch paths that must remain redirects for a documentation line.
- *
- * @param {Array<{version?: unknown, aliases?: unknown}>} entries Mike version records.
- * @param {string} releaseLine Documentation release line.
- * @returns {{versions: string[], redirects: string[]}}
- */
-export function collectPatchDocumentationPaths(entries, releaseLine) {
-  if (!Array.isArray(entries)) throw new Error('Mike versions must be an array');
-  const { version: line } = parseReleaseLine(releaseLine);
-  const escapedLine = line.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
-  const exactPatch = new RegExp(`^${escapedLine}\\.\\d+$`, 'u');
-  const versions = new Set();
-  const redirects = new Set();
-
-  for (const entry of entries) {
-    if (!entry || typeof entry !== 'object') continue;
-    if (typeof entry.version === 'string' && exactPatch.test(entry.version)) {
-      versions.add(entry.version);
-      redirects.add(entry.version);
-    }
-    if (!Array.isArray(entry.aliases)) continue;
-    for (const alias of entry.aliases) {
-      if (typeof alias === 'string' && exactPatch.test(alias)) redirects.add(alias);
-    }
-  }
-
-  const byPatch = (left, right) => Number(left.slice(line.length + 1)) - Number(right.slice(line.length + 1));
-  return { versions: [...versions].sort(byPatch), redirects: [...redirects].sort(byPatch) };
-}
-
-/**
- * Tells whether no published documentation line is higher than the given one.
- * Lines compare numerically by MAJOR and then MINOR. Records whose version is
- * not a MAJOR.MINOR line are ignored.
+ * Tells whether no published documentation version is higher than the given
+ * one. Versions compare numerically by MAJOR and then MINOR, with the `MAJOR.x`
+ * edition above every line of its major. Other records are ignored.
  *
  * @param {Array<{version?: unknown}>} entries Mike version records.
- * @param {string} releaseLine Documentation release line being published.
+ * @param {string} documentationVersion Documentation version being published.
  * @returns {boolean}
  */
-export function isHighestLine(entries, releaseLine) {
+export function isHighestLine(entries, documentationVersion) {
   if (!Array.isArray(entries)) throw new Error('Mike versions must be an array');
-  const line = parseReleaseLine(releaseLine);
+  const line = parseDocumentationVersion(documentationVersion);
   return entries.every((entry) => {
-    if (typeof entry?.version !== 'string' || !RELEASE_LINE.test(entry.version)) return true;
-    const published = parseReleaseLine(entry.version);
+    if (typeof entry?.version !== 'string' || !DOCUMENTATION_VERSION.test(entry.version)) return true;
+    const published = parseDocumentationVersion(entry.version);
     return published.major < line.major ||
       (published.major === line.major && published.minor <= line.minor);
   });
+}
+
+/**
+ * Returns the documentation edition of an application version: `MAJOR.x` from
+ * `1.0.0` on and the `MAJOR.MINOR` release line below it.
+ *
+ * @param {string} version Complete stable application version.
+ * @returns {string}
+ */
+export function documentationEdition(version) {
+  const { major, minor } = parseCompleteVersion(version, 'Octoform version');
+  return major === 0 ? `${major}.${minor}` : `${major}.x`;
+}
+
+/**
+ * Plans the publication of the edition that documents an application version.
+ * The aliases are the application's `MAJOR.MINOR` and `MAJOR.MINOR.PATCH` plus
+ * those the edition already has, without the edition name itself or any name
+ * that another published directory owns. `latest` and `stable` are not included: they belong to the
+ * publication only when `highest` is true.
+ *
+ * @param {Array<{version?: unknown, aliases?: unknown}>} entries Mike version records.
+ * @param {string} applicationVersion Complete stable application version.
+ * @returns {{edition: string, title: string, aliases: string[], highest: boolean}}
+ */
+export function planEditionPublication(entries, applicationVersion) {
+  if (!Array.isArray(entries)) throw new Error('Mike versions must be an array');
+  const { major, minor, version } = parseCompleteVersion(applicationVersion, 'Octoform version');
+  const edition = documentationEdition(version);
+  const versionAlias = new RegExp(`^${major}\\.(?:0|[1-9]\\d*)(?:\\.(?:0|[1-9]\\d*))?$`, 'u');
+  const current = entries.find((entry) => entry?.version === edition);
+  const owned = new Set(entries
+    .filter((entry) => entry && entry.version !== edition)
+    .flatMap((entry) => [entry.version, ...(entry.aliases ?? [])]));
+  const aliases = [...new Set([...(current?.aliases ?? []), `${major}.${minor}`, version])]
+    .filter((alias) => alias !== edition && versionAlias.test(alias) && !owned.has(alias))
+    .sort((left, right) => left.localeCompare(right, 'en', { numeric: true }));
+  return {
+    edition,
+    title: `${edition} (${version})`,
+    aliases,
+    highest: isHighestLine(entries, edition),
+  };
+}
+
+/**
+ * Lists the changes that leave the version selector with one visible entry per
+ * major: its highest version. A visible `MAJOR.MINOR` line of an older major is
+ * also titled as the unsupported end of that major, named after its highest
+ * patch alias. Records that already match produce no change.
+ *
+ * @param {Array<{version: string, title?: string, aliases?: string[], properties?: {hidden?: boolean}}>} entries
+ *   Mike version records.
+ * @returns {{version: string, property: 'hidden' | 'title', value: boolean | string}[]}
+ */
+export function planVersionPresentation(entries) {
+  if (!Array.isArray(entries)) throw new Error('Mike versions must be an array');
+  const highest = new Map();
+  for (const entry of entries) {
+    if (!DOCUMENTATION_VERSION.test(entry.version)) continue;
+    const parsed = parseDocumentationVersion(entry.version);
+    const known = highest.get(parsed.major);
+    if (!known || parsed.minor > known.minor) highest.set(parsed.major, { ...parsed, entry });
+  }
+  const newestMajor = Math.max(...highest.keys());
+  const shown = new Map([...highest.values()].map((line) => [line.entry, line]));
+
+  const changes = [];
+  for (const entry of entries) {
+    const line = shown.get(entry);
+    const hidden = !line;
+    if (Boolean(entry.properties?.hidden) !== hidden) {
+      changes.push({ version: entry.version, property: 'hidden', value: hidden });
+    }
+    if (!line || line.edition || line.major === newestMajor) continue;
+    const prefix = `${entry.version}.`;
+    const patches = (entry.aliases ?? [])
+      .filter((alias) => alias.startsWith(prefix) && COMPLETE_VERSION.test(alias))
+      .map((alias) => Number(alias.slice(prefix.length)));
+    if (patches.length === 0) continue;
+    const title = `${line.major}.x (${prefix}${Math.max(...patches)}, no longer supported)`;
+    if (entry.title !== title) changes.push({ version: entry.version, property: 'title', value: title });
+  }
+  return changes;
 }
 
 /**
@@ -114,6 +175,8 @@ export function parseTagReferences(output) {
 
 /**
  * Resolves the immutable publication assigned to a documentation source commit.
+ * `publishDocumentationLine` is true only for the highest publication of the
+ * application's major, the one allowed to replace its edition.
  *
  * @param {{applicationVersion: string, allTags: string[], commitTags: string[]}} input
  * @returns {{applicationVersion: string, applicationLine: string, publicationVersion: string, publicationTag: string, reused: boolean, publishDocumentationLine: boolean}}
@@ -134,6 +197,9 @@ export function resolveDocumentationRelease({ applicationVersion, allTags, commi
   const linePatches = existing
     .filter(({ major, minor }) => major === application.major && minor === application.minor)
     .map(({ patch }) => patch);
+  const isHighestOfMajor = ({ minor, patch }) => existing
+    .filter(({ major }) => major === application.major)
+    .every((other) => other.minor < minor || (other.minor === minor && other.patch <= patch));
   if (onCommit.length > 1) {
     throw new Error('A documentation source commit cannot have multiple release tags');
   }
@@ -153,7 +219,7 @@ export function resolveDocumentationRelease({ applicationVersion, allTags, commi
       publicationVersion: current.version,
       publicationTag: current.tag,
       reused: true,
-      publishDocumentationLine: current.patch === Math.max(...linePatches),
+      publishDocumentationLine: isHighestOfMajor(current),
     };
   }
   const patch = linePatches.length === 0 ? 0 : Math.max(...linePatches) + 1;
@@ -167,6 +233,6 @@ export function resolveDocumentationRelease({ applicationVersion, allTags, commi
     publicationVersion,
     publicationTag: `v${publicationVersion}`,
     reused: false,
-    publishDocumentationLine: true,
+    publishDocumentationLine: isHighestOfMajor({ minor: application.minor, patch }),
   };
 }

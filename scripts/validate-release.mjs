@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { parseCompleteVersion, releaseLine } from './release-version.mjs';
+import { documentationEdition, parseCompleteVersion, releaseLine } from './release-version.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -13,16 +13,16 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export function validateReleaseIdentity({ publicationVersion, applicationVersion, packageJson, releasePage }) {
   parseCompleteVersion(publicationVersion, 'Documentation publication version');
   parseCompleteVersion(applicationVersion, 'Octoform version');
-  const applicationLine = releaseLine(applicationVersion);
-  if (releaseLine(publicationVersion) !== applicationLine) {
+  if (releaseLine(publicationVersion) !== releaseLine(applicationVersion)) {
     throw new Error('Documentation publication and Octoform release lines do not match');
   }
   const packageData = JSON.parse(packageJson);
   if (packageData.devDependencies?.['@hector21/octoform'] !== applicationVersion) {
     throw new Error(`Package toolchain does not pin Octoform ${applicationVersion}`);
   }
-  if (!releasePage.includes(`application_line: "${applicationLine}"`)) {
-    throw new Error(`Release page does not declare Octoform release line ${applicationLine}`);
+  const edition = documentationEdition(applicationVersion);
+  if (!releasePage.includes(`application_line: "${edition}"`)) {
+    throw new Error(`Release page does not declare documentation edition ${edition}`);
   }
   if (!releasePage.includes(`validated_application_version: "${applicationVersion}"`)) {
     throw new Error(`Release page does not declare validated Octoform patch ${applicationVersion}`);

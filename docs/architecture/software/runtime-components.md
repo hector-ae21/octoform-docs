@@ -1,6 +1,6 @@
 ---
 title: Runtime components
-description: Trace responsibilities and dependencies inside the Octoform 1.0 Node.js process.
+description: Trace responsibilities and dependencies inside the Octoform 1.x Node.js process.
 ---
 
 # Runtime components

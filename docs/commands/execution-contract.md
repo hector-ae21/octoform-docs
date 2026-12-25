@@ -117,7 +117,7 @@ included.
 ```json
 {
   "schemaVersion": 2,
-  "octoformVersion": "1.0.0",
+  "octoformVersion": "1.0.1",
   "command": "plan",
   "exitCode": 5,
   "owners": [
@@ -161,7 +161,7 @@ file content. Its JSON Schema is `cli-output.schema.json`, attached to each
 
     Version 1 of the document existed only for `plan` and `inspect`. Its `data` is now
     `owners[].result`, and one account is a list of one. See
-    [how to move a script](../releases/updating.md#scripts-that-read-the-json-output).
+    [how to move a script](../releases/updating-0.x.md#scripts-that-read-the-json-output).
 
 ## Reading terminal output safely
 

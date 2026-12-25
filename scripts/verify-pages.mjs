@@ -1,11 +1,11 @@
 import { setTimeout as delay } from 'node:timers/promises';
-import { parseReleaseLine } from './release-version.mjs';
+import { parseDocumentationVersion, planVersionPresentation } from './release-version.mjs';
 
-const [baseUrlInput, version, ...aliases] = process.argv.slice(2);
-if (!baseUrlInput || !version) {
-  throw new Error('Usage: verify-pages BASE_URL VERSION [ALIAS...]');
+const [baseUrlInput, version, title, ...aliases] = process.argv.slice(2);
+if (!baseUrlInput || !version || !title) {
+  throw new Error('Usage: verify-pages BASE_URL VERSION TITLE [ALIAS...]');
 }
-parseReleaseLine(version, 'Documentation version');
+parseDocumentationVersion(version);
 const baseUrl = new URL(baseUrlInput.endsWith('/') ? baseUrlInput : `${baseUrlInput}/`);
 await verifyText(new URL(`${version}/`, baseUrl), ['Octoform', new URL(`${version}/`, baseUrl).href]);
 await verifyText(new URL(`${version}/configuration/`, baseUrl), ['Octoform', 'Configuration']);
@@ -14,6 +14,7 @@ for (const alias of aliases) {
   await verifyText(new URL(`${alias}/`, baseUrl), [`../${version}/`]);
 }
 await verifyText(baseUrl, ['latest/']);
+await verifyVersions(new URL('versions.json', baseUrl));
 console.log(`Verified documentation ${version} and aliases over HTTPS.`);
 
 async function request(url) {
@@ -36,6 +37,18 @@ async function verifyText(url, fragments) {
   const content = await response.text();
   for (const fragment of fragments) {
     if (!content.includes(fragment)) throw new Error(`${url} does not contain ${fragment}`);
+  }
+}
+
+async function verifyVersions(url) {
+  const versions = await (await request(url)).json();
+  const published = versions.find((entry) => entry.version === version);
+  if (published?.title !== title) throw new Error(`${url} does not title ${version} as ${title}`);
+  if (planVersionPresentation(versions).length > 0) {
+    throw new Error(`${url} presentation differs from the design`);
+  }
+  for (const entry of versions) {
+    await request(new URL(`${entry.version}/`, baseUrl));
   }
 }
 

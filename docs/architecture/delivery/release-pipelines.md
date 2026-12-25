@@ -1,6 +1,6 @@
 ---
 title: Release pipelines
-description: Understand immutable Octoform package releases, documentation publications, and release-line Pages deployment.
+description: Understand immutable Octoform package releases, documentation publications, and the deployment of each edition.
 ---
 
 # Release pipelines
@@ -8,7 +8,7 @@ description: Understand immutable Octoform package releases, documentation publi
 Application and documentation publication are automated but remain distinct.
 The exact package version identifies an immutable executable. The documentation
 publication tag identifies an editorial source revision, while Mike exposes
-the compatible `MAJOR.MINOR` line described by that revision.
+the edition of the major version that the revision describes.
 
 ## Application release
 
@@ -40,11 +40,11 @@ attaches the reference files with their checksums.
 
 Every reviewed revision reaching the default `v1.x` branch is verified and
 receives a complete immutable publication tag. That editorial patch advances
-independently within the documented Octoform `MAJOR.MINOR` line. Mike deploys
-the release line—not the exact package patch or editorial tag—and updates
+independently within the documented Octoform `MAJOR.MINOR`. Mike deploys
+the edition, such as `1.x`, and not the exact package version or editorial tag. It updates
 `latest` and `stable` only after successful verification and deployment.
 
-For example, publication tag `v1.0.4` can update the public `1.0`
-documentation while the build remains pinned to Octoform `1.0.0`.
+For example, publication tag `v1.0.6` can update the public `1.x` edition with
+text checked against Octoform `1.0.1`.
 
 See [Releases](../../releases/index.md) for the reader-facing version contract.

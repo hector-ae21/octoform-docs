@@ -38,6 +38,9 @@ The command writes only schema or value differences, so a second run against
 matching state is a no-op. It operates on organization custom properties and
 is unavailable for personal accounts.
 
+Repositories that the configuration excludes or does not manage, archived ones, and
+ones that do not exist are left alone. A note names them.
+
 Only that one property is synchronized. Other
 [custom property definitions](../configuration/custom-properties.md) belong under
 `organization.properties` and go through `plan` and `apply`.

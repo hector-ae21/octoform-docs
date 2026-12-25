@@ -13,9 +13,9 @@ DocsCI -> DocsCI : lint, build, examples, UML,\nlinks, privacy, WCAG
 DocsCI -> DocsCI : read the exact Octoform\npackage version
 DocsCI -> DocsCI : resolve the independent\neditorial patch
 DocsCI -> DocsRepo : create annotated\npublication vX.Y.Z tag
-DocsCI -> DocsRepo : mike deploys the MAJOR.MINOR line\nand the latest and stable aliases
+DocsCI -> DocsRepo : mike deploys the edition\nand the latest and stable aliases
 DocsCI -> Pages : deploy the verified gh-pages artifact
 Pages --> DocsCI : deployment URL
-DocsCI -> Pages : check the line and the\naliases over HTTPS
+DocsCI -> Pages : check the edition and the\naliases over HTTPS
 DocsCI -> DocsRepo : create the publication\nGitHub Release
 @enduml

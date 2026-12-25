@@ -23,7 +23,11 @@ test('accepts a lower line published with its patch redirects only', async (cont
     resolve(fixture.publishedDirectory, 'versions.json'),
     JSON.stringify([
       { version: '1.0', title: '1.0', aliases: ['latest', 'stable'] },
-      { version: fixture.version, title: fixture.version, aliases: fixture.aliases },
+      {
+        version: fixture.version,
+        title: '0.x (0.3.0, no longer supported)',
+        aliases: fixture.aliases,
+      },
     ]),
   );
   await mkdir(resolve(fixture.publishedDirectory, '1.0'));
@@ -71,13 +75,41 @@ test('rejects symbolic-link aliases', async (context) => {
   );
 });
 
+test('rejects an unexpected edition title', async (context) => {
+  const fixture = await createFixture(context);
+  await assert.rejects(
+    () => validateDeployment({ ...fixture, title: '1.x (1.0.1)' }),
+    /is titled 0\.3 instead of/u,
+  );
+});
+
+test('rejects a publication that drops an older version', async (context) => {
+  const fixture = await createFixture(context);
+  await assert.rejects(
+    () => validateDeployment({ ...fixture, previousVersions: [{ version: '0.2' }] }),
+    /no longer contains 0\.2/u,
+  );
+});
+
+test('rejects a selector that shows a replaced line', async (context) => {
+  const fixture = await createFixture(context);
+  await writeFile(
+    resolve(fixture.publishedDirectory, 'versions.json'),
+    JSON.stringify([
+      { version: '0.4', title: '0.4', aliases: ['latest'] },
+      { version: fixture.version, title: fixture.version, aliases: fixture.aliases },
+    ]),
+  );
+  await assert.rejects(() => validateDeployment(fixture), /0\.3 hidden=true/u);
+});
+
 async function supersede({ publishedDirectory, version }) {
   await mkdir(resolve(publishedDirectory, 'latest'), { recursive: true });
-  await writeFile(resolve(publishedDirectory, 'latest', 'index.html'), '../0.3.1/');
+  await writeFile(resolve(publishedDirectory, 'latest', 'index.html'), '../1.0/');
   await writeFile(
     resolve(publishedDirectory, 'versions.json'),
     `${JSON.stringify([
-      { version: '0.3.1', title: '0.3.1', aliases: ['latest'] },
+      { version: '1.0', title: '1.0', aliases: ['latest'] },
       { version, title: version, aliases: [] },
     ], undefined, 2)}\n`,
   );

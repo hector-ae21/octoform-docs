@@ -9,9 +9,9 @@ Source for the professional, versioned documentation of
 governance tool for GitHub repositories.
 
 The published site is available at
-<https://hector-ae21.github.io/octoform-docs/>. The site has one version per
-Octoform `MAJOR.MINOR` line, such as `1.0`. Publication tags share that
-`MAJOR.MINOR`, while their patch number advances independently of the package.
+<https://hector-ae21.github.io/octoform-docs/>. The site has one edition per
+Octoform major version, such as `1.x`. Publication tags share the
+`MAJOR.MINOR` of the version they describe, while their patch number advances independently of the package.
 Every publication identifies the exact application patch it was validated
 against.
 
@@ -46,9 +46,8 @@ security boundaries, and the pull-request workflow.
 
 Every revision merged into the default `v1.x` branch passes the complete verification suite,
 receives the next immutable editorial publication tag and GitHub Release, and
-updates the Pages path named after the Octoform `MAJOR.MINOR` line it documents.
-The exact-patch redirects move only after the pushed Pages tree matches the generated site;
-`latest` and `stable` move only with the highest line.
+updates the edition of its major version in place. Exact versions redirect to their
+edition; `latest` and `stable` move only with the highest one.
 
 ## Privacy
 
