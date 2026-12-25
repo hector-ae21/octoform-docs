@@ -47,6 +47,7 @@ refused as a whole, with status `4`.
 
 `apply --plan` checks the file before the first write. It refuses the plan when:
 
+- it was made with another configuration than `octoform.yml`, which `--config` pins;
 - the policy, or a file it imports, is no longer the same;
 - another account, another App or another Octoform version made it;
 - it has expired. Here the approver has 120 minutes;

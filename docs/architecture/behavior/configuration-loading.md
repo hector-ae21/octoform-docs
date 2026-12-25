@@ -30,8 +30,9 @@ repository discovery begins.
 - A key or a value shaped like an issued credential is refused, and the message
   does not repeat it.
 - Every named policy that a layer uses must be declared, without cycles.
-- A seed file must exist, be readable, and lie inside the directory of the file
-  that declares it.
+- A seed file must be a readable regular file. Its real path lies inside the directory of the
+  file that declares it, and outside `.git`.
+- An imported file must end in `.yml`, `.yaml` or `.json`.
 - Circular imports fail with the active chain rather than recursing silently.
 - Explicit repository types must name entries present under `types`.
 - Any loading failure occurs before GitHub reads or writes, and exits `2`.

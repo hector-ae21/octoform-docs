@@ -17,7 +17,7 @@ on this page.
 | Process environment | Supplies `GITHUB_TOKEN` or `GH_TOKEN` | Available to the Octoform process for the duration of the run |
 | Saved plan | Records a reviewed plan for a later `apply --plan` | Written with owner-only permissions; carries no credential, but names private repositories |
 | GitHub responses | Provide current state and capability evidence | May reveal private repository and organization metadata |
-| Local files and imports | Compose policy and classification evidence | Resolved from trusted, reviewable source paths |
+| Local files and imports | Compose policy and classification evidence | Only YAML and JSON are imported. A seed file has to be inside the folder of its configuration, with links followed, and outside `.git` |
 
 ## Observation precedes mutation
 

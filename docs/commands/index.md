@@ -15,7 +15,7 @@ octoform plan       [--config <path>] [--owner <login>]... [--repo <name>] [--ty
                     [--concurrency <n>] [--fail-fast] [--out <path>] [--expires-in <minutes>]
 octoform apply      [--config <path>] [--owner <login>]... [--repo <name>] [--type <type>] [--yes]
                     [--allow-destructive] [--strict] [--concurrency <n>] [--fail-fast]
-octoform apply      --plan <path> [--yes] [--allow-destructive] [--concurrency <n>]
+octoform apply      --plan <path> [--config <path>] [--yes] [--allow-destructive] [--concurrency <n>]
 octoform classify   [--config <path>] [--owner <login>]... [--apply] [--yes] [--strict] [--fail-fast]
 octoform properties sync [--config <path>] [--owner <login>]... [--yes] [--strict] [--fail-fast]
 octoform config validate [--config <path>]
@@ -71,7 +71,7 @@ Organization membership is deliberately not declarative; see
 | `--format <text\|json>` | All | Output format. `json` writes [one document](execution-contract.md#json-output). Defaults to `text`. |
 | `--out <path>` | `plan` | Save the reviewed plan for a later `apply --plan`. |
 | `--expires-in <minutes>` | `plan --out` | How long the saved plan stays valid. Defaults to `60`. |
-| `--plan <path>` | `apply` | Apply exactly a previously saved plan. Only `--yes`, `--allow-destructive`, `--concurrency` and `--format` can accompany it. |
+| `--plan <path>` | `apply` | Apply exactly a previously saved plan. `--config` [pins its configuration](apply.md#pin-the-configuration). Only `--yes`, `--allow-destructive`, `--concurrency` and `--format` can also accompany it. |
 | `--strict` | All GitHub-facing commands | Fail the run when [`classify.property` is declared for a personal account](inspect.md#declarations-that-do-not-apply). |
 | `--write` | `config migrate` | Update the file in place instead of previewing. |
 | `--yes`, `-y` | `apply`, `classify --apply`, `properties sync`, `members invite`, `members remove`, `members convert` | Write without asking. It does not authorize destructive changes. |

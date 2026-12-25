@@ -92,8 +92,8 @@ object identity.
 | Level | What it means | Examples |
 | --- | --- | --- |
 | `normal` | Metadata | A description, a label color, a team's notification setting |
-| `sensitive` | It affects access, merge safety, or reaches beyond what the file names | `base_permission`, an organization ruleset, an organization role, any `access` grant, branch protection, visibility, a repository property value |
-| `destructive` | Something is removed and GitHub does not keep it | A deleted team, a deleted property definition, a revoked grant, a deleted label |
+| `sensitive` | It affects access, merge safety, or reaches beyond what the file names | `base_permission`, an organization ruleset, an organization role, any `access` grant, branch protection, making a repository private, turning off a security setting, a repository property value |
+| `destructive` | Another run cannot undo it | A deleted team, a deleted property definition, a revoked grant, a deleted label, making a repository public |
 | `cost` | It has a billing consequence | Nothing Octoform manages today |
 
 Risk is carried on every change in `--format json` and in a saved plan. `apply` counts the

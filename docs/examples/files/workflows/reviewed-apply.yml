@@ -104,4 +104,4 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ steps.app.outputs.token }}
           DESTRUCTIVE: ${{ inputs.allow_destructive && '--allow-destructive' || '' }}
-        run: npx --yes "$OCTOFORM" apply --plan plan.json --yes $DESTRUCTIVE
+        run: npx --yes "$OCTOFORM" apply --plan plan.json --config octoform.yml --yes $DESTRUCTIVE

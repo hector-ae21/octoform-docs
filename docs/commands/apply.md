@@ -27,8 +27,8 @@ shown only as blocked cannot be made executable by confirmation.
 
 ## Destructive changes
 
-A destructive change removes something that GitHub does not keep, such as a team, a label
-or a variable. Before the question, `apply` counts the changes by risk and lists the
+A destructive change cannot be undone by another run. It removes something that GitHub does
+not keep, such as a team, a label or a variable, or it makes a private repository public. Before the question, `apply` counts the changes by risk and lists the
 destructive ones together. Then it asks for more than a `y`:
 
 | Run | What authorizes them |
@@ -49,7 +49,7 @@ A change with a cost is treated in the same way. Nothing Octoform manages today 
 !!! warning "Changed in 0.6.0"
 
     `--yes` used to authorize everything. Add `--allow-destructive` only to the jobs that
-    are meant to remove something.
+    are meant to remove something or to publish a repository.
 
 ## Applying a saved plan
 
@@ -87,6 +87,9 @@ Refusing to apply plan.json: GitHub no longer matches what the plan recorded.
 Nothing was changed. Run 'octoform plan' again and review the new plan.
 ```
 
+The file is refused in the same way when a change in it waits for another one that would be
+applied and is not in the file.
+
 A stale plan fails. It is never silently repaired or replaced by a new one.
 Verification answers `2`, a usage error, because the input was wrong rather than
 the operation. A refused token answers `3` and a GitHub API failure `5`, as in
@@ -96,8 +99,20 @@ any other command.
 
 The file decides the scope, so the whole file is applied, organization changes
 included. To apply less, save a narrower plan. The configuration is read from the
-path the file recorded. `--yes`, `--allow-destructive`, `--concurrency` and
-`--format` work as usual; any other option is refused with exit code `2`.
+path the file recorded, which is shown before the question. `--config`, `--yes`,
+`--allow-destructive`, `--concurrency` and `--format` can accompany `--plan`; any other option
+is refused with exit code `2`.
+
+### Pin the configuration
+
+The plan file says which configuration it was made with. Give the path you expect, and a plan
+made with any other file is refused with exit code `2` before GitHub is contacted:
+
+```console
+octoform apply --plan plan.json --config octoform.yml
+```
+
+Do this in every job that receives the plan from another one.
 
 !!! warning "Fixed in 0.5.1"
 
@@ -140,7 +155,7 @@ requests of up to thirty repositories.
 Then, per repository:
 
 1. Unarchive, when planned. Everything else waits for it.
-2. Repository settings, visibility and the repository rename, bundled into one
+2. Repository settings, private visibility and the repository rename, bundled into one
    request, followed by the settings that need GraphQL.
 3. Topics and security settings.
 4. Default branch rename, then the branches that have to exist.
@@ -148,7 +163,9 @@ Then, per repository:
 6. Labels, milestones and the remaining property values.
 7. Environments, branch protection and rulesets.
 8. Files.
-9. Archive, when planned, and only if everything else succeeded.
+9. Public visibility, when planned, and only if every planned access, environment, branch
+   protection and ruleset change succeeded.
+10. Archive, when planned, and only if everything else succeeded.
 
 The default branch is renamed before operations that can name a branch, and
 everything after a repository rename uses the new name. If a bundled request

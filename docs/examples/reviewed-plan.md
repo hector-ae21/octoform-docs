@@ -22,7 +22,7 @@ be the same. This example is written for that split.
 
 ```console
 octoform plan  --config octoform.yml --repo example-service --out plan.json --expires-in 30
-octoform apply --plan plan.json
+octoform apply --plan plan.json --config octoform.yml
 ```
 
 The first can run with a read-only token. The second needs write access, and

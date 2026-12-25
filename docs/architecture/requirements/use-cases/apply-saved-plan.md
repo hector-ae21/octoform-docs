@@ -16,7 +16,7 @@ description: Specification of the use case that verifies a saved plan, reads Git
 | Precondition | A saved plan exists; the configuration it was made from is still at the recorded path; a token of the same actor, with sufficient permission, is available |
 | Successful postcondition | Every recorded change ended with exactly one reported outcome |
 | Failure postcondition | Nothing is written for any account when a check fails or GitHub moved: the reason is named and the run exits `2`. Declining exits `1`; a refused token exits `3`; an account whose login no longer exists exits `5`. |
-| Command | `octoform apply --plan <path>` |
+| Command | `octoform apply --plan <path> [--config <path>]` |
 
 ## Specification diagram
 
@@ -42,8 +42,9 @@ description: Specification of the use case that verifies a saved plan, reads Git
 
 ## The checks on the file
 
-A file that cannot be read, or that does not have the shape of a saved plan, is
-refused before GitHub is contacted. Octoform then asks GitHub who the token
+A file that cannot be read, that does not have the shape of a saved plan, or that
+holds a change or an account twice is refused before GitHub is contacted. So is a file
+made with another configuration than the one given with `--config`. Octoform then asks GitHub who the token
 belongs to, and refuses a classic token without the `repo` scope with exit `3`. Next it
 asks which numeric identity each account has. A login that no longer
 exists ends the run there, with exit `5`, because there is no identity to compare.
@@ -56,7 +57,7 @@ Then these checks run in order:
 | Expiry | `expired` | The observation behind the plan is too old to act on |
 | Authenticated actor | `actor-mismatch` | A different identity is applying than the one that planned, or the token exposes no identity |
 | Account identity | `owner-identity-mismatch` | The login now belongs to a different account than the one that was planned against |
-| Configuration sources | `source-digest-mismatch` | A contributing file changed after the plan was made, or can no longer be loaded |
+| Configuration sources | `source-digest-mismatch` | A contributing file changed after the plan was made, can no longer be loaded, or was not recorded |
 | Resolved configuration | `config-digest-mismatch` | The configuration means something different now, however it is written |
 
 !!! info "This changed in 0.5.1"
@@ -75,6 +76,7 @@ only to compare. The run is refused, for every account, when a recorded change:
 - is no longer part of a plan, because GitHub already matches it or what it
   applied to is gone;
 - can no longer be applied, because it is now blocked;
+- waits for another change that would be applied and is not in the file;
 - belongs to a repository that could not be read, or to an account the
   configuration no longer declares.
 

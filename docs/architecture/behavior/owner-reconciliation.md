@@ -80,9 +80,12 @@ These are all the prerequisites a change can have, when the same run plans both:
 | Classic protection of a branch, or a seed file on it | The creation of the branch |
 | A pattern, app or variable of an environment | The creation of the environment |
 | Any change in an archived repository | Unarchiving it |
+| Making a repository public | Its rulesets, branch protection, access and environments |
 | Archiving a repository | Every other change in it |
 
 If planning blocks one of those creations, what waits for it is blocked in the plan too.
+Making a repository public is the exception: it waits only for the protections that the run
+applies, because some of them exist only on public repositories.
 
 One order is not guarded: an existing team that moves under a parent created in the same
 run. GitHub can refuse the move, and it is then reported as failed. Plan again.
@@ -186,6 +189,7 @@ repositories beyond the ones the plan names:
 - An organization role, granted or revoked: the whole organization.
 - A repository custom property value, set or cleared: which organization rulesets
   reach that repository.
+- A security setting that is turned off.
 
 These changes are `destructive`:
 
@@ -194,6 +198,7 @@ These changes are `destructive`:
 - somebody taken off a team, and therefore out of every repository it reached;
 - a person or a team whose access to a repository is revoked with `none`;
 - a deleted label, milestone, environment, runner group or variable;
+- a private repository made public, because its history was readable from then on;
 - an environment that stops asking for approval, or opens to any branch;
 - a runner group whose workflow restriction is lifted.
 

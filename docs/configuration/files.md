@@ -34,6 +34,14 @@ change. The source is read locally; the destination is checked through GitHub
 only for repositories whose effective policy includes the entry, and on the
 branch the file would be created on.
 
+Seeding copies a file from this machine into a repository, so these sources are refused:
+
+- a path that leaves the directory, also through a link;
+- anything inside a `.git` folder, which can hold a token;
+- anything that is not a regular file.
+
+A link that stays inside the directory is followed, and the plan shows the real path.
+
 Set `message` where the repository's own rules constrain commit messages, and
 `branch` where the default branch refuses direct pushes.
 

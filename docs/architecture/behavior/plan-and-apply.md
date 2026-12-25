@@ -79,13 +79,14 @@ property values that several repositories share, then the repositories, several 
 a time. A repository keeps this order:
 
 1. Unarchive, when the policy asks for it.
-2. The settings that share one request, including a rename. Later requests use the
+2. The settings that share one request, including a rename and private visibility. Later requests use the
    new name.
 3. The settings changed through GraphQL, topics, and the security switches.
 4. The default-branch rename, then missing branches.
 5. Access, labels, milestones, property values, and environments.
 6. Classic branch protection, rulesets, and seed files.
-7. Archive, when the policy asks for it and nothing before it failed.
+7. Public visibility, when the policy asks for it and what protects the repository did not fail.
+8. Archive, when the policy asks for it and nothing before it failed.
 
 [Owner reconciliation](owner-reconciliation.md) describes the account stage.
 

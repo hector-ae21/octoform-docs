@@ -149,6 +149,9 @@ imports:
 Paths resolve relative to the file that declares them. Imported files can
 import additional files, which allows a preset directory to remain portable.
 
+An imported file has to end in `.yml`, `.yaml` or `.json`, also after following a link. Any
+other file is refused without being read.
+
 ### Resolution order
 
 1. The earliest import supplies the widest base.

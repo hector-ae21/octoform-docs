@@ -13,7 +13,7 @@ patch, but not to `0.5.0`.
 Earlier lines keep their own published documentation; the `0.4` and `0.3`
 entries below remain here as the patch index for those lines.
 
-## 0.6.0 — 2026-12-24
+## 0.6.0 — 2026-12-25
 
 **Applies from:** `0.6.0`  
 **Compatibility:** configuration files keep working. Node.js 22, the JSON output and
@@ -27,6 +27,9 @@ output for every command.
 - **Node.js 22 or newer is required.**
 - **`--yes` no longer authorizes destructive changes.** Add
   [`--allow-destructive`](../commands/apply.md#destructive-changes) where they are meant.
+- **Making a repository public is a [destructive change](../configuration/repository-settings.md#visibility).**
+  An unattended run needs `--allow-destructive` for it.
+- **`imports` reads only `.yml`, `.yaml` and `.json` files.**
 - **`classify --apply` and `properties sync` ask first.** Unattended runs need `--yes`.
 - **The JSON output has a new shape.** See
   [how to move a script](updating.md#scripts-that-read-the-json-output).
@@ -59,6 +62,9 @@ The [update procedure](updating.md#updating-to-060) has the complete list.
 - Removing a team, a role or an `admin` grant is blocked when it would lock out the account
   that runs Octoform, also when that account has the access through a team.
 - Requests use GitHub's REST API version `2026-03-10`.
+- A repository becomes public only after its planned rulesets, branch protection, access and
+  environments. If one of them fails, it stays private.
+- Turning off a [security setting](../configuration/security-settings.md) is `sensitive`.
 
 ### Fixed
 
@@ -76,6 +82,20 @@ The [update procedure](updating.md#updating-to-060) has the complete list.
   previous file were refused in some operations.
 - `apply --plan` checks the classic scopes of the token before it starts, as `apply` does.
   It and `inspect capabilities` also warn when few API requests remain.
+
+### Security
+
+- A [seed file](../configuration/files.md) has to be a regular file inside the folder of its
+  configuration, also when links are followed, and outside `.git`. Before, a link could
+  publish any file the run could read.
+- `apply --plan` refuses a file from which a change that another one waits for was removed,
+  or that holds a change or an account twice.
+- `apply --plan` shows which configuration the plan uses, and
+  [`--config`](../commands/apply.md#pin-the-configuration) refuses any other.
+- A token with a space, a line break or a control character inside is refused and never
+  printed.
+- The name of a repository that was renamed or transferred is blocked instead of being
+  followed to the other repository.
 
 The [0.6.0 application Release][release-060] contains the package evidence and
 [SHA-256 manifest][checksums-060].

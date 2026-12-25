@@ -38,6 +38,9 @@ Octoform reads `GITHUB_TOKEN`, then `GH_TOKEN`.
     $env:GITHUB_TOKEN = "your-token"
     ```
 
+Spaces and line breaks around the token are ignored. A token with one inside is refused with
+exit `3`, and is not shown.
+
 To use the credential of the GitHub CLI, pass it for one shell session with
 `export GH_TOKEN="$(gh auth token)"`.
 

@@ -18,6 +18,10 @@ update a workflow or a scheduled job.
 | --- | --- |
 | Run Node.js 20 | Move to Node.js 22 or newer first. Octoform stops with exit `2` on an older version |
 | Use `apply --yes` and it can remove something | Add [`--allow-destructive`](../commands/apply.md#destructive-changes). Without it nothing is applied for that account, and the run exits `4` |
+| Make a private repository public with `apply --yes` | Add `--allow-destructive`. The change is destructive now |
+| Import a file that does not end in `.yml`, `.yaml` or `.json` | Rename it. It is not read otherwise |
+| Seed a file through a link that leaves the folder of the configuration, or from `.git` | Copy the file beside the configuration |
+| Name a repository by a name it had before | Write its present name. The plan says which one it is |
 | Run `classify --apply` or `properties sync` unattended | Add `--yes`. They ask first now, and exit `1` when nobody answers |
 | Read `--format json` | Change the script as shown below |
 | Write a repository name after `plan`, `apply` or `audit` | Use `--repo <name>`. The word was ignored, and the command ran on every repository |

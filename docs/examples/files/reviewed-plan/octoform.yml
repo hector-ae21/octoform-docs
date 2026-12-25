@@ -8,7 +8,7 @@
 #                  --out plan.json --expires-in 30
 #
 #   # applier, write credentials, after the plan has been reviewed
-#   octoform apply --plan plan.json
+#   octoform apply --plan plan.json --config octoform.yml
 #
 # The second command re-checks the artifact schema version, the expiry, the
 # authenticated actor, each account's numeric identity, every configuration
