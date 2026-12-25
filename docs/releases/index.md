@@ -173,7 +173,7 @@ run.
 
 - [Documentation publications](https://github.com/hector-ae21/octoform-docs/releases)
   record each approved source revision and the Octoform version it documents.
-- [Application changelog](https://github.com/hector-ae21/octoform/blob/v0.x/CHANGELOG.md)
+- [Application changelog](https://github.com/hector-ae21/octoform/blob/v1.x/CHANGELOG.md)
   records Octoform behavior changes and upgrade notes.
 - [npm package versions](https://www.npmjs.com/package/@hector21/octoform?activeTab=versions)
   identify immutable published application artifacts.

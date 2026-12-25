@@ -1,6 +1,6 @@
 # Octoform documentation
 
-[![Documentation CI](https://img.shields.io/github/actions/workflow/status/hector-ae21/octoform-docs/pull-request.yml?branch=v0.x&logo=github&label=docs)](https://github.com/hector-ae21/octoform-docs/actions/workflows/pull-request.yml)
+[![Documentation CI](https://img.shields.io/github/actions/workflow/status/hector-ae21/octoform-docs/pull-request.yml?branch=v1.x&logo=github&label=docs)](https://github.com/hector-ae21/octoform-docs/actions/workflows/pull-request.yml)
 [![Material for MkDocs](https://img.shields.io/badge/Material_for_MkDocs-9.8.3-526cfe?logo=materialformkdocs)](https://squidfunk.github.io/mkdocs-material/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -44,7 +44,7 @@ npm run verify
 See [CONTRIBUTING.md](CONTRIBUTING.md) for content requirements, versioning,
 security boundaries, and the pull-request workflow.
 
-Every revision merged into the default `v0.x` branch passes the complete verification suite,
+Every revision merged into the default `v1.x` branch passes the complete verification suite,
 receives the next immutable editorial publication tag and GitHub Release, and
 updates the Pages path named after the Octoform `MAJOR.MINOR` line it documents.
 The exact-patch, `latest`, and `stable` redirects move only after the pushed

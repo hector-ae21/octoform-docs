@@ -53,7 +53,7 @@ finish without rewriting tracked sources.
 ## Versioning
 
 The published site has one version per Octoform `MAJOR.MINOR` line, such as
-`/1.0/`. Every merge to the default `v0.x` branch creates an immutable
+`/1.0/`. Every merge to the default `v1.x` branch creates an immutable
 publication tag and GitHub Release, and updates that line in place. The tag
 shares the line's `MAJOR.MINOR`; its patch advances independently of the npm
 package. Exact-patch, `latest`, and `stable` URLs are redirects. For an earlier
@@ -62,6 +62,6 @@ snapshot of the text, use its publication tag. See
 
 ## Pull requests
 
-Use a focused branch from `v0.x`. The pull-request workflow builds and uploads
+Use a focused branch from `v1.x`. The pull-request workflow builds and uploads
 an isolated preview artifact; it cannot deploy the public site. Include the
 application issue or release that establishes any behavior you document.

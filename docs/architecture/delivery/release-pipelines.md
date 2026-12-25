@@ -38,7 +38,7 @@ attaches the reference files with their checksums.
 
 [Open the PlantUML source](../../assets/diagrams/sources/documentation-release-pipeline.puml)
 
-Every reviewed revision reaching the default `v0.x` branch is verified and
+Every reviewed revision reaching the default `v1.x` branch is verified and
 receives a complete immutable publication tag. That editorial patch advances
 independently within the documented Octoform `MAJOR.MINOR` line. Mike deploys
 the release line—not the exact package patch or editorial tag—and updates

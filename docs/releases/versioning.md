@@ -49,7 +49,7 @@ uses only `MAJOR.MINOR`.
 
 ## Publication tags audit editorial history
 
-Every approved revision reaching `v0.x` receives an immutable annotated tag
+Every approved revision reaching `v1.x` receives an immutable annotated tag
 and GitHub Release in the documentation repository. Its patch advances within
 the product release line independently of npm.
 

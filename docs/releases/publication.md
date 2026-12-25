@@ -5,7 +5,7 @@ description: Understand how an approved documentation revision safely updates on
 
 # Publication guarantees
 
-Every approved revision reaching the default `v0.x` branch is published
+Every approved revision reaching the default `v1.x` branch is published
 automatically after the pull-request verification gate has passed. Publication
 does not require a separate `main` branch or an npm release.
 
