@@ -11,6 +11,29 @@ Each entry names the exact version that introduced a change. A page marked **Ava
 Earlier lines keep their own published documentation; the `0.4` and `0.3`
 entries below remain here as the patch index for those lines.
 
+## 0.9.1 — 2026-12-25
+
+**Applies from:** `0.9.1`  
+**Compatibility:** configurations, commands and output are the same as in `0.9.0`.
+
+A security fix for Windows, and a fix for listings that could read as empty. Update to it from any earlier
+version.
+
+### Security
+
+- **On Windows, [`config migrate --write`](../commands/config.md#config-migrate) runs the `git` found in `PATH`.**
+  Before, a `git.exe` in the folder of the configuration could run in its place. If you ran the command on
+  files that somebody else gave you, check that they had no such program beside them.
+
+### Fixed
+
+- **A page that GitHub sends empty is never an empty list.** A read whose answer arrives without its body is
+  repeated, and then fails. Before, repositories or property values could be missing from a plan without a
+  word.
+
+The [0.9.1 application Release][release-091] contains the package evidence and
+[SHA-256 manifest][checksums-091].
+
 ## 0.9.0 — 2026-12-25
 
 **Applies from:** `0.9.0`  
@@ -696,6 +719,8 @@ line instead of silently changing the `0.5` contract.
 [checksums-032]: https://github.com/hector-ae21/octoform/releases/download/v0.3.2/SHA256SUMS
 [checksums-052]: https://github.com/hector-ae21/octoform/releases/download/v0.5.2/SHA256SUMS
 [checksums-090]: https://github.com/hector-ae21/octoform/releases/download/v0.9.0/SHA256SUMS
+[release-091]: https://github.com/hector-ae21/octoform/releases/tag/v0.9.1
+[checksums-091]: https://github.com/hector-ae21/octoform/releases/download/v0.9.1/SHA256SUMS
 [checksums-081]: https://github.com/hector-ae21/octoform/releases/download/v0.8.1/SHA256SUMS
 [release-081]: https://github.com/hector-ae21/octoform/releases/tag/v0.8.1
 [checksums-080]: https://github.com/hector-ae21/octoform/releases/download/v0.8.0/SHA256SUMS
