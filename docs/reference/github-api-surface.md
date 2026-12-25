@@ -44,7 +44,7 @@ queries that read those settings are not part of it.
 | Status | Operations | Meaning |
 | --- | ---: | --- |
 | Implemented | 278 | A released version sends it |
-| Planned | undefined | A later release has it as a target |
+| Planned | 0 | A later release has it as a target |
 | Not planned | 1139 | Reviewed, with the reason in the register. No release promises it |
 | Excluded | 12 | Octoform will never send it |
 
@@ -54,7 +54,7 @@ queries that read those settings are not part of it.
 | `0.5.0` | 57 | 0 |
 | `0.6.0` | 73 | 0 |
 | `0.7.0` | 62 | 0 |
-| `0.9.0` | 49 | 0 |
+| `0.8.0` | 49 | 0 |
 
 ## REST families
 
@@ -145,8 +145,8 @@ queries that read those settings are not part of it.
 | `v0.6.0` | PATCH | `/orgs/{org}/actions/runner-groups/{runner_group_id}` | `actions/update-self-hosted-runner-group-for-org` | sensitive-declarative |
 | `v0.6.0` | GET | `/orgs/{org}/actions/runner-groups/{runner_group_id}/repositories` | `actions/list-repo-access-to-self-hosted-runner-group-in-org` | observational |
 | `v0.6.0` | PUT | `/orgs/{org}/actions/runner-groups/{runner_group_id}/repositories` | `actions/set-repo-access-to-self-hosted-runner-group-in-org` | sensitive-declarative |
-| `v0.9.0` | GET | `/orgs/{org}/actions/runners` | `actions/list-self-hosted-runners-for-org` | observational |
-| `v0.9.0` | DELETE | `/orgs/{org}/actions/runners/{runner_id}` | `actions/delete-self-hosted-runner-from-org` | operational |
+| `v0.8.0` | GET | `/orgs/{org}/actions/runners` | `actions/list-self-hosted-runners-for-org` | observational |
+| `v0.8.0` | DELETE | `/orgs/{org}/actions/runners/{runner_id}` | `actions/delete-self-hosted-runner-from-org` | operational |
 | `v0.7.0` | GET | `/orgs/{org}/actions/secrets` | `actions/list-org-secrets` | observational |
 | `v0.7.0` | DELETE | `/orgs/{org}/actions/secrets/{secret_name}` | `actions/delete-org-secret` | sensitive-declarative |
 | `v0.7.0` | PUT | `/orgs/{org}/actions/secrets/{secret_name}` | `actions/create-or-update-org-secret` | sensitive-declarative |
@@ -168,16 +168,16 @@ queries that read those settings are not part of it.
 | `v0.7.0` | GET | `/orgs/{org}/code-security/configurations/{configuration_id}/repositories` | `code-security/get-repositories-for-configuration` | observational |
 | `v0.7.0` | GET | `/orgs/{org}/code-security/configurations/defaults` | `code-security/get-default-configurations` | observational |
 | `v0.7.0` | DELETE | `/orgs/{org}/code-security/configurations/detach` | `code-security/detach-configuration` | sensitive-declarative |
-| `v0.9.0` | GET | `/orgs/{org}/codespaces/secrets` | `codespaces/list-org-secrets` | observational |
-| `v0.9.0` | DELETE | `/orgs/{org}/codespaces/secrets/{secret_name}` | `codespaces/delete-org-secret` | sensitive-declarative |
-| `v0.9.0` | PUT | `/orgs/{org}/codespaces/secrets/{secret_name}` | `codespaces/create-or-update-org-secret` | sensitive-declarative |
-| `v0.9.0` | GET | `/orgs/{org}/codespaces/secrets/{secret_name}/repositories` | `codespaces/list-selected-repos-for-org-secret` | observational |
-| `v0.9.0` | PUT | `/orgs/{org}/codespaces/secrets/{secret_name}/repositories` | `codespaces/set-selected-repos-for-org-secret` | sensitive-declarative |
-| `v0.9.0` | GET | `/orgs/{org}/codespaces/secrets/public-key` | `codespaces/get-org-public-key` | observational |
-| `v0.9.0` | GET | `/orgs/{org}/copilot/code-review/runner` | `copilot/get-organization-code-review-runner` | observational |
-| `v0.9.0` | PUT | `/orgs/{org}/copilot/code-review/runner` | `copilot/set-organization-code-review-runner` | sensitive-declarative |
-| `v0.9.0` | GET | `/orgs/{org}/copilot/code-review/settings` | `copilot/get-organization-code-review-settings` | observational |
-| `v0.9.0` | PATCH | `/orgs/{org}/copilot/code-review/settings` | `copilot/update-organization-code-review-settings` | sensitive-declarative |
+| `v0.8.0` | GET | `/orgs/{org}/codespaces/secrets` | `codespaces/list-org-secrets` | observational |
+| `v0.8.0` | DELETE | `/orgs/{org}/codespaces/secrets/{secret_name}` | `codespaces/delete-org-secret` | sensitive-declarative |
+| `v0.8.0` | PUT | `/orgs/{org}/codespaces/secrets/{secret_name}` | `codespaces/create-or-update-org-secret` | sensitive-declarative |
+| `v0.8.0` | GET | `/orgs/{org}/codespaces/secrets/{secret_name}/repositories` | `codespaces/list-selected-repos-for-org-secret` | observational |
+| `v0.8.0` | PUT | `/orgs/{org}/codespaces/secrets/{secret_name}/repositories` | `codespaces/set-selected-repos-for-org-secret` | sensitive-declarative |
+| `v0.8.0` | GET | `/orgs/{org}/codespaces/secrets/public-key` | `codespaces/get-org-public-key` | observational |
+| `v0.8.0` | GET | `/orgs/{org}/copilot/code-review/runner` | `copilot/get-organization-code-review-runner` | observational |
+| `v0.8.0` | PUT | `/orgs/{org}/copilot/code-review/runner` | `copilot/set-organization-code-review-runner` | sensitive-declarative |
+| `v0.8.0` | GET | `/orgs/{org}/copilot/code-review/settings` | `copilot/get-organization-code-review-settings` | observational |
+| `v0.8.0` | PATCH | `/orgs/{org}/copilot/code-review/settings` | `copilot/update-organization-code-review-settings` | sensitive-declarative |
 | `v0.7.0` | GET | `/orgs/{org}/dependabot/repository-access` | `dependabot/repository-access-for-org` | observational |
 | `v0.7.0` | PATCH | `/orgs/{org}/dependabot/repository-access` | `dependabot/update-repository-access-for-org` | sensitive-declarative |
 | `v0.7.0` | PUT | `/orgs/{org}/dependabot/repository-access/default-level` | `dependabot/set-repository-access-default-level` | sensitive-declarative |
@@ -193,18 +193,18 @@ queries that read those settings are not part of it.
 | `v0.7.0` | DELETE | `/orgs/{org}/hooks/{hook_id}` | `orgs/delete-webhook` | sensitive-declarative |
 | `v0.7.0` | PATCH | `/orgs/{org}/hooks/{hook_id}` | `orgs/update-webhook` | sensitive-declarative |
 | `v0.7.0` | PATCH | `/orgs/{org}/hooks/{hook_id}/config` | `orgs/update-webhook-config-for-org` | sensitive-declarative |
-| `v0.9.0` | GET | `/orgs/{org}/hooks/{hook_id}/deliveries` | `orgs/list-webhook-deliveries` | observational |
-| `v0.9.0` | GET | `/orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id}` | `orgs/get-webhook-delivery` | observational |
-| `v0.9.0` | POST | `/orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id}/attempts` | `orgs/redeliver-webhook-delivery` | operational |
-| `v0.9.0` | GET | `/orgs/{org}/installations` | `orgs/list-app-installations` | observational |
-| `v0.9.0` | DELETE | `/orgs/{org}/interaction-limits` | `interactions/remove-restrictions-for-org` | sensitive-declarative |
-| `v0.9.0` | GET | `/orgs/{org}/interaction-limits` | `interactions/get-restrictions-for-org` | observational |
-| `v0.9.0` | PUT | `/orgs/{org}/interaction-limits` | `interactions/set-restrictions-for-org` | sensitive-declarative |
-| `v0.9.0` | GET | `/orgs/{org}/interaction-limits/pulls/creation-cap` | `interactions/get-pull-request-creation-cap-for-org` | observational |
-| `v0.9.0` | PATCH | `/orgs/{org}/interaction-limits/pulls/creation-cap` | `interactions/update-pull-request-creation-cap-for-org` | sensitive-declarative |
+| `v0.8.0` | GET | `/orgs/{org}/hooks/{hook_id}/deliveries` | `orgs/list-webhook-deliveries` | observational |
+| `v0.8.0` | GET | `/orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id}` | `orgs/get-webhook-delivery` | observational |
+| `v0.8.0` | POST | `/orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id}/attempts` | `orgs/redeliver-webhook-delivery` | operational |
+| `v0.8.0` | GET | `/orgs/{org}/installations` | `orgs/list-app-installations` | observational |
+| `v0.8.0` | DELETE | `/orgs/{org}/interaction-limits` | `interactions/remove-restrictions-for-org` | sensitive-declarative |
+| `v0.8.0` | GET | `/orgs/{org}/interaction-limits` | `interactions/get-restrictions-for-org` | observational |
+| `v0.8.0` | PUT | `/orgs/{org}/interaction-limits` | `interactions/set-restrictions-for-org` | sensitive-declarative |
+| `v0.8.0` | GET | `/orgs/{org}/interaction-limits/pulls/creation-cap` | `interactions/get-pull-request-creation-cap-for-org` | observational |
+| `v0.8.0` | PATCH | `/orgs/{org}/interaction-limits/pulls/creation-cap` | `interactions/update-pull-request-creation-cap-for-org` | sensitive-declarative |
 | `v0.5.0` | GET | `/orgs/{org}/invitations` | `orgs/list-pending-invitations` | observational |
 | `v0.5.0` | POST | `/orgs/{org}/invitations` | `orgs/create-invitation` | sensitive-declarative |
-| `v0.9.0` | DELETE | `/orgs/{org}/invitations/{invitation_id}` | `orgs/cancel-invitation` | operational |
+| `v0.8.0` | DELETE | `/orgs/{org}/invitations/{invitation_id}` | `orgs/cancel-invitation` | operational |
 | `v0.5.0` | GET | `/orgs/{org}/members` | `orgs/list-members` | observational |
 | `v0.5.0` | DELETE | `/orgs/{org}/memberships/{username}` | `orgs/remove-membership-for-user` | sensitive-declarative |
 | `v0.6.0` | GET | `/orgs/{org}/memberships/{username}` | `orgs/get-membership-for-user` | observational |
@@ -267,12 +267,12 @@ queries that read those settings are not part of it.
 | `v0.6.0` | PUT | `/repos/{owner}/{repo}/actions/permissions/selected-actions` | `actions/set-allowed-actions-repository` | sensitive-declarative |
 | `v0.6.0` | GET | `/repos/{owner}/{repo}/actions/permissions/workflow` | `actions/get-github-actions-default-workflow-permissions-repository` | observational |
 | `v0.6.0` | PUT | `/repos/{owner}/{repo}/actions/permissions/workflow` | `actions/set-github-actions-default-workflow-permissions-repository` | sensitive-declarative |
-| `v0.9.0` | GET | `/repos/{owner}/{repo}/actions/runners` | `actions/list-self-hosted-runners-for-repo` | observational |
-| `v0.9.0` | DELETE | `/repos/{owner}/{repo}/actions/runners/{runner_id}` | `actions/delete-self-hosted-runner-from-repo` | operational |
-| `v0.9.0` | GET | `/repos/{owner}/{repo}/actions/runs/{run_id}` | `actions/get-workflow-run` | observational |
-| `v0.9.0` | POST | `/repos/{owner}/{repo}/actions/runs/{run_id}/cancel` | `actions/cancel-workflow-run` | operational |
-| `v0.9.0` | POST | `/repos/{owner}/{repo}/actions/runs/{run_id}/rerun-failed-jobs` | `actions/re-run-workflow-failed-jobs` | operational |
-| `v0.9.0` | POST | `/repos/{owner}/{repo}/actions/runs/{run_id}/rerun` | `actions/re-run-workflow` | operational |
+| `v0.8.0` | GET | `/repos/{owner}/{repo}/actions/runners` | `actions/list-self-hosted-runners-for-repo` | observational |
+| `v0.8.0` | DELETE | `/repos/{owner}/{repo}/actions/runners/{runner_id}` | `actions/delete-self-hosted-runner-from-repo` | operational |
+| `v0.8.0` | GET | `/repos/{owner}/{repo}/actions/runs/{run_id}` | `actions/get-workflow-run` | observational |
+| `v0.8.0` | POST | `/repos/{owner}/{repo}/actions/runs/{run_id}/cancel` | `actions/cancel-workflow-run` | operational |
+| `v0.8.0` | POST | `/repos/{owner}/{repo}/actions/runs/{run_id}/rerun-failed-jobs` | `actions/re-run-workflow-failed-jobs` | operational |
+| `v0.8.0` | POST | `/repos/{owner}/{repo}/actions/runs/{run_id}/rerun` | `actions/re-run-workflow` | operational |
 | `v0.7.0` | GET | `/repos/{owner}/{repo}/actions/secrets` | `actions/list-repo-secrets` | observational |
 | `v0.7.0` | DELETE | `/repos/{owner}/{repo}/actions/secrets/{secret_name}` | `actions/delete-repo-secret` | sensitive-declarative |
 | `v0.7.0` | PUT | `/repos/{owner}/{repo}/actions/secrets/{secret_name}` | `actions/create-or-update-repo-secret` | sensitive-declarative |
@@ -281,10 +281,10 @@ queries that read those settings are not part of it.
 | `v0.6.0` | POST | `/repos/{owner}/{repo}/actions/variables` | `actions/create-repo-variable` | sensitive-declarative |
 | `v0.6.0` | DELETE | `/repos/{owner}/{repo}/actions/variables/{name}` | `actions/delete-repo-variable` | sensitive-declarative |
 | `v0.6.0` | PATCH | `/repos/{owner}/{repo}/actions/variables/{name}` | `actions/update-repo-variable` | sensitive-declarative |
-| `v0.9.0` | GET | `/repos/{owner}/{repo}/actions/workflows/{workflow_id}` | `actions/get-workflow` | observational |
-| `v0.9.0` | PUT | `/repos/{owner}/{repo}/actions/workflows/{workflow_id}/disable` | `actions/disable-workflow` | operational |
-| `v0.9.0` | POST | `/repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches` | `actions/create-workflow-dispatch` | operational |
-| `v0.9.0` | PUT | `/repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable` | `actions/enable-workflow` | operational |
+| `v0.8.0` | GET | `/repos/{owner}/{repo}/actions/workflows/{workflow_id}` | `actions/get-workflow` | observational |
+| `v0.8.0` | PUT | `/repos/{owner}/{repo}/actions/workflows/{workflow_id}/disable` | `actions/disable-workflow` | operational |
+| `v0.8.0` | POST | `/repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches` | `actions/create-workflow-dispatch` | operational |
+| `v0.8.0` | PUT | `/repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable` | `actions/enable-workflow` | operational |
 | `v0.7.0` | GET | `/repos/{owner}/{repo}/autolinks` | `repos/list-autolinks` | observational |
 | `v0.7.0` | POST | `/repos/{owner}/{repo}/autolinks` | `repos/create-autolink` | declarative |
 | `v0.7.0` | DELETE | `/repos/{owner}/{repo}/autolinks/{autolink_id}` | `repos/delete-autolink` | declarative |
@@ -299,17 +299,17 @@ queries that read those settings are not part of it.
 | `v0.3.1` | POST | `/repos/{owner}/{repo}/branches/{branch}/rename` | `repos/rename-branch` | declarative |
 | `v0.3.1` | GET | `/repos/{owner}/{repo}/code-scanning/default-setup` | `code-scanning/get-default-setup` | observational |
 | `v0.3.1` | PATCH | `/repos/{owner}/{repo}/code-scanning/default-setup` | `code-scanning/update-default-setup` | sensitive-declarative |
-| `v0.9.0` | GET | `/repos/{owner}/{repo}/codespaces/secrets` | `codespaces/list-repo-secrets` | observational |
-| `v0.9.0` | DELETE | `/repos/{owner}/{repo}/codespaces/secrets/{secret_name}` | `codespaces/delete-repo-secret` | sensitive-declarative |
-| `v0.9.0` | PUT | `/repos/{owner}/{repo}/codespaces/secrets/{secret_name}` | `codespaces/create-or-update-repo-secret` | sensitive-declarative |
-| `v0.9.0` | GET | `/repos/{owner}/{repo}/codespaces/secrets/public-key` | `codespaces/get-repo-public-key` | observational |
+| `v0.8.0` | GET | `/repos/{owner}/{repo}/codespaces/secrets` | `codespaces/list-repo-secrets` | observational |
+| `v0.8.0` | DELETE | `/repos/{owner}/{repo}/codespaces/secrets/{secret_name}` | `codespaces/delete-repo-secret` | sensitive-declarative |
+| `v0.8.0` | PUT | `/repos/{owner}/{repo}/codespaces/secrets/{secret_name}` | `codespaces/create-or-update-repo-secret` | sensitive-declarative |
+| `v0.8.0` | GET | `/repos/{owner}/{repo}/codespaces/secrets/public-key` | `codespaces/get-repo-public-key` | observational |
 | `v0.5.0` | GET | `/repos/{owner}/{repo}/collaborators` | `repos/list-collaborators` | observational |
 | `v0.5.0` | DELETE | `/repos/{owner}/{repo}/collaborators/{username}` | `repos/remove-collaborator` | sensitive-declarative |
 | `v0.5.0` | PUT | `/repos/{owner}/{repo}/collaborators/{username}` | `repos/add-collaborator` | sensitive-declarative |
 | `v0.3.1` | GET | `/repos/{owner}/{repo}/contents/{path}` | `repos/get-content` | observational |
 | `v0.3.1` | PUT | `/repos/{owner}/{repo}/contents/{path}` | `repos/create-or-update-file-contents` | declarative |
-| `v0.9.0` | GET | `/repos/{owner}/{repo}/copilot/code-review/settings` | `copilot/get-repository-code-review-settings` | observational |
-| `v0.9.0` | PATCH | `/repos/{owner}/{repo}/copilot/code-review/settings` | `copilot/update-repository-code-review-settings` | sensitive-declarative |
+| `v0.8.0` | GET | `/repos/{owner}/{repo}/copilot/code-review/settings` | `copilot/get-repository-code-review-settings` | observational |
+| `v0.8.0` | PATCH | `/repos/{owner}/{repo}/copilot/code-review/settings` | `copilot/update-repository-code-review-settings` | sensitive-declarative |
 | `v0.7.0` | GET | `/repos/{owner}/{repo}/dependabot/secrets` | `dependabot/list-repo-secrets` | observational |
 | `v0.7.0` | DELETE | `/repos/{owner}/{repo}/dependabot/secrets/{secret_name}` | `dependabot/delete-repo-secret` | sensitive-declarative |
 | `v0.7.0` | PUT | `/repos/{owner}/{repo}/dependabot/secrets/{secret_name}` | `dependabot/create-or-update-repo-secret` | sensitive-declarative |
@@ -339,20 +339,20 @@ queries that read those settings are not part of it.
 | `v0.7.0` | DELETE | `/repos/{owner}/{repo}/hooks/{hook_id}` | `repos/delete-webhook` | sensitive-declarative |
 | `v0.7.0` | PATCH | `/repos/{owner}/{repo}/hooks/{hook_id}` | `repos/update-webhook` | sensitive-declarative |
 | `v0.7.0` | PATCH | `/repos/{owner}/{repo}/hooks/{hook_id}/config` | `repos/update-webhook-config-for-repo` | sensitive-declarative |
-| `v0.9.0` | GET | `/repos/{owner}/{repo}/hooks/{hook_id}/deliveries` | `repos/list-webhook-deliveries` | observational |
-| `v0.9.0` | GET | `/repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id}` | `repos/get-webhook-delivery` | observational |
-| `v0.9.0` | POST | `/repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id}/attempts` | `repos/redeliver-webhook-delivery` | operational |
+| `v0.8.0` | GET | `/repos/{owner}/{repo}/hooks/{hook_id}/deliveries` | `repos/list-webhook-deliveries` | observational |
+| `v0.8.0` | GET | `/repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id}` | `repos/get-webhook-delivery` | observational |
+| `v0.8.0` | POST | `/repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id}/attempts` | `repos/redeliver-webhook-delivery` | operational |
 | `v0.5.0` | DELETE | `/repos/{owner}/{repo}/immutable-releases` | `repos/disable-immutable-releases` | declarative |
 | `v0.5.0` | GET | `/repos/{owner}/{repo}/immutable-releases` | `repos/check-immutable-releases` | observational |
 | `v0.5.0` | PUT | `/repos/{owner}/{repo}/immutable-releases` | `repos/enable-immutable-releases` | declarative |
-| `v0.9.0` | DELETE | `/repos/{owner}/{repo}/interaction-limits` | `interactions/remove-restrictions-for-repo` | sensitive-declarative |
-| `v0.9.0` | GET | `/repos/{owner}/{repo}/interaction-limits` | `interactions/get-restrictions-for-repo` | observational |
-| `v0.9.0` | PUT | `/repos/{owner}/{repo}/interaction-limits` | `interactions/set-restrictions-for-repo` | sensitive-declarative |
-| `v0.9.0` | DELETE | `/repos/{owner}/{repo}/interaction-limits/pulls/bypass-list` | `interactions/remove-pull-request-bypass-list-for-repo` | sensitive-declarative |
-| `v0.9.0` | GET | `/repos/{owner}/{repo}/interaction-limits/pulls/bypass-list` | `interactions/get-pull-request-bypass-list-for-repo` | observational |
-| `v0.9.0` | PUT | `/repos/{owner}/{repo}/interaction-limits/pulls/bypass-list` | `interactions/set-pull-request-bypass-list-for-repo` | sensitive-declarative |
-| `v0.9.0` | GET | `/repos/{owner}/{repo}/interaction-limits/pulls/creation-cap` | `interactions/get-pull-request-creation-cap-for-repo` | observational |
-| `v0.9.0` | PATCH | `/repos/{owner}/{repo}/interaction-limits/pulls/creation-cap` | `interactions/update-pull-request-creation-cap-for-repo` | sensitive-declarative |
+| `v0.8.0` | DELETE | `/repos/{owner}/{repo}/interaction-limits` | `interactions/remove-restrictions-for-repo` | sensitive-declarative |
+| `v0.8.0` | GET | `/repos/{owner}/{repo}/interaction-limits` | `interactions/get-restrictions-for-repo` | observational |
+| `v0.8.0` | PUT | `/repos/{owner}/{repo}/interaction-limits` | `interactions/set-restrictions-for-repo` | sensitive-declarative |
+| `v0.8.0` | DELETE | `/repos/{owner}/{repo}/interaction-limits/pulls/bypass-list` | `interactions/remove-pull-request-bypass-list-for-repo` | sensitive-declarative |
+| `v0.8.0` | GET | `/repos/{owner}/{repo}/interaction-limits/pulls/bypass-list` | `interactions/get-pull-request-bypass-list-for-repo` | observational |
+| `v0.8.0` | PUT | `/repos/{owner}/{repo}/interaction-limits/pulls/bypass-list` | `interactions/set-pull-request-bypass-list-for-repo` | sensitive-declarative |
+| `v0.8.0` | GET | `/repos/{owner}/{repo}/interaction-limits/pulls/creation-cap` | `interactions/get-pull-request-creation-cap-for-repo` | observational |
+| `v0.8.0` | PATCH | `/repos/{owner}/{repo}/interaction-limits/pulls/creation-cap` | `interactions/update-pull-request-creation-cap-for-repo` | sensitive-declarative |
 | `v0.5.0` | GET | `/repos/{owner}/{repo}/invitations` | `repos/list-invitations` | observational |
 | `v0.5.0` | DELETE | `/repos/{owner}/{repo}/invitations/{invitation_id}` | `repos/delete-invitation` | sensitive-declarative |
 | `v0.5.0` | PATCH | `/repos/{owner}/{repo}/invitations/{invitation_id}` | `repos/update-invitation` | sensitive-declarative |

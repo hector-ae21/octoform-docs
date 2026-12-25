@@ -34,7 +34,13 @@ These are in `error.code`, `warnings[].code` and the `code` of an audit finding.
 | `config.unknown-key` | The configuration has a key that is not declared. |
 | `config.not-applicable` | A declaration or a command does not apply to the owner. |
 | `config.legacy-owner` | The configuration uses the single "owner" form. |
+| `config.yaml-warning` | The YAML parser warns about a configuration file, which was still read. Since `0.8.1`. |
 | `config.unknown-selection` | A selector names something the run does not have. |
+| `config.not-editable` | The key cannot be edited by a command and has to be edited by hand. Since `0.9.0`. |
+| `config.edit-ineffective` | The edit would not mean what it says once the configuration files are merged. Since `0.9.0`. |
+| `config.changed` | A configuration file changed while the command ran. Since `0.9.0`. |
+| `config.not-written` | The configuration file could not be written. Since `0.9.0`. |
+| `config.not-synchronized` | GitHub was changed, or would be, without writing the configuration. Since `0.9.0`. |
 
 ### Credentials
 
@@ -79,6 +85,7 @@ These are in `error.code`, `warnings[].code` and the `code` of an audit finding.
 | `run.declined` | The question was declined, or got no answer. |
 | `run.needs-permission` | Destructive changes were not authorized by their flag. |
 | `run.refused` | The command refused to do what was asked, to protect the account. |
+| `run.blocked` | A change the command needs cannot be made, or waits for one that is pending. Since `0.9.0`. |
 | `run.state-conflict` | What GitHub holds does not allow the operation as it stands. Since `0.8.0`. |
 | `run.unexpected` | Something failed that Octoform did not expect. |
 | `run.unsupported-node` | This Node.js is older than Octoform requires. |

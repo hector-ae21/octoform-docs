@@ -183,7 +183,7 @@ nothing else to do. The organization read the same before and after.
 
 It did not cover organization rulesets that GitHub accepts, runner groups, authoritative roles,
 personal accounts or private repositories. Their evidence is the documented API and the
-simulated one. The settings that `0.7.0` adds were tried on the same organization while the version was being
+simulated one. The settings that `0.7.0` added were tried on the same organization while the version was being
 written, and it also read the same at the end. Three things were not tried there: creating a
 deploy key, which the organization does not allow, the webhooks of an organization, and what the
 free plan does not include. The corrections made after that trial, such as the order around
@@ -198,7 +198,7 @@ the removal of a runner or a member, were not tried.
 What `0.9.0` adds was tried on the same organization, with a temporary public repository, team and
 custom property that were deleted at the end. `edit set`, `edit unset` and the commands of teams,
 access, properties and repository rulesets changed the file and GitHub, and a new plan found nothing
-else to do. Organization roles and organization rulesets were not tried.
+else to do. Organization roles, organization rulesets and taking a person out of a team were not tried.
 
 Use a [test organization](../../guides/test-organization.md) before you rely
 on them.
