@@ -5879,7 +5879,7 @@ keep the promise, and in what order they work. This page covers the four use
 cases that shape the architecture; the others combine the same modules in simpler
 ways, and the <a href="../../verification/traceability-matrix/">traceability matrix</a> lists
 them.</p>
-<p>Module names are paths under <code>src/</code> in version <code>0.8.0</code>.</p>
+<p>Module names are paths under <code>src/</code> in version <code>0.8.1</code>.</p>
 <h2 id="uc-06-planchanges">UC-06 <code>planChanges()</code><a class="headerlink" href="#uc-06-planchanges" title="Permanent link">&para;</a></h2>
 <div aria-label="Scrollable UML realization of planChanges" class="octoform-diagram" role="region" tabindex="0">
 <p><img alt="UML sequence diagram of the modules that plan: the CLI loads the configuration, the plan command finds the repositories through the client, the resource engine takes each family through reading and planning, and the report prints the result" src="../../../assets/diagrams/realization-plan.svg" /></p>
@@ -5894,35 +5894,35 @@ them.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/cli.ts"><code>cli.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/cli.ts"><code>cli.ts</code></a></td>
 <td>Parses the options, selects accounts, runs them one at a time, and turns results into an exit class</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/config/resolve.ts"><code>config/resolve.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/config/resolve.ts"><code>config/resolve.ts</code></a></td>
 <td>Loads and composes the files, and resolves the policy of each repository</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/commands/plan.ts"><code>commands/plan.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/commands/plan.ts"><code>commands/plan.ts</code></a></td>
 <td>Orders the work: discovery, organization, repositories; keeps what could not be examined apart</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/github/client.ts"><code>github/client.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/github/client.ts"><code>github/client.ts</code></a></td>
 <td>Finds the accounts and repositories, and asks the engine to read each one</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/resources/engine.ts"><code>resources/engine.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/resources/engine.ts"><code>resources/engine.ts</code></a></td>
 <td>Takes every resource family through reading and planning, and gives each change its identity and its prerequisites</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/tree/v0.8.0/src/resources"><code>resources/</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/tree/v0.8.1/src/resources"><code>resources/</code></a></td>
 <td>Each adapter reads its part, marks what could not be read, and compares without network access</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/core/dependencies.ts"><code>core/dependencies.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/core/dependencies.ts"><code>core/dependencies.ts</code></a></td>
 <td>Records which change waits for which</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/report/format.ts"><code>report/format.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/report/format.ts"><code>report/format.ts</code></a></td>
 <td>Prints each change, escaping what GitHub returned</td>
 </tr>
 </tbody>
@@ -5944,23 +5944,23 @@ produce the same plan, and what lets the tests check decisions without GitHub.</
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/commands/apply.ts"><code>commands/apply.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/commands/apply.ts"><code>commands/apply.ts</code></a></td>
 <td>Plans, shows the changes, asks, and passes on the same list it showed</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/commands/execute.ts"><code>commands/execute.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/commands/execute.ts"><code>commands/execute.ts</code></a></td>
 <td>Starts the engine for one account, and turns the outcomes into an exit class</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/commands/confirmation.ts"><code>commands/confirmation.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/commands/confirmation.ts"><code>commands/confirmation.ts</code></a></td>
 <td>Counts the changes by risk, and decides what the answer or the flags authorize</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/resources/engine.ts"><code>resources/engine.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/resources/engine.ts"><code>resources/engine.ts</code></a></td>
 <td>Hands each family its changes in dependency order, and blocks what waits for a failure</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/tree/v0.8.0/src/resources"><code>resources/</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/tree/v0.8.1/src/resources"><code>resources/</code></a></td>
 <td>Each adapter groups the changes that share a request, and builds the bodies that keep what the policy does not mention</td>
 </tr>
 </tbody>
@@ -5983,27 +5983,27 @@ cannot send something that a plan would not show.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/cli.ts"><code>cli.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/cli.ts"><code>cli.ts</code></a></td>
 <td>Refuses the options that do not go with <code>--plan</code>, and passes the path on</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/commands/apply-plan.ts"><code>commands/apply-plan.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/commands/apply-plan.ts"><code>commands/apply-plan.ts</code></a></td>
 <td>Orders the checks, asks, compares the fresh plan with the recorded one, and starts the execution</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/config/plan-artifact.ts"><code>config/plan-artifact.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/config/plan-artifact.ts"><code>config/plan-artifact.ts</code></a></td>
 <td>Reads the file, checks its shape, and verifies version, expiry, actor, identities and digests</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/config/digest.ts"><code>config/digest.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/config/digest.ts"><code>config/digest.ts</code></a></td>
 <td>Computes the digests over a canonical form</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/commands/plan.ts"><code>commands/plan.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/commands/plan.ts"><code>commands/plan.ts</code></a></td>
 <td>Plans the recorded accounts and repositories again, for comparison only</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/commands/execute.ts"><code>commands/execute.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/resources/engine.ts"><code>resources/engine.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/commands/execute.ts"><code>commands/execute.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/resources/engine.ts"><code>resources/engine.ts</code></a></td>
 <td>Send the recorded changes, as for UC-08</td>
 </tr>
 </tbody>
@@ -6025,19 +6025,19 @@ apply send the same requests in the same order.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/commands/classify.ts"><code>commands/classify.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/commands/classify.ts"><code>commands/classify.ts</code></a></td>
 <td>Reads what is recorded, selects what has no type, reports, and writes with <code>--apply</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/config/resolve.ts"><code>config/resolve.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/config/resolve.ts"><code>config/resolve.ts</code></a></td>
 <td>Says which repositories are excluded or already typed in the file</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/core/classify.ts"><code>core/classify.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/core/classify.ts"><code>core/classify.ts</code></a></td>
 <td>Lists the files the rules need, and evaluates the rules without network access</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/src/github/client.ts"><code>github/client.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/src/github/client.ts"><code>github/client.ts</code></a></td>
 <td>Reads values and files, and writes the values in batches</td>
 </tr>
 </tbody>

@@ -5994,7 +5994,7 @@ rules and the quality requirements.</p>
 <li>The identifier of a requirement is stable. It is never reused or renumbered.</li>
 <li>Each statement can be checked: a test, a file or a workflow can show it to be
   false.</li>
-<li>The evidence quotes the title of a test in version <code>0.8.0</code> and links to its
+<li>The evidence quotes the title of a test in version <code>0.8.1</code> and links to its
   file. Several titles are templates that a test file repeats with different
   data.</li>
 <li>"Gap" marks what no test shows. A gap means that the evidence is reading the
@@ -6016,82 +6016,82 @@ same identifiers to source files and use cases.</p>
 <tr>
 <td>BR-01</td>
 <td>A setting that the policy does not declare never produces a change.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/plan.test.ts"><code>plan.test.ts</code></a>: "an unmanaged setting is never a change, however different". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/collection-boundaries.test.ts"><code>collection-boundaries.test.ts</code></a>: "an entry the policy does not name is left alone".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/plan.test.ts"><code>plan.test.ts</code></a>: "an unmanaged setting is never a change, however different". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/collection-boundaries.test.ts"><code>collection-boundaries.test.ts</code></a>: "an entry the policy does not name is left alone".</td>
 </tr>
 <tr>
 <td>BR-02</td>
 <td><code>null</code> cancels an inherited value, and <code>false</code> is a value of its own.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/resolve.test.ts"><code>resolve.test.ts</code></a>: "null cancels an inherited policy without cancelling its neighbours"; "false is a policy, not an absence".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/resolve.test.ts"><code>resolve.test.ts</code></a>: "null cancels an inherited policy without cancelling its neighbours"; "false is a policy, not an absence".</td>
 </tr>
 <tr>
 <td>BR-03</td>
 <td>Layers apply from root defaults to owner defaults, type and repository, and the more specific one prevails key by key.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/resolve.test.ts"><code>resolve.test.ts</code></a>: "types layer over defaults, key by key"; "a repository entry overrides its type". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/multi-owner.test.ts"><code>multi-owner.test.ts</code></a>: "the shared root layers underneath each owner, and the owner wins".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/resolve.test.ts"><code>resolve.test.ts</code></a>: "types layer over defaults, key by key"; "a repository entry overrides its type". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/multi-owner.test.ts"><code>multi-owner.test.ts</code></a>: "the shared root layers underneath each owner, and the owner wins".</td>
 </tr>
 <tr>
 <td>BR-04</td>
 <td>Nothing is removed unless the policy asks for it, and an authoritative team or role that names nobody is reported as blocked. Deleting a team is the exception that GitHub makes: its child teams go with it.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/collection-boundaries.test.ts"><code>collection-boundaries.test.ts</code></a>: "removal happens only where the policy asks for it". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/team-members.test.ts"><code>team-members.test.ts</code></a>: "an authoritative block naming nobody is refused rather than emptying the team". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/roles.test.ts"><code>roles.test.ts</code></a>: "an authoritative role naming nobody is refused rather than revoked from all". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>: "authoritative lists that name nobody are reported as blocked".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/collection-boundaries.test.ts"><code>collection-boundaries.test.ts</code></a>: "removal happens only where the policy asks for it". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/team-members.test.ts"><code>team-members.test.ts</code></a>: "an authoritative block naming nobody is refused rather than emptying the team". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/roles.test.ts"><code>roles.test.ts</code></a>: "an authoritative role naming nobody is refused rather than revoked from all". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>: "authoritative lists that name nobody are reported as blocked".</td>
 </tr>
 <tr>
 <td>BR-05</td>
 <td>The policy of one account never affects another account.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/adversarial.test.ts"><code>adversarial.test.ts</code></a>: "two owners with a repository of the same name never share a policy". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/properties.test.ts"><code>properties.test.ts</code></a>: "removing one owner never changes what another owner plans".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/adversarial.test.ts"><code>adversarial.test.ts</code></a>: "two owners with a repository of the same name never share a policy". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/properties.test.ts"><code>properties.test.ts</code></a>: "removing one owner never changes what another owner plans".</td>
 </tr>
 <tr>
 <td>BR-06</td>
 <td>A type written in the file prevails over the type recorded in a custom property.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/resolve.test.ts"><code>resolve.test.ts</code></a>: "a type declared in the config wins over the recorded property".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/resolve.test.ts"><code>resolve.test.ts</code></a>: "a type declared in the config wins over the recorded property".</td>
 </tr>
 <tr>
 <td>BR-07</td>
 <td>The first classification rule that matches decides the type.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/classify.test.ts"><code>classify.test.ts</code></a>: "the first matching rule wins, so order in the file decides".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/classify.test.ts"><code>classify.test.ts</code></a>: "the first matching rule wins, so order in the file decides".</td>
 </tr>
 <tr>
 <td>BR-08</td>
 <td>A run narrowed by <code>--repo</code> or <code>--type</code> leaves organization changes out, and says so.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>: "a narrowed run leaves organization changes out and says so once".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>: "a narrowed run leaves organization changes out and says so once".</td>
 </tr>
 <tr>
 <td>BR-09</td>
 <td>Logins, repository names and team slugs compare without regard to case.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/name-identity.test.ts"><code>name-identity.test.ts</code></a>: "configured names, exclusions and selectors ignore case"; "members, roles, teams and parents match what GitHub holds in any case".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/name-identity.test.ts"><code>name-identity.test.ts</code></a>: "configured names, exclusions and selectors ignore case"; "members, roles, teams and parents match what GitHub holds in any case".</td>
 </tr>
 <tr>
 <td>BR-10</td>
 <td>An archived repository is skipped and named, unless its policy unarchives it.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>: "plan, apply and audit say they were skipped"; "a policy that unarchives one is planned as before".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>: "plan, apply and audit say they were skipped"; "a policy that unarchives one is planned as before".</td>
 </tr>
 <tr>
 <td>BR-11</td>
 <td>A declaration that does not apply to the kind of account is reported, and fails the run with <code>--strict</code>.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/applicability.test.ts"><code>applicability.test.ts</code></a>: "--strict refuses a declaration that does not apply to the account with exit 2 and config.not-applicable, and writes nothing", "without --strict a declaration that does not apply to the account is only a warning".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/applicability.test.ts"><code>applicability.test.ts</code></a>: "--strict refuses a declaration that does not apply to the account with exit 2 and config.not-applicable, and writes nothing", "without --strict a declaration that does not apply to the account is only a warning".</td>
 </tr>
 <tr>
 <td>BR-12</td>
 <td>A file that already exists in the repository is never overwritten.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/plan.test.ts"><code>plan.test.ts</code></a>: "a file that is already there is never re-seeded".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/plan.test.ts"><code>plan.test.ts</code></a>: "a file that is already there is never re-seeded".</td>
 </tr>
 <tr>
 <td>BR-13</td>
 <td>Organization membership changes one named person of one account per command, after a confirmation that <code>--yes</code> can replace.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/members.test.ts"><code>members.test.ts</code></a> answers the question of each of the three commands with <code>y</code> and with <code>n</code>, and checks the single request that is sent. <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/name-identity.test.ts"><code>name-identity.test.ts</code></a>: "members remove asks for the login as GitHub spells it".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/members.test.ts"><code>members.test.ts</code></a> answers the question of each of the three commands with <code>y</code> and with <code>n</code>, and checks the single request that is sent. <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/name-identity.test.ts"><code>name-identity.test.ts</code></a>: "members remove asks for the login as GitHub spells it".</td>
 </tr>
 <tr>
 <td>BR-14</td>
 <td>A list of the configuration names each thing once; a duplicate is refused when the file loads.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/config-duplicates.test.ts"><code>config-duplicates.test.ts</code></a>: "listed twice is refused"; "names GitHub tells apart by case stay apart".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/config-duplicates.test.ts"><code>config-duplicates.test.ts</code></a>: "listed twice is refused"; "names GitHub tells apart by case stay apart".</td>
 </tr>
 <tr>
 <td>BR-15</td>
 <td>An operation acts on one target that the command names. When the configuration declares several accounts, it needs <code>--owner</code>.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/operations.test.ts"><code>operations.test.ts</code></a>: "needs --owner when the configuration has several"; "two webhooks with one address are not guessed between".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/operations.test.ts"><code>operations.test.ts</code></a>: "needs --owner when the configuration has several"; "two webhooks with one address are not guessed between".</td>
 </tr>
 <tr>
 <td>BR-16</td>
 <td>An operation refuses a repository that is not in the configuration, is excluded or is not managed.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/operations.test.ts"><code>operations.test.ts</code></a>: "refuses the repository"; "the recorded type of a repository can say it is not managed".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/operations.test.ts"><code>operations.test.ts</code></a>: "refuses the repository"; "the recorded type of a repository can say it is not managed".</td>
 </tr>
 </tbody>
 </table>
@@ -6109,82 +6109,82 @@ same identifiers to source files and use cases.</p>
 <tr>
 <td>SAF-01</td>
 <td><code>config validate</code>, <code>inspect</code>, <code>audit</code>, <code>plan</code>, and <code>classify</code> without <code>--apply</code> send no write to GitHub.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/read-only-commands.test.ts"><code>read-only-commands.test.ts</code></a> runs each command that contacts GitHub and checks that it sent no write. <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/read-only-commands.test.ts"><code>read-only-commands.test.ts</code></a>: "the same configuration makes apply send write requests". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/config-command.test.ts"><code>config-command.test.ts</code></a>: "inspect config prints each selected owner under its name with the resolved configuration, and asks GitHub nothing". <code>config validate</code> only reads files.</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/read-only-commands.test.ts"><code>read-only-commands.test.ts</code></a> runs each command that contacts GitHub and checks that it sent no write. <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/read-only-commands.test.ts"><code>read-only-commands.test.ts</code></a>: "the same configuration makes apply send write requests". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/config-command.test.ts"><code>config-command.test.ts</code></a>: "inspect config prints each selected owner under its name with the resolved configuration, and asks GitHub nothing". <code>config validate</code> only reads files.</td>
 </tr>
 <tr>
 <td>SAF-02</td>
 <td><code>apply</code> writes nothing before it is confirmed at the prompt or by <code>--yes</code>; an input that ends counts as a no.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/confirmation.test.ts"><code>confirmation.test.ts</code></a>: "asks y/N when nothing is destructive". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>: "a declined confirmation is changes pending, also when stdin just ends".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/confirmation.test.ts"><code>confirmation.test.ts</code></a>: "asks y/N when nothing is destructive". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>: "a declined confirmation is changes pending, also when stdin just ends".</td>
 </tr>
 <tr>
 <td>SAF-03</td>
 <td>A value that could not be read blocks its change and is never treated as absent.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/adversarial.test.ts"><code>adversarial.test.ts</code></a>: "an unreadable setting blocks rather than being read as absent". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/plan.test.ts"><code>plan.test.ts</code></a>: "an unreadable current value is blocked, not silently applied". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/reads.test.ts"><code>reads.test.ts</code></a>: "a listing without its expected key is unreadable, not empty".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/adversarial.test.ts"><code>adversarial.test.ts</code></a>: "an unreadable setting blocks rather than being read as absent". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/plan.test.ts"><code>plan.test.ts</code></a>: "an unreadable current value is blocked, not silently applied". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/reads.test.ts"><code>reads.test.ts</code></a>: "a listing without its expected key is unreadable, not empty".</td>
 </tr>
 <tr>
 <td>SAF-04</td>
 <td>A change whose recorded prerequisite failed is not attempted. <a href="../../behavior/owner-reconciliation/#where-the-graph-stops">Where the graph stops</a> lists the prerequisites.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/dependencies.test.ts"><code>dependencies.test.ts</code></a>: "a failed rename stops the ruleset that was going to name the new branch". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/apply.test.ts"><code>apply.test.ts</code></a>: "a failed unarchive stops everything that would have been written after it".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/dependencies.test.ts"><code>dependencies.test.ts</code></a>: "a failed rename stops the ruleset that was going to name the new branch". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/apply.test.ts"><code>apply.test.ts</code></a>: "a failed unarchive stops everything that would have been written after it".</td>
 </tr>
 <tr>
 <td>SAF-05</td>
 <td>A saved plan is applied whole and unchanged, or refused for every account with the reason. The content of its seed files is part of it.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>: "a saved plan is refused whole when"; "nothing is written for the first owner when the second is stale". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/plan-artifact.test.ts"><code>plan-artifact.test.ts</code></a>: "a source file edited since the plan was made is refused, naming the file". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/planning-safety.test.ts"><code>planning-safety.test.ts</code></a>: "that changed since the plan was saved refuses the file". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a>: "without a change another one waits for is refused, naming both"; "is refused with another configuration given"; "has to record every source that is loaded".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>: "a saved plan is refused whole when"; "nothing is written for the first owner when the second is stale". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/plan-artifact.test.ts"><code>plan-artifact.test.ts</code></a>: "a source file edited since the plan was made is refused, naming the file". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/planning-safety.test.ts"><code>planning-safety.test.ts</code></a>: "that changed since the plan was saved refuses the file". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a>: "without a change another one waits for is refused, naming both"; "is refused with another configuration given"; "has to record every source that is loaded".</td>
 </tr>
 <tr>
 <td>SAF-06</td>
 <td>These removals are refused: the only organization owner and the running account in <code>members remove</code> and <code>members convert</code>; the <code>admin</code> access of that account to a repository, also when it comes from a team; and an authoritative team or role that would take the account out, or deleting the only team that gives it a role. When the account is unknown, they are refused for every owner, <code>admin</code>, team member and role holder. <a href="../../behavior/owner-reconciliation/#the-account-the-run-uses">Other ways to lose access</a> are not guarded.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/members.test.ts"><code>members.test.ts</code></a>: "the only owner cannot be removed, since nobody could administer what is left"; "the account the run is authenticated as cannot remove itself". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/name-identity.test.ts"><code>name-identity.test.ts</code></a>: "an unknown actor blocks authoritative removals only"; "members remove refuses an owner when the actor is unknown". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/plan.test.ts"><code>plan.test.ts</code></a>: "the account octoform runs as cannot revoke its own admin access". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/team-members.test.ts"><code>team-members.test.ts</code></a>: "an authoritative block that would remove the running account is refused". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/roles.test.ts"><code>roles.test.ts</code></a>: "an authoritative role that would revoke the running account is refused"; "a role listing only teams is refused when the running account holds it directly". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/planning-safety.test.ts"><code>planning-safety.test.ts</code></a>: "is not revoked from the only one of them that gives it"; "a team that alone gives it a role is not deleted".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/members.test.ts"><code>members.test.ts</code></a>: "the only owner cannot be removed, since nobody could administer what is left"; "the account the run is authenticated as cannot remove itself". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/name-identity.test.ts"><code>name-identity.test.ts</code></a>: "an unknown actor blocks authoritative removals only"; "members remove refuses an owner when the actor is unknown". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/plan.test.ts"><code>plan.test.ts</code></a>: "the account octoform runs as cannot revoke its own admin access". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/team-members.test.ts"><code>team-members.test.ts</code></a>: "an authoritative block that would remove the running account is refused". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/roles.test.ts"><code>roles.test.ts</code></a>: "an authoritative role that would revoke the running account is refused"; "a role listing only teams is refused when the running account holds it directly". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/planning-safety.test.ts"><code>planning-safety.test.ts</code></a>: "is not revoked from the only one of them that gives it"; "a team that alone gives it a role is not deleted".</td>
 </tr>
 <tr>
 <td>SAF-07</td>
 <td>Where GitHub replaces a whole resource, the settings that the policy does not mention are read and sent back.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/preserve-unmodelled.test.ts"><code>preserve-unmodelled.test.ts</code></a>: "keeps them through a write, on a repository and an organisation". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/branch-protection.test.ts"><code>branch-protection.test.ts</code></a>: "an update keeps what the policy does not mention". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/truthful-reads.test.ts"><code>truthful-reads.test.ts</code></a>: "updating reviewers keeps the rest of the environment".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/preserve-unmodelled.test.ts"><code>preserve-unmodelled.test.ts</code></a>: "keeps them through a write, on a repository and an organisation". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/branch-protection.test.ts"><code>branch-protection.test.ts</code></a>: "an update keeps what the policy does not mention". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/truthful-reads.test.ts"><code>truthful-reads.test.ts</code></a>: "updating reviewers keeps the rest of the environment".</td>
 </tr>
 <tr>
 <td>SAF-08</td>
 <td>Every change carries a risk level. Deleting a team, a property definition, a label or a milestone, taking somebody off a team, revoking access to a repository, and making a repository public are <code>destructive</code>. A change that can use paid licences is <code>cost</code>, and is authorized like a destructive one. Turning off a security setting is <code>sensitive</code>. Revoking an organization role and clearing a property value are <code>sensitive</code>.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/collection-boundaries.test.ts"><code>collection-boundaries.test.ts</code></a>: "a change that removes something is always destructive, whatever the family", for the collections of a repository. <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/teams.test.ts"><code>teams.test.ts</code></a>: "deleting a team is destructive, because its children go with it". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/properties.definitions.test.ts"><code>properties.definitions.test.ts</code></a>: "removing a definition is destructive and has to be asked for by name". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/team-members.test.ts"><code>team-members.test.ts</code></a>: "an authoritative block removes the people it does not name". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/roles.test.ts"><code>roles.test.ts</code></a>: "an authoritative block revokes the holders it does not name". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/organization.test.ts"><code>organization.test.ts</code></a>: "a setting that reaches every repository is sensitive; a profile field is not". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a>: "turning a protection off is sensitive, and on is normal"; "publishing is destructive, and hiding stays sensitive". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/organization-security.test.ts"><code>organization-security.test.ts</code></a>: "a setting that turns a paid product on is a cost".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/collection-boundaries.test.ts"><code>collection-boundaries.test.ts</code></a>: "a change that removes something is always destructive, whatever the family", for the collections of a repository. <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/teams.test.ts"><code>teams.test.ts</code></a>: "deleting a team is destructive, because its children go with it". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/properties.definitions.test.ts"><code>properties.definitions.test.ts</code></a>: "removing a definition is destructive and has to be asked for by name". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/team-members.test.ts"><code>team-members.test.ts</code></a>: "an authoritative block removes the people it does not name". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/roles.test.ts"><code>roles.test.ts</code></a>: "an authoritative block revokes the holders it does not name". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/organization.test.ts"><code>organization.test.ts</code></a>: "a setting that reaches every repository is sensitive; a profile field is not". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a>: "turning a protection off is sensitive, and on is normal"; "publishing is destructive, and hiding stays sensitive". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/organization-security.test.ts"><code>organization-security.test.ts</code></a>: "a setting that turns a paid product on is a cost".</td>
 </tr>
 <tr>
 <td>SAF-09</td>
 <td>A destructive change is applied only after the login of the account is typed, or with <code>--allow-destructive</code>. <code>--yes</code> alone does not authorize it.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/confirmation.test.ts"><code>confirmation.test.ts</code></a>: "counts, marks and recaps the destructive changes before asking"; "declines anything else, including y"; "--yes sends no write when a change is destructive"; "apply --plan --yes refuses the whole file, naming every destructive change".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/confirmation.test.ts"><code>confirmation.test.ts</code></a>: "counts, marks and recaps the destructive changes before asking"; "declines anything else, including y"; "--yes sends no write when a change is destructive"; "apply --plan --yes refuses the whole file, naming every destructive change".</td>
 </tr>
 <tr>
 <td>SAF-10</td>
 <td>A repository becomes public only after every planned ruleset, branch protection, access and environment change of it succeeded. Its Pages site, and the settings that GitHub takes only on a public repository, come after it.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a>: "is sent after what protects it, and archiving stays last"; "is not sent when a protection fails"; "does not wait for a protection that planning blocked".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a>: "is sent after what protects it, and archiving stays last"; "is not sent when a protection fails"; "does not wait for a protection that planning blocked".</td>
 </tr>
 <tr>
 <td>SAF-11</td>
 <td>A secret of an environment is sent only after the planned protection of that environment. When only protected branches can deploy, it also waits for the branch protection and the rulesets of the repository.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/secrets.test.ts"><code>secrets.test.ts</code></a>: "is not set when the protection of a branch fails"; "is blocked when the protection of a branch is".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/secrets.test.ts"><code>secrets.test.ts</code></a>: "is not set when the protection of a branch fails"; "is blocked when the protection of a branch is".</td>
 </tr>
 <tr>
 <td>SAF-12</td>
 <td>An autolink or a deploy key that has to be replaced is put back when GitHub refuses the new one, and the result says so when that is not possible.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/links-keys.test.ts"><code>links-keys.test.ts</code></a>: "puts the previous one back when the new one is refused"; "says both reasons when the previous one cannot be put back".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/links-keys.test.ts"><code>links-keys.test.ts</code></a>: "puts the previous one back when the new one is refused"; "says both reasons when the previous one cannot be put back".</td>
 </tr>
 <tr>
 <td>SAF-13</td>
 <td>When the URL of a webhook changes, its events are written first, and it is turned on only once it points to the new receiver.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/webhooks.test.ts"><code>webhooks.test.ts</code></a>: "writes the events before a new address, and keeps the secret"; "turns a webhook on only once it points to the new receiver".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/webhooks.test.ts"><code>webhooks.test.ts</code></a>: "writes the events before a new address, and keeps the secret"; "turns a webhook on only once it points to the new receiver".</td>
 </tr>
 <tr>
 <td>SAF-14</td>
 <td>No configuration and no saved plan can start an operation. Only its own command does.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/scripts/verify-source-policy.mjs"><code>scripts/verify-source-policy.mjs</code></a> fails the build when a module of the plan imports one of the operations. <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/source-policy.test.ts"><code>source-policy.test.ts</code></a>.</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/scripts/verify-source-policy.mjs"><code>scripts/verify-source-policy.mjs</code></a> fails the build when a module of the plan imports one of the operations. <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/source-policy.test.ts"><code>source-policy.test.ts</code></a>.</td>
 </tr>
 <tr>
 <td>SAF-15</td>
 <td>An operation that writes asks first, unless <code>--yes</code> is given, and sends its request once. When the answer does not arrive, it says that the request may have taken effect.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/operations.test.ts"><code>operations.test.ts</code></a>: "asks before its write, and sends exactly that one"; "declined writes nothing and exits 1"; "sends the write once when the server fails, and says so".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/operations.test.ts"><code>operations.test.ts</code></a>: "asks before its write, and sends exactly that one"; "declined writes nothing and exits 1"; "sends the write once when the server fails, and says so".</td>
 </tr>
 <tr>
 <td>SAF-16</td>
 <td>Removing a runner, and removing or converting a member, asks for the login of the account. <code>--yes</code> alone does not authorize it.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/operations.test.ts"><code>operations.test.ts</code></a>: "ops runners remove with --yes alone is not authorized".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/operations.test.ts"><code>operations.test.ts</code></a>: "ops runners remove with --yes alone is not authorized".</td>
 </tr>
 </tbody>
 </table>
@@ -6202,82 +6202,82 @@ same identifiers to source files and use cases.</p>
 <tr>
 <td>SEC-01</td>
 <td>A configuration that holds a value or key shaped like an issued credential does not load, and the message does not repeat it.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/credential-safety.test.ts"><code>credential-safety.test.ts</code></a>: "is rejected without echoing it"; "a credential inside an imported file names that file, not the entry point".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/credential-safety.test.ts"><code>credential-safety.test.ts</code></a>: "is rejected without echoing it"; "a credential inside an imported file names that file, not the entry point".</td>
 </tr>
 <tr>
 <td>SEC-02</td>
 <td>A saved plan never contains the token.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/credential-safety.test.ts"><code>credential-safety.test.ts</code></a>: "a token in the environment never reaches a saved plan".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/credential-safety.test.ts"><code>credential-safety.test.ts</code></a>: "a token in the environment never reaches a saved plan".</td>
 </tr>
 <tr>
 <td>SEC-03</td>
 <td>Text that comes from GitHub, the configuration, the arguments or a file name is escaped wherever it is printed for a person. The JSON document keeps it as it is.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/printed-text.test.ts"><code>printed-text.test.ts</code></a>: "layout survives, and values from outside do not"; "a GitHub error message"; "a label name stays as it is in the document". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/adversarial.test.ts"><code>adversarial.test.ts</code></a>: "a description carrying a newline cannot forge a second report line".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/printed-text.test.ts"><code>printed-text.test.ts</code></a>: "layout survives, and values from outside do not"; "a GitHub error message"; "a label name stays as it is in the document". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/adversarial.test.ts"><code>adversarial.test.ts</code></a>: "a description carrying a newline cannot forge a second report line".</td>
 </tr>
 <tr>
 <td>SEC-04</td>
 <td>A saved plan is written whole or not at all, and only its owner can read it where the platform supports file modes. A path that holds anything but a regular file is refused.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/plan-artifact.test.ts"><code>plan-artifact.test.ts</code></a>: "a saved plan replaces the old file as a whole and leaves nothing beside it"; "a saved plan is readable by its owner only, whatever the old file allowed"; "a symbolic link is refused, and neither it nor its target changes".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/plan-artifact.test.ts"><code>plan-artifact.test.ts</code></a>: "a saved plan replaces the old file as a whole and leaves nothing beside it"; "a saved plan is readable by its owner only, whatever the old file allowed"; "a symbolic link is refused, and neither it nor its target changes".</td>
 </tr>
 <tr>
 <td>SEC-05</td>
 <td>A seed file is read only when it is a regular file inside the directory of the file that declares it, with links followed, and outside <code>.git</code>. An import is read only when it is named as YAML or JSON.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/imports.test.ts"><code>imports.test.ts</code></a>: "a seed file outside the declaring file directory is refused". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a>: "a link leading outside the configuration folder is refused"; "a source inside .git is refused, also through a link"; "a folder swapped for a link is not read, to plan or to send"; "a file that is not named as a configuration is not read".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/imports.test.ts"><code>imports.test.ts</code></a>: "a seed file outside the declaring file directory is refused". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a>: "a link leading outside the configuration folder is refused"; "a source inside .git is refused, also through a link"; "a folder swapped for a link is not read, to plan or to send"; "a file that is not named as a configuration is not read".</td>
 </tr>
 <tr>
 <td>SEC-06</td>
 <td>The token comes from an explicit argument, <code>GITHUB_TOKEN</code> or <code>GH_TOKEN</code>, in that order, and from nowhere else.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/token-checks.test.ts"><code>token-checks.test.ts</code></a>: "a token passed to createClient is sent instead of GITHUB_TOKEN and GH_TOKEN", "GITHUB_TOKEN is sent when both GITHUB_TOKEN and GH_TOKEN are set", "GH_TOKEN is sent when GITHUB_TOKEN is not set".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/token-checks.test.ts"><code>token-checks.test.ts</code></a>: "a token passed to createClient is sent instead of GITHUB_TOKEN and GH_TOKEN", "GITHUB_TOKEN is sent when both GITHUB_TOKEN and GH_TOKEN are set", "GH_TOKEN is sent when GITHUB_TOKEN is not set".</td>
 </tr>
 <tr>
 <td>SEC-09</td>
 <td>A token that no request header can carry is refused, and no message shows it.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a>: "a run with such a token exits 3 and prints none of it".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a>: "a run with such a token exits 3 and prints none of it".</td>
 </tr>
 <tr>
 <td>SEC-10</td>
 <td>A declared repository name that leads to another repository is not used.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a>: "blocks an organization Actions list"; "blocks an organization ruleset"; "blocks a repository ruleset".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a>: "blocks an organization Actions list"; "blocks an organization ruleset"; "blocks a repository ruleset".</td>
 </tr>
 <tr>
 <td>SEC-11</td>
 <td>The value of a secret comes only from an environment variable whose name starts with <code>OCTOFORM_SECRET_</code>, and only <code>apply</code> reads it.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/secrets.test.ts"><code>secrets.test.ts</code></a>: "is never read from a name without the prefix"; "plans each change without reading a value". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/authoring-attempts.test.ts"><code>authoring-attempts.test.ts</code></a>: "sends nothing when a secret is moved".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/secrets.test.ts"><code>secrets.test.ts</code></a>: "is never read from a name without the prefix"; "plans each change without reading a value". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/authoring-attempts.test.ts"><code>authoring-attempts.test.ts</code></a>: "sends nothing when a secret is moved".</td>
 </tr>
 <tr>
 <td>SEC-12</td>
 <td>The value of a secret appears in no output, error or saved plan.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/secret-leaks.test.ts"><code>secret-leaks.test.ts</code></a>: "a run never shows a secret"; "leaves nothing of two secrets that overlap". <strong>Partial:</strong> a value of fewer than four characters is not searched for in the output.</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/secret-leaks.test.ts"><code>secret-leaks.test.ts</code></a>: "a run never shows a secret"; "leaves nothing of two secrets that overlap". <strong>Partial:</strong> a value of fewer than four characters is not searched for in the output.</td>
 </tr>
 <tr>
 <td>SEC-13</td>
 <td>A secret is encrypted with the public key of its repository, environment or organization before it is sent. The secret of a webhook is not, because GitHub takes it as text.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/secrets.test.ts"><code>secrets.test.ts</code></a>: "writes boxes GitHub can open, asks for each key once, and converges".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/secrets.test.ts"><code>secrets.test.ts</code></a>: "writes boxes GitHub can open, asks for each key once, and converges".</td>
 </tr>
 <tr>
 <td>SEC-14</td>
 <td>A deploy key is declared by its public key and gives read access unless the policy says otherwise. A private key is refused without being repeated.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/links-keys.test.ts"><code>links-keys.test.ts</code></a>: "are created read-only, named by fingerprint"; "says that a private key has to be replaced".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/links-keys.test.ts"><code>links-keys.test.ts</code></a>: "are created read-only, named by fingerprint"; "says that a private key has to be replaced".</td>
 </tr>
 <tr>
 <td>SEC-15</td>
 <td>The content and the headers of a webhook delivery are never printed.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/operations.test.ts"><code>operations.test.ts</code></a>: "a delivery older than the listed page is read on its own, without its content".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/operations.test.ts"><code>operations.test.ts</code></a>: "a delivery older than the listed page is read on its own, without its content".</td>
 </tr>
 <tr>
 <td>SEC-16</td>
 <td>An input of a workflow that is shaped like an issued credential is refused without being repeated.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/operations.test.ts"><code>operations.test.ts</code></a>: "dispatch refuses an input that looks like a credential, without printing it".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/operations.test.ts"><code>operations.test.ts</code></a>: "dispatch refuses an input that looks like a credential, without printing it".</td>
 </tr>
 <tr>
 <td>SEC-07</td>
 <td>The npm package is published through OIDC trusted publishing, with provenance and without a stored npm token.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/.github/workflows/release.yml"><code>.github/workflows/release.yml</code></a>. Shown by the release workflow; it runs only when a version is published.</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/.github/workflows/release.yml"><code>.github/workflows/release.yml</code></a>. Shown by the release workflow; it runs only when a version is published.</td>
 </tr>
 <tr>
 <td>SEC-08</td>
 <td>The token of a GitHub App acts as the bot account of that App, and a plan it saves is refused to another App.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/app-identity.test.ts"><code>app-identity.test.ts</code></a>: "plans and applies as the bot account, asked for once"; "a saved plan is refused to the token of another app"; "does not remove or convert an owner".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/app-identity.test.ts"><code>app-identity.test.ts</code></a>: "plans and applies as the bot account, asked for once"; "a saved plan is refused to the token of another app"; "does not remove or convert an owner".</td>
 </tr>
 </tbody>
 </table>
@@ -6295,52 +6295,52 @@ same identifiers to source files and use cases.</p>
 <tr>
 <td>REL-01</td>
 <td>Every accepted change ends with exactly one outcome.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/execute.test.ts"><code>execute.test.ts</code></a>: "every planned change ends with exactly one outcome".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/execute.test.ts"><code>execute.test.ts</code></a>: "every planned change ends with exactly one outcome".</td>
 </tr>
 <tr>
 <td>REL-02</td>
 <td>The same configuration and observed state always produce the same plan in the same order.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/properties.test.ts"><code>properties.test.ts</code></a>: "resolution and planning are deterministic for the same inputs"; "planning is ordered, not merely repeatable as a set".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/properties.test.ts"><code>properties.test.ts</code></a>: "resolution and planning are deterministic for the same inputs"; "planning is ordered, not merely repeatable as a set".</td>
 </tr>
 <tr>
 <td>REL-03</td>
 <td>Planning again after a complete apply finds no change.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>: "plan, apply and plan again converge for". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/default-values.test.ts"><code>default-values.test.ts</code></a>: "is planned once for", for values declared at their default.</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>: "plan, apply and plan again converge for". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/default-values.test.ts"><code>default-values.test.ts</code></a>: "is planned once for", for values declared at their default.</td>
 </tr>
 <tr>
 <td>REL-04</td>
 <td>One failure does not stop unrelated changes, repositories or accounts.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/apply.test.ts"><code>apply.test.ts</code></a>: "a failure in one endpoint does not stop the others from being attempted". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/execute.test.ts"><code>execute.test.ts</code></a>: "a repository that throws fails its own changes and no others". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/properties.test.ts"><code>properties.test.ts</code></a>: "an owner that fails to observe leaves every other owner untouched".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/apply.test.ts"><code>apply.test.ts</code></a>: "a failure in one endpoint does not stop the others from being attempted". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/execute.test.ts"><code>execute.test.ts</code></a>: "a repository that throws fails its own changes and no others". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/properties.test.ts"><code>properties.test.ts</code></a>: "an owner that fails to observe leaves every other owner untouched".</td>
 </tr>
 <tr>
 <td>REL-05</td>
 <td>Listings are read across every page before they are compared.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/truthful-reads.test.ts"><code>truthful-reads.test.ts</code></a>: "a ruleset and an environment on the second page plan no change". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/reads.test.ts"><code>reads.test.ts</code></a>: "rulesets are read across pages".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/truthful-reads.test.ts"><code>truthful-reads.test.ts</code></a>: "a ruleset and an environment on the second page plan no change". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/reads.test.ts"><code>reads.test.ts</code></a>: "rulesets are read across pages".</td>
 </tr>
 <tr>
 <td>REL-06</td>
 <td>A partial GraphQL answer is never read as complete.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/graphql.test.ts"><code>graphql.test.ts</code></a>: "a partial response surfaces both halves instead of passing as success".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/graphql.test.ts"><code>graphql.test.ts</code></a>: "a partial response surfaces both halves instead of passing as success".</td>
 </tr>
 <tr>
 <td>REL-07</td>
 <td>At most <code>--concurrency</code> repositories, four by default, are worked on at once.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/concurrency.test.ts"><code>concurrency.test.ts</code></a>: "mapWithConcurrency reaches its limit, never exceeds it and keeps the order of the results", "plan reads four repositories at a time when --concurrency is not given", "plan reads no more repositories at a time than --concurrency says".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/concurrency.test.ts"><code>concurrency.test.ts</code></a>: "mapWithConcurrency reaches its limit, never exceeds it and keeps the order of the results", "plan reads four repositories at a time when --concurrency is not given", "plan reads no more repositories at a time than --concurrency says".</td>
 </tr>
 <tr>
 <td>REL-08</td>
 <td>A read that fails for a passing reason is sent again. A write that may have taken effect is not.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/resilience.test.ts"><code>resilience.test.ts</code></a>: "a read that got no answer is sent again"; "a POST answered 502 is sent once"; "a POST that got no answer is sent once"; "a GraphQL mutation answered 502 is sent once".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/resilience.test.ts"><code>resilience.test.ts</code></a>: "a read that got no answer is sent again"; "a POST answered 502 is sent once"; "a POST that got no answer is sent once"; "a GraphQL mutation answered 502 is sent once".</td>
 </tr>
 <tr>
 <td>REL-09</td>
 <td>A rate limit of a minute or less is waited out, at most twice. A longer one fails at once and says when it resets.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/resilience.test.ts"><code>resilience.test.ts</code></a>: "a rate limit is waited out twice and then fails"; "a wait over the limit fails at once naming the reset time".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/resilience.test.ts"><code>resilience.test.ts</code></a>: "a rate limit is waited out twice and then fails"; "a wait over the limit fails at once naming the reset time".</td>
 </tr>
 <tr>
 <td>REL-10</td>
 <td>Every resource family plans from its input alone, blocks when its state cannot be read, and plans nothing a second time.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/resource-conformance.test.ts"><code>resource-conformance.test.ts</code></a>: "every registered family is covered"; "blocks, and removes nothing, when the state cannot be read"; "plans nothing a second time".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/resource-conformance.test.ts"><code>resource-conformance.test.ts</code></a>: "every registered family is covered"; "blocks, and removes nothing, when the state cannot be read"; "plans nothing a second time".</td>
 </tr>
 </tbody>
 </table>
@@ -6358,32 +6358,32 @@ same identifiers to source files and use cases.</p>
 <tr>
 <td>USA-01</td>
 <td>A run ends on the most severe exit class it met, in the order <code>5</code>, <code>3</code>, <code>2</code>, <code>4</code>, <code>1</code>, <code>0</code>.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>: "failed outranks authentication, which outranks blocked"; "a repository that cannot be read is class 4 for plan and apply".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>: "failed outranks authentication, which outranks blocked"; "a repository that cannot be read is class 4 for plan and apply".</td>
 </tr>
 <tr>
 <td>USA-02</td>
 <td>With <code>--format json</code>, every command writes one JSON document to standard output, also when it fails, and the document matches the published schema.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/json-output.test.ts"><code>json-output.test.ts</code></a>, which validates the document of every command against the schema. <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>: "prints one document for several owners".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/json-output.test.ts"><code>json-output.test.ts</code></a>, which validates the document of every command against the schema. <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>: "prints one document for several owners".</td>
 </tr>
 <tr>
 <td>USA-03</td>
 <td>A configuration error names the file and the path, and suggests the closest known key.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/multi-owner.test.ts"><code>multi-owner.test.ts</code></a>: "an unknown key is rejected with the file, the path and a suggestion"; "a value of the wrong kind is rejected with its path".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/multi-owner.test.ts"><code>multi-owner.test.ts</code></a>: "an unknown key is rejected with the file, the path and a suggestion"; "a value of the wrong kind is rejected with its path".</td>
 </tr>
 <tr>
 <td>USA-04</td>
 <td>Every blocked change and every warning carries its reason and a stable code. When a read failed, the reason says why.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/diagnostic-codes.test.ts"><code>diagnostic-codes.test.ts</code></a>: "carries the code beside its text"; "every blocked change and warning of the goldens has a listed code"; "a failed read says why".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/diagnostic-codes.test.ts"><code>diagnostic-codes.test.ts</code></a>: "carries the code beside its text"; "every blocked change and warning of the goldens has a listed code"; "a failed read says why".</td>
 </tr>
 <tr>
 <td>USA-05</td>
 <td>The help text and the published command reference come from one contract.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/reference-artifacts.test.ts"><code>reference-artifacts.test.ts</code></a>: "the CLI manifest is the exact runtime help contract".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/reference-artifacts.test.ts"><code>reference-artifacts.test.ts</code></a>: "the CLI manifest is the exact runtime help contract".</td>
 </tr>
 <tr>
 <td>USA-06</td>
 <td>A run warns when less than a tenth of the rate limit is left at its start.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/discovery.test.ts"><code>discovery.test.ts</code></a>: "rateLimitWarning warns once the remaining budget drops below ten percent". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/token-checks.test.ts"><code>token-checks.test.ts</code></a>: "apply --plan warns when few API requests remain, and asks who the token is only once", "inspect capabilities warns when few API requests remain".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/discovery.test.ts"><code>discovery.test.ts</code></a>: "rateLimitWarning warns once the remaining budget drops below ten percent". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/token-checks.test.ts"><code>token-checks.test.ts</code></a>: "apply --plan warns when few API requests remain, and asks who the token is only once", "inspect capabilities warns when few API requests remain".</td>
 </tr>
 </tbody>
 </table>
@@ -6401,27 +6401,27 @@ same identifiers to source files and use cases.</p>
 <tr>
 <td>COM-01</td>
 <td>Octoform runs on Node.js 22 or later, and says so on an older version; versions 22, 24 and 26 pass the full verification.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>: "the entry point refuses a Node older than the package declares". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/.github/workflows/ci.yml"><code>.github/workflows/ci.yml</code></a> shows the versions, in the pull-request workflow.</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>: "the entry point refuses a Node older than the package declares". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/.github/workflows/ci.yml"><code>.github/workflows/ci.yml</code></a> shows the versions, in the pull-request workflow.</td>
 </tr>
 <tr>
 <td>COM-02</td>
 <td>REST requests name the GitHub API version <code>2026-03-10</code>, the one the API register was audited against.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/api-version.test.ts"><code>api-version.test.ts</code></a>: "every REST request carries the version and a GraphQL one does not"; "the version sent is the version of the audited API register".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/api-version.test.ts"><code>api-version.test.ts</code></a>: "every REST request carries the version and a GraphQL one does not"; "the version sent is the version of the audited API register".</td>
 </tr>
 <tr>
 <td>COM-03</td>
 <td>A single-owner configuration keeps its meaning beside the multi-owner shape.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/multi-owner.test.ts"><code>multi-owner.test.ts</code></a>: "a legacy single-owner file resolves to exactly one scope"; "a version 1 single-owner file is accepted unchanged".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/multi-owner.test.ts"><code>multi-owner.test.ts</code></a>: "a legacy single-owner file resolves to exactly one scope"; "a version 1 single-owner file is accepted unchanged".</td>
 </tr>
 <tr>
 <td>COM-04</td>
 <td>The published JSON Schema and the loader accept the same shape.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/config-shape.test.ts"><code>config-shape.test.ts</code></a>: "the shape the loader enforces matches the published JSON Schema".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/config-shape.test.ts"><code>config-shape.test.ts</code></a>: "the shape the loader enforces matches the published JSON Schema".</td>
 </tr>
 <tr>
 <td>COM-05</td>
 <td>A saved plan from another schema or Octoform version is refused.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/plan-artifact.test.ts"><code>plan-artifact.test.ts</code></a>: "a plan written against another schema version is refused"; "a plan from another octoform version is refused when the version is given".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/plan-artifact.test.ts"><code>plan-artifact.test.ts</code></a>: "a plan written against another schema version is refused"; "a plan from another octoform version is refused when the version is given".</td>
 </tr>
 </tbody>
 </table>
@@ -6439,32 +6439,32 @@ same identifiers to source files and use cases.</p>
 <tr>
 <td>SUP-01</td>
 <td>A change in the GitHub REST or GraphQL contract that Octoform relies on is detected.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/github-api-drift.test.ts"><code>github-api-drift.test.ts</code></a>: "new operations and structural contract changes require review".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/github-api-drift.test.ts"><code>github-api-drift.test.ts</code></a>: "new operations and structural contract changes require review".</td>
 </tr>
 <tr>
 <td>SUP-02</td>
 <td>Every GitHub route in use is registered with the capability and permission it needs.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/reference-artifacts.test.ts"><code>reference-artifacts.test.ts</code></a>: "every implemented route has capabilities and permission evidence". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/api-surface.test.ts"><code>api-surface.test.ts</code></a>: "every relevant REST operation is explicitly reviewed".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/reference-artifacts.test.ts"><code>reference-artifacts.test.ts</code></a>: "every implemented route has capabilities and permission evidence". <a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/api-surface.test.ts"><code>api-surface.test.ts</code></a>: "every relevant REST operation is explicitly reviewed".</td>
 </tr>
 <tr>
 <td>SUP-03</td>
 <td>The planning and configuration modules do not import the GitHub client.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/no-plan-names-in-planning.test.ts"><code>no-plan-names-in-planning.test.ts</code></a>: "pure planning modules never import the GitHub transport".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/no-plan-names-in-planning.test.ts"><code>no-plan-names-in-planning.test.ts</code></a>: "pure planning modules never import the GitHub transport".</td>
 </tr>
 <tr>
 <td>SUP-04</td>
 <td>The code contains no rule for one ecosystem, platform or naming convention.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>. <strong>Gap:</strong> A contribution rule. No test enforces it.</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>. <strong>Gap:</strong> A contribution rule. No test enforces it.</td>
 </tr>
 <tr>
 <td>SUP-05</td>
 <td>Every public export is documented in the API reference.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/api-docs.test.ts"><code>api-docs.test.ts</code></a>: "the API reference covers every supported package export".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/api-docs.test.ts"><code>api-docs.test.ts</code></a>: "the API reference covers every supported package export".</td>
 </tr>
 <tr>
 <td>SUP-06</td>
 <td>A release has matching package, lockfile, changelog and tag versions.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.0/test/release-metadata.test.ts"><code>release-metadata.test.ts</code></a>: "matching metadata has no problems"; "a published version is refused".</td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.8.1/test/release-metadata.test.ts"><code>release-metadata.test.ts</code></a>: "matching metadata has no problems"; "a published version is refused".</td>
 </tr>
 </tbody>
 </table>
