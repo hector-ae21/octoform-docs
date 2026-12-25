@@ -1,5 +1,5 @@
 ---
-title: ADR-009: Use GraphQL only where REST cannot serve
+title: "ADR-009: Use GraphQL only where REST cannot serve"
 description: Why Octoform has a second transport to GitHub, what it is limited to, and how its failures are normalized.
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: ADR-001: Omission means unmanaged
+title: "ADR-001: Omission means unmanaged"
 description: Why a setting that an Octoform policy does not mention is left alone instead of being reset or removed.
 ---
 

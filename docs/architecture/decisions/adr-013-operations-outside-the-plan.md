@@ -1,5 +1,5 @@
 ---
-title: ADR-013: Keep operations outside the plan
+title: "ADR-013: Keep operations outside the plan"
 description: Why running a workflow, removing a runner and similar actions are commands that apply can never reach.
 ---
 

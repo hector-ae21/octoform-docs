@@ -1,5 +1,5 @@
 ---
-title: ADR-003: Block what cannot be proven
+title: "ADR-003: Block what cannot be proven"
 description: Why Octoform reports a change as blocked instead of attempting it when its availability or current value is uncertain.
 ---
 

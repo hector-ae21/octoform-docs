@@ -1,5 +1,5 @@
 ---
-title: ADR-010: Offer no rollback command
+title: "ADR-010: Offer no rollback command"
 description: Why Octoform has no command that undoes an apply, and what to do instead.
 ---
 

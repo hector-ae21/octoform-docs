@@ -1,5 +1,5 @@
 ---
-title: ADR-011: Keep ecosystem knowledge out of the code
+title: "ADR-011: Keep ecosystem knowledge out of the code"
 description: Why Octoform has no built-in idea of what a library, a plugin or an application is.
 ---
 

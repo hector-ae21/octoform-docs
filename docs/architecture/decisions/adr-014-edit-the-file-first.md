@@ -1,5 +1,5 @@
 ---
-title: ADR-014: Edit the configuration first, and then GitHub
+title: "ADR-014: Edit the configuration first, and then GitHub"
 description: Why octoform edit writes the configuration file before it changes GitHub, and only the lines of one setting.
 ---
 
