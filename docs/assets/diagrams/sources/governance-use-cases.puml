@@ -5,20 +5,21 @@ left to right direction
 actor "Repository operator" as Operator
 actor "Change reviewer" as Reviewer
 
-rectangle "Octoform 0.8 · GitHub-facing governance" {
+rectangle "Octoform 0.9 · GitHub-facing governance" {
   package "Reads only" as Observation {
     usecase "UC-04\ninspectCapabilities()" as Capabilities
     usecase "UC-05\nauditRepositories()" as Audit
     usecase "UC-12\ninspectMembers()" as Members
     usecase "UC-17\ninspectApps()" as Apps
   }
-  package "Reviewed change" as Reviewed {
+  package "Planned change" as Reviewed {
+    usecase "UC-18\neditConfiguration()" as Edit
     usecase "UC-08\napplyPlan()" as Apply
     usecase "UC-06\nplanChanges()" as Plan
     usecase "UC-09\napplySavedPlan()" as ApplySaved
     usecase "UC-07\nsavePlan()" as Save
   }
-  package "Repository typing, without a prompt" as Typing {
+  package "Repository typing" as Typing {
     usecase "UC-10\nclassifyRepositories()" as Classify
     usecase "UC-11\nsyncProperties()" as Properties
   }
@@ -35,6 +36,7 @@ rectangle "Octoform 0.8 · GitHub-facing governance" {
 Operator --> Observation
 Operator --> Plan
 Operator --> Apply
+Operator --> Edit
 Operator --> Typing
 Operator --> Membership
 Operator --> Operations
@@ -42,6 +44,7 @@ ApplySaved <-- Reviewer
 Save <-- Reviewer
 
 Plan <. Apply : <<include>>
+Edit .> Plan : <<include>>
 Plan <.. ApplySaved : <<include>>
 Plan <.. Save : <<extend>>
 @enduml

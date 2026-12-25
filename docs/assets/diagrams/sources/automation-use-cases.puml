@@ -5,7 +5,7 @@ left to right direction
 actor "Automation workflow" as Automation
 actor "Integrating application" as Application
 
-rectangle "Octoform 0.8 · non-interactive use" {
+rectangle "Octoform 0.9 · non-interactive use" {
   package "Without a prompt" as Free {
     usecase "UC-01\nvalidateConfiguration()" as U1
     usecase "UC-02\nmigrateConfiguration()" as U2
@@ -27,6 +27,7 @@ rectangle "Octoform 0.8 · non-interactive use" {
     usecase "UC-14\nremoveMember()" as U14
     usecase "UC-15\nconvertMember()" as U15
     usecase "UC-16\nrunOperation()" as U16
+    usecase "UC-18\neditConfiguration()" as U18
   }
 }
 
@@ -39,6 +40,7 @@ U10A -[hidden]-> U11
 U13 -[hidden]-> U14
 U12 -[hidden]-> U17
 U15 -[hidden]-> U16
+U17 -[hidden]-> U18
 
 Automation --> Free
 Automation --> Yes

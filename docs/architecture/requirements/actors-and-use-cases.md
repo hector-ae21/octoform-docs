@@ -1,6 +1,6 @@
 ---
 title: Actors and use cases
-description: The roles that interact with Octoform 0.8 and the individual goals each one can reach.
+description: The roles that interact with Octoform 0.9 and the individual goals each one can reach.
 ---
 
 # Actors and use cases
@@ -49,13 +49,13 @@ An arrow to a group means that the actor reaches every use case in it.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML use-case diagram of GitHub-facing Octoform governance goals" tabindex="0" markdown>
 
-![UML use-case diagram connecting a repository operator and a change reviewer to five groups of goals: reads only, reviewed change, repository typing, membership, and operations](../../assets/diagrams/governance-use-cases.svg)
+![UML use-case diagram connecting a repository operator and a change reviewer to five groups of goals: reads only, planned change, repository typing, membership, and operations](../../assets/diagrams/governance-use-cases.svg)
 
 </div>
 
 [Open the PlantUML source](../../assets/diagrams/sources/governance-use-cases.puml)
 
-Three relationships connect planning and applying:
+Four relationships connect planning and applying:
 
 - `applyPlan()` **includes** `planChanges()`. Applying is never a separate
   mutation path; it plans again and shows the result first.
@@ -64,6 +64,9 @@ Three relationships connect planning and applying:
 - `applySavedPlan()` **includes** `planChanges()`. It plans the recorded selection
   again and compares, before it writes. It reads a file that `savePlan()` wrote
   earlier, and never writes one.
+
+- `editConfiguration()` **includes** `planChanges()`. It plans the edited configuration, and
+  applies only what the edit causes.
 
 The membership package sits apart from both, and its three goals reach no
 planning use case at all. It is argued in each specification, and summarized in
@@ -92,7 +95,7 @@ the one thing nobody saw a diff for.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML use-case diagram of non-interactive Octoform use" tabindex="0" markdown>
 
-![UML use-case diagram connecting an automation workflow and an integrating application to the ten use cases that run without a prompt, classifyRepositories() among them while it only proposes, and the seven that need --yes](../../assets/diagrams/automation-use-cases.svg)
+![UML use-case diagram connecting an automation workflow and an integrating application to the ten use cases that run without a prompt, classifyRepositories() among them while it only proposes, and the eight that need --yes](../../assets/diagrams/automation-use-cases.svg)
 
 </div>
 

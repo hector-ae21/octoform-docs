@@ -1,6 +1,6 @@
 ---
 title: Operator context
-description: The states an Octoform 0.8 operator holds, and the use case that moves them between each one.
+description: The states an Octoform 0.9 operator holds, and the use case that moves them between each one.
 ---
 
 # Operator context
@@ -76,6 +76,9 @@ and no file describes it.
 Two other transitions write without a plan: `syncProperties()`, and
 `classifyRepositories()` with `--apply`. Both write one custom property and nothing
 else, after the same kind of confirmation.
+
+`editConfiguration()` reaches `CHANGES_APPLIED` in one invocation, and it leaves the configuration file
+changed too. It plans before it asks, and applies only what the edit causes.
 
 Everything the organization *itself* holds — its profile, its member policies,
 its properties, rulesets, teams and roles — does go through

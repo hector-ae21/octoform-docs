@@ -125,6 +125,11 @@ The saved plan is trusted exactly as far as the configuration file is: both
 are ordinary files on disk. Its digests detect a plan that no longer matches
 the world it was made in, not an attacker who can rewrite files at will.
 
+## One setting only
+
+[`octoform edit`](edit.md) changes one setting in the file and applies it, and leaves everything else
+that is pending.
+
 ## Accounts and concurrency
 
 `--owner` limits the run to the named accounts and is repeatable.

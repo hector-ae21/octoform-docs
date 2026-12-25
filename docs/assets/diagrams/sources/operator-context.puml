@@ -35,6 +35,7 @@ Resolved --> MembershipChanged : inviteMember()\nremoveMember()\nconvertMember()
 Resolved --> AppsReported : inspectApps()
 Resolved --> OperationDone : runOperation()
 
+Resolved --> Applied : editConfiguration()
 PlanPresented --> Applied : applyPlan()
 PlanSaved --> Applied : applySavedPlan()
 

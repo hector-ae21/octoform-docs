@@ -5,7 +5,7 @@ description: Complete reviewed disposition of relevant REST operations and Graph
 
 # GitHub API surface disposition register
 
-This page summarizes the register published with Octoform `0.8.1`. The complete
+This page summarizes the register published with Octoform `0.9.0`. The complete
 operation-level data is in [`github-api-surface.json`](github-api-surface.json),
 a copy of the file that `scripts/generate-api-surface.mjs` generates in the
 [application repository](https://github.com/hector-ae21/octoform). The tables
@@ -44,7 +44,7 @@ queries that read those settings are not part of it.
 | Status | Operations | Meaning |
 | --- | ---: | --- |
 | Implemented | 278 | A released version sends it |
-| Planned | undefined | A later release has it as a target |
+| Planned | 0 | A later release has it as a target |
 | Not planned | 1139 | Reviewed, with the reason in the register. No release promises it |
 | Excluded | 12 | Octoform will never send it |
 

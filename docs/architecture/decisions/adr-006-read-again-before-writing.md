@@ -7,8 +7,8 @@ description: Why applying a saved Octoform plan plans the same selection again a
 
 | Attribute | Value |
 | --- | --- |
-| Status | In force in `0.8.1` |
-| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.8.1/CHANGELOG.md), `0.5.1`, 2026-12-24 |
+| Status | In force in `0.9.0` |
+| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.9.0/CHANGELOG.md), `0.5.1`, 2026-12-24 |
 | Decision date | Not recorded |
 | Reason | The behavior is stated in the changelog; the reasoning is not recorded |
 
@@ -39,5 +39,5 @@ compare; the recorded changes are what is sent.
 
 ## Evidence
 
-- [`end-to-end.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.8.1/test/end-to-end.test.ts): "a saved plan is refused whole when"; "nothing is written for the first owner when the second is stale"; "a change whose report reads the same is refused as sending something else"
-- [`src/commands/apply-plan.ts`](https://github.com/hector-ae21/octoform/blob/v0.8.1/src/commands/apply-plan.ts)
+- [`end-to-end.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/test/end-to-end.test.ts): "a saved plan is refused whole when"; "nothing is written for the first owner when the second is stale"; "a change whose report reads the same is refused as sending something else"
+- [`src/commands/apply-plan.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/apply-plan.ts)

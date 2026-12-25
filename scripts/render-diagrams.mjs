@@ -43,6 +43,13 @@ if (result.status !== 0) {
   process.exit(result.status ?? 1);
 }
 
+const broken = sources
+  .map(outputName)
+  .filter((output) => !readOutput(output)?.length || /An error has occ?urr?ed/i.test(readOutput(output).toString('utf8')));
+if (broken.length > 0) {
+  throw new Error(`PlantUML did not draw: ${broken.join(', ')}. Run it again; it can run out of memory.`);
+}
+
 if (previous) {
   const changed = sources
     .map(outputName)

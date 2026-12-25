@@ -6,10 +6,46 @@ description: What changed in each version of Octoform, and from which version a 
 # Changelog
 
 Each entry names the exact version that introduced a change. A page marked **Available since
-0.8.1** applies to `0.8.1` and to every later `0.8.x`, but not to `0.8.0`.
+0.9.1** applies to `0.9.1` and to every later `0.9.x`, but not to `0.9.0`.
 
 Earlier lines keep their own published documentation; the `0.4` and `0.3`
 entries below remain here as the patch index for those lines.
+
+## 0.9.0 — 2026-12-25
+
+**Applies from:** `0.9.0`  
+**Compatibility:** a configuration with a value of the wrong type no longer loads. Any other keeps its
+meaning.
+
+A command that changes one setting in the configuration file and on GitHub.
+
+### Before upgrading
+
+- **Check the configuration.** Run `octoform config validate` with the new version. Values with the wrong
+  type, such as `'true'` or `yes` for a boolean, and numbers that GitHub does not accept, are refused. The
+  [update guide](updating.md#updating-to-090) lists them.
+
+### Added
+
+- [`octoform edit`](../commands/edit.md) sets one setting of a repository or an organization, or stops managing it.
+  It has commands of its own for teams, roles, access, properties and rulesets.
+- `octoform --version` prints the version.
+
+### Changed
+
+- **Fewer requests.** A run asks GitHub up to 11 times for each repository. It was 16.
+- **A spent request limit stops the run.** `plan` names the repositories it could not read, and `apply`
+  writes nothing more. Before, every request that was left failed on its own.
+
+### Fixed
+
+- Renaming the default branch to a name listed in `ensure_branches` no longer plans to create that branch
+  too.
+- What needs a branch that is blocked, such as its protection or its Pages site, is blocked with it.
+- A repository value for a property that is declared `absent` is reported as blocked.
+
+The [0.9.0 application Release][release-090] contains the package evidence and
+[SHA-256 manifest][checksums-090].
 
 ## 0.8.1 — 2026-12-25
 
@@ -659,11 +695,13 @@ line instead of silently changing the `0.5` contract.
 
 [checksums-032]: https://github.com/hector-ae21/octoform/releases/download/v0.3.2/SHA256SUMS
 [checksums-052]: https://github.com/hector-ae21/octoform/releases/download/v0.5.2/SHA256SUMS
+[checksums-090]: https://github.com/hector-ae21/octoform/releases/download/v0.9.0/SHA256SUMS
 [checksums-081]: https://github.com/hector-ae21/octoform/releases/download/v0.8.1/SHA256SUMS
 [release-081]: https://github.com/hector-ae21/octoform/releases/tag/v0.8.1
 [checksums-080]: https://github.com/hector-ae21/octoform/releases/download/v0.8.0/SHA256SUMS
 [checksums-070]: https://github.com/hector-ae21/octoform/releases/download/v0.7.0/SHA256SUMS
 [checksums-060]: https://github.com/hector-ae21/octoform/releases/download/v0.6.0/SHA256SUMS
+[release-090]: https://github.com/hector-ae21/octoform/releases/tag/v0.9.0
 [release-080]: https://github.com/hector-ae21/octoform/releases/tag/v0.8.0
 [release-070]: https://github.com/hector-ae21/octoform/releases/tag/v0.7.0
 [release-060]: https://github.com/hector-ae21/octoform/releases/tag/v0.6.0

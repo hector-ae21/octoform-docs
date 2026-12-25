@@ -1,6 +1,6 @@
 ---
 title: Glossary
-description: One precise definition for each term used by the Octoform 0.8 documentation.
+description: One precise definition for each term used by the Octoform 0.9 documentation.
 ---
 
 # Glossary
