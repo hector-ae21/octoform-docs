@@ -176,7 +176,7 @@ deploy key, which the organization does not allow, the webhooks of an organizati
 free plan does not include. The corrections made after that trial, such as the order around
 making a repository public, were tested against the simulated GitHub only.
 
-What `0.9.0` adds was tried on the same organization, with a temporary public repository that was
+What `0.8.0` added was tried on the same organization, with a temporary public repository that was
 deleted at the end. The Codespaces secrets, the Copilot code review settings and the pull request
 cap of the repository were applied, and a new plan found nothing else to do. Workflows, runs,
 webhook deliveries and interaction limits were operated. The same settings of an organization, and

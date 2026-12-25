@@ -8,7 +8,7 @@ description: Why running a workflow, removing a runner and similar actions are c
 | Attribute | Value |
 | --- | --- |
 | Status | In force in `0.9.0` |
-| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.9.0/CHANGELOG.md), `0.9.0` |
+| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.9.0/CHANGELOG.md), `0.8.0` |
 | Decision date | 2026-12-25 |
 
 ## Context
