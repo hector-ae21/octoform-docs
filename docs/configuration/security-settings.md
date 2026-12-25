@@ -31,7 +31,7 @@ defaults:
 | `code_scanning_default_setup` | Update CodeQL default setup |
 | `immutable_releases` | Enable or disable immutable releases |
 
-`0.8.0` adds these, all under `security_and_analysis`:
+`0.7.0` added these, all under `security_and_analysis`:
 
 | Field | What it turns on |
 | --- | --- |
