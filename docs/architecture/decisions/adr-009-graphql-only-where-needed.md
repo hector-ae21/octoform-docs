@@ -7,8 +7,8 @@ description: Why Octoform has a second transport to GitHub, what it is limited t
 
 | Attribute | Value |
 | --- | --- |
-| Status | In force in `0.6.0` |
-| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.6.0/CHANGELOG.md), `0.5.0`, 2026-08-16 |
+| Status | In force in `0.7.0` |
+| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.7.0/CHANGELOG.md), `0.5.0`, 2026-08-16 |
 | Decision date | Not recorded |
 | Reason | How failures are treated is stated in the source comments. Why REST stays the default is not recorded. |
 
@@ -38,7 +38,7 @@ is never repeated.
 
 ## Evidence
 
-- [`github-client.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/test/github-client.test.ts): "a policy managing none of them never asks GraphQL at all"
-- [`graphql.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/test/graphql.test.ts): "a partial response surfaces both halves instead of passing as success"; "a mutation is never retried, however transient the failure looks"
-- [`apply.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/test/apply.test.ts): "every GraphQL-only setting travels in a single mutation"
-- [`src/transports/graphql.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/transports/graphql.ts)
+- [`github-client.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.7.0/test/github-client.test.ts): "a policy managing none of them never asks GraphQL at all"
+- [`graphql.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.7.0/test/graphql.test.ts): "a partial response surfaces both halves instead of passing as success"; "a mutation is never retried, however transient the failure looks"
+- [`apply.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.7.0/test/apply.test.ts): "every GraphQL-only setting travels in a single mutation"
+- [`src/transports/graphql.ts`](https://github.com/hector-ae21/octoform/blob/v0.7.0/src/transports/graphql.ts)

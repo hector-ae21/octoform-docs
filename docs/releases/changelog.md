@@ -38,6 +38,15 @@ Secrets, webhooks, GitHub Pages and the security settings of a whole organizatio
 - The risk level [`cost`](../commands/plan.md), for a change that can use paid licences. Applying
   it needs the same authorization as a destructive change.
 
+### Changed
+
+- **Breaking:** opening an environment from `deploy_from: protected_branches` to `any` is
+  destructive, as opening it from a list of branches already was.
+- Making a public repository private is `cost` when `code_security` or `advanced_security` is on
+  or declared.
+- [Making a repository public](../configuration/repository-settings.md#visibility) no longer waits
+  for the variables of its environments. Its Pages site and more security settings come after it.
+
 The [0.7.0 application Release][release-070] contains the package evidence and
 [SHA-256 manifest][checksums-070].
 

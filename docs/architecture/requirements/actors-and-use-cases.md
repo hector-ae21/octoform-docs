@@ -1,6 +1,6 @@
 ---
 title: Actors and use cases
-description: The roles that interact with Octoform 0.6 and the individual goals each one can reach.
+description: The roles that interact with Octoform 0.7 and the individual goals each one can reach.
 ---
 
 # Actors and use cases

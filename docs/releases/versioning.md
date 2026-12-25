@@ -23,21 +23,21 @@ new copy of the entire site.
 For the current site:
 
 ```text
-Octoform package line:  0.6.x
-Validated package:      0.6.0
-Version selector:       0.6
-Canonical path:         /octoform-docs/0.6/
+Octoform package line:  0.7.x
+Validated package:      0.7.0
+Version selector:       0.7
+Canonical path:         /octoform-docs/0.7/
 ```
 
 A patch-only release can update the changelog, exact installation commands,
-evidence, and availability notices while the selector remains `0.6`. A change
+evidence, and availability notices while the selector remains `0.7`. A change
 that is incompatible with the existing line requires a new minor version and a
 new documentation path.
 
 ## Patch applicability is explicit
 
-General pages describe the line-wide `0.6` contract. When behavior was added
-or corrected after `0.6.0`, the relevant page states **Available since
+General pages describe the line-wide `0.7` contract. When behavior was added
+or corrected after `0.7.0`, the relevant page states **Available since
 X.Y.Z**. That notice applies to the named patch and every later compatible
 patch in the same line.
 
@@ -52,22 +52,22 @@ and GitHub Release in the documentation repository. Its patch advances within
 the product release line independently of npm.
 
 ```text
-Documented line:        0.6
-Validated package:      0.6.0
-Publication tags:       v0.6.0, v0.6.1, ... v0.6.4
-Visible site version:   0.6
+Documented line:        0.7
+Validated package:      0.7.0
+Publication tags:       v0.7.0, v0.7.1, ... v0.7.4
+Visible site version:   0.7
 ```
 
-Consequently, documentation publication `v0.6.4` can update the `0.6` site
-while its build remains validated with Octoform `0.6.0`. The GitHub Release
+Consequently, documentation publication `v0.7.4` can update the `0.7` site
+while its build remains validated with Octoform `0.7.0`. The GitHub Release
 title states the line, validation patch, and editorial revision.
 
 ## URL contract
 
 | URL form | Meaning | Mutability |
 | --- | --- | --- |
-| `/octoform-docs/0.6/` | Current verified documentation for compatible Octoform `0.6.x` packages | Updated by approved publications in the line |
-| `/octoform-docs/0.6.x/` | Redirect from an exact patch URL to `/0.6/`; not shown in the selector | Moving redirect |
+| `/octoform-docs/0.7/` | Current verified documentation for compatible Octoform `0.7.x` packages | Updated by approved publications in the line |
+| `/octoform-docs/0.7.x/` | Redirect from an exact patch URL to `/0.7/`; not shown in the selector | Moving redirect |
 | `/octoform-docs/0.5/`, `/octoform-docs/0.4/`, `/octoform-docs/0.3/` | Earlier lines, still published and still reachable | Frozen once a line stops receiving updates |
 | `/octoform-docs/latest/` | Newest verified supported documentation line | Moving redirect |
 | `/octoform-docs/stable/` | Current stable documentation line | Moving redirect |

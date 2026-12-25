@@ -5,7 +5,7 @@ description: Complete reviewed disposition of relevant REST operations and Graph
 
 # GitHub API surface disposition register
 
-This page summarizes the register published with Octoform `0.6.0`. The complete
+This page summarizes the register published with Octoform `0.7.0`. The complete
 operation-level data is in [`github-api-surface.json`](github-api-surface.json),
 a copy of the file that `scripts/generate-api-surface.mjs` generates in the
 [application repository](https://github.com/hector-ae21/octoform). The tables
@@ -43,9 +43,9 @@ queries that read those settings are not part of it.
 
 | Status | Operations | Meaning |
 | --- | ---: | --- |
-| Implemented | 167 | A released version sends it |
-| Planned | 130 | A later release has it as a target |
-| Not planned | 1120 | Reviewed, with the reason in the register. No release promises it |
+| Implemented | 229 | A released version sends it |
+| Planned | 69 | A later release has it as a target |
+| Not planned | 1119 | Reviewed, with the reason in the register. No release promises it |
 | Excluded | 12 | Octoform will never send it |
 
 | Release | Implemented | Planned |
@@ -53,7 +53,7 @@ queries that read those settings are not part of it.
 | `0.3.1` | 37 | 0 |
 | `0.5.0` | 57 | 0 |
 | `0.6.0` | 73 | 0 |
-| `0.7.0` | 0 | 61 |
+| `0.7.0` | 62 | 0 |
 | `0.8.0` | 0 | 69 |
 
 ## REST families
@@ -145,13 +145,42 @@ queries that read those settings are not part of it.
 | `v0.6.0` | PATCH | `/orgs/{org}/actions/runner-groups/{runner_group_id}` | `actions/update-self-hosted-runner-group-for-org` | sensitive-declarative |
 | `v0.6.0` | GET | `/orgs/{org}/actions/runner-groups/{runner_group_id}/repositories` | `actions/list-repo-access-to-self-hosted-runner-group-in-org` | observational |
 | `v0.6.0` | PUT | `/orgs/{org}/actions/runner-groups/{runner_group_id}/repositories` | `actions/set-repo-access-to-self-hosted-runner-group-in-org` | sensitive-declarative |
+| `v0.7.0` | GET | `/orgs/{org}/actions/secrets` | `actions/list-org-secrets` | observational |
+| `v0.7.0` | DELETE | `/orgs/{org}/actions/secrets/{secret_name}` | `actions/delete-org-secret` | sensitive-declarative |
+| `v0.7.0` | PUT | `/orgs/{org}/actions/secrets/{secret_name}` | `actions/create-or-update-org-secret` | sensitive-declarative |
+| `v0.7.0` | GET | `/orgs/{org}/actions/secrets/{secret_name}/repositories` | `actions/list-selected-repos-for-org-secret` | observational |
+| `v0.7.0` | PUT | `/orgs/{org}/actions/secrets/{secret_name}/repositories` | `actions/set-selected-repos-for-org-secret` | sensitive-declarative |
+| `v0.7.0` | GET | `/orgs/{org}/actions/secrets/public-key` | `actions/get-org-public-key` | observational |
 | `v0.6.0` | GET | `/orgs/{org}/actions/variables` | `actions/list-org-variables` | observational |
 | `v0.6.0` | POST | `/orgs/{org}/actions/variables` | `actions/create-org-variable` | sensitive-declarative |
 | `v0.6.0` | DELETE | `/orgs/{org}/actions/variables/{name}` | `actions/delete-org-variable` | sensitive-declarative |
 | `v0.6.0` | PATCH | `/orgs/{org}/actions/variables/{name}` | `actions/update-org-variable` | sensitive-declarative |
 | `v0.6.0` | GET | `/orgs/{org}/actions/variables/{name}/repositories` | `actions/list-selected-repos-for-org-variable` | observational |
 | `v0.6.0` | PUT | `/orgs/{org}/actions/variables/{name}/repositories` | `actions/set-selected-repos-for-org-variable` | sensitive-declarative |
+| `v0.7.0` | GET | `/orgs/{org}/code-security/configurations` | `code-security/get-configurations-for-org` | observational |
+| `v0.7.0` | POST | `/orgs/{org}/code-security/configurations` | `code-security/create-configuration` | sensitive-declarative |
+| `v0.7.0` | DELETE | `/orgs/{org}/code-security/configurations/{configuration_id}` | `code-security/delete-configuration` | sensitive-declarative |
+| `v0.7.0` | PATCH | `/orgs/{org}/code-security/configurations/{configuration_id}` | `code-security/update-configuration` | sensitive-declarative |
+| `v0.7.0` | POST | `/orgs/{org}/code-security/configurations/{configuration_id}/attach` | `code-security/attach-configuration` | sensitive-declarative |
+| `v0.7.0` | PUT | `/orgs/{org}/code-security/configurations/{configuration_id}/defaults` | `code-security/set-configuration-as-default` | sensitive-declarative |
+| `v0.7.0` | GET | `/orgs/{org}/code-security/configurations/{configuration_id}/repositories` | `code-security/get-repositories-for-configuration` | observational |
+| `v0.7.0` | GET | `/orgs/{org}/code-security/configurations/defaults` | `code-security/get-default-configurations` | observational |
+| `v0.7.0` | DELETE | `/orgs/{org}/code-security/configurations/detach` | `code-security/detach-configuration` | sensitive-declarative |
+| `v0.7.0` | GET | `/orgs/{org}/dependabot/repository-access` | `dependabot/repository-access-for-org` | observational |
+| `v0.7.0` | PATCH | `/orgs/{org}/dependabot/repository-access` | `dependabot/update-repository-access-for-org` | sensitive-declarative |
+| `v0.7.0` | PUT | `/orgs/{org}/dependabot/repository-access/default-level` | `dependabot/set-repository-access-default-level` | sensitive-declarative |
+| `v0.7.0` | GET | `/orgs/{org}/dependabot/secrets` | `dependabot/list-org-secrets` | observational |
+| `v0.7.0` | DELETE | `/orgs/{org}/dependabot/secrets/{secret_name}` | `dependabot/delete-org-secret` | sensitive-declarative |
+| `v0.7.0` | PUT | `/orgs/{org}/dependabot/secrets/{secret_name}` | `dependabot/create-or-update-org-secret` | sensitive-declarative |
+| `v0.7.0` | GET | `/orgs/{org}/dependabot/secrets/{secret_name}/repositories` | `dependabot/list-selected-repos-for-org-secret` | observational |
+| `v0.7.0` | PUT | `/orgs/{org}/dependabot/secrets/{secret_name}/repositories` | `dependabot/set-selected-repos-for-org-secret` | sensitive-declarative |
+| `v0.7.0` | GET | `/orgs/{org}/dependabot/secrets/public-key` | `dependabot/get-org-public-key` | observational |
 | `v0.5.0` | GET | `/orgs/{org}/failed_invitations` | `orgs/list-failed-invitations` | observational |
+| `v0.7.0` | GET | `/orgs/{org}/hooks` | `orgs/list-webhooks` | observational |
+| `v0.7.0` | POST | `/orgs/{org}/hooks` | `orgs/create-webhook` | sensitive-declarative |
+| `v0.7.0` | DELETE | `/orgs/{org}/hooks/{hook_id}` | `orgs/delete-webhook` | sensitive-declarative |
+| `v0.7.0` | PATCH | `/orgs/{org}/hooks/{hook_id}` | `orgs/update-webhook` | sensitive-declarative |
+| `v0.7.0` | PATCH | `/orgs/{org}/hooks/{hook_id}/config` | `orgs/update-webhook-config-for-org` | sensitive-declarative |
 | `v0.5.0` | GET | `/orgs/{org}/invitations` | `orgs/list-pending-invitations` | observational |
 | `v0.5.0` | POST | `/orgs/{org}/invitations` | `orgs/create-invitation` | sensitive-declarative |
 | `v0.5.0` | GET | `/orgs/{org}/members` | `orgs/list-members` | observational |
@@ -176,6 +205,12 @@ queries that read those settings are not part of it.
 | `v0.5.0` | POST | `/orgs/{org}/rulesets` | `repos/create-org-ruleset` | declarative |
 | `v0.5.0` | GET | `/orgs/{org}/rulesets/{ruleset_id}` | `repos/get-org-ruleset` | observational |
 | `v0.5.0` | PUT | `/orgs/{org}/rulesets/{ruleset_id}` | `repos/update-org-ruleset` | declarative |
+| `v0.7.0` | GET | `/orgs/{org}/secret-scanning/pattern-configurations` | `secret-scanning/list-org-pattern-configs` | observational |
+| `v0.7.0` | PATCH | `/orgs/{org}/secret-scanning/pattern-configurations` | `secret-scanning/update-org-pattern-configs` | sensitive-declarative |
+| `v0.7.0` | GET | `/orgs/{org}/settings/immutable-releases` | `orgs/get-immutable-releases-settings` | observational |
+| `v0.7.0` | PUT | `/orgs/{org}/settings/immutable-releases` | `orgs/set-immutable-releases-settings` | sensitive-declarative |
+| `v0.7.0` | GET | `/orgs/{org}/settings/immutable-releases/repositories` | `orgs/get-immutable-releases-settings-repositories` | observational |
+| `v0.7.0` | PUT | `/orgs/{org}/settings/immutable-releases/repositories` | `orgs/set-immutable-releases-settings-repositories` | sensitive-declarative |
 | `v0.5.0` | GET | `/orgs/{org}/teams` | `teams/list` | observational |
 | `v0.5.0` | POST | `/orgs/{org}/teams` | `teams/create` | sensitive-declarative |
 | `v0.5.0` | DELETE | `/orgs/{org}/teams/{team_slug}` | `teams/delete-in-org` | sensitive-declarative |
@@ -210,10 +245,17 @@ queries that read those settings are not part of it.
 | `v0.6.0` | PUT | `/repos/{owner}/{repo}/actions/permissions/selected-actions` | `actions/set-allowed-actions-repository` | sensitive-declarative |
 | `v0.6.0` | GET | `/repos/{owner}/{repo}/actions/permissions/workflow` | `actions/get-github-actions-default-workflow-permissions-repository` | observational |
 | `v0.6.0` | PUT | `/repos/{owner}/{repo}/actions/permissions/workflow` | `actions/set-github-actions-default-workflow-permissions-repository` | sensitive-declarative |
+| `v0.7.0` | GET | `/repos/{owner}/{repo}/actions/secrets` | `actions/list-repo-secrets` | observational |
+| `v0.7.0` | DELETE | `/repos/{owner}/{repo}/actions/secrets/{secret_name}` | `actions/delete-repo-secret` | sensitive-declarative |
+| `v0.7.0` | PUT | `/repos/{owner}/{repo}/actions/secrets/{secret_name}` | `actions/create-or-update-repo-secret` | sensitive-declarative |
+| `v0.7.0` | GET | `/repos/{owner}/{repo}/actions/secrets/public-key` | `actions/get-repo-public-key` | observational |
 | `v0.6.0` | GET | `/repos/{owner}/{repo}/actions/variables` | `actions/list-repo-variables` | observational |
 | `v0.6.0` | POST | `/repos/{owner}/{repo}/actions/variables` | `actions/create-repo-variable` | sensitive-declarative |
 | `v0.6.0` | DELETE | `/repos/{owner}/{repo}/actions/variables/{name}` | `actions/delete-repo-variable` | sensitive-declarative |
 | `v0.6.0` | PATCH | `/repos/{owner}/{repo}/actions/variables/{name}` | `actions/update-repo-variable` | sensitive-declarative |
+| `v0.7.0` | GET | `/repos/{owner}/{repo}/autolinks` | `repos/list-autolinks` | observational |
+| `v0.7.0` | POST | `/repos/{owner}/{repo}/autolinks` | `repos/create-autolink` | declarative |
+| `v0.7.0` | DELETE | `/repos/{owner}/{repo}/autolinks/{autolink_id}` | `repos/delete-autolink` | declarative |
 | `v0.3.1` | DELETE | `/repos/{owner}/{repo}/automated-security-fixes` | `repos/disable-automated-security-fixes` | declarative |
 | `v0.3.1` | GET | `/repos/{owner}/{repo}/automated-security-fixes` | `repos/check-automated-security-fixes` | observational |
 | `v0.3.1` | PUT | `/repos/{owner}/{repo}/automated-security-fixes` | `repos/enable-automated-security-fixes` | declarative |
@@ -230,6 +272,10 @@ queries that read those settings are not part of it.
 | `v0.5.0` | PUT | `/repos/{owner}/{repo}/collaborators/{username}` | `repos/add-collaborator` | sensitive-declarative |
 | `v0.3.1` | GET | `/repos/{owner}/{repo}/contents/{path}` | `repos/get-content` | observational |
 | `v0.3.1` | PUT | `/repos/{owner}/{repo}/contents/{path}` | `repos/create-or-update-file-contents` | declarative |
+| `v0.7.0` | GET | `/repos/{owner}/{repo}/dependabot/secrets` | `dependabot/list-repo-secrets` | observational |
+| `v0.7.0` | DELETE | `/repos/{owner}/{repo}/dependabot/secrets/{secret_name}` | `dependabot/delete-repo-secret` | sensitive-declarative |
+| `v0.7.0` | PUT | `/repos/{owner}/{repo}/dependabot/secrets/{secret_name}` | `dependabot/create-or-update-repo-secret` | sensitive-declarative |
+| `v0.7.0` | GET | `/repos/{owner}/{repo}/dependabot/secrets/public-key` | `dependabot/get-repo-public-key` | observational |
 | `v0.3.1` | GET | `/repos/{owner}/{repo}/environments` | `repos/get-all-environments` | observational |
 | `v0.6.0` | DELETE | `/repos/{owner}/{repo}/environments/{environment_name}` | `repos/delete-an-environment` | sensitive-declarative |
 | `v0.3.1` | PUT | `/repos/{owner}/{repo}/environments/{environment_name}` | `repos/create-or-update-environment` | sensitive-declarative |
@@ -240,18 +286,30 @@ queries that read those settings are not part of it.
 | `v0.6.0` | GET | `/repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies` | `repos/list-deployment-branch-policies` | observational |
 | `v0.6.0` | POST | `/repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies` | `repos/create-deployment-branch-policy` | sensitive-declarative |
 | `v0.6.0` | DELETE | `/repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies/{branch_policy_id}` | `repos/delete-deployment-branch-policy` | sensitive-declarative |
+| `v0.7.0` | GET | `/repos/{owner}/{repo}/environments/{environment_name}/secrets` | `actions/list-environment-secrets` | observational |
+| `v0.7.0` | DELETE | `/repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}` | `actions/delete-environment-secret` | sensitive-declarative |
+| `v0.7.0` | PUT | `/repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}` | `actions/create-or-update-environment-secret` | sensitive-declarative |
+| `v0.7.0` | GET | `/repos/{owner}/{repo}/environments/{environment_name}/secrets/public-key` | `actions/get-environment-public-key` | observational |
 | `v0.6.0` | GET | `/repos/{owner}/{repo}/environments/{environment_name}/variables` | `actions/list-environment-variables` | observational |
 | `v0.6.0` | POST | `/repos/{owner}/{repo}/environments/{environment_name}/variables` | `actions/create-environment-variable` | sensitive-declarative |
 | `v0.6.0` | DELETE | `/repos/{owner}/{repo}/environments/{environment_name}/variables/{name}` | `actions/delete-environment-variable` | sensitive-declarative |
 | `v0.6.0` | PATCH | `/repos/{owner}/{repo}/environments/{environment_name}/variables/{name}` | `actions/update-environment-variable` | sensitive-declarative |
 | `v0.3.1` | GET | `/repos/{owner}/{repo}/git/ref/{ref}` | `git/get-ref` | observational |
 | `v0.3.1` | POST | `/repos/{owner}/{repo}/git/refs` | `git/create-ref` | operational |
+| `v0.7.0` | GET | `/repos/{owner}/{repo}/hooks` | `repos/list-webhooks` | observational |
+| `v0.7.0` | POST | `/repos/{owner}/{repo}/hooks` | `repos/create-webhook` | sensitive-declarative |
+| `v0.7.0` | DELETE | `/repos/{owner}/{repo}/hooks/{hook_id}` | `repos/delete-webhook` | sensitive-declarative |
+| `v0.7.0` | PATCH | `/repos/{owner}/{repo}/hooks/{hook_id}` | `repos/update-webhook` | sensitive-declarative |
+| `v0.7.0` | PATCH | `/repos/{owner}/{repo}/hooks/{hook_id}/config` | `repos/update-webhook-config-for-repo` | sensitive-declarative |
 | `v0.5.0` | DELETE | `/repos/{owner}/{repo}/immutable-releases` | `repos/disable-immutable-releases` | declarative |
 | `v0.5.0` | GET | `/repos/{owner}/{repo}/immutable-releases` | `repos/check-immutable-releases` | observational |
 | `v0.5.0` | PUT | `/repos/{owner}/{repo}/immutable-releases` | `repos/enable-immutable-releases` | declarative |
 | `v0.5.0` | GET | `/repos/{owner}/{repo}/invitations` | `repos/list-invitations` | observational |
 | `v0.5.0` | DELETE | `/repos/{owner}/{repo}/invitations/{invitation_id}` | `repos/delete-invitation` | sensitive-declarative |
 | `v0.5.0` | PATCH | `/repos/{owner}/{repo}/invitations/{invitation_id}` | `repos/update-invitation` | sensitive-declarative |
+| `v0.7.0` | GET | `/repos/{owner}/{repo}/keys` | `repos/list-deploy-keys` | observational |
+| `v0.7.0` | POST | `/repos/{owner}/{repo}/keys` | `repos/create-deploy-key` | sensitive-declarative |
+| `v0.7.0` | DELETE | `/repos/{owner}/{repo}/keys/{key_id}` | `repos/delete-deploy-key` | sensitive-declarative |
 | `v0.5.0` | GET | `/repos/{owner}/{repo}/labels` | `issues/list-labels-for-repo` | observational |
 | `v0.5.0` | POST | `/repos/{owner}/{repo}/labels` | `issues/create-label` | declarative |
 | `v0.5.0` | DELETE | `/repos/{owner}/{repo}/labels/{name}` | `issues/delete-label` | declarative |
@@ -260,6 +318,10 @@ queries that read those settings are not part of it.
 | `v0.5.0` | POST | `/repos/{owner}/{repo}/milestones` | `issues/create-milestone` | declarative |
 | `v0.5.0` | DELETE | `/repos/{owner}/{repo}/milestones/{milestone_number}` | `issues/delete-milestone` | declarative |
 | `v0.5.0` | PATCH | `/repos/{owner}/{repo}/milestones/{milestone_number}` | `issues/update-milestone` | declarative |
+| `v0.7.0` | DELETE | `/repos/{owner}/{repo}/pages` | `repos/delete-pages-site` | declarative |
+| `v0.7.0` | GET | `/repos/{owner}/{repo}/pages` | `repos/get-pages` | observational |
+| `v0.7.0` | POST | `/repos/{owner}/{repo}/pages` | `repos/create-pages-site` | declarative |
+| `v0.7.0` | PUT | `/repos/{owner}/{repo}/pages` | `repos/update-information-about-pages-site` | declarative |
 | `v0.3.1` | DELETE | `/repos/{owner}/{repo}/private-vulnerability-reporting` | `repos/disable-private-vulnerability-reporting` | declarative |
 | `v0.3.1` | GET | `/repos/{owner}/{repo}/private-vulnerability-reporting` | `repos/check-private-vulnerability-reporting` | observational |
 | `v0.3.1` | PUT | `/repos/{owner}/{repo}/private-vulnerability-reporting` | `repos/enable-private-vulnerability-reporting` | declarative |

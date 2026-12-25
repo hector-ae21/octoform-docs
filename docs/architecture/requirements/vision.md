@@ -1,6 +1,6 @@
 ---
 title: Vision
-description: The problem Octoform 0.6 solves, who it serves, what it does and does not do, and the constraints it works under.
+description: The problem Octoform 0.7 solves, who it serves, what it does and does not do, and the constraints it works under.
 ---
 
 # Vision
@@ -81,5 +81,5 @@ settings it can manage are listed in the
 
 ## Sources
 
-[`README.md`](https://github.com/hector-ae21/octoform/blob/v0.6.0/README.md), [`CONTRIBUTING.md`](https://github.com/hector-ae21/octoform/blob/v0.6.0/CONTRIBUTING.md), [`.github/SECURITY.md`](https://github.com/hector-ae21/octoform/blob/v0.6.0/.github/SECURITY.md),
-[`package.json`](https://github.com/hector-ae21/octoform/blob/v0.6.0/package.json) and [`src/cli-contract.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/cli-contract.ts) at version `0.6.0`.
+[`README.md`](https://github.com/hector-ae21/octoform/blob/v0.7.0/README.md), [`CONTRIBUTING.md`](https://github.com/hector-ae21/octoform/blob/v0.7.0/CONTRIBUTING.md), [`.github/SECURITY.md`](https://github.com/hector-ae21/octoform/blob/v0.7.0/.github/SECURITY.md),
+[`package.json`](https://github.com/hector-ae21/octoform/blob/v0.7.0/package.json) and [`src/cli-contract.ts`](https://github.com/hector-ae21/octoform/blob/v0.7.0/src/cli-contract.ts) at version `0.7.0`.

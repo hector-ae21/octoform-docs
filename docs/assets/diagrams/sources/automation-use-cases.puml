@@ -5,7 +5,7 @@ left to right direction
 actor "Automation workflow" as Automation
 actor "Integrating application" as Application
 
-rectangle "Octoform 0.6 · non-interactive use" {
+rectangle "Octoform 0.7 · non-interactive use" {
   package "Without a prompt" as Free {
     usecase "UC-01\nvalidateConfiguration()" as U1
     usecase "UC-02\nmigrateConfiguration()" as U2

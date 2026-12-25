@@ -118,7 +118,9 @@ repos:
 
 A secret waits for the protection of its environment. If the same run changes the
 reviewers, the wait time, the branches and tags or the protection apps, all of that is
-applied first. If any of it is blocked or fails, the secret is not sent.
+applied first. When `deploy_from` is `protected_branches`, the secret also waits for the branch
+protection and the rulesets of the repository, because they decide which branches those are. If
+any of it is blocked or fails, the secret is not sent.
 
 ## Secrets of an organization
 

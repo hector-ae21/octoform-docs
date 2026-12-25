@@ -38,11 +38,20 @@ Grant what the policy declares and nothing else.
 | Actions settings | Administration, and Actions for the cache size and the OpenID Connect subject | |
 | Variables of a repository | Variables | |
 | Environments | Administration, Actions (read) | Members (read) for team reviewers |
-| Variables of an environment | Environments | |
+| Variables and secrets of an environment | Environments | |
+| Actions secrets of a repository | Secrets | |
+| Dependabot secrets of a repository | Dependabot secrets | |
+| Webhooks of a repository | Webhooks | |
+| Autolinks and deploy keys | Administration | |
+| GitHub Pages | Pages and Administration | |
 | Access of teams to a repository | Administration | Members (read) |
 | The organization's profile, member policies, rulesets and Actions settings | | Administration |
 | Runner groups of the organization | | Self-hosted runners |
 | Variables of the organization | | Variables |
+| Actions secrets of the organization | | Secrets |
+| Dependabot secrets of the organization | | Dependabot secrets |
+| Webhooks of the organization | | Webhooks |
+| Security configurations and Dependabot access of the organization | | Administration |
 | Teams, their members and organization roles | | Members, Custom organization roles (read) |
 | Custom property definitions | | Custom properties (admin) |
 

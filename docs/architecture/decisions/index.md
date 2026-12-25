@@ -1,6 +1,6 @@
 ---
 title: Architecture decisions
-description: The decisions that shape Octoform 0.6, recovered from its code and public documents, with their consequences and evidence.
+description: The decisions that shape Octoform 0.7, recovered from its code and public documents, with their consequences and evidence.
 ---
 
 # Architecture decisions

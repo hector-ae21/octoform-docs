@@ -1,6 +1,6 @@
 ---
 title: Operate plan and apply safely
-description: Review scope, blocked operations, confirmations, partial failure, and recovery for Octoform 0.6.
+description: Review scope, blocked operations, confirmations, partial failure, and recovery for Octoform 0.7.
 ---
 
 # Operate `plan` and `apply` safely

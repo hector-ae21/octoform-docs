@@ -83,7 +83,8 @@ counting users and teams together.
     ```
 
 The lists are complete. A stored pattern that is not listed is removed, and a list you leave
-out counts as empty. Changing from selected names to `any` is destructive.
+out counts as empty. Changing from either of the other two forms to
+`any` is destructive.
 
 ## Protection apps
 

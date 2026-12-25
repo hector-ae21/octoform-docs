@@ -1,6 +1,6 @@
 ---
 title: Selection and precedence
-description: Resolve defaults, repository types, named overrides, and management boundaries in Octoform 0.6.
+description: Resolve defaults, repository types, named overrides, and management boundaries in Octoform 0.7.
 ---
 
 # Selection and precedence

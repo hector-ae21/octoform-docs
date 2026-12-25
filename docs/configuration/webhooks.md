@@ -48,7 +48,8 @@ If two stored webhooks have the same URL, Octoform cannot know which one you mea
 the change. Remove one of them on GitHub first.
 
 To move a webhook to another URL and keep its settings and secret, write the new URL and put
-the old one in `rename_from`.
+the old one in `rename_from`. Octoform writes the events first and the URL after them, so the new
+receiver never gets an event that you took away. If the first step fails, the URL stays.
 
 !!! danger "The URL is not a place for a credential"
 

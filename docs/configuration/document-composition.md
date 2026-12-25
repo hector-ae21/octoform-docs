@@ -1,6 +1,6 @@
 ---
 title: Document composition
-description: Declare accounts, state the contract version, reuse named policies, compose imports, and exclude repositories in Octoform 0.6.
+description: Declare accounts, state the contract version, reuse named policies, compose imports, and exclude repositories in Octoform 0.7.
 ---
 
 # Document composition
