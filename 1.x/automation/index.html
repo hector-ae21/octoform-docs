@@ -938,6 +938,8 @@
       
         
       
+        
+      
     
     
     
@@ -1010,6 +1012,34 @@
     
   
     Set up a GitHub App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="octoform-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Octoform Action
   
 
     
@@ -6140,6 +6170,12 @@ job never holds more access than its own task needs.</p>
 </thead>
 <tbody>
 <tr>
+<td>See the plan of a policy change in its pull request</td>
+<td><a href="octoform-action/">Octoform Action</a></td>
+<td>GitHub App, read only</td>
+<td>Only the comment</td>
+</tr>
+<tr>
 <td>Check a policy change in a pull request</td>
 <td><a href="validate-policy/">Validate a policy</a></td>
 <td>None</td>
@@ -6159,14 +6195,15 @@ job never holds more access than its own task needs.</p>
 </tr>
 </tbody>
 </table>
-<p>Start with the first two. Add the third when the policy has been reviewed and the
+<p>Start by checking policy changes and reporting drift. Add the approved plan when the policy has been reviewed and the
 drift report shows only what you expect.</p>
-<p>All three use the same GitHub App. <a href="github-app/">Set it up</a> first.</p>
+<p>The ones that need a credential use the same GitHub App. <a href="github-app/">Set it up</a> first.</p>
 <h2 id="rules-the-workflows-follow">Rules the workflows follow<a class="headerlink" href="#rules-the-workflows-follow" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Actions are pinned to a commit, and Octoform to an exact version.</li>
 <li><code>permissions</code> starts at <code>contents: read</code> and grows only where a job needs it.</li>
-<li>Pull requests never receive a credential of the App.</li>
+<li>Pull requests never receive a credential of the App, except to show a plan: then it only reads, and pull
+  requests from forks do not get it.</li>
 <li>Only one workflow run writes at a time.</li>
 <li>Text that comes from outside the workflow reaches a script through an
   environment variable, never inside the script itself.</li>
