@@ -33,7 +33,7 @@ by its name.
 ## Names and identifiers
 
 A use case is named after the operation somebody asks for, such as
-`planChanges()`. Its identifier, from `UC-01` to `UC-18`, never changes. The
+`planChanges()`. Its identifier, from `UC-01` to `UC-19`, never changes. The
 names are not commands or functions: each specification gives the command.
 
 ## What has no use case of its own

@@ -1,6 +1,6 @@
 ---
 title: Use-case specifications
-description: The eighteen Octoform 1.x use cases, each specified as a conversation with a primary actor, preconditions, and the states it can end on.
+description: The nineteen Octoform 1.x use cases, each specified as a conversation with a primary actor, preconditions, and the states it can end on.
 ---
 
 # Use-case specifications
@@ -42,6 +42,7 @@ when a use case is withdrawn.
 | UC-16 | [`runOperation()`](run-operation.md) | Repository operator | Yes | Yes, one target |
 | UC-17 | [`inspectApps()`](inspect-apps.md) | Repository operator | Yes | No |
 | UC-18 | [`editConfiguration()`](edit-configuration.md) | Repository operator | Yes | Yes, and the configuration file |
+| UC-19 | [`initConfiguration()`](init-configuration.md) | Policy author | Yes | A new configuration file |
 
 `plan` and `apply` cover every declared setting. UC-18 changes one of them, in the file and
 on GitHub, through the same plan. Six use cases write without going through a plan. UC-10 and UC-11 record repository types in one custom
