@@ -1,6 +1,6 @@
 ---
 title: Configuration reference
-description: Navigate every field and policy block accepted by Octoform 0.7.
+description: Navigate every field and policy block accepted by Octoform 0.8.
 ---
 
 # Configuration reference
@@ -34,6 +34,9 @@ defaults:
 | [Organization security settings](organization-security.md) | `organization.security`: security configurations, immutable releases, push protection patterns |
 | [Dependabot access](dependabot.md) | `organization.dependabot`, the repositories it may read and its secrets |
 | [Webhooks](webhooks.md) | `organization.webhooks` |
+| [Secrets](secrets.md) | `organization.codespaces.secrets`, beside the ones of Actions and Dependabot |
+| [Copilot code review](copilot.md) | `organization.copilot.code_review`: default effort and runner |
+| [Pull request cap](interactions.md) | `organization.interactions.pull_request_cap` |
 | [Organization roles](roles.md) | `organization.roles`, granted to users and teams |
 
 ### The repository
@@ -54,11 +57,14 @@ defaults:
 | [Webhooks](webhooks.md) | `webhooks`: events, format and secret of each one |
 | [Autolinks](autolinks.md) | `autolinks`: references that link to another system |
 | [Deploy keys](deploy-keys.md) | `deploy_keys`: public keys that reach one repository |
+| [Copilot code review](copilot.md) | `copilot.code_review`: effort, filter and what a review can use |
+| [Pull request cap](interactions.md) | `interactions.pull_request_cap`: open pull requests per person, and who is exempt |
 | [GitHub Pages](pages.md) | `pages`: how the site is built, its domain and HTTPS |
 | [Files](files.md) | Safe `create-if-missing` repository file seeding |
 
 Organization membership is the one area that is deliberately not declarative.
-See [`octoform members`](../commands/members.md).
+See [`octoform members`](../commands/members.md). Actions that happen once, such as running a
+workflow, are [operations](../commands/ops.md).
 
 ## Common field contract
 
@@ -108,7 +114,7 @@ the [plan command](../commands/plan.md) for interpreting the resulting diff.
 - Archived repositories are reported as skipped and receive no planned
   mutations, unless the policy is unarchiving them.
 - An unreadable current value produces a blocked change, not an assumed value.
-- Octoform `0.7` never deletes an undeclared ruleset, environment, branch, team,
+- Octoform `0.8` never deletes an undeclared ruleset, environment, branch, team,
   property definition, or repository file. Removal happens only where a policy
   states it.
 - Owner plan names are not configuration. Availability is inferred from owner

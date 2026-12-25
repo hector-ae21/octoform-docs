@@ -1,6 +1,6 @@
 ---
 title: Secrets
-description: Set, rotate and remove GitHub Actions and Dependabot secrets with Octoform without writing their values.
+description: Set, rotate and remove GitHub Actions, Dependabot and Codespaces secrets with Octoform without writing their values.
 ---
 
 # Secrets
@@ -30,15 +30,17 @@ environment variable that holds the value when `apply` runs.
 | `updated_since` | Date | [Send the value again](#rotate-a-secret) if GitHub holds an older one |
 | `mode` | `present`, `absent` | `absent` removes the secret and takes no other key |
 
-The same form works in six places:
+The same form works in eight places:
 
 | Secrets of | Key |
 | --- | --- |
 | A repository, for Actions | `actions.secrets` |
 | An environment | `environments[].secrets` |
 | A repository, for Dependabot | `dependabot.secrets` |
+| A repository, for Codespaces (since `0.8.0`) | `codespaces.secrets` |
 | An organization, for Actions | `organization.actions.secrets` |
 | An organization, for Dependabot | `organization.dependabot.secrets` |
+| An organization, for Codespaces (since `0.8.0`) | `organization.codespaces.secrets` |
 | A webhook | [`webhooks[].secret`](webhooks.md#the-secret) |
 
 Octoform leaves the secrets you do not name alone. GitHub ignores case in names, and so
@@ -180,9 +182,14 @@ the value back; `apply` needs
 | Actions secrets of a repository | Secrets, on the repository |
 | Secrets of an environment | Environments, on the repository |
 | Dependabot secrets of a repository | Dependabot secrets, on the repository |
+| Codespaces secrets of a repository | Codespaces secrets, on the repository |
 | Actions secrets of an organization | Secrets, on the organization |
 | Dependabot secrets of an organization | Dependabot secrets, on the organization |
+| Codespaces secrets of an organization | Codespaces secrets, on the organization |
 | Secret of a webhook | [Webhooks](webhooks.md#permissions) |
 
-Reading is enough to plan. A classic token needs `repo`, and `admin:org` for the secrets of
-an organization.
+Reading is enough to plan, except for the Codespaces secrets of a repository, which GitHub lists
+only to a token that can write them. A classic token needs `repo`, and `admin:org` for the secrets
+of an organization.
+
+The Codespaces secrets of a person belong to that person, and Octoform does not manage them.
