@@ -25,14 +25,14 @@ identity, and says whether organization rulesets are available to it.
 The second is the one people skip, and it is the one that saves work later:
 
 ```text
-Organisation: example-org
+Organization: example-org
   owners: example-lead
   members: example-dev-a, example-dev-b
   outside collaborators: example-contractor
   without two-factor authentication: not visible to this token
   invited and waiting:
     example-newcomer as direct_member, 61 day(s)
-  named by the configuration but not in the organisation:
+  named by the configuration but not in the organization:
     example-reviewer: organization.teams.reviewers.membership.members
 ```
 
@@ -69,7 +69,7 @@ leaves the organization out.
     these steps had any effect with that release.
 
 If the plan reports the change as blocked with *could not read the current
-organisation settings*, the token cannot administer the organization. Fix that
+organization settings*, the token cannot administer the organization. Fix that
 before continuing, because everything after this needs more, not less.
 
 ## Step 2: teams, before the things that name them
@@ -173,7 +173,24 @@ including a repository created tomorrow.
 
 Leave it evaluating for a week. Then set `active`.
 
-## Step 6: roles, last
+## Step 6: GitHub Actions
+
+Read the current settings first, under **Settings > Actions** of the organization. The
+floor for workflow tokens is a good first line, and it is easy to review:
+
+```yaml
+organization:
+  actions:
+    workflow_permissions:
+      default: read
+```
+
+Workflows that relied on a token that could write stop working until they ask for the
+permission themselves. Find them before you apply it. Restricting which actions can run,
+or which repositories can use Actions, reaches further: do it in a run of its own. See
+[organization Actions settings](../configuration/organization-actions.md).
+
+## Step 7: roles, last
 
 ```yaml
 organization:
@@ -195,7 +212,7 @@ Not until the lists have been correct for several runs.
 
 `authoritative: true` on a [team membership](../configuration/teams.md#authoritative-and-its-two-guards)
 or a [role](../configuration/roles.md#authoritative-and-its-two-guards) is what
-asks for removal. Two guards protect you from the obvious mistakes. Lists that
+asks for removal. Guards protect you from the obvious mistakes. Lists that
 name nobody are blocked, and so are lists that would take the team or the role
 away from the account you are authenticated as. Neither protects you from a list
 that is simply out of date.
@@ -206,7 +223,9 @@ that is simply out of date.
     name nobody without saying so.
 
 Turn it on one team at a time, and read every line that ends in `-> (unset)`
-before confirming: each one takes somebody off.
+before confirming: each one takes somebody off. Taking somebody off a team is a
+[destructive change](../commands/apply.md#destructive-changes), so `apply` asks for the
+login of the organization instead of a `y`.
 
 ## What stays outside the file
 

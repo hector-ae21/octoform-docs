@@ -22,16 +22,18 @@
     "validate:ux": "node scripts/validate-site-ux.mjs",
     "test:release": "node --test test/*.test.mjs",
     "verify": "node scripts/verify.mjs",
-    "validate:pins": "node scripts/validate-pins.mjs"
+    "validate:pins": "node scripts/validate-pins.mjs",
+    "validate:workflows": "node scripts/validate-workflows.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@hector21/octoform": "0.5.2",
+    "@hector21/octoform": "0.6.0",
     "cspell": "10.7.0",
     "html-validate": "11.30.0",
     "http-server": "14.1.1",
     "markdownlint-cli2": "0.25.0",
-    "playwright": "1.66.1"
+    "playwright": "1.66.1",
+    "yaml": "2.9.1"
   },
   "overrides": {
     "katex": "0.18.2"

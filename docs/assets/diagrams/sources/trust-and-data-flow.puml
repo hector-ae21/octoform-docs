@@ -35,7 +35,6 @@ end note
 note bottom of Output
   Review it before you share it.
   Names and GitHub errors can
-  be sensitive, and errors are
-  not always escaped.
+  be sensitive.
 end note
 @enduml

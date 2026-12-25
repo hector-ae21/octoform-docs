@@ -25,7 +25,7 @@ else recorded values are known
     Rules --> Classify : type, no match, or not decidable
   end
   Classify --> Operator : proposals, unmatched and unread
-  opt --apply, on an organization with a declared property
+  opt --apply confirmed, on an organization with a declared property
     Classify -> Client : one value per type, in batches
     Client -> GitHub : PATCH property values
     Classify --> Operator : outcome per batch

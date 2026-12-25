@@ -18,7 +18,7 @@ body:
     id: version
     attributes:
       label: Octoform version
-      placeholder: 0.5.2
+      placeholder: 0.6.0
     validations:
       required: true
   - type: textarea

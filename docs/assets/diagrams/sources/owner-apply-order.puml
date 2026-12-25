@@ -4,6 +4,7 @@
 participant "Applier" as Applier
 participant "Organization settings" as Settings
 participant "Property definitions" as Definitions
+participant "Actions settings" as Actions
 participant "Teams, membership\nand roles" as Teams
 participant "Organization rulesets" as Rulesets
 participant "Property values" as Values
@@ -19,6 +20,12 @@ Applier -> Definitions : one write per property
 note right
   The current definition is read before it is
   written, because the endpoint replaces it.
+end note
+
+Applier -> Actions : settings, runner groups and variables
+note right
+  The workflow token can carry a property
+  that the step before defined.
 end note
 
 group Ordered by the dependency graph
@@ -43,7 +50,7 @@ Applier -> Values : equal values, up to 30 repositories a request
 Applier -> Repos : per-repository changes, several at a time
 note right
   Every repository is attempted after the
-  account stage has ended, including when a
-  change of that stage failed.
+  account stage has ended. A change that waits
+  for a failed account change is blocked.
 end note
 @enduml

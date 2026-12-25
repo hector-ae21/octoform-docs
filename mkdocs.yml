@@ -118,7 +118,12 @@ nav:
       - Govern the organization: guides/organization-governance.md
       - Verify against a test organization: guides/test-organization.md
       - Several accounts: guides/multi-account.md
-      - CI/CD automation: automation/index.md
+      - CI/CD automation:
+          - Automation overview: automation/index.md
+          - Set up a GitHub App: automation/github-app.md
+          - Validate a policy: automation/validate-policy.md
+          - Report drift: automation/drift-report.md
+          - Apply an approved plan: automation/reviewed-apply.md
       - Examples:
           - Example catalogue: examples/index.md
           - Organization: examples/organization.md
@@ -142,6 +147,7 @@ nav:
           - The organization block: configuration/organization.md
           - Custom properties: configuration/custom-properties.md
           - Organization rulesets: configuration/organization-rulesets.md
+          - Organization Actions settings: configuration/organization-actions.md
           - Teams and membership: configuration/teams.md
           - Organization roles: configuration/roles.md
           - Repository settings: configuration/repository-settings.md
@@ -151,6 +157,7 @@ nav:
           - Classic branch protection: configuration/branch-protection.md
           - Repository access: configuration/access.md
           - Labels and milestones: configuration/collections.md
+          - Repository Actions settings: configuration/actions.md
           - Environments: configuration/environments.md
           - Files: configuration/files.md
       - Command line:
@@ -166,6 +173,7 @@ nav:
           - Authentication and exit codes: commands/execution-contract.md
       - Audited evidence:
           - 0.3.1 behavior baseline: reference/v0.3.1-baseline.md
+          - Codes: reference/codes.md
           - GitHub API surface: reference/github-api-surface.md
   - Architecture:
       - Architecture overview: architecture/index.md
@@ -227,6 +235,7 @@ nav:
               - ADR-009 GraphQL only where needed: architecture/decisions/adr-009-graphql-only-where-needed.md
               - ADR-010 No rollback command: architecture/decisions/adr-010-no-rollback-command.md
               - ADR-011 No ecosystem special cases: architecture/decisions/adr-011-no-ecosystem-special-cases.md
+              - ADR-012 One adapter for each resource: architecture/decisions/adr-012-one-adapter-per-resource.md
           - Traceability matrix: architecture/verification/traceability-matrix.md
           - Risks and limits: architecture/verification/risks-and-limits.md
   - Security:

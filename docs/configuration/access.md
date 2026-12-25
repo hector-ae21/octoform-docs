@@ -116,6 +116,19 @@ Two places to declare a single grant would be two places for them to
 contradict each other, so there is deliberately no team-side spelling of the
 same thing.
 
+### Access that does not come from the repository
+
+A team can also reach a repository through an organization role such as `all_repo_read`, or
+through the enterprise. GitHub lists that team with the others, but the repository cannot take
+that access away.
+
+Since `0.6.0` a change that would remove or lower it is blocked, and the reason says where the
+access comes from. Change the [organization role](roles.md) instead. Granting a higher level on
+the repository works as usual.
+
+A child team has at least the access of its parent. GitHub shows only the higher of the two
+levels, so a lower grant of the child itself is not visible in a plan.
+
 There are no teams on a personal repository, and an `access.teams` declaration
 under one is a blocked change.
 

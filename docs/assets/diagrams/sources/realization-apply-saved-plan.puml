@@ -8,10 +8,10 @@ participant "commands/\napply-plan.ts" as ApplyPlan
 participant "config/\nplan-artifact.ts" as Artifact
 participant "commands/\nplan.ts" as Plan
 participant "commands/\nexecute.ts" as Execute
-participant "GitHub API\nthrough src/github/" as GitHub
+participant "GitHub API\nthrough src/resources/" as GitHub
 
 Reviewer -> CLI : octoform apply --plan <path>
-CLI -> CLI : refuse ~--owner, ~--repo\nand ~--type, exit 2
+CLI -> CLI : refuse options that do\nnot go with ~--plan, exit 2
 CLI -> ApplyPlan : applyPlan(path, options)
 ApplyPlan -> Artifact : readPlanArtifact(path)
 Artifact --> ApplyPlan : PlanArtifact, or a ConfigError
@@ -25,6 +25,8 @@ else no executable change recorded
   ApplyPlan --> Reviewer : nothing to apply, exit 0, or 4 with blocked work
 else declined at the prompt
   ApplyPlan --> Reviewer : nothing changed, exit 1
+else destructive changes not authorized
+  ApplyPlan --> Reviewer : nothing changed, exit 4
 else confirmed, or --yes
   loop each account that has changes
     ApplyPlan -> Plan : plan the recorded selection again

@@ -36,6 +36,7 @@ description: Specification of the use case that proposes a repository type from 
 | 2 | Octoform | Leaves out excluded, archived and already typed repositories, then evaluates the declared rules in order and stops at the first that matches |
 | 3 | Octoform | Presents the proposal, the repositories no rule matched, and those it could not read; it writes nothing, because proposing is the default |
 | 4 | Repository operator | Accepts the proposal as a report, or runs the use case again with `--apply` to persist it |
+| 5 | Octoform | With `--apply`, shows what it would write and asks for confirmation, unless `--yes` replaces it |
 
 ## Order is part of the requirement
 
@@ -52,23 +53,26 @@ repositories still need a type is unknown. If a file that a rule depends on
 cannot be read, that repository is named and left out, because a later rule could
 otherwise claim it by mistake. Both cases exit `4`.
 
-## `--apply` does not ask
+## `--apply` asks first
 
-With `--apply` the proposals are printed and then written, without a confirmation
-prompt. Asking for `--apply` is the confirmation, so review the output of a run
-without it first. A write that fails exits `5`.
+With `--apply` the proposals are printed, and written after a `y`. `--yes` replaces the
+question, and is a usage error without `--apply`. Declining writes nothing. A write that
+fails exits `5`.
+
+!!! info "This changed in 0.6.0"
+
+    `--apply` used to write without asking.
 
 ## How it ends
 
 | Exit | Meaning |
 | --- | --- |
 | `0` | The proposals were printed, or written with `--apply`; or no repository needs a type |
+| `1` | `--apply` was declined at the prompt |
 | `2` | `--apply` cannot record a type for this account, or the configuration is not valid |
-| `3` | There is no token, it lacks a scope or a user, or GitHub refused it |
+| `3` | There is no token, it lacks a scope, or GitHub refused it |
 | `4` | The recorded types, or a file that a rule needs, could not be read |
 | `5` | A write failed, or the account could not be read for another reason |
-
-Without `--apply`, a token that has no user is enough.
 
 ## The alternate flow is account-shaped
 
@@ -89,7 +93,7 @@ repository rulesets; only the persistence step is unavailable.
 | --- | --- | --- |
 | `RequestingProposal` | The operator has asked for types | Establish the selection |
 | `Evaluating` | Rules are being applied in order | Stop at the first match, and make the winning rule attributable |
-| `Proposing` | The proposal is being presented | Write nothing unless persistence was explicitly requested |
+| `Proposing` | The proposal is being presented | Write nothing unless persistence was requested and confirmed |
 
 ## Connection with the operator context
 

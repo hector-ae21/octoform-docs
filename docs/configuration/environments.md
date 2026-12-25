@@ -1,12 +1,12 @@
 ---
 title: Environments
-description: Create GitHub environments and manage required user reviewers with Octoform 0.5.
+description: Create, protect and remove GitHub deployment environments with Octoform.
 ---
 
 # Environments
 
-Environment policy creates named deployment environments and can converge the
-set of required user reviewers.
+An environment controls which deployments may happen and who approves them. Octoform
+creates environments, sets their protection, and removes them when you ask.
 
 ## `environments`
 
@@ -14,60 +14,128 @@ set of required user reviewers.
 
 ```yaml
 environments:
-  - name: npm
-    reviewers:
-      - release-maintainer
+  - name: production
+    reviewers: [release-maintainer]
+    team_reviewers: [platform]
+    prevent_self_review: true
+    wait_minutes: 10
+    deploy_from: protected_branches
 ```
 
-| Field | Required | Meaning |
-| --- | --- | --- |
-| `name` | Yes | Exact GitHub environment name. |
-| `reviewers` | No | GitHub user logins required to approve deployment. Omitted means none. |
+| Field | Meaning |
+| --- | --- |
+| `name` | Name of the environment. Required. GitHub ignores case, and so does Octoform |
+| `reviewers` | Users who may approve a deployment |
+| `team_reviewers` | Teams that may approve, by slug. Organizations only |
+| `prevent_self_review` | Stop the person who started a deployment from approving it |
+| `wait_minutes` | Minutes to wait before a deployment continues, from 0 to 43200 |
+| `deploy_from` | Branches and tags that may deploy |
+| `protection_apps` | GitHub Apps that must allow a deployment, by slug |
+| `variables` | Variables of the environment |
+| `mode` | `absent` removes the environment |
 
-!!! warning "Declaring an environment also declares its reviewers"
+Only `name` is required. Octoform leaves an environment you do not declare alone.
 
-    `reviewers` is not left unmanaged when it is omitted. An existing
-    environment that has user reviewers, declared here with only its `name`, is
-    planned as `no required reviewers`. List the reviewers it should keep, or
-    leave the environment out of the policy.
+!!! info "Available since 0.6.0"
 
-## Observation and comparison
+    `0.5` managed only `name` and `reviewers`.
 
-Octoform reads existing environments and their required-reviewer rules only
-when policy declares environments. Reviewers are compared as a set, so order
-does not create drift.
+## Reviewers
 
-A missing environment produces a creation change. An existing environment
-with different user reviewers produces a correction change. Each declared
-login is resolved to a GitHub user ID before mutation; an unresolved login
-fails the complete environment change instead of applying fewer reviewers.
-Logins match in any case, and environment names exactly.
+One approval is enough, whoever gives it. An environment holds at most six reviewers,
+counting users and teams together.
+
+- Leave `reviewers` out to keep the stored users, and `team_reviewers` out to keep the
+  stored teams.
+- Write `reviewers: []` to remove every user. The plan marks it as destructive when the
+  environment had some.
+- A login or a team that does not exist blocks the change of that environment.
+
+!!! warning "Changed in 0.6.0"
+
+    In `0.5`, an environment declared without `reviewers` planned the removal of its
+    reviewers. Now it keeps them. If you left the key out to remove them, write
+    `reviewers: []`.
+
+## Branches and tags that may deploy
+
+`deploy_from` takes one of three forms:
+
+=== "Any branch"
+
+    ```yaml
+    deploy_from: any
+    ```
+
+=== "Protected branches"
+
+    ```yaml
+    deploy_from: protected_branches
+    ```
+
+=== "Selected names"
+
+    ```yaml
+    deploy_from:
+      branches: [main, 'release/*']
+      tags: ['v*']
+    ```
+
+The lists are complete. A stored pattern that is not listed is removed, and a list you leave
+out counts as empty. Changing from selected names to `any` is destructive.
+
+## Protection apps
+
+```yaml
+environments:
+  - name: production
+    protection_apps: [example-gate]
+```
+
+The App has to be installed on the repository and offer deployment protection. An App that
+GitHub does not offer for the environment is blocked. The list is complete when you write
+it.
+
+## Variables
+
+```yaml
+environments:
+  - name: production
+    variables:
+      REGION: eu-west-1
+      OLD_NAME: { mode: absent }
+```
+
+They follow the same rules as the [variables of a repository](actions.md#variables). Plans show
+their values, so they are not a place for credentials. Octoform does not manage secrets.
+
+## Remove an environment
+
+```yaml
+environments:
+  - name: preview
+    mode: absent
+```
+
+GitHub deletes the secrets and variables of the environment with it, and nothing can bring
+them back. The change is destructive and the plan says what is lost.
+
+Deleting the entry from the file does not remove the environment. Octoform stops managing it.
 
 ## What an update keeps
 
-Octoform manages the existence of an environment and its user reviewers, and
-nothing else. When it changes the reviewers it sends back the rest of the
-stored protection: the wait timer, whether self-review is prevented, and the
-deployment branch policy. If that protection could not be read, the change is
-blocked, because there would be nothing to send back.
+GitHub replaces the protection of an environment as a whole. Octoform reads it first and sends
+back every setting you did not write. If it cannot read it, the change is blocked.
 
-!!! warning "Fixed in 0.5.1"
+The option that lets administrators bypass the protection is not managed. GitHub does not
+offer it in the operation Octoform uses.
 
-    `0.5.0` sent only the reviewers, so those settings were not part of its
-    request. It also read only the first page of environments, and planned the
-    others as new.
+!!! note "Private repositories"
 
-## Team-reviewer boundary
+    GitHub offers some protection rules on private repositories only with certain plans. When
+    it refuses one, the run reports the change and its reason.
 
-Octoform `0.5` models declared reviewers as users only. If an existing
-required reviewer is a team, the current reviewer state is marked unreadable
-and the change is blocked. Treating a team as an empty user list could silently
-replace stronger protection, so Octoform refuses that interpretation.
+## Order of the changes
 
-## Apply and recovery
-
-Executable changes use GitHub's create-or-update environment operation. To
-restore user reviewers, declare their previous logins and apply a new plan.
-Removing the environment from configuration stops managing it but does not
-delete it. Environment deletion and team-reviewer management are outside the
-released contract.
+Octoform creates or updates the environment first. Its branches, Apps and variables follow, and
+wait for it: if the environment is blocked or fails, they are not attempted.

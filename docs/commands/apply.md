@@ -25,6 +25,32 @@ externally protected automation boundary, not initial use.
 Blocked changes are counted and reported but excluded from mutation. A change
 shown only as blocked cannot be made executable by confirmation.
 
+## Destructive changes
+
+A destructive change cannot be undone by another run. It removes something that GitHub does
+not keep, such as a team, a label or a variable, or it makes a private repository public. Before the question, `apply` counts the changes by risk and lists the
+destructive ones together. Then it asks for more than a `y`:
+
+| Run | What authorizes them |
+| --- | --- |
+| Interactive | Typing the login of the account |
+| Interactive with `--allow-destructive` | The usual `y` |
+| Unattended with `--yes` | Only `--allow-destructive` beside it |
+
+With `--yes` alone, an account whose plan has a destructive change gets **no change at all**,
+and the run exits `4`. A saved plan that holds one applies nothing, for any account.
+
+```console
+octoform apply --plan plan.json --yes --allow-destructive
+```
+
+A change with a cost is treated in the same way. Nothing Octoform manages today has one.
+
+!!! warning "Changed in 0.6.0"
+
+    `--yes` used to authorize everything. Add `--allow-destructive` only to the jobs that
+    are meant to remove something or to publish a repository.
+
 ## Applying a saved plan
 
 ```console
@@ -61,6 +87,9 @@ Refusing to apply plan.json: GitHub no longer matches what the plan recorded.
 Nothing was changed. Run 'octoform plan' again and review the new plan.
 ```
 
+The file is refused in the same way when a change in it waits for another one that would be
+applied and is not in the file.
+
 A stale plan fails. It is never silently repaired or replaced by a new one.
 Verification answers `2`, a usage error, because the input was wrong rather than
 the operation. A refused token answers `3` and a GitHub API failure `5`, as in
@@ -69,10 +98,21 @@ any other command.
 ### What applies with `--plan`
 
 The file decides the scope, so the whole file is applied, organization changes
-included. `--owner`, `--repo` and `--type` are refused with exit code `2`; to
-apply less, save a narrower plan. The configuration is read from the path the
-file recorded, not from `--config`. `--yes` and `--concurrency` work as usual,
-and `--strict` and `--fail-fast` have no effect.
+included. To apply less, save a narrower plan. The configuration is read from the
+path the file recorded, which is shown before the question. `--config`, `--yes`,
+`--allow-destructive`, `--concurrency` and `--format` can accompany `--plan`; any other option
+is refused with exit code `2`.
+
+### Pin the configuration
+
+The plan file says which configuration it was made with. Give the path you expect, and a plan
+made with any other file is refused with exit code `2` before GitHub is contacted:
+
+```console
+octoform apply --plan plan.json --config octoform.yml
+```
+
+Do this in every job that receives the plan from another one.
 
 !!! warning "Fixed in 0.5.1"
 
@@ -103,9 +143,10 @@ touched:
 
 1. Organization settings, in one request.
 2. Custom property definitions, one at a time, each read before it is written.
-3. Teams, team membership, and organization role assignments, ordered by their
+3. The organization's Actions settings, runner groups and variables.
+4. Teams, team membership, and organization role assignments, ordered by their
    dependencies rather than by the order the file happens to be written in.
-4. Organization rulesets, last of the owner-level work, because they reach
+5. Organization rulesets, last of the owner-level work, because they reach
    furthest.
 
 Repository property values that several repositories share come next, in
@@ -114,7 +155,7 @@ requests of up to thirty repositories.
 Then, per repository:
 
 1. Unarchive, when planned. Everything else waits for it.
-2. Repository settings, visibility and the repository rename, bundled into one
+2. Repository settings, private visibility and the repository rename, bundled into one
    request, followed by the settings that need GraphQL.
 3. Topics and security settings.
 4. Default branch rename, then the branches that have to exist.
@@ -122,7 +163,10 @@ Then, per repository:
 6. Labels, milestones and the remaining property values.
 7. Environments, branch protection and rulesets.
 8. Files.
-9. Archive, when planned, and only if everything else succeeded.
+9. Public visibility, when planned, and only if every planned access, environment, branch
+   protection and ruleset change succeeded. The settings that GitHub takes only on a public
+   repository come right after it.
+10. Archive, when planned, and only if everything else succeeded.
 
 The default branch is renamed before operations that can name a branch, and
 everything after a repository rename uses the new name. If a bundled request
@@ -162,7 +206,7 @@ or automatic rollback across GitHub endpoints.
 | Declined at the prompt | `1` |
 | Configuration or selector error, or a saved plan that was refused | `2` |
 | Authentication or permission failure | `3` |
-| Nothing failed, but something was blocked or a repository could not be read | `4` |
+| Nothing failed, but something was blocked, a repository could not be read, or a destructive change was not authorized | `4` |
 | Any attempted change failed, or the run itself failed | `5` |
 
 A repository that could not be read is named and counted, and it is never taken

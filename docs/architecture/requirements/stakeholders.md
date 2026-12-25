@@ -1,6 +1,6 @@
 ---
 title: Stakeholders
-description: Who has a stake in Octoform 0.5, what concerns them, and which requirement answers each concern.
+description: Who has a stake in Octoform 0.6, what concerns them, and which requirement answers each concern.
 ---
 
 # Stakeholders
@@ -20,7 +20,7 @@ never run a command and still depend on what one does.
 | Security team | None | Least privilege, no credential in files or output, and evidence of what happened | [Security requirements](supplementary-specification.md#security), [trust and data flow](../trust/trust-and-data-flow.md) |
 | Repository contributor | None | Settings, access and branch rules do not change without a reason somebody can point to | [BR-04](supplementary-specification.md#business-rules), [UC-06](use-cases/plan-changes.md) |
 | Organization member, or person invited | None | Membership changes are deliberate, not the side effect of a line in a file | [BR-13](supplementary-specification.md#business-rules), [ADR-007](../decisions/adr-007-membership-outside-the-plan.md) |
-| Developer of an integrating application | Integrating application | A typed interface that is documented, and stable between patch releases | [SUP-05](supplementary-specification.md#supportability) for the documentation. No requirement covers the stability: `0.5.1` changed the behavior and the types of some exports. |
+| Developer of an integrating application | Integrating application | A typed interface that is documented, and stable between patch releases, and whose deprecated parts name their replacement | [SUP-05](supplementary-specification.md#supportability) for the documentation. No requirement covers the stability: `0.5.1` changed the behavior and the types of some exports. |
 | Octoform maintainer and contributors | None | The code stays free of special cases, and a change in GitHub's API is noticed | [SUP-01, SUP-04](supplementary-specification.md#supportability) |
 
 GitHub is not a stakeholder here. It is the governed system and the supporting
@@ -31,6 +31,6 @@ actor behind every use case that needs the network.
 | Tension | How the product settles it |
 | --- | --- |
 | The operator wants the run to finish; the organization owner wants certainty | A change that cannot be proven safe is blocked, and the rest continues |
-| Automation cannot answer a prompt; the reviewer wants a decision | `--yes` replaces the prompt, and a saved plan carries the decision |
+| Automation cannot answer a prompt; the reviewer wants a decision | `--yes` replaces the prompt, `--allow-destructive` authorizes removals, and a saved plan carries the decision |
 | The author wants short files; the reader wants to know what applies | Layers and named policies keep files short; `inspect config` prints the result, without saying which layer each value came from |
 | The security team wants narrow tokens; the operator wants one that always works | Missing classic scopes are named before the run. For other tokens the evidence is GitHub's own refusal. |

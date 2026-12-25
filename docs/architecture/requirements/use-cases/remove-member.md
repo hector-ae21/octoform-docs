@@ -46,9 +46,9 @@ Both are about leaving nobody able to undo the change.
 administered by anybody, including the people trying to fix it.
 
 **The account this run is authenticated as.** It could not put itself back,
-whatever it was allowed to do a moment earlier. When the token exposes no login,
-Octoform cannot tell whether the person is that account, so it refuses to remove
-any owner.
+whatever it was allowed to do a moment earlier. With the token of a
+[GitHub App](../../../getting-started/authentication.md#tokens-of-a-github-app),
+Octoform refuses to remove any owner: that takes the token of a person.
 
 Neither is an API error. GitHub performs both happily, which is exactly why
 they are decisions taken here rather than failures reported back.
@@ -81,7 +81,7 @@ somebody to discover.
 | `0` | Removed or withdrawn, or the person was neither a member nor invited |
 | `1` | Declined at the prompt |
 | `2` | The account is personal |
-| `3` | There is no token, it lacks a scope or a user, or GitHub refused it |
+| `3` | There is no token, it lacks a scope, or GitHub refused it |
 | `4` | A guard refused it |
 | `5` | GitHub refused the request |
 

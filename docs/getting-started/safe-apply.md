@@ -16,7 +16,8 @@ octoform apply --config octoform.yml --repo sample-repository
 ```
 
 Review the displayed plan again. Enter `y` only when every executable change is
-expected. Any other answer declines the operation and exits without mutation.
+expected. Any other answer declines the operation and exits without mutation. If the plan
+removes something, Octoform asks you to type the login of the account instead.
 
 Do not use `--yes` for this first run. That option belongs in a protected
 automation path where configuration review, plan retention, credentials, and

@@ -47,7 +47,7 @@ follows from membership goes with it.
 
 So it is guarded exactly like a removal, by the same two refusals — the only
 remaining owner, and the account the run is authenticated as, or any owner when
-that account is unknown. Treating it as a
+the token belongs to a GitHub App. Treating it as a
 softer operation because the outcome sounds softer would put the same lockout
 one command away.
 
@@ -58,7 +58,7 @@ one command away.
 | `0` | Converted, or the person was already an outside collaborator |
 | `1` | Declined at the prompt |
 | `2` | The account is personal |
-| `3` | There is no token, it lacks a scope or a user, or GitHub refused it |
+| `3` | There is no token, it lacks a scope, or GitHub refused it |
 | `4` | A guard refused it, or the person is not a member |
 | `5` | GitHub refused the request |
 

@@ -28,7 +28,8 @@ state applySavedPlan as "UC-09 applySavedPlan()" {
 
   Verifying --> Confirming
   note on link
-  <b>Octoform</b> shows the recorded changes and asks
+  <b>Octoform</b> shows the recorded changes and asks, with
+  the destructive ones listed together
   end note
 
   Confirming --> Rereading

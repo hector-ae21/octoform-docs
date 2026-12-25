@@ -34,15 +34,24 @@ description: Specification of the confirmed-write use case that plans again, ask
 | --- | --- | --- |
 | 1 | Repository operator | Asks to converge a selection they have already planned |
 | 2 | Octoform | Plans again and displays the result, because the state observed a moment ago may have moved |
-| 3 | Octoform | Asks for confirmation of exactly the displayed operations, once per account |
-| 4 | Repository operator | Authorizes that run, or declines |
+| 3 | Octoform | Counts the changes by risk, lists the destructive ones together, and asks for confirmation of exactly the displayed operations, once per account |
+| 4 | Repository operator | Authorizes that run, or declines. A plan that removes something is authorized by typing the login of the account |
 | 5 | Octoform | Attempts each independent endpoint group and gives every change one outcome: applied, failed, or blocked |
 
 ## Confirmation is scoped to the run
 
-Answering `y` authorizes the operations that were just displayed, for that
+The answer authorizes the operations that were just displayed, for that
 invocation. It is not a standing approval, and it does not carry to the next
-run. Any answer other than `y` declines and exits without mutation.
+run. Any other answer declines and exits without mutation.
+
+| The plan | Accepted answer | Unattended |
+| --- | --- | --- |
+| Removes nothing | `y` | `--yes` |
+| Has a destructive change | The login of the account, or `y` when the run says `--allow-destructive` | `--yes` together with `--allow-destructive` |
+
+With `--yes` alone, an account whose plan has a destructive change gets no change at
+all, and the run exits `4`. See
+[destructive changes](../../../commands/apply.md#destructive-changes).
 
 `--yes` replaces the prompt, not the review. It belongs only in a path where
 configuration review, plan retention, credential scope, and environment
@@ -71,7 +80,7 @@ from there.
 | --- | --- | --- |
 | `RequestingApply` | The operator has asked to converge | Establish policy and selection |
 | `Presenting` | A fresh plan is being displayed | Show what will be attempted now, not what was planned earlier |
-| `Confirming` | Authorization is being requested | Treat anything but `y` as a refusal |
+| `Confirming` | Authorization is being requested | Ask for more when something is removed, and treat any other answer as a refusal |
 | `Executing` | Operations are being attempted | Report each outcome separately, and never claim an unattempted operation succeeded |
 
 ## Connection with the operator context
@@ -87,8 +96,8 @@ The first transition happens inside a single invocation: `applyPlan()` includes
 | `0` | Every change was applied, or there was nothing to apply |
 | `1` | Declined at the prompt |
 | `2` | The configuration or the selection is not valid |
-| `3` | There is no token, it lacks a scope or a user, or GitHub refused it |
-| `4` | Something was blocked, or a repository could not be examined |
+| `3` | There is no token, it lacks a scope, or GitHub refused it |
+| `4` | Something was blocked, a repository could not be examined, or a destructive change was not authorized |
 | `5` | A change failed, or an account could not be planned |
 
 When several apply, the most severe prevails, in the order `5`, `3`, `2`, `4`, `1`,

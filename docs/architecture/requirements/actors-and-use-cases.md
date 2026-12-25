@@ -1,6 +1,6 @@
 ---
 title: Actors and use cases
-description: The roles that interact with Octoform 0.5 and the individual goals each one can reach.
+description: The roles that interact with Octoform 0.6 and the individual goals each one can reach.
 ---
 
 # Actors and use cases
@@ -72,12 +72,12 @@ an invitation is addressed to a person who is emailed about it, and an
 authoritative member list would remove somebody the first time a name was
 mistyped.
 
-The repository typing package writes without a plan too. `syncProperties()`
-always writes, and `classifyRepositories()` writes with `--apply`; neither asks
-first. Both reach one custom property, the one that records repository types.
+The repository typing package writes without a plan too: `syncProperties()`
+always, and `classifyRepositories()` with `--apply`. Both reach one custom property,
+the one that records repository types.
 
-The five use cases that apply a plan or change a membership ask for a
-confirmation, which `--yes` replaces.
+Every use case that writes to GitHub asks for a confirmation, which `--yes` replaces.
+Applying a plan that removes something needs `--allow-destructive` too.
 
 Note what is *not* in the membership package. Everything the organization holds — its
 profile, its member policies, its custom properties, its rulesets, its teams
@@ -89,7 +89,7 @@ the one thing nobody saw a diff for.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML use-case diagram of non-interactive Octoform use" tabindex="0" markdown>
 
-![UML use-case diagram connecting an automation workflow and an integrating application to the ten use cases that need no prompt and the five that need --yes](../../assets/diagrams/automation-use-cases.svg)
+![UML use-case diagram connecting an automation workflow and an integrating application to the nine use cases that run without a prompt, classifyRepositories() among them while it only proposes, and the six that need --yes](../../assets/diagrams/automation-use-cases.svg)
 
 </div>
 
@@ -97,7 +97,9 @@ the one thing nobody saw a diff for.
 
 An automation workflow is not given its own set of goals, because it does not
 have any. It reaches every use case an operator does, minus the ability to
-answer a prompt. The five that ask need `--yes`, which replaces the confirmation.
+answer a prompt. The ones that write need `--yes`, which replaces the confirmation, and
+`--allow-destructive` when the job is meant to remove something.
+`classifyRepositories()` needs it only with `--apply`.
 The review that confirmation represented then has to exist somewhere else: a
 reviewed workflow revision, a protected environment, and narrow repository access. See
 [automation patterns](../delivery/automation-patterns.md).
@@ -115,11 +117,12 @@ the command line provides:
   is not exported. An application that applies a saved plan has to read GitHub
   again itself, as [UC-09](use-cases/apply-saved-plan.md) does.
 
-## Tokens without a user
+## Tokens of a GitHub App
 
-A GitHub Actions token acts for an installation and has no user behind it. With
-such a token the read-only use cases work on what it can see. Saving a plan,
-applying one, and every command that writes need a token with a login.
+The token of a GitHub App, and the one GitHub Actions provides, act for an installation.
+Octoform treats the bot account of the App as the actor, so every use case works with such
+a token, within its permissions. The one exception is removing or converting an
+organization owner, which needs a person.
 
 ## Where each goal is specified
 

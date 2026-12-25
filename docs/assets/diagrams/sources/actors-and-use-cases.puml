@@ -5,7 +5,7 @@ left to right direction
 actor "Policy author" as Author
 actor "Repository operator" as Operator
 
-rectangle "Octoform 0.5 · offline configuration work" {
+rectangle "Octoform 0.6 · offline configuration work" {
   package "Authoring" {
     usecase "UC-01\nvalidateConfiguration()" as Validate
     usecase "UC-02\nmigrateConfiguration()" as Migrate

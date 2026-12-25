@@ -1,6 +1,6 @@
 ---
 title: Security settings
-description: Configure repository security features while respecting GitHub capability evidence in Octoform 0.5.
+description: Configure repository security features while respecting GitHub capability evidence in Octoform 0.6.
 ---
 
 # Security settings
@@ -78,6 +78,7 @@ rather than an assurance that there was nothing to disable.
 
 - Readable drift becomes an executable change.
 - Unavailable or unreadable state becomes a blocked change with its reason.
+- Turning a setting off is `sensitive`, and turning it on is `normal`.
 - Repository-update security fields can be grouped with feature, merge, and
   repository settings.
 - Dedicated security endpoints are attempted independently, so one failure

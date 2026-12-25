@@ -74,7 +74,7 @@ Every login this file names is checked against the people the organization
 actually has:
 
 ```text
-  named by the configuration but not in the organisation:
+  named by the configuration but not in the organization:
     example-dev-b: organization.teams.platform-oncall.membership.members
     example-contractor: repos.example-service.access.users
 ```

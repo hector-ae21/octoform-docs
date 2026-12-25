@@ -1,6 +1,6 @@
 ---
 title: Deployment view
-description: Where Octoform 0.5 runs, which machines and services it talks to, and which files, credentials and protocols each connection uses.
+description: Where Octoform 0.6 runs, which machines and services it talks to, and which files, credentials and protocols each connection uses.
 ---
 
 # Deployment view
@@ -21,7 +21,7 @@ server.
 
 | Node | What runs or is stored there | Provided by |
 | --- | --- | --- |
-| Operator workstation | One Octoform process per command, on Node.js 20 or later | The operator |
+| Operator workstation | One Octoform process per command, on Node.js 22 or later | The operator |
 | CI runner | The same process, started by a workflow. A GitHub Actions runner is the usual case; nothing in Octoform depends on it. | The CI service |
 | npm registry | The published `@hector21/octoform` package, with provenance | npm |
 | GitHub.com | The state being governed, behind its REST and GraphQL APIs | GitHub |
@@ -31,7 +31,7 @@ server.
 | From | To | Protocol | Carries |
 | --- | --- | --- | --- |
 | Workstation or runner | npm registry | HTTPS, during installation only | The package and its dependencies |
-| Octoform | `api.github.com` | HTTPS, REST, API version `2022-11-28` | The token, reads, and the approved writes |
+| Octoform | `api.github.com` | HTTPS, REST, API version `2026-03-10` | The token, reads, and the approved writes |
 | Octoform | `api.github.com/graphql` | HTTPS, GraphQL | The token, and the repository settings REST cannot read or write |
 | Octoform | Local files | File system | Configuration, imports, seed files, saved plans |
 
@@ -57,6 +57,6 @@ means checking out the same revision in the same directory in both jobs.
 
 ## Evidence
 
-[`src/github/client.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/github/client.ts), [`src/config/plan-artifact.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/config/plan-artifact.ts),
-[`src/commands/config.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/commands/config.ts), [`package.json`](https://github.com/hector-ae21/octoform/blob/v0.5.2/package.json) and
-[`.github/workflows/release.yml`](https://github.com/hector-ae21/octoform/blob/v0.5.2/.github/workflows/release.yml).
+[`src/github/client.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/github/client.ts), [`src/config/plan-artifact.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/config/plan-artifact.ts),
+[`src/commands/config.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/commands/config.ts), [`package.json`](https://github.com/hector-ae21/octoform/blob/v0.6.0/package.json) and
+[`.github/workflows/release.yml`](https://github.com/hector-ae21/octoform/blob/v0.6.0/.github/workflows/release.yml).

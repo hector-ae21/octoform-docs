@@ -1,13 +1,13 @@
 ---
 title: Releases
 description: Choose the correct Octoform documentation, understand compatibility, and trace immutable releases.
-application_line: "0.5"
-validated_application_version: "0.5.2"
+application_line: "0.6"
+validated_application_version: "0.6.0"
 ---
 
 # Releases
 
-This site documents the Octoform `0.5` release line. The version selector uses
+This site documents the Octoform `0.6` release line. The version selector uses
 `MAJOR.MINOR`; exact package patches appear in the changelog and in
 availability notices where behavior begins after the first patch in a line.
 Separate immutable tags and GitHub Releases identify each approved editorial
@@ -65,16 +65,23 @@ deployment produced from the default branch.
 
 | Documentation | Compatible packages | Latest verified patch | Runtime |
 | --- | --- | --- | --- |
-| [`0.5`](versioning.md) | `0.5.x` subject to availability notices | [`0.5.2`](https://github.com/hector-ae21/octoform/releases/tag/v0.5.2) | Node.js 20 or newer |
+| [`0.6`](versioning.md) | `0.6.x` subject to availability notices | [`0.6.0`](https://github.com/hector-ae21/octoform/releases/tag/v0.6.0) | Node.js 22 or newer |
+| `0.5` (version selector) | `0.5.x`, no longer receiving documentation updates | [`0.5.2`](https://github.com/hector-ae21/octoform/releases/tag/v0.5.2) | Node.js 20 or newer |
 | `0.4` (version selector) | `0.4.x`, no longer receiving documentation updates | [`0.4.1`](https://github.com/hector-ae21/octoform/releases/tag/v0.4.1) | Node.js 20 or newer |
 | `0.3` (version selector) | `0.3.x`, no longer receiving documentation updates | [`0.3.2`](https://github.com/hector-ae21/octoform/releases/tag/v0.3.2) | Node.js 20 or newer |
 
-The `0.3` and `0.4` documentation stays published at its own path and in the
+The documentation of earlier lines stays published at its own path and in the
 version selector; it is not removed when a newer line appears. Use the selector
 when operating those lines. Within a line, a notice such as
-**Available since 0.5.1** means that the surrounding behavior does not apply to
-`0.5.0`. Changes that would make the line-wide instructions incompatible
+**Available since 0.6.1** means that the surrounding behavior does not apply to
+`0.6.0`. Changes that would make the line-wide instructions incompatible
 require a new minor documentation version instead.
+
+## Moving from `0.5` to `0.6`
+
+Configuration files keep working. Node.js 22 is required, unattended runs need a flag to
+remove anything, and the JSON output has a new shape. The
+[update procedure](updating.md#updating-to-060) lists what to check.
 
 ## Moving from `0.5.1` to `0.5.2`
 
@@ -134,7 +141,7 @@ run.
   records Octoform behavior changes and upgrade notes.
 - [npm package versions](https://www.npmjs.com/package/@hector21/octoform?activeTab=versions)
   identify immutable published application artifacts.
-- The [0.5.2 SHA-256 manifest][checksums] verifies the generated references
+- The [0.6.0 SHA-256 manifest][checksums] verifies the generated references
   attached to the latest application Release.
 
-[checksums]: https://github.com/hector-ae21/octoform/releases/download/v0.5.2/SHA256SUMS
+[checksums]: https://github.com/hector-ae21/octoform/releases/download/v0.6.0/SHA256SUMS

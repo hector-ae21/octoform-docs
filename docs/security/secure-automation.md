@@ -22,7 +22,7 @@ An apply workflow should have:
 - minimal log and artifact retention;
 - a new read-only plan after any failure.
 
-See [CI/CD automation](../automation/index.md) for supported `0.5` examples
+See [CI/CD automation](../automation/index.md) for supported examples
 and for how one job hands a reviewed plan to another.
 
 ## Threats and mitigations
@@ -36,6 +36,7 @@ and for how one job hands a reviewed plan to another.
 | Concurrent applies race | Owner and repository concurrency group |
 | Plan becomes stale | `apply --plan` refuses it; re-plan after a refusal or a failure |
 | Public logs reveal private inventory | Private workflows, private artifacts, and sanitized support reports |
+| Preset or seed path reads a private file of the job | Only YAML and JSON are imported, and a seed file has to be inside the folder of its configuration |
 | Dependency compromise | Exact Octoform patch, lockfiles, provenance, and dependency review |
 
 ## Plan freshness
@@ -48,6 +49,8 @@ There are two ways to make sure that what runs is what was reviewed:
   version or the state on GitHub is no longer what was reviewed.
 - **Review the run itself.** Without `--plan`, `apply` plans again and shows the
   result before asking. Review the plan displayed by that authorized run.
+
+Pass `--config` beside `--plan`, so that the file cannot choose another configuration.
 
 A saved plan is not signed. It detects a world that changed, not somebody who
 can rewrite the file, so protect the artifact, the configuration revision and

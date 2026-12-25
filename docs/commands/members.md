@@ -51,7 +51,7 @@ octoform inspect members --config octoform.yml --owner example-org
 ```
 
 ```text
-Organisation: example-org
+Organization: example-org
   owners: example-lead
   members: example-dev-a, example-dev-b
   outside collaborators: example-contractor
@@ -60,7 +60,7 @@ Organisation: example-org
     example-newcomer as direct_member, 23 day(s)
   invitations that failed:
     someone@example.invalid: email address is not verified
-  named by the configuration but not in the organisation:
+  named by the configuration but not in the organization:
     example-reviewer: organization.teams.reviewers.membership.members, repos.example-service.access.users
 ```
 
@@ -183,12 +183,16 @@ true:
 When the token does not say which account it belongs to, no owner can be removed
 or converted, because it might be the account running the command.
 
+With a [GitHub App](../getting-started/authentication.md#tokens-of-a-github-app), both
+commands refuse every owner, not only the last one. Remove or convert an owner with the
+token of a person.
+
 None of these is an API error. GitHub performs them happily; they are decisions
 taken here rather than failures reported back.
 
 ```console
 $ octoform members remove --user example-lead
-Refused: "example-lead" is the only owner of this organisation, and an organisation with no owners cannot be administered by anybody.
+Refused: "example-lead" is the only owner of this organization, and an organization with no owners cannot be administered by anybody.
 ```
 
 The same two guards protect
@@ -208,7 +212,7 @@ where they take the form of a refused authoritative block.
 | `0` | The change was made, or there was nothing to do |
 | `1` | The confirmation was declined; nothing was sent |
 | `2` | The command line or the configuration could not be understood, the role is not one of the three, or the account is a personal one |
-| `3` | The token is missing, lacks a scope, or was rejected. The three write commands also need a token with a user behind it |
+| `3` | The token is missing, lacks a scope, or was rejected |
 | `4` | A guard refused it, the login does not exist or could not be read, or the person to convert is not a member |
 | `5` | GitHub refused the change, or the run itself failed |
 
@@ -221,10 +225,8 @@ generated permission model; see
 
 ## What is not here
 
-Personal access token request review is not implemented, and will not be while
-Octoform authenticates with a personal access token. Every one of GitHub's
+Personal access token request review is not implemented, and will not be for now. Every one of GitHub's
 fine-grained PAT endpoints — the request listing, both review routes, the grant
 listing, both update routes and the two repository listings — states that only
-GitHub Apps can use it. Commands for them would refuse every call whatever
-permissions the token carried, so the capability register records them as
-`unsupported` with that reason instead.
+GitHub Apps can use it. The capability register records them as `unsupported` with that
+reason.

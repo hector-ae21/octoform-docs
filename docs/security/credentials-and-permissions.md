@@ -55,41 +55,57 @@ writes instead.
 
 ## Automated operation
 
-What the job does decides the credential:
+Use a [GitHub App](../automation/github-app.md) installation token. It lasts one hour, its
+access is limited to the installation, and it does not belong to a person. Ask for read
+permissions in jobs that only plan or audit, and for write permissions only in the
+protected job that applies.
 
-- **Jobs that only read** — `audit`, `plan`, `inspect` — can use a GitHub App
-  installation token or the token GitHub Actions provides. Prefer them: they
-  are short-lived, their access is limited to an installation or a repository,
-  and they belong to nobody's account.
-- **Jobs that write**, and `plan --out`, need a token with a user behind it.
-  Octoform has to know which account it runs as, so that it can refuse a change
-  that would lock that account out. Use a fine-grained personal access token of
-  an account dedicated to automation, with the shortest useful lifetime, stored
-  in a protected environment.
+A token without a user works in every command. It runs as the bot account of its App, and
+its [differences](../getting-started/authentication.md#tokens-of-a-github-app) matter most
+for changes to teams and members.
 
-See [tokens without a user](../getting-started/authentication.md#tokens-without-a-user)
-for what each command does with one. Never accept a credential from a
-pull-request payload or configuration file.
+Never accept a credential from a pull-request payload or configuration file.
 
 ## Permission families
 
-GitHub evaluates distinct permission families. The ones Octoform can need are:
+GitHub evaluates distinct permission families. For a fine-grained token or a GitHub App,
+these are the ones Octoform can need:
 
-| Scope | Families |
+| Repository permission | What takes it |
 | --- | --- |
-| Repository | Administration and settings; metadata; contents and branch creation; issues, for labels and milestones; rules and rulesets; environments and deployment protection; security events and code-scanning setup; custom property values |
-| Organization | Administration, for the profile and member policies; custom property definitions; members, for teams, team membership, role assignment and the `members` commands |
+| Metadata (read) | Every command: the repository, its collaborators and its property values |
+| Administration | Settings, security, rulesets, branch protection, environments, collaborators, team access, most Actions settings |
+| Contents | Reading branches and files, creating them, and renaming the default branch |
+| Workflows (write) | Creating a branch or a file that contains workflow files |
+| Issues or Pull requests | Labels and milestones. Either is enough |
+| Actions | Reading environments and the cache size; the OpenID Connect subject |
+| Variables | Variables of a repository |
+| Environments | Variables of an environment |
+| Custom properties | Writing property values |
 
-Grant only families declared by the active policy. A read-only audit should
-not receive write permissions merely because a future policy might need them.
+| Organization permission | What takes it |
+| --- | --- |
+| Administration | The profile, member policies, Actions settings and rulesets. Rulesets take write even to read them |
+| Members | Teams, their members, role assignment, team reviewers and the `members` commands |
+| Custom organization roles (read) | Role assignment |
+| Custom properties | Property definitions take admin access |
+| Self-hosted runners | Runner groups |
+| Variables | Variables of the organization |
+
+GitHub may also ask for the account permission *Private repository invitations* (read) to
+list pending invitations.
+
+Grant only the ones the active policy needs. A read-only audit should not receive write
+permissions because a future policy might need them.
 
 A configuration with no [`organization` block](../configuration/organization.md)
-and no `access.teams` needs none of the organization families at all.
+and no `access.teams` needs almost none of the organization permissions. Bypass actors and
+environment reviewers that are teams still take Members (read).
 
 ### The generated permission model
 
 `permissions.json` is attached to every
-[application Release](https://github.com/hector-ae21/octoform/releases/tag/v0.5.2)
+[application Release](https://github.com/hector-ae21/octoform/releases/tag/v0.6.0)
 and states, per route and per capability, which classic scope or fine-grained
 profile it needs, and whether the route is a read or a write. It is not part of
 the npm package.
@@ -106,12 +122,9 @@ a personal access token can reach at all.
 
 ### Personal access token request review
 
-GitHub's fine-grained PAT governance endpoints are not implemented, and the
-capability register records them as `unsupported` with the reason. All eight of
-them — the request listing, both review routes, the grant listing, both update
-routes and the two repository listings — state that only GitHub Apps can use
-them. Octoform authenticates with a personal access token, so every one would
-refuse it whatever permissions it carried.
+An organization can approve, deny and revoke the fine-grained tokens of its members.
+Octoform does not do it. Each review is a decision about one credential, not a state that a
+file can declare. GitHub also accepts those requests only from a GitHub App.
 
 ## Token lifecycle
 

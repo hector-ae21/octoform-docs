@@ -1,6 +1,6 @@
 ---
 title: Domain model
-description: Define every declared, observed, capability, planned, and applied concept in Octoform 0.5.
+description: Define every declared, observed, capability, planned, and applied concept in Octoform 0.6.
 ---
 
 # Domain model
@@ -22,20 +22,22 @@ that change rather than mutating the desired or observed models in place.
 | Concept | Definition |
 | --- | --- |
 | `Config` | One YAML document: one or more owners, named policies, precedence layers, classification, audit, and exclusions. Loading composes it into a `ResolvedConfig` with one `OwnerScope` per account. |
-| `OrganizationPolicy` | Desired state for the account itself: profile, member policies, property definitions, organization rulesets, teams and role assignments. |
+| `OrganizationPolicy` | Desired state for the account itself: profile, member policies, property definitions, organization rulesets, Actions settings, teams and role assignments. |
 | `PolicySet` | Desired fields applicable at defaults, type, or named-repository scope, or shared as a named policy. |
 | `RulesetPolicy` | One ruleset reduced to the fields Octoform manages, with its target, rules and bypass actors. |
 | `BranchProtectionPolicy` | One branch's classic protection. |
 | `AccessPolicy` | Who may reach one repository: collaborators by login, teams by slug. |
 | `LabelPolicy`, `MilestonePolicy` | One collection entry, matched by name, optionally renamed or removed. |
-| `EnvironmentPolicy` | One named environment and optional required user reviewers. |
+| `EnvironmentPolicy` | One named environment: who approves, how long it waits, what may deploy, and its variables. |
+| `ActionsPolicy` | How GitHub Actions works in one repository, with its variables. |
+| `OrganizationActionsPolicy` | The same for the whole account, with its runner groups. |
 | `FilePolicy` | One local-to-repository `create-if-missing` file declaration. |
 
 The parts of a `PolicySet` that are resources of their own have these fields:
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML class diagram of the Octoform repository policy set" tabindex="0" markdown>
 
-![UML class diagram of a policy set and the resources it can declare: access, rulesets, branch protection, labels, milestones, environments, and files](../../assets/diagrams/policy-set-model.svg)
+![UML class diagram of a policy set and the resources it can declare: access, rulesets, branch protection, labels, milestones, environments, Actions settings, and files](../../assets/diagrams/policy-set-model.svg)
 
 </div>
 
@@ -64,7 +66,7 @@ exactly the same unreadable state a REST read does.
 
 | Concept | Definition |
 | --- | --- |
-| `Change` | One difference: the account, optionally a repository, a key, an operation kind, a risk level, its prerequisites, current and desired values, plus optional block, warning, or endpoint payload. |
+| `Change` | One difference: the account, optionally a repository, a key, an operation kind, a risk level, its prerequisites, current and desired values, plus an optional block or warning, each with a text and a [code](../../reference/codes.md), and an endpoint payload. |
 | `AppliedChange` | The same change with its outcome: `applied`, `failed`, or `blocked` when a prerequisite failed and nothing was sent. |
 | `PlanArtifact` | A saved plan, with the configuration path, actor, digests, version and expiry that later checks need. |
 | `PlanArtifactOwner` | One account in a saved plan: its login, its numeric identity, its changes and its blocked changes. |

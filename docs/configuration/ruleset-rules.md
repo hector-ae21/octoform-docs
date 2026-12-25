@@ -199,7 +199,7 @@ workflows_not_enforced_on_create: true
 | Field | Required | Meaning |
 | --- | --- | --- |
 | `path` | Yes | Path to the workflow file from the root of its repository |
-| `repository` | No | `owner/name` holding it. Defaults to this repository. |
+| `repository` | No | `owner/name` holding it, never the name alone. Defaults to this repository. |
 | `repository_id` | No | The numeric id of that repository |
 | `ref` | No | Branch or tag to take the file from |
 | `sha` | No | Commit to take the file from |

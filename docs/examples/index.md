@@ -1,6 +1,6 @@
 ---
 title: Validated examples
-description: Choose and download a complete Octoform 0.5 configuration for a focused governance workflow.
+description: Choose and download a complete Octoform 0.6 configuration for a focused governance workflow.
 ---
 
 # Validated examples

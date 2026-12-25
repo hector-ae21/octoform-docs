@@ -9,7 +9,7 @@ hide:
 
 <div class="octoform-hero-copy" markdown>
 
-<p class="octoform-eyebrow">Declarative GitHub governance · Octoform 0.5</p>
+<p class="octoform-eyebrow">Declarative GitHub governance · Octoform 0.6</p>
 
 # Make GitHub policy visible before it becomes real
 
@@ -151,10 +151,10 @@ surfaces the block instead of inventing a safe-looking answer.
 
 ## The account, not only its repositories
 
-<p class="octoform-section-intro">Octoform 0.5 governs the organization above
-the repositories: its profile, what members may do, its custom properties, the
-rulesets it aims at repositories it selects, its teams and its roles. All of it
-appears in the same plan, and all of it is confirmed the same way.</p>
+<p class="octoform-section-intro">Octoform 0.6 governs the organization above
+the repositories: its profile, what members may do, its GitHub Actions settings, its
+custom properties, the rulesets it aims at repositories it selects, its teams and its
+roles. All of it appears in the same plan, and all of it is confirmed the same way.</p>
 
 <div class="octoform-grid" markdown>
 
@@ -198,7 +198,7 @@ stops managing something; it never destroys it.
 
 <div class="octoform-callout" markdown>
 
-**Current documentation:** this site describes Octoform `0.5`. Use the version
+**Current documentation:** this site describes Octoform `0.6`. Use the version
 selector when operating another release line so commands, configuration, and
 permissions remain aligned with the package you installed.
 

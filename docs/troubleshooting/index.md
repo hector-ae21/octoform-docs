@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: Diagnose configuration, authentication, capability, planning, and apply failures in Octoform 0.5.
+description: Diagnose configuration, authentication, capability, planning, and apply failures in Octoform 0.6.
 ---
 
 # Troubleshooting
@@ -16,17 +16,18 @@ affected change. Redact tokens and private repository names before sharing it.
 | Exit `2` with a message about the configuration | Invalid configuration, unreadable import, or invalid YAML | Run [`config validate`](../commands/config.md#config-validate); it names the file and the path |
 | Exit `2` naming `--repo` or `--type` | No selected account has that repository, or the configuration never mentions that type | Correct the selector |
 | Exit `3` before repository output | The token is missing, was refused, or lacks a scope | Check the token and its access |
-| Exit `3` from a command that writes, with a GitHub Actions or App token | The token has no user behind it | Use the token of a user; see [tokens without a user](../getting-started/authentication.md#tokens-without-a-user) |
+| Exit `4`, and nothing applied by `apply --yes` | The plan has a destructive change | Review it, then add [`--allow-destructive`](../commands/apply.md#destructive-changes) |
+| A scheduled `classify --apply` or `properties sync` exits `1` | It asks first, and nobody answered | Add `--yes` |
+| `members remove` refuses an owner with a GitHub App token | An App does not remove or convert owners | Use the token of a person |
 | New organization changes after upgrading to `0.5.1` | `0.5.0` ignored the `organization` block | Review them: they are what the file has been asking for |
 | New grants or property values after upgrading to `0.5.1` | `0.5.0` dropped inherited entries when a narrower layer declared its own | Review them; cancel one with `null` if it was never wanted |
 | Organization changes missing from a plan | The run was narrowed by `--repo` or `--type` | Plan without either option |
 | A configuration that loaded in `0.5.0` declares a name twice | Two keys of one map differ only in case | Keep one of them |
 | A saved plan is refused | The configuration, the version, the account or GitHub changed since it was saved | Read the reason, then [plan again](../commands/apply.md#applying-a-saved-plan) |
-| `plan --out` saves nothing | An account could not be planned, or the token has no user behind it | Fix the reported account or token, and save again |
+| `plan --out` saves nothing | An account could not be planned, or GitHub does not say which account the token acts as | Fix the reported account or token, and save again |
 | Missing classic scope message | Classic PAT lacks `repo` or `admin:org` | Refresh only the named scope |
 | Blocked current value | GitHub did not expose enough state | Check feature availability and read permission |
 | Ruleset blocked on a private repository | Repository/token capability probe was inconclusive or forbidden | Confirm administration access and repository plan capability |
-| Environment reviewers blocked | Existing team reviewer cannot be represented by `0.5` | Preserve the remote setting or manage it outside this version |
 | File creation fails | File appeared after planning or source path is wrong | Re-plan; verify `files[].from` relative to its declaring YAML |
 | Branch rename warning | Workflow names the old branch explicitly | Update the workflow trigger before applying rename |
 | Apply exits `5` after some successes | Independent endpoint group failed | Run a fresh plan and reconcile the remaining state |

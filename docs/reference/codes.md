@@ -1,0 +1,147 @@
+---
+title: Codes
+description: Every stable code that Octoform puts on errors, warnings, findings and blocked changes, with its meaning.
+---
+
+# Codes
+
+The [JSON output](../commands/execution-contract.md#json-output) carries a code beside each
+message. The message can change in any release. A code is never reused with another
+meaning, so it is what a script should test.
+
+!!! info "Available since 0.6.0"
+
+## Errors, warnings and findings
+
+These are in `error.code`, `warnings[].code` and the `code` of an audit finding.
+
+### Usage
+
+| Code | Meaning |
+| --- | --- |
+| `usage.unknown-command` | The command or subcommand does not exist, or an argument is left over. |
+| `usage.unknown-option` | The option does not exist. |
+| `usage.unused-option` | The command does not use the option, alone or beside the others. |
+| `usage.invalid-value` | The value given to an option is not accepted. |
+| `usage.missing-value` | An option, or the value an option needs, is missing. |
+
+### Configuration
+
+| Code | Meaning |
+| --- | --- |
+| `config.not-found` | A configuration file could not be read from disk. |
+| `config.invalid` | The configuration could not be understood. |
+| `config.unknown-key` | The configuration has a key that is not declared. |
+| `config.not-applicable` | A declaration or a command does not apply to the owner. |
+| `config.legacy-owner` | The configuration uses the single "owner" form. |
+| `config.unknown-selection` | A selector names something the run does not have. |
+
+### Credentials
+
+| Code | Meaning |
+| --- | --- |
+| `auth.missing` | No token was found. |
+| `auth.rejected` | GitHub refused the token. |
+| `auth.scope` | The token lacks a required scope. |
+| `auth.no-user` | No user is behind the token. |
+
+### GitHub
+
+| Code | Meaning |
+| --- | --- |
+| `github.error` | A request to GitHub failed, or did not answer what was needed. |
+| `github.rate-limit` | A GitHub rate limit was reached or is close. |
+| `github.unavailable` | GitHub answered with a server error. |
+| `github.not-found` | What was asked for does not exist on GitHub, or the token cannot see it. |
+
+### Saved plan
+
+| Code | Meaning |
+| --- | --- |
+| `plan.unsupported-schema-version` | The saved plan has a schema version that is not supported. |
+| `plan.octoform-version-mismatch` | The saved plan was made by another Octoform version. |
+| `plan.expired` | The saved plan has expired. |
+| `plan.actor-mismatch` | The saved plan was made by another account. |
+| `plan.owner-identity-mismatch` | An owner is not the account the saved plan was made against. |
+| `plan.config-digest-mismatch` | The resolved configuration changed since the plan was saved. |
+| `plan.source-digest-mismatch` | A configuration file changed since the plan was saved. |
+| `plan.unreadable` | The plan file could not be read, or is not a saved plan. |
+| `plan.stale` | GitHub no longer matches what the saved plan recorded. |
+| `plan.incomplete` | The saved plan leaves out what could not be read. |
+| `plan.not-saved` | No plan file was written. |
+| `plan.unwritable` | The path given cannot take a saved plan, which goes to a regular file. |
+
+### Run
+
+| Code | Meaning |
+| --- | --- |
+| `run.not-attempted` | The owner was not run. |
+| `run.declined` | The question was declined, or got no answer. |
+| `run.needs-permission` | Destructive changes were not authorized by their flag. |
+| `run.refused` | The command refused to do what was asked, to protect the account. |
+| `run.unexpected` | Something failed that Octoform did not expect. |
+| `run.unsupported-node` | This Node.js is older than Octoform requires. |
+| `run.stale-build` | The build is older than the source it was built from. |
+| `run.repository-excluded` | The repository asked for is excluded by the configuration. |
+| `run.repository-archived` | The repository asked for is archived. |
+| `run.organization-left-out` | A narrowed run leaves organization changes out. |
+| `run.no-property-values` | No repository holds a value of the property that stores types. |
+
+### Audit findings
+
+| Code | Meaning |
+| --- | --- |
+| `audit.no-type` | A repository has no type recorded. |
+| `audit.no-description` | A repository has no description. |
+| `audit.no-topics` | A repository has no topics. |
+| `audit.too-many-topics` | A repository has more topics than the limit. |
+
+## Blocked changes
+
+A blocked change has `blocked`, the reason in words, and `blockedCode`. A change that
+`apply` did not attempt has the code too.
+
+| Code | Meaning |
+| --- | --- |
+| `read.forbidden` | GitHub refused to let the token read what the change needs. |
+| `read.not-found` | GitHub answered that what had to be read does not exist, or is not visible. |
+| `read.rate-limited` | A GitHub rate limit stopped the read the change needs. |
+| `read.failed` | The read failed: GitHub answered with an error or could not be reached. |
+| `read.incomplete` | GitHub answered without something the change needs, and reported no error. |
+| `unsupported.owner-kind` | A personal account does not have what the change needs. |
+| `unsupported.plan` | The plan of the account does not offer it on this repository. |
+| `unsupported.visibility` | GitHub does not offer it at the visibility of the repository. |
+| `unsupported.setting` | Octoform does not know the setting. |
+| `unsupported.value` | The value is beyond what GitHub accepts here. |
+| `unsupported.enforced` | An organization or enterprise fixes it, so it cannot be changed here. |
+| `declaration.missing` | The configuration has to declare something else alongside it. |
+| `declaration.invalid` | What the configuration declares contradicts itself or cannot be kept. |
+| `guard.lockout` | It could take access away from the account the run is authenticated as. |
+| `guard.actor-unknown` | The account the run is authenticated as is unknown. |
+| `reference.not-found` | A declared name matches nothing that exists or can be seen. |
+| `dependency.blocked` | It waits for a change that is blocked. |
+| `dependency.failed` | A change it depends on was not applied. |
+| `conflict.current-name` | The current name is not one the configuration renames from. |
+| `conflict.state` | What GitHub holds makes the change impossible as it stands. |
+
+When something could not be read, the reason ends with what GitHub answered. Often a
+permission is missing; [credentials and permissions](../security/credentials-and-permissions.md)
+lists what each part of a policy takes.
+
+## Warnings on a change
+
+A change with a warning can be applied, and has a consequence to know first. It has
+`warning` and `warningCode`.
+
+| Code | Meaning |
+| --- | --- |
+| `read.forbidden` | GitHub refused to let the token check what the change affects. |
+| `read.not-found` | What had to be checked does not exist, or is not visible. |
+| `read.rate-limited` | A GitHub rate limit stopped the check of what the change affects. |
+| `read.failed` | The check of what the change affects failed. |
+| `read.incomplete` | What the change affects could not be fully checked. |
+| `removal.contents` | Something else is deleted or detached along with it. |
+| `rename.configuration` | The configuration names the old name and has to be edited. |
+| `rename.preserved` | The rename keeps what the old name is attached to. |
+| `workflow.affected` | Workflows of the repository stop working as they did. |
+| `change.irreversible` | Changing the configuration back does not undo it. |

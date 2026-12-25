@@ -1,6 +1,6 @@
 ---
 title: octoform audit
-description: Inventory repositories and report read-only compliance findings with Octoform 0.5.
+description: Inventory repositories and report read-only compliance findings with Octoform 0.6.
 ---
 
 # `octoform audit`
@@ -65,7 +65,7 @@ every repository as untyped.
 The command requires a token accepted for repository reads. A missing token
 never falls back to credentials embedded in configuration because token fields
 are not accepted. Since `0.5.1` a
-[token without a user](../getting-started/authentication.md#tokens-without-a-user),
+[token without a user](../getting-started/authentication.md#tokens-of-a-github-app),
 such as the one GitHub Actions provides, is enough.
 
 Use the [scheduled-audit example](../examples/scheduled-audit.md) and

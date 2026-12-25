@@ -1,6 +1,6 @@
 ---
 title: Runtime components
-description: Trace responsibilities and dependencies inside the Octoform 0.5 Node.js process.
+description: Trace responsibilities and dependencies inside the Octoform 0.6 Node.js process.
 ---
 
 # Runtime components
@@ -28,8 +28,8 @@ artifact, the observer and the applier directly.
   authentication requirements, and translates completion into an exit code.
 - **Public ESM exports** expose supported configuration, observation,
   classification, planning, apply, reporting, and type building blocks.
-- **Report formatter** converts findings, changes, blocks, warnings, and apply
-  outcomes into human-oriented text.
+- **Reports** turn findings, changes, blocks, warnings, and outcomes into text for people or
+  into the JSON document. Both escape or encode what comes from outside.
 
 ## Application services
 
@@ -49,52 +49,63 @@ to one person, and asks. They produce no `Change` and go through no plan. See
 
 ## Domain and configuration
 
-- The loader composes imports and validates a normalized `Config`.
+- The loader composes imports and validates a normalized `Config`. One description of the
+  configuration drives its validation, how its layers combine and the published schema.
 - The selector establishes the repository set and filters.
 - The resolver produces an effective `PolicySet` for one repository.
-- The planner compares policy, observed detail, and capability evidence without
-  performing network calls or mutations. It plans the account itself and each
-  repository through the same `Change` model.
-- The dependency graph orders confirmed changes by what each one waits for, and
-  blocks a dependent whose prerequisite failed. See
-  [owner reconciliation](../behavior/owner-reconciliation.md).
-
-Domain modules layer in one direction: the GitHub adapters may depend on the
-domain, and the planning modules never import the GitHub client. A test holds
-that boundary. A comparison, a request body and
-the reasons a change is refused are all decidable without a network.
-
 - The plan artifact module builds, reads and verifies a saved plan. It compares
   digests and identities; it does not contact GitHub.
 
-## GitHub infrastructure
+## Resource engine
 
-The observer reads the settings and the security state of every repository it
-examines, and the resources (rulesets, teams, labels and so on) that the policy
-names. Capability probes preserve
-uncertainty instead of converting opaque responses into availability. The
-applier groups confirmed executable changes by endpoint behavior.
+Everything a policy can manage belongs to one **resource family**: settings, labels, teams,
+rulesets, Actions, and so on. One adapter holds everything about a family:
 
-Two transports sit here. The Octokit client owns REST. A separate GraphQL
-transport carries the repository settings REST cannot read or write, and
-normalizes its failures — including a response that carries data and errors
-together under HTTP `200` — into the same vocabulary a REST status produces, so
-nothing above this layer can tell which one observed a value it could not read.
+| Part of the adapter | What it does | Contacts GitHub |
+| --- | --- | --- |
+| Keys | Names the changes that are its own | No |
+| Declared | Takes its part of the policy, or says there is none | No |
+| Observe | Reads what GitHub holds | Yes, only when the policy declares something |
+| Plan | Compares, and decides what is planned, warned or blocked | No |
+| Apply | Sends its changes and answers with one outcome for each | Yes |
+| Order | Says which families and which changes come first | No |
+
+The registry lists the families in order. It refuses to start when two of them claim the
+same key or the order is impossible. The engine takes the families through reading,
+planning and applying, and it is the only place that knows about:
+
+- the identity of a change, its risk and its prerequisites;
+- the order of the writes, and [what a failure blocks](../behavior/owner-reconciliation.md);
+- the reason a read failed, which it adds to the change that needed the value;
+- the rule that each change ends with exactly one outcome.
+
+[ADR-012](../decisions/adr-012-one-adapter-per-resource.md) explains why it is built this way.
+
+## GitHub transports
+
+Two transports reach GitHub. The Octokit client owns REST. A separate GraphQL transport
+carries what REST cannot, such as four repository settings and the bot account of a GitHub
+App. It turns its failures into the vocabulary of a REST status, so nothing above can tell
+which transport could not read a value.
+
+Both share one policy for failures. A read is repeated after a network or server error, and
+a short rate limit is waited out. A write is never repeated after a failure that may have
+happened after GitHub accepted it.
 
 ## Where each component lives
 
 | Component | Source |
 | --- | --- |
-| CLI parser and dispatcher | [`src/cli.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/cli.ts), [`src/cli-contract.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/cli-contract.ts), [`src/exit-status.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/exit-status.ts) |
-| Public ESM exports | [`src/index.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/index.ts) |
-| Report formatter | [`src/report/format.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/report/format.ts) |
-| Command services | [`src/commands/`](https://github.com/hector-ae21/octoform/tree/v0.5.2/src/commands) |
-| Configuration | [`src/config/`](https://github.com/hector-ae21/octoform/tree/v0.5.2/src/config) |
-| Plan artifact | [`src/config/plan-artifact.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/config/plan-artifact.ts), [`src/config/digest.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/config/digest.ts) |
-| Desired-state planner | [`src/core/plan.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/core/plan.ts), [`src/core/organization.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/core/organization.ts) |
-| Dependency graph | [`src/core/dependencies.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/core/dependencies.ts) |
-| Observer and capability probes | [`src/github/client.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/github/client.ts), [`src/github/capabilities.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/github/capabilities.ts) |
-| Change applier | [`src/github/apply.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/github/apply.ts) |
-| GraphQL transport | [`src/github/graphql.ts`](https://github.com/hector-ae21/octoform/blob/v0.5.2/src/github/graphql.ts) |
+| CLI parser and dispatcher | [`src/cli.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/cli.ts), [`src/cli/`](https://github.com/hector-ae21/octoform/tree/v0.6.0/src/cli), [`src/cli-contract.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/cli-contract.ts), [`src/exit-status.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/exit-status.ts) |
+| Public ESM exports | [`src/index.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/index.ts) |
+| Reports | [`src/report/`](https://github.com/hector-ae21/octoform/tree/v0.6.0/src/report), [`src/types/output.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/types/output.ts) |
+| Command services | [`src/commands/`](https://github.com/hector-ae21/octoform/tree/v0.6.0/src/commands) |
+| Configuration | [`src/config/`](https://github.com/hector-ae21/octoform/tree/v0.6.0/src/config) |
+| Plan artifact | [`src/config/plan-artifact.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/config/plan-artifact.ts), [`src/config/digest.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/config/digest.ts) |
+| Resource engine and registry | [`src/resources/engine.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/resources/engine.ts), [`src/resources/registry.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/resources/registry.ts), [`src/resources/index.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/resources/index.ts) |
+| Resource adapters | One folder for each family in [`src/resources/`](https://github.com/hector-ae21/octoform/tree/v0.6.0/src/resources) |
+| Dependency graph | [`src/core/dependencies.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/core/dependencies.ts) |
+| Discovery and capability probes | [`src/github/client.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/github/client.ts), [`src/github/capabilities.ts`](https://github.com/hector-ae21/octoform/blob/v0.6.0/src/github/capabilities.ts) |
+| Transports | [`src/transports/`](https://github.com/hector-ae21/octoform/tree/v0.6.0/src/transports) |
 
 The [use-case realizations](use-case-realizations.md) show these modules at work.

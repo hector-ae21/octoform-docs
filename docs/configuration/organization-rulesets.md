@@ -101,7 +101,7 @@ So every organization ruleset change — creating one, updating one, widening on
 ```text
 1 change(s) across 0 repositories:
 
-  (example-org: the organisation itself)
+  (example-org: the organization itself)
     organization.rulesets.no-force-push-anywhere: (unset) -> branch: ~DEFAULT_BRANCH; no force-push; no deletion; repositories ~ALL, except example-sandbox
 ```
 

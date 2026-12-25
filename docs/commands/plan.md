@@ -46,7 +46,7 @@ thing as the organization that owns it:
 ```text
 3 change(s) across 1 repositories:
 
-  (example-org: the organisation itself)
+  (example-org: the organization itself)
     organization.members.base_permission: write -> read
     organization.teams.platform-oncall: (unset) -> platform-oncall (Platform on-call); closed; under platform
 
@@ -92,13 +92,13 @@ object identity.
 | Level | What it means | Examples |
 | --- | --- | --- |
 | `normal` | Metadata | A description, a label color, a team's notification setting |
-| `sensitive` | It affects access, merge safety, or reaches beyond what the file names | `base_permission`, an organization ruleset, an organization role, any `access` grant, branch protection, visibility, a repository property value |
-| `destructive` | Something is removed and GitHub does not keep it | A deleted team, a deleted property definition, a revoked grant, a deleted label |
+| `sensitive` | It affects access, merge safety, or reaches beyond what the file names | `base_permission`, an organization ruleset, an organization role, any `access` grant, branch protection, making a repository private, turning off a security setting, a repository property value |
+| `destructive` | Another run cannot undo it | A deleted team, a deleted property definition, a revoked grant, a deleted label, making a repository public |
 | `cost` | It has a billing consequence | Nothing Octoform manages today |
 
-Risk is carried on every change in `--format json` and in a saved plan. Text
-output does not print it; it prints the reason a change is blocked or warned,
-which is what a reader acts on.
+Risk is carried on every change in `--format json` and in a saved plan. `apply` counts the
+changes by risk, marks the sensitive and destructive ones, and asks for a separate
+[authorization](apply.md#destructive-changes) for the destructive ones.
 
 ## Determinism and concurrency
 
@@ -177,12 +177,19 @@ says that the file has no changes for it.
 
 The file records absolute paths, so apply it on a machine where the
 configuration is at the same path. It also records who planned it, so saving a
-plan needs a token with a user behind it, and the same account has to apply it.
+plan needs a token whose account Octoform can tell, and the same account has to apply it.
+A [GitHub App](../getting-started/authentication.md#tokens-of-a-github-app) is one account
+for all its tokens.
 
 !!! warning "Fixed in 0.5.1"
 
     `0.5.0` could save a file that was missing an account it failed to plan, and
     a file that `apply --plan` could not apply in full.
+
+The file is written whole or not at all, and only its owner can read it, even when it
+replaces one that allowed more. Octoform refuses a path whose folder is missing, or that
+holds anything but a regular file, such as a symbolic link. The code of that refusal is
+`plan.unwritable`.
 
 The plan file is exactly as sensitive as the configuration it came from: it
 names private repositories and their settings. It carries no credential.

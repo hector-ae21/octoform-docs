@@ -9,13 +9,13 @@ skinparam node {
 
 cloud "npm registry\n@hector21/octoform" as Registry
 
-node "Operator workstation\nNode.js 20 or later" as Workstation {
+node "Operator workstation\nNode.js 22 or later" as Workstation {
   file "Policy, imports, seed\nfiles and saved plans" as LocalFiles
   rectangle "Token in the\nenvironment" as LocalToken
   component "octoform CLI\nNode.js process" as LocalCLI
 }
 
-node "CI runner\nNode.js 20 or later" as Runner {
+node "CI runner\nNode.js 22 or later" as Runner {
   file "Checked-out policy\nand handed-over plan" as RunnerFiles
   rectangle "Token from a\nprotected secret" as RunnerToken
   component "octoform CLI\nNode.js process" as RunnerCLI

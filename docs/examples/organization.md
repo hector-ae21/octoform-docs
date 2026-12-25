@@ -27,7 +27,7 @@ organization that owns it:
 ```text
 6 change(s) across 1 repositories:
 
-  (example-org: the organisation itself)
+  (example-org: the organization itself)
     organization.profile.description: (unset) -> Platform engineering for the example estate
     organization.members.base_permission: write -> read
     organization.properties.tier: (unset) -> single_select; description=How closely this repository is watched; default_value=bronze; allowed_values=bronze|silver|gold; values_editable_by=org_actors

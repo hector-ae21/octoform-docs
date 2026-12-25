@@ -1,12 +1,12 @@
 ---
 title: Repository files
-description: Seed missing repository files without overwriting existing content in Octoform 0.5.
+description: Seed missing repository files without overwriting existing content in Octoform 0.6.
 ---
 
 # Repository files
 
 File policy copies a reviewed local source only when the target path does not
-exist. Octoform `0.5` intentionally has no overwrite or deletion mode.
+exist. Octoform intentionally has no overwrite or deletion mode.
 
 ## `files`
 
@@ -34,13 +34,25 @@ change. The source is read locally; the destination is checked through GitHub
 only for repositories whose effective policy includes the entry, and on the
 branch the file would be created on.
 
+Seeding copies a file from this machine into a repository, so these sources are refused:
+
+- a path that leaves the directory, also through a link;
+- anything inside a `.git` folder, which can hold a token;
+- anything that is not a regular file.
+
+A link that stays inside the directory is followed, and the plan shows the real path.
+
 Set `message` where the repository's own rules constrain commit messages, and
 `branch` where the default branch refuses direct pushes.
 
 ## Plan behavior
 
 - An existing destination produces no change, regardless of its contents.
-- A missing destination produces a creation change.
+- A missing destination produces a creation change. It shows the size and the SHA-256 of
+  the source, not its text.
+- Changing the source afterwards makes a [saved plan](../commands/apply.md#applying-a-saved-plan)
+  stale, and `apply` does not write a file that differs from the one it planned.
+- A file on a branch that the same run creates waits for that branch.
 - Unreadable destination state blocks creation rather than assuming absence.
 - Octoform does not compare or display a replacement diff because replacement
   is not supported.

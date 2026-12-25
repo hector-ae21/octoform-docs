@@ -1,6 +1,6 @@
 ---
 title: Operate plan and apply safely
-description: Review scope, blocked operations, confirmations, partial failure, and recovery for Octoform 0.5.
+description: Review scope, blocked operations, confirmations, partial failure, and recovery for Octoform 0.6.
 ---
 
 # Operate `plan` and `apply` safely
@@ -24,6 +24,7 @@ explicit policy and a deliberately selected repository set.
 | Planned | GitHub differs and the operation appears available | Review current value, desired value, and scope |
 | Blocked | Octoform cannot safely attempt the change | Fix access/applicability or remove the declaration |
 | Warning | The change is available but has a known consequence | Resolve the consequence before confirmation |
+| Destructive | The change removes something GitHub does not keep | Check that the removal is meant before you authorize it |
 | No change | Observed and desired state agree | No action |
 
 Blocked work is part of the plan. Do not remove it from a report or count it as
@@ -44,6 +45,11 @@ octoform apply --config octoform.yml --repo sample-repository
 
 The command uses the plan it just presented. Confirmation authorizes those
 displayed operations for that run; it is not a permanent approval.
+
+When the plan removes something, a `y` is not enough. `apply` lists the destructive
+changes together and asks for the login of the account. An unattended run needs
+`--allow-destructive` beside `--yes`. See
+[destructive changes](../commands/apply.md#destructive-changes).
 
 To apply exactly a plan reviewed earlier — the shape to prefer when the
 reviewer and the applier are not the same person or process — save it and hand
@@ -75,7 +81,8 @@ any account produced.
 Octoform attempts independent endpoint groups even if another group fails. A
 failure does not imply that every operation was rolled back.
 
-1. Preserve the complete command output without exposing its token.
+1. Preserve the complete command output without exposing its token. With
+   `--format json`, each problem also has a stable [code](../reference/codes.md).
 2. Inspect every per-change result, not only the final exit code. The code
    distinguishes blocked or unread (`4`) from failed (`5`), but not which
    operation.
@@ -85,7 +92,7 @@ failure does not imply that every operation was rolled back.
 
 ## Recover from an unwanted value
 
-Octoform `0.5` has no rollback command. Declare the previous value
+Octoform has no rollback command. Declare the previous value
 explicitly, plan it, and apply the compensating change. Removing a key only
 stops managing it; omission does not restore an earlier value.
 
@@ -96,7 +103,8 @@ stops managing it; omission does not restore an earlier value.
 
 ## Automate with the same boundaries
 
-Scheduled jobs should run `audit` or `plan`. If an organization permits
-non-interactive apply, protect it with a reviewed workflow revision, a GitHub
-environment, narrow repository access, and `--repo`/`--type` selectors. See the
-[automation guide](../automation/index.md).
+Scheduled jobs should run `audit` or `plan`, such as the
+[drift report](../automation/drift-report.md). If an organization permits
+non-interactive apply, let it apply a [saved plan that somebody
+approved](../automation/reviewed-apply.md), behind a GitHub environment and with narrow
+repository access.
