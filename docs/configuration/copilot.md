@@ -10,9 +10,9 @@ done on GitHub, or with a [ruleset](ruleset-rules.md).
 
 !!! info "Available since 0.8.0"
 
-!!! warning "Tested only against a simulated GitHub"
+!!! warning "The organization settings were not tried on the real GitHub"
 
-    The settings follow GitHub's documented API. Try them on one repository first.
+    Those of a repository were. The ones of an organization follow GitHub's documented API.
 
 ## `copilot.code_review`
 

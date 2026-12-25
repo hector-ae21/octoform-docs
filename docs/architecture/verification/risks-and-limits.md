@@ -54,7 +54,7 @@ about it and what is left to the operator.
 | LIM-16 | GitHub never returns the value of a secret | A value replaced by hand is not noticed. Use [`updated_since`](../../configuration/secrets.md#rotate-a-secret) to send yours again. | [`secrets.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.8.0/test/secrets.test.ts) |
 | LIM-17 | GitHub keeps one date for a whole webhook | Any edit after `updated_since` counts as a rotation of its secret | [`webhooks.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.8.0/test/webhooks.test.ts) |
 | LIM-18 | Actions policies, private registries, custom secret scanning patterns, and who has Copilot or Codespaces are not managed | They stay as they are on GitHub, and no command reports them | [API surface](../../reference/github-api-surface.md) |
-| LIM-19 | The operations, the Codespaces secrets, the Copilot code review settings and the pull request cap were tested against a simulated GitHub only | Try them on a test organization first | [Traceability matrix](traceability-matrix.md#behavior-seen-on-the-real-github) |
+| LIM-19 | The Codespaces secrets, the Copilot code review settings and the pull request cap of an organization, and the removal of runners, were tested against a simulated GitHub only | Try them on a test organization first | [Traceability matrix](traceability-matrix.md#behavior-seen-on-the-real-github) |
 | LIM-20 | GitHub takes only a classic token for the Copilot settings of an organization | With another token, the change is reported as blocked | [Copilot code review](../../configuration/copilot.md) |
 
 ## A contract that moves
