@@ -133,9 +133,20 @@ These points were confirmed against the real API:
 | Updating a text custom property without its `regex` | Resets it, so Octoform sends the stored one back |
 | Updating a ruleset without some rule parameters | Resets them to their defaults, so Octoform sends the stored ones back |
 | Updating an environment without some settings | Keeps them |
+| Removing the grant of a team that also has an organization role | Keeps listing the team, with `access_source: organization`, so Octoform says that the rest cannot be removed there |
+| Declaring an organization ruleset on the free plan | Refuses to read or write them, so Octoform reports the change as blocked |
+| Reading right after a write | Can answer with the old value for some seconds, so a plan made at once can show a change that is already made |
 | Writing to the old name of a renamed repository | Answers with a `307` redirect, so Octoform uses the new name |
 
-Organization rulesets and authoritative teams and roles were not exercised
-against the real GitHub. Their evidence is the documented API and the simulated
-one. Use a [test organization](../../guides/test-organization.md) before you rely
+Before `0.6.0` was published, a
+[live suite](https://github.com/hector-ae21/octoform/blob/v0.6.0/CONTRIBUTING.md#live-test) ran
+against an organization of the free plan and one public repository. Through the commands it
+created, changed and removed a custom property, a team and its members, a role assignment,
+labels, milestones, a ruleset, branch protection, an environment and variables, and it changed
+and restored profile, repository and Actions settings. After each apply, a new plan found
+nothing else to do. The organization read the same before and after.
+
+It did not cover organization rulesets that GitHub accepts, runner groups, authoritative roles,
+personal accounts or private repositories. Their evidence is the documented API and the
+simulated one. Use a [test organization](../../guides/test-organization.md) before you rely
 on them.
