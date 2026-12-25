@@ -1662,6 +1662,8 @@
       
         
       
+        
+      
     
     
     
@@ -2210,6 +2212,34 @@
     
   
     Repository Actions settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/actions-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actions policies
   
 
     
@@ -6268,6 +6298,8 @@ nothing, so every later change is one that you decided.</p>
   <code>--repo</code>, or when a repository could not be read, everything stays under each repository.</li>
 <li>Descriptions, visibility, topics and lists stay under each repository.</li>
 <li>Archived repositories are left out.</li>
+<li><a href="../../configuration/actions-policies/">Actions policies</a> are written since <code>1.2.0</code>. GitHub gives the people and apps of
+  a policy as numbers, so a policy that names them is written without its <code>allowed_actors</code>, and a comment says so.</li>
 </ul>
 <p>Before it writes the file, <code>init</code> plans with it. Whatever would propose a change is taken out and named in a
 comment.</p>

@@ -1662,6 +1662,8 @@
       
         
       
+        
+      
     
     
     
@@ -2210,6 +2212,34 @@
     
   
     Repository Actions settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/actions-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actions policies
   
 
     
@@ -6324,7 +6354,7 @@
 
 
 <h1 id="github-api-surface-disposition-register">GitHub API surface disposition register<a class="headerlink" href="#github-api-surface-disposition-register" title="Permanent link">&para;</a></h1>
-<p>This page summarizes the register published with Octoform <code>1.1.0</code>. The complete
+<p>This page summarizes the register published with Octoform <code>1.2.0</code>. The complete
 operation-level data is in <a href="../github-api-surface.json"><code>github-api-surface.json</code></a>,
 a copy of the file that <code>scripts/generate-api-surface.mjs</code> generates in the
 <a href="https://github.com/hector-ae21/octoform">application repository</a>. The tables
@@ -6412,7 +6442,7 @@ queries that read those settings are not part of it.</p>
 <tbody>
 <tr>
 <td>Implemented</td>
-<td style="text-align: right;">278</td>
+<td style="text-align: right;">286</td>
 <td>A released version sends it</td>
 </tr>
 <tr>
@@ -6422,7 +6452,7 @@ queries that read those settings are not part of it.</p>
 </tr>
 <tr>
 <td>Not planned</td>
-<td style="text-align: right;">1139</td>
+<td style="text-align: right;">1131</td>
 <td>Reviewed, with the reason in the register. No release promises it</td>
 </tr>
 <tr>
@@ -6464,6 +6494,11 @@ queries that read those settings are not part of it.</p>
 <tr>
 <td><code>0.8.0</code></td>
 <td style="text-align: right;">49</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>1.2.0</code></td>
+<td style="text-align: right;">8</td>
 <td style="text-align: right;">0</td>
 </tr>
 </tbody>
@@ -7077,6 +7112,34 @@ queries that read those settings are not part of it.</p>
 <td>PUT</td>
 <td><code>/orgs/{org}/actions/permissions/workflow</code></td>
 <td><code>actions/set-github-actions-default-workflow-permissions-organization</code></td>
+<td>sensitive-declarative</td>
+</tr>
+<tr>
+<td><code>v1.2.0</code></td>
+<td>GET</td>
+<td><code>/orgs/{org}/actions/policies</code></td>
+<td><code>actions/get-org-actions-policies</code></td>
+<td>observational</td>
+</tr>
+<tr>
+<td><code>v1.2.0</code></td>
+<td>POST</td>
+<td><code>/orgs/{org}/actions/policies</code></td>
+<td><code>actions/create-org-actions-policy</code></td>
+<td>sensitive-declarative</td>
+</tr>
+<tr>
+<td><code>v1.2.0</code></td>
+<td>GET</td>
+<td><code>/orgs/{org}/actions/policies/{policy_id}</code></td>
+<td><code>actions/get-org-actions-policy</code></td>
+<td>observational</td>
+</tr>
+<tr>
+<td><code>v1.2.0</code></td>
+<td>PUT</td>
+<td><code>/orgs/{org}/actions/policies/{policy_id}</code></td>
+<td><code>actions/update-org-actions-policy</code></td>
 <td>sensitive-declarative</td>
 </tr>
 <tr>
@@ -7973,6 +8036,34 @@ queries that read those settings are not part of it.</p>
 <td>PUT</td>
 <td><code>/repos/{owner}/{repo}/actions/permissions/workflow</code></td>
 <td><code>actions/set-github-actions-default-workflow-permissions-repository</code></td>
+<td>sensitive-declarative</td>
+</tr>
+<tr>
+<td><code>v1.2.0</code></td>
+<td>GET</td>
+<td><code>/repos/{owner}/{repo}/actions/policies</code></td>
+<td><code>actions/get-repo-actions-policies</code></td>
+<td>observational</td>
+</tr>
+<tr>
+<td><code>v1.2.0</code></td>
+<td>POST</td>
+<td><code>/repos/{owner}/{repo}/actions/policies</code></td>
+<td><code>actions/create-repo-actions-policy</code></td>
+<td>sensitive-declarative</td>
+</tr>
+<tr>
+<td><code>v1.2.0</code></td>
+<td>GET</td>
+<td><code>/repos/{owner}/{repo}/actions/policies/{policy_id}</code></td>
+<td><code>actions/get-repo-actions-policy</code></td>
+<td>observational</td>
+</tr>
+<tr>
+<td><code>v1.2.0</code></td>
+<td>PUT</td>
+<td><code>/repos/{owner}/{repo}/actions/policies/{policy_id}</code></td>
+<td><code>actions/update-repo-actions-policy</code></td>
 <td>sensitive-declarative</td>
 </tr>
 <tr>
