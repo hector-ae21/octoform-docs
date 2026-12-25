@@ -73,16 +73,16 @@ support, with the evidence behind each answer.
 
 ## Exit codes
 
-These classes are frozen for the whole `v0` line. A script may branch on them.
+These classes keep their meaning in [every `1.x`](../releases/compatibility.md). A script may branch on them.
 
 | Code | Contract |
 | --- | --- |
 | `0` | Success. Nothing needed changing, or everything requested was applied. |
 | `1` | Drift found and not applied. `audit` reported findings, `plan` found executable changes, or a question was declined. |
 | `2` | Usage or configuration error: unknown command or option, missing option value, invalid subcommand, an undeclared `--owner`, a `--repo` or `--type` that names nothing known, an option the command does not use, an unsupported Node.js version, or a configuration that does not load, invalid YAML included. Also a saved plan that failed verification, and an organization-only command run against a personal account. |
-| `3` | Authentication or permission failure: a missing token, a missing scope, or a `401` or `403` from GitHub. |
+| `3` | Authentication or permission failure: a missing token, a missing scope, or a `401` or `403` from GitHub before anything was sent to be written. |
 | `4` | One or more operations were blocked or refused, or something the run needed could not be read. Nothing that was blocked was attempted. Also destructive changes that were not authorized. |
-| `5` | One or more operations failed, or the run itself failed. An exhausted rate limit and any unexpected error belong here. |
+| `5` | One or more operations failed, or the run itself failed. An exhausted rate limit, a token refused after something was sent to be written, and any unexpected error belong here. |
 
 `--help` exits `0`; invoking the CLI without a command prints usage and exits
 `2`.
@@ -117,7 +117,7 @@ included.
 ```json
 {
   "schemaVersion": 2,
-  "octoformVersion": "0.9.0",
+  "octoformVersion": "1.0.0",
   "command": "plan",
   "exitCode": 5,
   "owners": [

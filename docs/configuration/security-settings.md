@@ -1,6 +1,6 @@
 ---
 title: Security settings
-description: Configure repository security features while respecting GitHub capability evidence in Octoform 0.9.
+description: Configure repository security features while respecting GitHub capability evidence in Octoform 1.0.
 ---
 
 # Security settings

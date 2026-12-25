@@ -1,5 +1,5 @@
 ---
-title: ADR-001: Omission means unmanaged
+title: "ADR-001: Omission means unmanaged"
 description: Why a setting that an Octoform policy does not mention is left alone instead of being reset or removed.
 ---
 
@@ -9,8 +9,8 @@ description: Why a setting that an Octoform policy does not mention is left alon
 
 | Attribute | Value |
 | --- | --- |
-| Status | In force in `0.9.0` |
-| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.9.0/CHANGELOG.md), `0.1.0`, 2026-08-09 |
+| Status | In force in `1.0.0` |
+| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.1.0`, 2026-08-09 |
 | Decision date | Not recorded |
 | Reason | Stated in the README and the source comments |
 
@@ -44,7 +44,7 @@ team that is removed, declared or not: see
 
 ## Evidence
 
-- [`plan.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/test/plan.test.ts): "an unmanaged setting is never a change, however different"
-- [`collection-boundaries.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/test/collection-boundaries.test.ts): "an entry the policy does not name is left alone"
-- [`preserve-unmodelled.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/test/preserve-unmodelled.test.ts): "keeps them through a write, on a repository and an organisation"
-- [`README.md`](https://github.com/hector-ae21/octoform/blob/v0.9.0/README.md), "Why Octoform"
+- [`plan.test.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/test/plan.test.ts): "an unmanaged setting is never a change, however different"
+- [`collection-boundaries.test.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/test/collection-boundaries.test.ts): "an entry the policy does not name is left alone"
+- [`preserve-unmodelled.test.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/test/preserve-unmodelled.test.ts): "keeps them through a write, on a repository and an organisation"
+- [`README.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/README.md), "Why Octoform"

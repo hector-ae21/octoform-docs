@@ -1,6 +1,6 @@
 ---
 title: Document composition
-description: Declare accounts, state the contract version, reuse named policies, compose imports, and exclude repositories in Octoform 0.9.
+description: Declare accounts, state the contract version, reuse named policies, compose imports, and exclude repositories in Octoform 1.0.
 ---
 
 # Document composition
@@ -75,7 +75,8 @@ owner: your-account
 ```
 
 A single-account file keeps its exact meaning: the same document produces the
-same plans it did before `owners` existed. Nothing has to be migrated during `0.x`.
+same plans it did before `owners` existed. It keeps
+working in every `1.x`, and nothing has to be migrated.
 Every command prints one note about it on standard error.
 [`octoform config migrate`](../commands/config.md) converts one to the
 multi-account shape when you want it, previewing by default and preserving

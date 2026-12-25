@@ -1,5 +1,5 @@
 ---
-title: ADR-013: Keep operations outside the plan
+title: "ADR-013: Keep operations outside the plan"
 description: Why running a workflow, removing a runner and similar actions are commands that apply can never reach.
 ---
 
@@ -7,8 +7,8 @@ description: Why running a workflow, removing a runner and similar actions are c
 
 | Attribute | Value |
 | --- | --- |
-| Status | In force in `0.9.0` |
-| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.9.0/CHANGELOG.md), `0.8.0` |
+| Status | In force in `1.0.0` |
+| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.8.0` |
 | Decision date | 2026-12-25 |
 
 ## Context
@@ -37,6 +37,6 @@ configuration or a saved plan says.
 
 ## Evidence
 
-- [`src/operations/operation.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/operation.ts), which asks and sends the one request
-- [`scripts/verify-source-policy.mjs`](https://github.com/hector-ae21/octoform/blob/v0.9.0/scripts/verify-source-policy.mjs), the check of the imports
-- [`operations.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/test/operations.test.ts)
+- [`src/operations/operation.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/operations/operation.ts), which asks and sends the one request
+- [`scripts/verify-source-policy.mjs`](https://github.com/hector-ae21/octoform/blob/v1.0.0/scripts/verify-source-policy.mjs), the check of the imports
+- [`operations.test.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/test/operations.test.ts)

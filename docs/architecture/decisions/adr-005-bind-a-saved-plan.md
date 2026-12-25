@@ -1,5 +1,5 @@
 ---
-title: ADR-005: Bind a saved plan to digests and identity
+title: "ADR-005: Bind a saved plan to digests and identity"
 description: Why a saved Octoform plan records digests, identities, a version and an expiry, and why it is not signed.
 ---
 
@@ -7,8 +7,8 @@ description: Why a saved Octoform plan records digests, identities, a version an
 
 | Attribute | Value |
 | --- | --- |
-| Status | In force in `0.9.0` |
-| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.9.0/CHANGELOG.md), `0.4.0`, 2026-08-15 |
+| Status | In force in `1.0.0` |
+| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.4.0`, 2026-08-15 |
 | Decision date | Not recorded |
 | Reason | Stated in the source comments. Why it is not signed is not recorded. |
 
@@ -41,7 +41,7 @@ The file is plain JSON. It is neither signed nor encrypted.
 
 ## Evidence
 
-- [`plan-artifact.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/test/plan-artifact.test.ts): "a plan produced by another actor is refused, naming both identities"; "a configuration that no longer resolves the same way is refused"
-- [`end-to-end.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/test/end-to-end.test.ts): "a saved plan from another octoform version is refused"
-- [`src/config/plan-artifact.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/plan-artifact.ts)
-- [`src/config/digest.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/digest.ts)
+- [`plan-artifact.test.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/test/plan-artifact.test.ts): "a plan produced by another actor is refused, naming both identities"; "a configuration that no longer resolves the same way is refused"
+- [`end-to-end.test.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/test/end-to-end.test.ts): "a saved plan from another octoform version is refused"
+- [`src/config/plan-artifact.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/config/plan-artifact.ts)
+- [`src/config/digest.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/config/digest.ts)

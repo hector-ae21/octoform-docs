@@ -1,5 +1,5 @@
 ---
-title: ADR-007: Keep organization membership outside the plan
+title: "ADR-007: Keep organization membership outside the plan"
 description: Why inviting, removing and converting organization members are Octoform commands and not configuration.
 ---
 
@@ -7,8 +7,8 @@ description: Why inviting, removing and converting organization members are Octo
 
 | Attribute | Value |
 | --- | --- |
-| Status | In force in `0.9.0` |
-| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.9.0/CHANGELOG.md), `0.5.0`, 2026-08-16 |
+| Status | In force in `1.0.0` |
+| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.5.0`, 2026-08-16 |
 | Decision date | Not recorded |
 | Reason | Stated in the README, the changelog and the source comments |
 
@@ -43,6 +43,6 @@ the configuration names without them being there.
 
 ## Evidence
 
-- [`members.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/test/members.test.ts): "the only owner cannot be removed, since nobody could administer what is left"; "the account the run is authenticated as cannot remove itself"
-- [`name-identity.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/test/name-identity.test.ts): "members remove refuses an owner when the actor is unknown"
-- [`src/operations/members.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/members.ts)
+- [`members.test.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/test/members.test.ts): "the only owner cannot be removed, since nobody could administer what is left"; "the account the run is authenticated as cannot remove itself"
+- [`name-identity.test.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/test/name-identity.test.ts): "members remove refuses an owner when the actor is unknown"
+- [`src/operations/members.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/operations/members.ts)

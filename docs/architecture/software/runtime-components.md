@@ -1,6 +1,6 @@
 ---
 title: Runtime components
-description: Trace responsibilities and dependencies inside the Octoform 0.9 Node.js process.
+description: Trace responsibilities and dependencies inside the Octoform 1.0 Node.js process.
 ---
 
 # Runtime components
@@ -101,17 +101,17 @@ happened after GitHub accepted it.
 
 | Component | Source |
 | --- | --- |
-| CLI parser and dispatcher | [`src/cli.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/cli.ts), [`src/cli/`](https://github.com/hector-ae21/octoform/tree/v0.9.0/src/cli), [`src/cli-contract.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/cli-contract.ts), [`src/exit-status.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/exit-status.ts) |
-| Public ESM exports | [`src/index.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/index.ts) |
-| Reports | [`src/report/`](https://github.com/hector-ae21/octoform/tree/v0.9.0/src/report), [`src/types/output.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/types/output.ts) |
-| Command services | [`src/commands/`](https://github.com/hector-ae21/octoform/tree/v0.9.0/src/commands) |
-| Operations | [`src/operations/`](https://github.com/hector-ae21/octoform/tree/v0.9.0/src/operations) |
-| Configuration | [`src/config/`](https://github.com/hector-ae21/octoform/tree/v0.9.0/src/config) |
-| Plan artifact | [`src/config/plan-artifact.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/plan-artifact.ts), [`src/config/digest.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/digest.ts) |
-| Resource engine and registry | [`src/resources/engine.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/engine.ts), [`src/resources/registry.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/registry.ts), [`src/resources/index.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/index.ts) |
-| Resource adapters | One folder for each family in [`src/resources/`](https://github.com/hector-ae21/octoform/tree/v0.9.0/src/resources) |
-| Dependency graph | [`src/core/dependencies.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/core/dependencies.ts) |
-| Discovery and capability probes | [`src/github/client.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/github/client.ts), [`src/github/capabilities.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/github/capabilities.ts) |
-| Transports | [`src/transports/`](https://github.com/hector-ae21/octoform/tree/v0.9.0/src/transports) |
+| CLI parser and dispatcher | [`src/cli.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/cli.ts), [`src/cli/`](https://github.com/hector-ae21/octoform/tree/v1.0.0/src/cli), [`src/cli-contract.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/cli-contract.ts), [`src/exit-status.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/exit-status.ts) |
+| Public ESM exports | [`src/index.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/index.ts) |
+| Reports | [`src/report/`](https://github.com/hector-ae21/octoform/tree/v1.0.0/src/report), [`src/types/output.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/types/output.ts) |
+| Command services | [`src/commands/`](https://github.com/hector-ae21/octoform/tree/v1.0.0/src/commands) |
+| Operations | [`src/operations/`](https://github.com/hector-ae21/octoform/tree/v1.0.0/src/operations) |
+| Configuration | [`src/config/`](https://github.com/hector-ae21/octoform/tree/v1.0.0/src/config) |
+| Plan artifact | [`src/config/plan-artifact.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/config/plan-artifact.ts), [`src/config/digest.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/config/digest.ts) |
+| Resource engine and registry | [`src/resources/engine.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/resources/engine.ts), [`src/resources/registry.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/resources/registry.ts), [`src/resources/index.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/resources/index.ts) |
+| Resource adapters | One folder for each family in [`src/resources/`](https://github.com/hector-ae21/octoform/tree/v1.0.0/src/resources) |
+| Dependency graph | [`src/core/dependencies.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/core/dependencies.ts) |
+| Discovery and capability probes | [`src/github/client.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/github/client.ts), [`src/github/capabilities.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/github/capabilities.ts) |
+| Transports | [`src/transports/`](https://github.com/hector-ae21/octoform/tree/v1.0.0/src/transports) |
 
 The [use-case realizations](use-case-realizations.md) show these modules at work.

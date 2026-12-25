@@ -44,7 +44,7 @@ independently within the documented Octoform `MAJOR.MINOR` line. Mike deploys
 the release line—not the exact package patch or editorial tag—and updates
 `latest` and `stable` only after successful verification and deployment.
 
-For example, publication tag `v0.9.4` can update the public `0.9`
-documentation while the build remains pinned to Octoform `0.9.0`.
+For example, publication tag `v1.0.4` can update the public `1.0`
+documentation while the build remains pinned to Octoform `1.0.0`.
 
 See [Releases](../../releases/index.md) for the reader-facing version contract.

@@ -9,6 +9,33 @@ Treat an Octoform update as a governance-tool change: review behavior first,
 validate configuration against the exact package, and observe a narrow scope
 before permitting mutation.
 
+## Updating to `1.0.0`
+
+From `0.9`, the configuration, the commands and the output need no change. From an earlier version, read
+the sections below first, in order.
+
+| If you… | Then |
+| --- | --- |
+| Only use the command line | Nothing. Check the next two rows |
+| Use saved plans | Make them again |
+| Run `edit` on a configuration file that is read-only | Make it writable. It is refused now, with `config.not-written` |
+| Decide what to do by the exit status when a token expires | A token refused after something was sent ends the run with `5`. Refused before that, it still ends with `3` |
+| Import Octoform from a program | Check the table below |
+| Stay on `0.9` | It gets [security fixes for one year](compatibility.md#older-versions) |
+
+These exports were deprecated in `0.6.0` and are gone, with the types that only they used:
+
+| Removed | Use instead |
+| --- | --- |
+| `APPLICABILITY` | `notApplicable`, which answers for one account |
+| `PRECEDENCE`, `collectionSemantics`, `configModel` | [`config-model.json`](https://github.com/hector-ae21/octoform/releases/download/v1.0.0/config-model.json), attached to each release |
+| `findCredentialShapedValue` | `loadConfig`, which refuses a configuration that holds a credential |
+| `parseRepoSelector`, `narrowToQualifiedRepo` | `selectOwners` and `PlanSelector` |
+| `detectLimits` | `inspectCapabilities` |
+| `readOrganizationRulesets`, `readPropertyDefinitions`, `readOrganizationRoles`, `resolveOwnerNames`, `readTeamMembers` | `plan`, which reads what its policy declares |
+| `setPropertyValues` | `applyPropertyValues` with the changes of a plan |
+| `putPropertySchema`, `deletePropertySchema` | `applyOrganizationChanges` with the changes of a plan |
+
 ## Updating to `0.9.0`
 
 Run the new version once with `octoform config validate`. If it says that the configuration is valid,

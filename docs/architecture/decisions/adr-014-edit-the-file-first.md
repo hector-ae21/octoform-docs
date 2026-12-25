@@ -1,5 +1,5 @@
 ---
-title: ADR-014: Edit the configuration first, and then GitHub
+title: "ADR-014: Edit the configuration first, and then GitHub"
 description: Why octoform edit writes the configuration file before it changes GitHub, and only the lines of one setting.
 ---
 
@@ -7,8 +7,8 @@ description: Why octoform edit writes the configuration file before it changes G
 
 | Attribute | Value |
 | --- | --- |
-| Status | In force in `0.9.0` |
-| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.9.0/CHANGELOG.md), `0.9.0` |
+| Status | In force in `1.0.0` |
+| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.9.0` |
 | Decision date | 2026-12-25 |
 
 ## Context
@@ -51,7 +51,7 @@ do.
 
 ## Evidence
 
-- [`docs/decisions/0003-editing-the-configuration.md`](https://github.com/hector-ae21/octoform/blob/v0.9.0/docs/decisions/0003-editing-the-configuration.md), the record in the repository
-- [`src/commands/edit.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/edit.ts), the order of the steps
-- [`src/config/edit/text.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/edit/text.ts), the editor of the text
-- [`scripts/verify-source-policy.mjs`](https://github.com/hector-ae21/octoform/blob/v0.9.0/scripts/verify-source-policy.mjs), which keeps the other commands from writing the configuration
+- [`docs/decisions/0003-editing-the-configuration.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/docs/decisions/0003-editing-the-configuration.md), the record in the repository
+- [`src/commands/edit.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/commands/edit.ts), the order of the steps
+- [`src/config/edit/text.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/config/edit/text.ts), the editor of the text
+- [`scripts/verify-source-policy.mjs`](https://github.com/hector-ae21/octoform/blob/v1.0.0/scripts/verify-source-policy.mjs), which keeps the other commands from writing the configuration

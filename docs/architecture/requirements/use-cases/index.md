@@ -1,6 +1,6 @@
 ---
 title: Use-case specifications
-description: The eighteen Octoform 0.9 use cases, each specified as a conversation with a primary actor, preconditions, and the states it can end on.
+description: The eighteen Octoform 1.0 use cases, each specified as a conversation with a primary actor, preconditions, and the states it can end on.
 ---
 
 # Use-case specifications

@@ -1,5 +1,5 @@
 ---
-title: ADR-002: Keep no local state
+title: "ADR-002: Keep no local state"
 description: Why Octoform reads GitHub in every run instead of keeping a record of what it did before.
 ---
 
@@ -7,8 +7,8 @@ description: Why Octoform reads GitHub in every run instead of keeping a record 
 
 | Attribute | Value |
 | --- | --- |
-| Status | In force in `0.9.0` |
-| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.9.0/CHANGELOG.md), `0.1.0`, 2026-08-09: `plan` compares the configuration with the actual settings |
+| Status | In force in `1.0.0` |
+| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.1.0`, 2026-08-09: `plan` compares the configuration with the actual settings |
 | Decision date | Not recorded |
 | Reason | Not recorded in a public source |
 
@@ -38,6 +38,6 @@ expires.
 
 ## Evidence
 
-- [`src/commands/plan.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/plan.ts)
-- [`src/config/plan-artifact.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/plan-artifact.ts)
-- [`plan.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/test/plan.test.ts): "a rename without rename_from is refused, whatever layer declared it"
+- [`src/commands/plan.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/commands/plan.ts)
+- [`src/config/plan-artifact.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/config/plan-artifact.ts)
+- [`plan.test.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/test/plan.test.ts): "a rename without rename_from is refused, whatever layer declared it"

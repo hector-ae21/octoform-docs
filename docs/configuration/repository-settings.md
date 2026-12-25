@@ -1,6 +1,6 @@
 ---
 title: Repository settings
-description: Manage GitHub repository features, merge behavior, metadata, visibility and archive state with Octoform 0.9.
+description: Manage GitHub repository features, merge behavior, metadata, visibility and archive state with Octoform 1.0.
 ---
 
 # Repository settings

@@ -1,6 +1,6 @@
 ---
 title: Configuration reference
-description: Navigate every field and policy block accepted by Octoform 0.9.
+description: Navigate every field and policy block accepted by Octoform 1.0.
 ---
 
 # Configuration reference
@@ -129,7 +129,7 @@ the [plan command](../commands/plan.md) for interpreting the resulting diff.
 - Archived repositories are reported as skipped and receive no planned
   mutations, unless the policy is unarchiving them.
 - An unreadable current value produces a blocked change, not an assumed value.
-- Octoform `0.9` never deletes an undeclared ruleset, environment, branch, team,
+- Octoform `1.0` never deletes an undeclared ruleset, environment, branch, team,
   property definition, or repository file. Removal happens only where a policy
   states it.
 - Owner plan names are not configuration. Availability is inferred from owner

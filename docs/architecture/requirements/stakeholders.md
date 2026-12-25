@@ -1,6 +1,6 @@
 ---
 title: Stakeholders
-description: Who has a stake in Octoform 0.9, what concerns them, and which requirement answers each concern.
+description: Who has a stake in Octoform 1.0, what concerns them, and which requirement answers each concern.
 ---
 
 # Stakeholders
@@ -20,7 +20,7 @@ never run a command and still depend on what one does.
 | Security team | None | Least privilege, no credential in files or output, and evidence of what happened | [Security requirements](supplementary-specification.md#security), [trust and data flow](../trust/trust-and-data-flow.md) |
 | Repository contributor | None | Settings, access and branch rules do not change without a reason somebody can point to | [BR-04](supplementary-specification.md#business-rules), [UC-06](use-cases/plan-changes.md) |
 | Organization member, or person invited | None | Membership changes are deliberate, not the side effect of a line in a file | [BR-13](supplementary-specification.md#business-rules), [ADR-007](../decisions/adr-007-membership-outside-the-plan.md) |
-| Developer of an integrating application | Integrating application | A typed interface that is documented, and stable between patch releases, and whose deprecated parts name their replacement | [SUP-05](supplementary-specification.md#supportability) for the documentation. No requirement covers the stability: `0.5.1` changed the behavior and the types of some exports. |
+| Developer of an integrating application | Integrating application | A typed interface that is documented and stable in every `1.x`, and whose deprecated parts name their replacement | [SUP-05](supplementary-specification.md#supportability) for the documentation, [COM-07](supplementary-specification.md#compatibility) for the stability. |
 | Octoform maintainer and contributors | None | The code stays free of special cases, and a change in GitHub's API is noticed | [SUP-01, SUP-04](supplementary-specification.md#supportability) |
 
 GitHub is not a stakeholder here. It is the governed system and the supporting

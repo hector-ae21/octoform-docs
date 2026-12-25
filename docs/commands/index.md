@@ -1,6 +1,6 @@
 ---
 title: Command-line reference
-description: Choose and operate every command exposed by Octoform 0.9.
+description: Choose and operate every command exposed by Octoform 1.0.
 ---
 
 # Command-line reference
