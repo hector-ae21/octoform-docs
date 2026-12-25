@@ -1,6 +1,6 @@
 ---
 title: Deployment view
-description: Where Octoform 0.8 runs, which machines and services it talks to, and which files, credentials and protocols each connection uses.
+description: Where Octoform 0.9 runs, which machines and services it talks to, and which files, credentials and protocols each connection uses.
 ---
 
 # Deployment view
@@ -57,6 +57,6 @@ means checking out the same revision in the same directory in both jobs.
 
 ## Evidence
 
-[`src/github/client.ts`](https://github.com/hector-ae21/octoform/blob/v0.8.0/src/github/client.ts), [`src/config/plan-artifact.ts`](https://github.com/hector-ae21/octoform/blob/v0.8.0/src/config/plan-artifact.ts),
-[`src/commands/config.ts`](https://github.com/hector-ae21/octoform/blob/v0.8.0/src/commands/config.ts), [`package.json`](https://github.com/hector-ae21/octoform/blob/v0.8.0/package.json) and
-[`.github/workflows/release.yml`](https://github.com/hector-ae21/octoform/blob/v0.8.0/.github/workflows/release.yml).
+[`src/github/client.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/github/client.ts), [`src/config/plan-artifact.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/plan-artifact.ts),
+[`src/commands/config.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/config.ts), [`package.json`](https://github.com/hector-ae21/octoform/blob/v0.9.0/package.json) and
+[`.github/workflows/release.yml`](https://github.com/hector-ae21/octoform/blob/v0.9.0/.github/workflows/release.yml).

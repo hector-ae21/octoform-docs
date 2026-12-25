@@ -1,6 +1,6 @@
 ---
 title: Use-case specifications
-description: The seventeen Octoform 0.8 use cases, each specified as a conversation with a primary actor, preconditions, and the states it can end on.
+description: The eighteen Octoform 0.9 use cases, each specified as a conversation with a primary actor, preconditions, and the states it can end on.
 ---
 
 # Use-case specifications
@@ -41,9 +41,10 @@ when a use case is withdrawn.
 | UC-15 | [`convertMember()`](convert-member.md) | Repository operator | Yes | Yes, one person |
 | UC-16 | [`runOperation()`](run-operation.md) | Repository operator | Yes | Yes, one target |
 | UC-17 | [`inspectApps()`](inspect-apps.md) | Repository operator | Yes | No |
+| UC-18 | [`editConfiguration()`](edit-configuration.md) | Repository operator | Yes | Yes, and the configuration file |
 
-`plan` and `apply` cover every declared setting. Six use cases write without
-going through that plan. UC-10 and UC-11 record repository types in one custom
+`plan` and `apply` cover every declared setting. UC-18 changes one of them, in the file and
+on GitHub, through the same plan. Six use cases write without going through a plan. UC-10 and UC-11 record repository types in one custom
 property. UC-13, UC-14 and UC-15 change who is in the organization, one person at a
 time. UC-16 acts once on one target, such as a workflow run. All of them show what they would write and ask, unless `--yes` replaces the
 question. That is deliberate and is argued in each specification: an invitation is an

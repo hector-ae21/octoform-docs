@@ -174,6 +174,7 @@ nav:
           - Audit: commands/audit.md
           - Plan: commands/plan.md
           - Apply: commands/apply.md
+          - Edit: commands/edit.md
           - Classify: commands/classify.md
           - Properties sync: commands/properties-sync.md
           - Configuration commands: commands/config.md
@@ -215,6 +216,7 @@ nav:
               - UC-15 convertMember(): architecture/requirements/use-cases/convert-member.md
               - UC-16 runOperation(): architecture/requirements/use-cases/run-operation.md
               - UC-17 inspectApps(): architecture/requirements/use-cases/inspect-apps.md
+              - UC-18 editConfiguration(): architecture/requirements/use-cases/edit-configuration.md
           - Supplementary specification: architecture/requirements/supplementary-specification.md
       - Software structure:
           - Container view: architecture/software/container-view.md
@@ -249,6 +251,7 @@ nav:
               - ADR-011 No ecosystem special cases: architecture/decisions/adr-011-no-ecosystem-special-cases.md
               - ADR-012 One adapter for each resource: architecture/decisions/adr-012-one-adapter-per-resource.md
               - ADR-013 Operations outside the plan: architecture/decisions/adr-013-operations-outside-the-plan.md
+              - ADR-014 Edit the file first: architecture/decisions/adr-014-edit-the-file-first.md
           - Traceability matrix: architecture/verification/traceability-matrix.md
           - Risks and limits: architecture/verification/risks-and-limits.md
   - Security:

@@ -1,6 +1,6 @@
 ---
 title: Command-line reference
-description: Choose and operate every command exposed by Octoform 0.8.
+description: Choose and operate every command exposed by Octoform 0.9.
 ---
 
 # Command-line reference
@@ -16,6 +16,13 @@ octoform plan       [--config <path>] [--owner <login>]... [--repo <name>] [--ty
 octoform apply      [--config <path>] [--owner <login>]... [--repo <name>] [--type <type>] [--yes]
                     [--allow-destructive] [--strict] [--concurrency <n>] [--fail-fast]
 octoform apply      --plan <path> [--config <path>] [--yes] [--allow-destructive] [--concurrency <n>]
+octoform edit set   <key> [<value>] [--from <file>] [--repo <name>]
+octoform edit unset <key> [--repo <name>]
+octoform edit team     <create|update|delete|add|remove> --team <slug>
+octoform edit role     <grant|revoke> --role <role> (--user <login> | --team <slug>)
+octoform edit access   <grant|revoke> --repo <name> (--user <login> | --team <slug>)
+octoform edit property <set|unset|define|delete> --property <name>
+octoform edit ruleset  <create|update> --ruleset <name> --from <file> [--repo <name>]
 octoform classify   [--config <path>] [--owner <login>]... [--apply] [--yes] [--strict] [--fail-fast]
 octoform properties sync [--config <path>] [--owner <login>]... [--yes] [--strict] [--fail-fast]
 octoform config validate [--config <path>]
@@ -39,7 +46,10 @@ octoform ops interactions <show|limit|clear> [--repo <name>] [--to <group>] [--f
 ```
 
 Every command also takes `--format <text|json>`. The operations of `ops` also take `--config`,
-`--owner`, `--strict` and, when they write, `--yes`.
+`--owner`, `--strict` and, when they write, `--yes`. The `edit` commands also take `--config`,
+`--owner`, `--yes`, `--allow-destructive` and `--no-yaml-sync`; [their page](edit.md) lists the rest.
+
+`octoform --version` prints the installed version.
 
 ## Choose a command
 
@@ -48,6 +58,7 @@ Every command also takes `--format <text|json>`. The operations of `ops` also ta
 | [`audit`](audit.md) | Inventory repositories and report compliance findings | Never |
 | [`plan`](plan.md) | Compare resolved policy with observed state, and optionally save the result | Never |
 | [`apply`](apply.md) | Show, confirm, and execute a plan | Yes, after asking |
+| [`edit`](edit.md) | Change one setting in the configuration file and on GitHub | Yes, after asking |
 | [`classify`](classify.md) | Propose missing repository types | Only with `--apply`, after asking |
 | [`properties sync`](properties-sync.md) | Synchronize the organization type property and declared values | Yes, after asking |
 | [`config validate`](config.md) | Load and report a configuration offline | Never |
@@ -74,7 +85,7 @@ Organization membership is deliberately not declarative; see
 | --- | --- | --- |
 | `--config <path>` | All | Root configuration; defaults to `octoform.yml` in the working directory. |
 | `--owner <login>` | All GitHub-facing commands, `inspect config` | Limit the run to the named account. Repeatable. A login the configuration does not declare is an error, never a silent no-op. |
-| `--repo <name>` | `audit`, `plan`, `apply`, `inspect capabilities`, `ops` | Limit to one repository. Accepts a qualified `owner/name`. |
+| `--repo <name>` | `audit`, `plan`, `apply`, `inspect capabilities`, `edit`, `ops` | Limit to one repository. Accepts a qualified `owner/name`. |
 | `--type <type>` | `plan`, `apply` | Limit policy evaluation to repositories with one resolved type. |
 | `--user <login>` | `members`, `ops members` | The one person the command is about. Required. |
 | `--role <role>` | `members invite` | `admin`, `direct_member` or `billing_manager`. Defaults to `direct_member`. |
@@ -85,11 +96,13 @@ Organization membership is deliberately not declarative; see
 | `--expires-in <minutes>` | `plan --out` | How long the saved plan stays valid. Defaults to `60`. |
 | `--plan <path>` | `apply` | Apply exactly a previously saved plan. `--config` [pins its configuration](apply.md#pin-the-configuration). Only `--yes`, `--allow-destructive`, `--concurrency` and `--format` can also accompany it. |
 | `--strict` | All GitHub-facing commands | Fail the run when [`classify.property` is declared for a personal account](inspect.md#declarations-that-do-not-apply). |
+| `--no-yaml-sync` | `edit` | Apply without writing the configuration file. The next `apply` can undo it. |
 | `--write` | `config migrate` | Update the file in place instead of previewing. |
-| `--yes`, `-y` | `apply`, `classify --apply`, `properties sync`, `members`, `ops` | Write without asking. It does not authorize destructive changes. |
-| `--allow-destructive` | `apply`, `members remove`, `members convert`, `ops runners remove` | [Authorize destructive changes](apply.md#destructive-changes). |
+| `--yes`, `-y` | `apply`, `classify --apply`, `edit`, `properties sync`, `members`, `ops` | Write without asking. It does not authorize destructive changes. |
+| `--allow-destructive` | `apply`, `edit`, `members remove`, `members convert`, `ops runners remove` | [Authorize destructive changes](apply.md#destructive-changes). |
 | `--apply` | `classify` | Persist proposals instead of printing them only. |
 | `--help`, `-h` | All | Print usage and exit successfully. |
+| `--version`, `-v` | None | Print the version and exit. |
 
 ## Selecting accounts
 

@@ -37,6 +37,8 @@ fails early with a remediation message rather than partway through a run:
 | --- | --- |
 | `audit`, `plan`, `apply`, `classify` | `repo` |
 | `classify --apply`, `properties sync` | `repo`, `admin:org` |
+| `edit` with `--repo` | `repo` |
+| `edit` without `--repo` | `repo`, `admin:org` |
 | `inspect members` | `read:org` |
 | `inspect apps`, `members`, `ops members` | `admin:org` |
 | `ops` on a repository | `repo` |
@@ -79,7 +81,7 @@ These classes are frozen for the whole `v0` line. A script may branch on them.
 | `1` | Drift found and not applied. `audit` reported findings, `plan` found executable changes, or a question was declined. |
 | `2` | Usage or configuration error: unknown command or option, missing option value, invalid subcommand, an undeclared `--owner`, a `--repo` or `--type` that names nothing known, an option the command does not use, an unsupported Node.js version, or a configuration that does not load, invalid YAML included. Also a saved plan that failed verification, and an organization-only command run against a personal account. |
 | `3` | Authentication or permission failure: a missing token, a missing scope, or a `401` or `403` from GitHub. |
-| `4` | One or more operations were blocked, or something the run needed could not be read. Nothing that was blocked was attempted. Also destructive changes that were not authorized. |
+| `4` | One or more operations were blocked or refused, or something the run needed could not be read. Nothing that was blocked was attempted. Also destructive changes that were not authorized. |
 | `5` | One or more operations failed, or the run itself failed. An exhausted rate limit and any unexpected error belong here. |
 
 `--help` exits `0`; invoking the CLI without a command prints usage and exits
@@ -115,7 +117,7 @@ included.
 ```json
 {
   "schemaVersion": 2,
-  "octoformVersion": "0.8.0",
+  "octoformVersion": "0.9.0",
   "command": "plan",
   "exitCode": 5,
   "owners": [

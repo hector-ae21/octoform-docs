@@ -1,6 +1,6 @@
 ---
 title: Configuration reference
-description: Navigate every field and policy block accepted by Octoform 0.8.
+description: Navigate every field and policy block accepted by Octoform 0.9.
 ---
 
 # Configuration reference
@@ -62,6 +62,9 @@ defaults:
 | [GitHub Pages](pages.md) | `pages`: how the site is built, its domain and HTTPS |
 | [Files](files.md) | Safe `create-if-missing` repository file seeding |
 
+[`octoform edit`](../commands/edit.md) can change one of these settings for you, in the file and on
+GitHub.
+
 Organization membership is the one area that is deliberately not declarative.
 See [`octoform members`](../commands/members.md). Actions that happen once, such as running a
 workflow, are [operations](../commands/ops.md).
@@ -79,6 +82,18 @@ Every field page answers the same operational questions:
 7. **Recovery:** how to restore or stop managing the setting.
 
 ## Value semantics
+
+Write each value with its own type. A value of another type is refused when the file loads:
+
+| Kind | Write | Not |
+| --- | --- | --- |
+| Yes or no | `true`, `false` | `yes`, `on`, `'true'` |
+| Number | `2` | `'2'` |
+| Text that looks like something else | `'2024'`, `'000000'`, `'true'` | `2024`, `000000`, `true` |
+
+!!! info "Changed in 0.9.0"
+
+    Earlier versions sent such a value to GitHub as it was.
 
 Scalar policy values are tri-state:
 
@@ -114,7 +129,7 @@ the [plan command](../commands/plan.md) for interpreting the resulting diff.
 - Archived repositories are reported as skipped and receive no planned
   mutations, unless the policy is unarchiving them.
 - An unreadable current value produces a blocked change, not an assumed value.
-- Octoform `0.8` never deletes an undeclared ruleset, environment, branch, team,
+- Octoform `0.9` never deletes an undeclared ruleset, environment, branch, team,
   property definition, or repository file. Removal happens only where a policy
   states it.
 - Owner plan names are not configuration. Availability is inferred from owner

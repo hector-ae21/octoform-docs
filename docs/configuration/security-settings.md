@@ -1,6 +1,6 @@
 ---
 title: Security settings
-description: Configure repository security features while respecting GitHub capability evidence in Octoform 0.8.
+description: Configure repository security features while respecting GitHub capability evidence in Octoform 0.9.
 ---
 
 # Security settings
@@ -31,7 +31,7 @@ defaults:
 | `code_scanning_default_setup` | Update CodeQL default setup |
 | `immutable_releases` | Enable or disable immutable releases |
 
-`0.8.0` adds these, all under `security_and_analysis`:
+`0.9.0` adds these, all under `security_and_analysis`:
 
 | Field | What it turns on |
 | --- | --- |

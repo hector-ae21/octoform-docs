@@ -1,6 +1,6 @@
 ---
 title: Architecture decisions
-description: The decisions that shape Octoform 0.8, recovered from its code and public documents, with their consequences and evidence.
+description: The decisions that shape Octoform 0.9, recovered from its code and public documents, with their consequences and evidence.
 ---
 
 # Architecture decisions
@@ -24,6 +24,7 @@ follows from it, good and bad, and where the evidence is.
 | [ADR-011](adr-011-no-ecosystem-special-cases.md) | Keep ecosystem knowledge out of the code | Types are defined by the configuration |
 | [ADR-012](adr-012-one-adapter-per-resource.md) | One adapter for each resource family | Reading, comparing and writing a resource live together |
 | [ADR-013](adr-013-operations-outside-the-plan.md) | Keep operations outside the plan | An event is a command, never a line of a policy |
+| [ADR-014](adr-014-edit-the-file-first.md) | Edit the configuration first, and then GitHub | What is left after a failure is a difference that a plan shows |
 
 ## How these records were made
 

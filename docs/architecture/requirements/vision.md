@@ -1,6 +1,6 @@
 ---
 title: Vision
-description: The problem Octoform 0.8 solves, who it serves, what it does and does not do, and the constraints it works under.
+description: The problem Octoform 0.9 solves, who it serves, what it does and does not do, and the constraints it works under.
 ---
 
 # Vision
@@ -49,6 +49,7 @@ authorization.
 | Check, convert and explain a configuration without contacting GitHub | [UC-01](use-cases/validate-configuration.md), [UC-02](use-cases/migrate-configuration.md), [UC-03](use-cases/inspect-configuration.md) |
 | Report what an account supports, who is in it, and which repositories break an audit rule, and which apps are installed | [UC-04](use-cases/inspect-capabilities.md), [UC-05](use-cases/audit-repositories.md), [UC-12](use-cases/inspect-members.md), [UC-17](use-cases/inspect-apps.md) |
 | Plan and apply repository and organization settings | [UC-06](use-cases/plan-changes.md), [UC-08](use-cases/apply-plan.md) |
+| Change one setting in the configuration and on GitHub with one command | [UC-18](use-cases/edit-configuration.md) |
 | Save a plan for review and apply exactly that plan later | [UC-07](use-cases/save-plan.md), [UC-09](use-cases/apply-saved-plan.md) |
 | Give repositories a type and record it as a custom property | [UC-10](use-cases/classify-repositories.md), [UC-11](use-cases/sync-properties.md) |
 | Act once on a workflow, a run, a runner, a webhook delivery or an interaction limit | [UC-16](use-cases/run-operation.md) |
@@ -82,5 +83,5 @@ settings it can manage are listed in the
 
 ## Sources
 
-[`README.md`](https://github.com/hector-ae21/octoform/blob/v0.8.0/README.md), [`CONTRIBUTING.md`](https://github.com/hector-ae21/octoform/blob/v0.8.0/CONTRIBUTING.md), [`.github/SECURITY.md`](https://github.com/hector-ae21/octoform/blob/v0.8.0/.github/SECURITY.md),
-[`package.json`](https://github.com/hector-ae21/octoform/blob/v0.8.0/package.json) and [`src/cli-contract.ts`](https://github.com/hector-ae21/octoform/blob/v0.8.0/src/cli-contract.ts) at version `0.8.0`.
+[`README.md`](https://github.com/hector-ae21/octoform/blob/v0.9.0/README.md), [`CONTRIBUTING.md`](https://github.com/hector-ae21/octoform/blob/v0.9.0/CONTRIBUTING.md), [`.github/SECURITY.md`](https://github.com/hector-ae21/octoform/blob/v0.9.0/.github/SECURITY.md),
+[`package.json`](https://github.com/hector-ae21/octoform/blob/v0.9.0/package.json) and [`src/cli-contract.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/cli-contract.ts) at version `0.9.0`.

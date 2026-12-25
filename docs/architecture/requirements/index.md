@@ -1,6 +1,6 @@
 ---
 title: Requirements
-description: What Octoform 0.8 is asked to do, who asks for it, and where each requirement is described.
+description: What Octoform 0.9 is asked to do, who asks for it, and where each requirement is described.
 ---
 
 # Requirements
@@ -33,7 +33,7 @@ by its name.
 ## Names and identifiers
 
 A use case is named after the operation somebody asks for, such as
-`planChanges()`. Its identifier, from `UC-01` to `UC-17`, never changes. The
+`planChanges()`. Its identifier, from `UC-01` to `UC-18`, never changes. The
 names are not commands or functions: each specification gives the command.
 
 ## What has no use case of its own
@@ -58,7 +58,7 @@ defining them again.
 
 ## Where the requirements come from
 
-These requirements were recovered from the released `0.8.0` package: its source,
+These requirements were recovered from the released `0.9.0` package: its source,
 its tests, its public documents and its changelog. They describe what the product
 does. Where a reason or a date is not public, the page says that it is not
 recorded. The

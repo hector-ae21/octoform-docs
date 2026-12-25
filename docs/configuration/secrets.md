@@ -37,10 +37,10 @@ The same form works in eight places:
 | A repository, for Actions | `actions.secrets` |
 | An environment | `environments[].secrets` |
 | A repository, for Dependabot | `dependabot.secrets` |
-| A repository, for Codespaces (since `0.8.0`) | `codespaces.secrets` |
+| A repository, for Codespaces (since `0.9.0`) | `codespaces.secrets` |
 | An organization, for Actions | `organization.actions.secrets` |
 | An organization, for Dependabot | `organization.dependabot.secrets` |
-| An organization, for Codespaces (since `0.8.0`) | `organization.codespaces.secrets` |
+| An organization, for Codespaces (since `0.9.0`) | `organization.codespaces.secrets` |
 | A webhook | [`webhooks[].secret`](webhooks.md#the-secret) |
 
 Octoform leaves the secrets you do not name alone. GitHub ignores case in names, and so

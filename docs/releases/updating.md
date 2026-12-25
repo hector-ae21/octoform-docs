@@ -9,6 +9,25 @@ Treat an Octoform update as a governance-tool change: review behavior first,
 validate configuration against the exact package, and observe a narrow scope
 before permitting mutation.
 
+## Updating to `0.9.0`
+
+Run the new version once with `octoform config validate`. If it says that the configuration is valid,
+nothing else is needed for the file.
+
+| If you… | Then |
+| --- | --- |
+| Write a boolean as `yes`, `no`, `on`, `off` or between quotes | Write `true` or `false` |
+| Write a number between quotes | Remove the quotes |
+| Name a label, a milestone or another entry with a number, such as `name: 2024` | Put it between quotes |
+| Write a color made of digits, such as `000000` | Put it between quotes |
+| Give a property the value `true` or a number | Put it between quotes, because GitHub keeps text |
+| Declare a number that GitHub does not accept, such as 12 required approvals | Correct it. The message gives the range |
+| Call `getRepoDetail` with a policy | It leaves out the security settings with an endpoint of their own that the policy does not declare |
+| Use saved plans | Make them again |
+| Want to change one setting with a command | See [`octoform edit`](../commands/edit.md) |
+
+These values were sent to GitHub before, which refused them or changed their meaning.
+
 ## Updating to `0.8.0`
 
 Configuration files need no change, and nothing new is managed until you declare it.
@@ -128,11 +147,11 @@ Coming from `0.5.0`, read
 Install an exact version in a reviewed branch or isolated workspace:
 
 ```console
-npm install --save-exact @hector21/octoform@0.8.0
+npm install --save-exact @hector21/octoform@0.9.0
 ```
 
-This command shows the latest patch verified by the current `0.8`
-documentation publication. Replace it only with another `0.8.x` patch after
+This command shows the latest patch verified by the current `0.9`
+documentation publication. Replace it only with another `0.9.x` patch after
 reviewing its changelog entry.
 
 Run project tests and load every root configuration used in production. If a

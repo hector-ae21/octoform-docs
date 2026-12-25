@@ -5,6 +5,8 @@ description: Validate a configuration offline, and convert a single-owner file t
 
 # `octoform config`
 
+To change one setting from the command line, use [`octoform edit`](edit.md).
+
 Both subcommands are offline. They read files, resolve them, and print what
 they found. Neither contacts GitHub, and neither needs a token.
 
