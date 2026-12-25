@@ -21,6 +21,7 @@ update a workflow or a scheduled job.
 | Make a private repository public with `apply --yes` | Add `--allow-destructive`. The change is destructive now |
 | Import a file that does not end in `.yml`, `.yaml` or `.json` | Rename it. It is not read otherwise |
 | Seed a file through a link that leaves the folder of the configuration, or from `.git` | Copy the file beside the configuration |
+| Name the repository of a required workflow without its owner | Write `owner/name`. The configuration does not load without it |
 | Name a repository by a name it had before | Write its present name. The plan says which one it is |
 | Run `classify --apply` or `properties sync` unattended | Add `--yes`. They ask first now, and exit `1` when nobody answers |
 | Read `--format json` | Change the script as shown below |

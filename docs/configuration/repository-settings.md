@@ -163,6 +163,9 @@ Making a repository public is [destructive](../commands/apply.md#destructive-cha
 after the planned rulesets, branch protection, access and environments of the repository, and it
 is not sent when one of them fails.
 
+Secret scanning, private vulnerability reporting, the default code scanning setup and the
+approval of fork pull requests follow it, because GitHub can refuse them on a private repository.
+
 A protection that the plan reports as blocked does not stop it. Some of them exist only on
 public repositories in the plan of the account, and the next run applies them. Read the blocked
 changes before you publish.

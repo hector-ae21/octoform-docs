@@ -96,6 +96,8 @@ The [update procedure](updating.md#updating-to-060) has the complete list.
   printed.
 - The name of a repository that was renamed or transferred is blocked instead of being
   followed to the other repository.
+- The `repository` of a [required workflow](../configuration/ruleset-rules.md) has to be
+  `owner/name`. A name alone could reach the repository of somebody else.
 
 The [0.6.0 application Release][release-060] contains the package evidence and
 [SHA-256 manifest][checksums-060].

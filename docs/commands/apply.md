@@ -164,7 +164,8 @@ Then, per repository:
 7. Environments, branch protection and rulesets.
 8. Files.
 9. Public visibility, when planned, and only if every planned access, environment, branch
-   protection and ruleset change succeeded.
+   protection and ruleset change succeeded. The settings that GitHub takes only on a public
+   repository come right after it.
 10. Archive, when planned, and only if everything else succeeded.
 
 The default branch is renamed before operations that can name a branch, and
