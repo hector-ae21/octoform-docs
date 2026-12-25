@@ -3,9 +3,9 @@
     "version": "1.x",
     "title": "1.x (1.0.1)",
     "aliases": [
-      "stable",
       "1.0.1",
-      "latest"
+      "latest",
+      "stable"
     ]
   },
   {
@@ -30,8 +30,8 @@
     "version": "0.8",
     "title": "0.8",
     "aliases": [
-      "0.8.1",
-      "0.8.0"
+      "0.8.0",
+      "0.8.1"
     ],
     "properties": {
       "hidden": true
@@ -61,9 +61,9 @@
     "version": "0.5",
     "title": "0.5",
     "aliases": [
+      "0.5.2",
       "0.5.0",
-      "0.5.1",
-      "0.5.2"
+      "0.5.1"
     ],
     "properties": {
       "hidden": true
@@ -73,9 +73,12 @@
     "version": "0.4",
     "title": "0.4",
     "aliases": [
-      "0.4.0",
-      "0.4.1"
-    ]
+      "0.4.1",
+      "0.4.0"
+    ],
+    "properties": {
+      "hidden": true
+    }
   },
   {
     "version": "0.3",
