@@ -2,7 +2,7 @@
 title: Releases
 description: What each Octoform version brings, which versions are supported, and where the documentation of older versions is.
 application_line: "1.x"
-validated_application_version: "1.0.1"
+validated_application_version: "1.1.0"
 ---
 
 # Releases
@@ -108,7 +108,7 @@ at their address, for whoever still runs it:
   records Octoform behavior changes and upgrade notes.
 - [npm package versions](https://www.npmjs.com/package/@hector21/octoform?activeTab=versions)
   identify immutable published application artifacts.
-- The [1.0.1 SHA-256 manifest][checksums] verifies the generated references
+- The [1.1.0 SHA-256 manifest][checksums] verifies the generated references
   attached to the latest application Release.
 
-[checksums]: https://github.com/hector-ae21/octoform/releases/download/v1.0.1/SHA256SUMS
+[checksums]: https://github.com/hector-ae21/octoform/releases/download/v1.1.0/SHA256SUMS

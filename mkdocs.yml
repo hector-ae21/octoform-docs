@@ -220,6 +220,7 @@ nav:
               - UC-16 runOperation(): architecture/requirements/use-cases/run-operation.md
               - UC-17 inspectApps(): architecture/requirements/use-cases/inspect-apps.md
               - UC-18 editConfiguration(): architecture/requirements/use-cases/edit-configuration.md
+              - UC-19 initConfiguration(): architecture/requirements/use-cases/init-configuration.md
           - Supplementary specification: architecture/requirements/supplementary-specification.md
       - Software structure:
           - Container view: architecture/software/container-view.md

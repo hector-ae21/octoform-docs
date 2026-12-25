@@ -7,6 +7,8 @@ import { setTimeout as delay } from 'node:timers/promises';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const site = resolve(root, 'site');
 const publishedBase = new URL('https://hector-ae21.github.io/octoform-docs/');
+/** An edition published by an earlier build, which this one does not contain. */
+const frozenEdition = /^\d+\.\d+(?:\/|$)/;
 const files = await htmlFiles(site);
 const pages = new Map();
 const failures = [];
@@ -27,12 +29,15 @@ for (const [file, page] of pages) {
     if (/^(?:mailto:|tel:|data:|javascript:)/i.test(value)) continue;
     if (/^https?:/i.test(value)) {
       const absolute = new URL(value);
-      if (absolute.origin !== publishedBase.origin || !absolute.pathname.startsWith(publishedBase.pathname)) {
+      const published =
+        absolute.origin === publishedBase.origin && absolute.pathname.startsWith(publishedBase.pathname);
+      const inside = absolute.pathname.slice(publishedBase.pathname.length);
+      if (!published || frozenEdition.test(inside)) {
         absolute.hash = '';
         externalLinks.add(absolute.href);
         continue;
       }
-      value = `/${absolute.pathname.slice(publishedBase.pathname.length)}${absolute.search}${absolute.hash}`;
+      value = `/${inside}${absolute.search}${absolute.hash}`;
     }
     const url = new URL(value, `https://docs.invalid/${file}`);
     let path = decodeURIComponent(url.pathname).replace(/^\/octoform-docs\//, '').replace(/^\//, '');

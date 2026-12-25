@@ -5,7 +5,7 @@ left to right direction
 actor "Automation workflow" as Automation
 actor "Integrating application" as Application
 
-rectangle "Octoform 1.0 · non-interactive use" {
+rectangle "Octoform 1.x · non-interactive use" {
   package "Without a prompt" as Free {
     usecase "UC-01\nvalidateConfiguration()" as U1
     usecase "UC-02\nmigrateConfiguration()" as U2
@@ -17,6 +17,7 @@ rectangle "Octoform 1.0 · non-interactive use" {
     usecase "UC-10\nclassifyRepositories()\nwithout --apply" as U10
     usecase "UC-12\ninspectMembers()" as U12
     usecase "UC-17\ninspectApps()" as U17
+    usecase "UC-19\ninitConfiguration()" as U19
   }
   package "Only with --yes" as Yes {
     usecase "UC-08\napplyPlan()" as U8
@@ -40,7 +41,8 @@ U10A -[hidden]-> U11
 U13 -[hidden]-> U14
 U12 -[hidden]-> U17
 U15 -[hidden]-> U16
-U17 -[hidden]-> U18
+U17 -[hidden]-> U19
+U19 -[hidden]-> U18
 
 Automation --> Free
 Automation --> Yes

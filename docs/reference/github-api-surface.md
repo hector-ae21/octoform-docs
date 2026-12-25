@@ -5,7 +5,11 @@ description: Complete reviewed disposition of relevant REST operations and Graph
 
 # GitHub API surface disposition register
 
+<<<<<<< HEAD
 This page summarizes the register published with Octoform `1.2.0`. The complete
+=======
+This page summarizes the register published with Octoform `1.1.0`. The complete
+>>>>>>> origin/v1.x
 operation-level data is in [`github-api-surface.json`](github-api-surface.json),
 a copy of the file that `scripts/generate-api-surface.mjs` generates in the
 [application repository](https://github.com/hector-ae21/octoform). The tables

@@ -21,7 +21,7 @@ state "Results of online runs" as Results {
 }
 
 [*] -> NoConfig
-NoConfig -> Resolved : \nvalidateConfiguration()                                            \nmigrateConfiguration()                                            \n
+NoConfig -> Resolved : \nvalidateConfiguration()                                            \nmigrateConfiguration()                                            \ninitConfiguration()                                                  \n
 Resolved -> Resolved : \ninspectConfiguration()                                              \n
 
 Resolved --> Capabilities : inspectCapabilities()
