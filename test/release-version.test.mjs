@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   collectPatchDocumentationPaths,
+  isHighestLine,
   parseCompleteVersion,
   parseReleaseLine,
   parseTagReferences,
@@ -20,6 +21,27 @@ test('preserves canonical and aliased patch paths when publishing a release line
   );
 });
 import { validateReleaseIdentity } from '../scripts/validate-release.mjs';
+
+test('compares published documentation lines numerically', () => {
+  const published = (...versions) => versions.map((version) => ({ version, aliases: [] }));
+  assert.equal(isHighestLine(published('0.9', '1.0'), '0.9'), false);
+  assert.equal(isHighestLine(published('0.9', '1.0'), '1.0'), true);
+  assert.equal(isHighestLine(published('0.9', '0.10'), '0.10'), true);
+  assert.equal(isHighestLine(published('0.9', '0.10'), '0.9'), false);
+});
+
+test('counts the line being published when it is not listed yet', () => {
+  assert.equal(isHighestLine([{ version: '0.9' }], '1.0'), true);
+  assert.equal(isHighestLine([{ version: '1.0' }], '0.8'), false);
+  assert.equal(isHighestLine([], '0.9'), true);
+});
+
+test('ignores records that are not release lines and rejects invalid input', () => {
+  const entries = [null, {}, { version: 2 }, { version: '2.0.0' }, { version: 'dev' }];
+  assert.equal(isHighestLine(entries, '0.9'), true);
+  assert.throws(() => isHighestLine({}, '0.9'), /must be an array/u);
+  assert.throws(() => isHighestLine([], '0.9.1'), /complete MAJOR\.MINOR/u);
+});
 
 test('selects patch zero for the first documentation release line', () => {
   assert.deepEqual(
@@ -141,5 +163,5 @@ test('publishes the release line to Mike and uses the editorial version only for
   assert.match(workflow, /Documentation publication \$PUBLICATION_VERSION for Octoform \$APPLICATION_LINE/u);
   assert.match(workflow, /Convert exact patch paths to release-line redirects/u);
   assert.match(workflow, /validate-deployment\.mjs site[\s\S]*"\$APPLICATION_LINE"/u);
-  assert.match(workflow, /"\$APPLICATION_LINE" "\$\{PATCH_REDIRECTS\[@\]\}" latest stable/u);
+  assert.match(workflow, /"\$APPLICATION_LINE" "\$\{PATCH_REDIRECTS\[@\]\}" "\$\{LINE_ALIASES\[@\]\}"/u);
 });
