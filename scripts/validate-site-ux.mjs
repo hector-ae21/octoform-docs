@@ -364,7 +364,7 @@ try {
     ['/examples/', 10],
     ['/reference/', 3],
     ['/security/', 4],
-    ['/releases/', 4],
+    ['/releases/', 5],
   ];
   for (const [path, expectedCards] of linkedCardPages) {
     await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
