@@ -1,0 +1,22 @@
+@startuml release-pipelines
+!include _theme.iuml
+hide footbox
+
+actor Maintainer
+participant "Octoform\nrepository" as AppRepo
+participant "Application CI" as AppCI
+participant "npm registry" as NPM
+participant "GitHub Releases" as Releases
+
+Maintainer -> AppRepo : open pull request
+AppRepo -> AppCI : verify on Node.js\n22, 24 and 26
+Maintainer -> AppRepo : merge reviewed pull\nrequest to vMAJOR.x
+AppRepo -> AppCI : protected branch push
+AppCI -> AppCI : check release metadata
+AppCI -> AppRepo : create annotated\nvX.Y.Z tag
+AppCI -> AppCI : dispatch release workflow on the tag
+AppCI -> AppCI : check tag, package version\nand generated reference
+AppCI -> NPM : OIDC trusted publish\nwith provenance
+NPM --> AppCI : immutable package version
+AppCI -> Releases : create release, attach reference\nartifacts and checksums
+@enduml
