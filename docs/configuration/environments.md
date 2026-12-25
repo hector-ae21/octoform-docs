@@ -27,7 +27,7 @@ environments:
 | `name` | Name of the environment. Required. GitHub ignores case, and so does Octoform |
 | `reviewers` | Users who may approve a deployment |
 | `team_reviewers` | Teams that may approve, by slug. Organizations only |
-| `prevent_self_review` | Stop the person who started a deployment from approving it |
+| `prevent_self_review` | Stop the person who started a deployment from approving it. GitHub keeps it only when there are reviewers |
 | `wait_minutes` | Minutes to wait before a deployment continues, from 0 to 43200 |
 | `deploy_from` | Branches and tags that may deploy |
 | `protection_apps` | GitHub Apps that must allow a deployment, by slug |

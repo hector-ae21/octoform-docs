@@ -52,12 +52,13 @@ finish without rewriting tracked sources.
 
 ## Versioning
 
-The published site has one version per Octoform `MAJOR.MINOR` line, such as
-`/1.0/`. Every merge to the default `v1.x` branch creates an immutable
-publication tag and GitHub Release, and updates that line in place. The tag
-shares the line's `MAJOR.MINOR`; its patch advances independently of the npm
-package. Exact-patch, `latest`, and `stable` URLs are redirects; the last two follow the
-highest line. For an earlier
+The published site has one edition per Octoform major version, such as `/1.x/`.
+Every merge to the default `v1.x` branch creates an immutable publication tag and
+GitHub Release, and updates that edition in place. The tag shares the
+`MAJOR.MINOR` of the documented version; its patch advances independently of the
+npm package. A page about something that arrived after `1.0.0` carries an
+`Available since` notice, and the version gets a row in
+[what each version brings](docs/releases/index.md). For an earlier
 snapshot of the text, use its publication tag. See
 [versioning and URLs](docs/releases/versioning.md).
 

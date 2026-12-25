@@ -263,9 +263,12 @@ nav:
       - Incidents and recovery: security/incidents-and-recovery.md
   - Releases:
       - Release overview: releases/index.md
-      - Changelog: releases/changelog.md
+      - Changelog of 1.x: releases/changelog.md
       - What stays the same in 1.x: releases/compatibility.md
       - Versioning and URLs: releases/versioning.md
       - Update Octoform: releases/updating.md
+      - Versions 0.x:
+          - Changelog of 0.x: releases/changelog-0.x.md
+          - Notes for updating from 0.x: releases/updating-0.x.md
       - Publication guarantees: releases/publication.md
       - Contributing: contributing/index.md

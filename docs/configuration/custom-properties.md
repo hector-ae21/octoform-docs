@@ -40,7 +40,7 @@ organization:
 
 | Field | Required | Meaning |
 | --- | --- | --- |
-| `value_type` | Yes | `string`, `url`, `true_false`, `single_select`, or `multi_select`. |
+| `value_type` | Yes | `string`, `url`, `true_false`, `single_select`, or `multi_select`. GitHub does not allow changing it, so the plan blocks that. |
 | `description` | No | Shown wherever the property is offered. |
 | `required` | No | Whether every repository must carry a value for it. |
 | `default_value` | No | The value a repository gets when it states none. |

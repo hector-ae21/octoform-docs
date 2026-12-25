@@ -1,17 +1,26 @@
 ---
 title: Releases
-description: Choose the correct Octoform documentation, understand compatibility, and trace immutable releases.
-application_line: "1.0"
-validated_application_version: "1.0.0"
+description: What each Octoform version brings, which versions are supported, and where the documentation of older versions is.
+application_line: "1.x"
+validated_application_version: "1.0.1"
 ---
 
 # Releases
 
-This site documents the Octoform `1.0` release line. The version selector uses
-`MAJOR.MINOR`; exact package patches appear in the changelog and in
-availability notices where behavior begins after the first patch in a line.
-Separate immutable tags and GitHub Releases identify each approved editorial
-publication of these pages.
+This documentation covers every Octoform `1.x`. A setting or a command that arrived after `1.0.0` says so with
+**Available since**, followed by the version. What has no such notice works in all of `1.x`.
+
+## What each version brings
+
+| Version | In one sentence | What is new |
+| --- | --- | --- |
+| [`1.0.1`](changelog.md#101-2026-12-25) | Correct plans | Fixes only. Update to it from `1.0.0` |
+| [`1.0.0`](changelog.md#100-2026-12-25) | A stable contract | [What works keeps working](compatibility.md) in every `1.x` |
+| [`0.x`](changelog-0.x.md) | How Octoform was built | [No longer supported](compatibility.md#older-versions) |
+
+Run `octoform --version` to see which one you have.
+
+## Find what you need
 
 <div class="octoform-grid" markdown>
 
@@ -72,102 +81,21 @@ deployment produced from the default branch.
 
 </div>
 
-## Current compatibility
+## Documentation of older versions
 
-| Documentation | Compatible packages | Latest verified patch | Runtime |
+The version selector shows one entry for `1.x` and one for `0.x`, which opens the last `0.x` version. The pages of each earlier version stay
+at their address, for whoever still runs it:
+
+| Version | Last patch | Brought | Node.js |
 | --- | --- | --- | --- |
-| [`1.0`](versioning.md) | `1.0.x` subject to availability notices | [`1.0.0`](https://github.com/hector-ae21/octoform/releases/tag/v1.0.0) | Node.js 22 or newer |
-| `0.9` (version selector) | `0.9.x`, [no longer supported](compatibility.md#older-versions) | [`0.9.1`](https://github.com/hector-ae21/octoform/releases/tag/v0.9.1) | Node.js 22 or newer |
-| `0.8` (version selector) | `0.8.x`, no longer receiving documentation updates | [`0.8.1`](https://github.com/hector-ae21/octoform/releases/tag/v0.8.1) | Node.js 22 or newer |
-| `0.7` (version selector) | `0.7.x`, no longer receiving documentation updates | [`0.7.0`](https://github.com/hector-ae21/octoform/releases/tag/v0.7.0) | Node.js 22 or newer |
-| `0.6` (version selector) | `0.6.x`, no longer receiving documentation updates | [`0.6.0`](https://github.com/hector-ae21/octoform/releases/tag/v0.6.0) | Node.js 22 or newer |
-| `0.5` (version selector) | `0.5.x`, no longer receiving documentation updates | [`0.5.2`](https://github.com/hector-ae21/octoform/releases/tag/v0.5.2) | Node.js 20 or newer |
-| `0.4` (version selector) | `0.4.x`, no longer receiving documentation updates | [`0.4.1`](https://github.com/hector-ae21/octoform/releases/tag/v0.4.1) | Node.js 20 or newer |
-| `0.3` (version selector) | `0.3.x`, no longer receiving documentation updates | [`0.3.2`](https://github.com/hector-ae21/octoform/releases/tag/v0.3.2) | Node.js 20 or newer |
-
-The documentation of earlier lines stays published at its own path and in the
-version selector; it is not removed when a newer line appears. Use the selector
-when operating those lines. Within a line, a notice such as
-**Available since 1.0.1** means that the surrounding behavior does not apply to
-`1.0.0`. A new minor version gets documentation of its own.
-
-## Moving from `0.9` to `1.0`
-
-Configuration files, commands and scripts keep working. A program that uses the library may import a
-function that is gone. The [update procedure](updating.md#updating-to-100) lists what to check.
-
-## Moving from `0.8` to `0.9`
-
-A configuration with a value of the wrong type, such as `'true'` or `yes` for a boolean, no longer
-loads. Run `octoform config validate` before you update a job. The
-[update procedure](updating.md#updating-to-090) lists what to check.
-
-## Moving from `0.7` to `0.8`
-
-Configuration files keep working. A script that uses the `members` commands may need one more
-option. Make saved plans again. The [update procedure](updating.md#updating-to-080) lists what to
-check.
-
-## Moving from `0.6` to `0.7`
-
-Configuration files keep working, and nothing new is managed until you declare it. Make saved
-plans again. The [update procedure](updating.md#updating-to-070) lists what to check.
-
-## Moving from `0.5` to `0.6`
-
-Configuration files keep working. Node.js 22 is required, unattended runs need a flag to
-remove anything, and the JSON output has a new shape. The
-[update procedure](updating.md#updating-to-060) lists what to check.
-
-## Moving from `0.5.1` to `0.5.2`
-
-Upgrade if a configuration gives an
-[organization role](../configuration/roles.md#authoritative-and-its-two-guards)
-to teams with `authoritative: true` and lists no users. `0.5.1` can revoke that
-role from the account the run uses.
-
-An unchanged configuration can plan something different: an authoritative list
-that names nobody is now blocked and the run exits `4`, and some changes that
-came back on every run are gone. The
-[update procedure](updating.md#updating-to-052) says what to check.
-
-Coming from `0.5.0`, read the next section too.
-
-## Moving from `0.5.0` to `0.5.1`
-
-An unchanged configuration can plan new changes. Before the first apply:
-
-1. **Expect organization changes.** `0.5.0` validated an
-   [`organization` block](../configuration/organization.md) and never applied
-   it. `0.5.1` plans it, so settings declared months ago can appear now.
-2. **Expect inherited grants and values.** `access` and `properties` now
-   [combine across layers](../configuration/document-composition.md#how-layers-combine),
-   and an empty block no longer cancels what it inherits. If a repository was
-   relying on that to drop a grant, cancel the entry with `null` or revoke it
-   with `none`.
-3. **Discard saved plans.** A file saved by `0.5.0` is refused.
-4. **Check scripts that branch on exit codes or parse JSON.** An unreadable
-   repository exits `4`, an unexpected error exits `5`, and a run over several
-   owners prints one JSON document. See
-   [exit codes](../commands/execution-contract.md#exit-codes) and
-   [JSON output](../commands/execution-contract.md#json-output).
-5. **Check the rulesets `0.5.0` updated.** Rule parameters Octoform does not
-   model, and the application a required check was bound to, could be lost. They
-   are not restored automatically.
-
-Then run `octoform plan` and read every change. The
-[changelog](changelog.md) lists every fix.
-
-## Moving from `0.4` to `0.5`
-
-Existing configuration files keep working. Read
-[what changed in `0.5.0`](../reference/index.md#what-changed-in-050) as well as
-the section above before the first apply: two exported shapes moved, and
-several fixes change what a run does to a file you have not edited.
-
-If you have ever run `properties sync`, check each definition's description,
-default value and editor setting. Earlier releases reset all three on every
-run.
+| [`1.0`](https://hector-ae21.github.io/octoform-docs/1.0/) | `1.0.0` | The first stable version. This documentation replaces it | 22 or newer |
+| [`0.9`](https://hector-ae21.github.io/octoform-docs/0.9/) | `0.9.1` | Commands that edit the configuration | 22 or newer |
+| [`0.8`](https://hector-ae21.github.io/octoform-docs/0.8/) | `0.8.1` | Operations, Codespaces and Copilot | 22 or newer |
+| [`0.7`](https://hector-ae21.github.io/octoform-docs/0.7/) | `0.7.0` | Secrets, security settings, webhooks and Pages | 22 or newer |
+| [`0.6`](https://hector-ae21.github.io/octoform-docs/0.6/) | `0.6.0` | GitHub Actions and environments | 22 or newer |
+| [`0.5`](https://hector-ae21.github.io/octoform-docs/0.5/) | `0.5.2` | Organizations, teams and roles | 20 or newer |
+| [`0.4`](https://hector-ae21.github.io/octoform-docs/0.4/) | `0.4.1` | Several accounts in one configuration | 20 or newer |
+| [`0.3`](https://hector-ae21.github.io/octoform-docs/0.3/) | `0.3.2` | Repositories of one account | 20 or newer |
 
 ## Release records
 
@@ -177,7 +105,7 @@ run.
   records Octoform behavior changes and upgrade notes.
 - [npm package versions](https://www.npmjs.com/package/@hector21/octoform?activeTab=versions)
   identify immutable published application artifacts.
-- The [1.0.0 SHA-256 manifest][checksums] verifies the generated references
+- The [1.0.1 SHA-256 manifest][checksums] verifies the generated references
   attached to the latest application Release.
 
-[checksums]: https://github.com/hector-ae21/octoform/releases/download/v1.0.0/SHA256SUMS
+[checksums]: https://github.com/hector-ae21/octoform/releases/download/v1.0.1/SHA256SUMS

@@ -1,6 +1,6 @@
 ---
 title: Supplementary specification
-description: The business rules and quality requirements of Octoform 1.0, each with a stable identifier, a verifiable statement, and the evidence behind it.
+description: The business rules and quality requirements of Octoform 1.x, each with a stable identifier, a verifiable statement, and the evidence behind it.
 ---
 
 <!-- cspell:words goldens unmodelled -->

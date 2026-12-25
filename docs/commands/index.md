@@ -81,6 +81,9 @@ Organization membership is deliberately not declarative; see
 
 ## Common options
 
+Write the value of an option after a space or, since `1.0.1`, after `=`:
+`--format json` or `--format=json`.
+
 | Option | Commands | Meaning |
 | --- | --- | --- |
 | `--config <path>` | All | Root configuration; defaults to `octoform.yml` in the working directory. |

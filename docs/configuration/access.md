@@ -106,6 +106,9 @@ the wrong level is amended rather than re-sent — except to a custom role, whic
 invitations cannot carry. That case is blocked, naming the reason: the
 invitation has to be answered or withdrawn before a custom role can be granted.
 
+An invitation that expired offers nothing. The plan shows it, and `apply` deletes
+it and sends a new one.
+
 ## Team grants live here
 
 A team's *repository* access is declared from the repository side, including

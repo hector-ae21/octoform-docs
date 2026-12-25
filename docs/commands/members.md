@@ -110,7 +110,8 @@ whose invitation failed counts as not in the organization.
 GitHub answers the `2fa_disabled` filter only for an organization owner. When
 the token is not one, the report says **not visible to this token** rather than
 listing nobody — an empty list would read as "everybody has it enabled", which
-is a different and possibly untrue statement.
+is a different and possibly untrue statement. Any other failure of that listing,
+such as a rate limit, ends the command with an error.
 
 ### Output
 

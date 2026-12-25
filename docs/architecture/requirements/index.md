@@ -1,6 +1,6 @@
 ---
 title: Requirements
-description: What Octoform 1.0 is asked to do, who asks for it, and where each requirement is described.
+description: What Octoform 1.x is asked to do, who asks for it, and where each requirement is described.
 ---
 
 # Requirements

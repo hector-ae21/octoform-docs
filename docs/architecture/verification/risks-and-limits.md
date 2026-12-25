@@ -1,11 +1,11 @@
 ---
 title: Risks and limits
-description: Known risks and limits of Octoform 1.0, what reduces each one, and the evidence for it.
+description: Known risks and limits of Octoform 1.x, what reduces each one, and the evidence for it.
 ---
 
 # Risks and limits
 
-These are the situations in which Octoform 1.0 can surprise a careful operator,
+These are the situations in which Octoform 1.x can surprise a careful operator,
 or in which it does less than expected. Each one names what the product does
 about it and what is left to the operator.
 

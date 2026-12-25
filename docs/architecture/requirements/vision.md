@@ -1,6 +1,6 @@
 ---
 title: Vision
-description: The problem Octoform 1.0 solves, who it serves, what it does and does not do, and the constraints it works under.
+description: The problem Octoform 1.x solves, who it serves, what it does and does not do, and the constraints it works under.
 ---
 
 # Vision

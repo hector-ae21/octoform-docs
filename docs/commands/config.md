@@ -63,7 +63,8 @@ preserved — the conversion moves blocks, it does not re-serialize the
 document. Because it rewrites files you are expected to keep under version
 control, it refuses to run when any of them has uncommitted changes in a git
 working tree, so the conversion is always reviewable as a diff. Nothing is
-written unless every file can be.
+written unless every file can be, and if a later write fails, the files already
+written are put back.
 
 A file that already declares `owners` needs no migration and is reported as
 such, with exit code `2`.

@@ -2,15 +2,25 @@ import { createHash } from 'node:crypto';
 import { lstat, readFile, readdir } from 'node:fs/promises';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { planVersionPresentation } from './release-version.mjs';
 
 const documentationRoot = new URL('https://hector-ae21.github.io/octoform-docs/');
 
 /**
  * Validates the exact remote tree prepared for GitHub Pages.
  *
- * @param {{builtDirectory: string, publishedDirectory: string, version: string, aliases: string[]}} input
+ * @param {{builtDirectory: string, publishedDirectory: string, version: string, aliases: string[],
+ *   title?: string, previousVersions?: {version: string}[]}} input `previousVersions` are the
+ *   records published before this publication, all of which must remain.
  */
-export async function validateDeployment({ builtDirectory, publishedDirectory, version, aliases }) {
+export async function validateDeployment({
+  builtDirectory,
+  publishedDirectory,
+  version,
+  aliases,
+  title,
+  previousVersions = [],
+}) {
   const canonicalDirectory = resolve(publishedDirectory, version);
   const [builtFiles, canonicalFiles] = await Promise.all([
     listFiles(builtDirectory),
@@ -32,6 +42,19 @@ export async function validateDeployment({ builtDirectory, publishedDirectory, v
   const versions = JSON.parse(await readFile(resolve(publishedDirectory, 'versions.json'), 'utf8'));
   const selected = versions.find((entry) => entry.version === version);
   if (!selected) throw new Error(`versions.json does not contain ${version}`);
+  if (title !== undefined && selected.title !== title) {
+    throw new Error(`${version} is titled ${selected.title} instead of ${title}`);
+  }
+  for (const { version: previous } of previousVersions) {
+    if (!versions.some((entry) => entry.version === previous)) {
+      throw new Error(`versions.json no longer contains ${previous}`);
+    }
+  }
+  const pending = planVersionPresentation(versions);
+  if (pending.length > 0) {
+    const details = pending.map((change) => `${change.version} ${change.property}=${change.value}`);
+    throw new Error(`versions.json presentation differs from the design: ${details.join('; ')}`);
+  }
   if (!versions.some((entry) => entry.aliases.includes('latest'))) {
     throw new Error('versions.json does not define the latest alias');
   }
@@ -109,11 +132,22 @@ async function digest(path) {
 }
 
 async function main() {
-  const [, , builtDirectory, publishedDirectory, version, ...aliases] = process.argv;
-  if (!builtDirectory || !publishedDirectory || !version) {
-    throw new Error('Usage: validate-deployment BUILT PUBLISHED VERSION [ALIAS...]');
+  const [, , builtDirectory, publishedDirectory, previousPath, version, title, ...aliases] =
+    process.argv;
+  if (!builtDirectory || !publishedDirectory || !previousPath || !version || !title) {
+    throw new Error(
+      'Usage: validate-deployment BUILT PUBLISHED PREVIOUS_VERSIONS VERSION TITLE [ALIAS...]',
+    );
   }
-  await validateDeployment({ builtDirectory, publishedDirectory, version, aliases });
+  const previousVersions = JSON.parse(await readFile(previousPath, 'utf8'));
+  await validateDeployment({
+    builtDirectory,
+    publishedDirectory,
+    version,
+    title,
+    aliases,
+    previousVersions,
+  });
   console.log(`Validated remote Pages tree for documentation ${version}.`);
 }
 

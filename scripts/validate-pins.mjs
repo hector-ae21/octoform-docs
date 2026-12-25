@@ -76,7 +76,7 @@ async function main() {
   }
 
   const docs = resolve(root, 'docs');
-  const changelog = resolve(docs, 'releases/changelog.md');
+  const changelogs = ['changelog.md', 'changelog-0.x.md'].map((name) => resolve(docs, 'releases', name));
   const pages = new Map();
   const workflows = resolve(docs, 'examples/files/workflows');
   const sources = [
@@ -84,8 +84,8 @@ async function main() {
     ...(await filesEndingIn(workflows, '.yml')),
   ];
   for (const file of sources) {
-    // The changelog is the one page whose job is to name older patches.
-    if (file === changelog) continue;
+    // The changelogs are the pages whose job is to name older patches.
+    if (changelogs.includes(file)) continue;
     pages.set(file.slice(root.length + 1).replaceAll('\\', '/'), await readFile(file, 'utf8'));
   }
 

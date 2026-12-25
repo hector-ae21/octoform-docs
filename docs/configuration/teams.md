@@ -33,8 +33,14 @@ reference point at a position instead of at a name.
 
 ## The slug is the key
 
-The key is the slug. `name` is what the team is called, which GitHub re-slugs
-when it changes.
+The key is the slug. `name` is what the team is called. GitHub makes the slug
+from the name: `Platform Tools` becomes `platform-tools`. So a name has to lead
+to the slug it is declared under. When it does not, the plan blocks the team and
+says which key to use.
+
+!!! info "Changed in 1.0.1"
+
+    Such a team was created again, or renamed back, on every run.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -92,7 +98,8 @@ is recorded on the change itself, so two things follow:
 - A child whose parent's creation **failed** is blocked rather than sent to sit
   under a team that does not exist.
 
-A parent that already exists is nothing to wait for. See
+A team that already exists waits in the same way when it moves under a parent
+that this run creates. A parent that already exists is nothing to wait for. See
 [owner reconciliation](../architecture/behavior/owner-reconciliation.md) for
 the graph this comes from.
 

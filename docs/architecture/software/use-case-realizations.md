@@ -1,6 +1,6 @@
 ---
 title: Use-case realizations
-description: Which Octoform 1.0 modules carry out planning, applying, applying a saved plan, classifying and editing, and in what order.
+description: Which Octoform 1.x modules carry out planning, applying, applying a saved plan, classifying and editing, and in what order.
 ---
 
 # Use-case realizations

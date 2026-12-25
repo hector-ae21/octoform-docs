@@ -41,7 +41,8 @@ Risk: 0 normal, 1 sensitive, 0 destructive.
     [sensitive] access.teams.platform: (unset) -> write
 ```
 
-Only the lines of that setting change. Your comments, order and quotes stay as they are.
+Only the lines of that setting change. Your comments, order and quotes stay as they are. When the
+change replaces something that holds comments, Octoform says how many are lost before it asks.
 
 **Only what the edit causes is applied.** If the file and GitHub already differed in something else,
 Octoform counts those changes and leaves them for [`apply`](apply.md). When GitHub takes both in one
@@ -76,7 +77,8 @@ octoform edit set rulesets --from rulesets.yml --repo example-service
 - **The key** is the path in the file, with dots. Write the name of a list entry, or a name that
   has a dot in it, between brackets.
 - **The value** is read as YAML: `true` is a boolean and `'true'` is text. Quote text that YAML
-  reads as something else, such as a color made of digits: `"'000000'"`.
+  reads as something else, such as a color made of digits: `"'000000'"`. A text with `#` or `&` that
+  YAML would cut short is refused until you quote it.
 - **`--from`** takes a long value from a `.yml`, `.yaml` or `.json` file.
 
 `edit unset` removes the key from the file. GitHub keeps the value it has, unless `defaults` or the
@@ -107,7 +109,7 @@ Name one `--user` or one `--team`.
 
     `team remove` and `role revoke` are refused when the list is not
     [`authoritative`](../configuration/teams.md). Without it, the name would leave the file and the
-    person would keep the access.
+    person would keep the access. The run ends with `4`, and the file stays as it was.
 
 ## `edit access`
 
@@ -132,7 +134,7 @@ octoform edit ruleset create --ruleset "Protect main" --from ruleset.yml --repo 
 ```
 
 `create` adds a ruleset and `update` replaces one that is declared. Without `--repo` it is one of the
-organization. The file holds the fields of [one ruleset](../configuration/ruleset-rules.md):
+organization, which takes the `admin:org` scope. The file holds the fields of [one ruleset](../configuration/ruleset-rules.md):
 
 ```yaml
 target_branches: [~DEFAULT_BRANCH]

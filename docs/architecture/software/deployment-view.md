@@ -1,6 +1,6 @@
 ---
 title: Deployment view
-description: Where Octoform 1.0 runs, which machines and services it talks to, and which files, credentials and protocols each connection uses.
+description: Where Octoform 1.x runs, which machines and services it talks to, and which files, credentials and protocols each connection uses.
 ---
 
 # Deployment view

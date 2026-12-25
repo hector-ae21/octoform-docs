@@ -1,6 +1,6 @@
 ---
 title: Publication guarantees
-description: Understand how an approved documentation revision safely updates one Octoform MAJOR.MINOR site.
+description: How an approved change of the documentation safely updates the edition of its major version.
 ---
 
 # Publication guarantees
@@ -26,37 +26,37 @@ The workflow rejects publication unless all required checks pass:
 ## Resolve three identities
 
 The workflow reads the exact Octoform dependency from `package.json`. That
-complete patch is the reproducible validation target. Its `MAJOR.MINOR` line
-becomes the Mike version, selector entry, and canonical public path.
+complete version is the reproducible validation target. Its major version names
+the edition, such as `1.x`, which is the Mike version, the selector entry and the
+canonical public path.
 
-Independently, the workflow finds documentation tags in the matching line. It
+Independently, the workflow finds documentation tags with the same `MAJOR.MINOR`. It
 reuses a tag already assigned to the same commit or increments the latest
 editorial patch for a new source revision. Prerelease, build-metadata, and
 incomplete package or publication versions are rejected.
 
 An older tagged commit can be verified again, but it cannot replace the
-current line or move aliases backwards.
+current edition or move aliases backwards.
 
 ## Publication sequence
 
-1. Read the exact package patch and derive its `MAJOR.MINOR` line.
+1. Read the exact package version and derive its edition.
 2. Validate source identity, examples, diagrams, generated site, links,
    privacy, interaction, and accessibility.
 3. Create an annotated publication tag naming the editorial revision,
-   documentation line, and exact validation patch.
-4. Convert legacy exact-patch Pages paths into redirects to the line so old
-   links remain valid without appearing in the selector.
-5. Deploy the canonical `MAJOR.MINOR` Mike directory and update exact-patch,
-   `latest`, and `stable` redirects.
-6. Validate the pushed Pages tree, deploy it, and verify the line and aliases
-   over HTTPS.
+   edition, and exact validation version.
+4. Deploy the edition with Mike, and update the redirects of exact versions,
+   `latest`, and `stable`.
+5. Hide from the selector every older version except the last one of its major
+   version. Their pages are not touched.
+6. Validate the pushed Pages tree, deploy it, and verify the edition, the
+   redirects and the older versions over HTTPS.
 7. Create a GitHub Release for the immutable documentation publication tag.
 
-The source tag remains immutable. The line path can receive later editorial
-corrections and guidance for newer compatible patches. Patch-level differences
-must be recorded in the [changelog](changelog.md) and, where relevant, in an
-availability notice on the affected page. An incompatible change creates a new
-minor documentation line.
+The source tag remains immutable. The edition changes with each version of its
+major version. What is new must be recorded in the [changelog](changelog.md) and
+carry an availability notice on its page. A change that breaks what worked starts
+a new edition.
 
 The [release pipeline architecture](../architecture/delivery/release-pipelines.md)
 shows the relationship between package and documentation publication.
