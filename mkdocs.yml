@@ -121,6 +121,7 @@ nav:
       - CI/CD automation:
           - Automation overview: automation/index.md
           - Set up a GitHub App: automation/github-app.md
+          - Octoform Action: automation/octoform-action.md
           - Validate a policy: automation/validate-policy.md
           - Report drift: automation/drift-report.md
           - Apply an approved plan: automation/reviewed-apply.md
