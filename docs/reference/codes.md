@@ -79,6 +79,7 @@ These are in `error.code`, `warnings[].code` and the `code` of an audit finding.
 | `run.declined` | The question was declined, or got no answer. |
 | `run.needs-permission` | Destructive changes were not authorized by their flag. |
 | `run.refused` | The command refused to do what was asked, to protect the account. |
+| `run.state-conflict` | What GitHub holds does not allow the operation as it stands. Since `0.8.0`. |
 | `run.unexpected` | Something failed that Octoform did not expect. |
 | `run.unsupported-node` | This Node.js is older than Octoform requires. |
 | `run.stale-build` | The build is older than the source it was built from. |
@@ -141,6 +142,8 @@ A change with a warning can be applied, and has a consequence to know first. It 
 | `read.rate-limited` | A GitHub rate limit stopped the check of what the change affects. |
 | `read.failed` | The check of what the change affects failed. |
 | `read.incomplete` | What the change affects could not be fully checked. |
+| `pull-request-cap.disabled` | The pull request cap is off, so the number limits nothing yet. Since `0.8.0`. |
+| `copilot.runner-replaced` | The write replaces an inherited runner, or drops its labels or group. Since `0.8.0`. |
 | `removal.contents` | Something else is deleted or detached along with it. |
 | `rename.configuration` | The configuration names the old name and has to be edited. |
 | `rename.preserved` | The rename keeps what the old name is attached to. |

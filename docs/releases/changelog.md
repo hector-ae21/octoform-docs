@@ -6,10 +6,47 @@ description: What changed in each version of Octoform, and from which version a 
 # Changelog
 
 Each entry names the exact version that introduced a change. A page marked **Available since
-0.7.1** applies to `0.7.1` and to every later `0.7.x`, but not to `0.7.0`.
+0.8.1** applies to `0.8.1` and to every later `0.8.x`, but not to `0.8.0`.
 
 Earlier lines keep their own published documentation; the `0.4` and `0.3`
 entries below remain here as the patch index for those lines.
+
+## 0.8.0 — 2026-12-25
+
+**Applies from:** `0.8.0`  
+**Compatibility:** configuration files of `0.7` keep working and plan the same changes. Scripts that
+use the `members` commands may need one more option.
+
+Actions that happen once, such as running a workflow, and the settings of Copilot code review.
+
+### Before upgrading
+
+- **The `members` commands act on one account.** Name it with `--owner` when the configuration
+  declares several.
+- **`members remove` and `members convert` are destructive.** You confirm them with the login of
+  the account, and `--yes` needs `--allow-destructive`.
+
+### Added
+
+- [Operations](../commands/ops.md): `octoform ops` acts once on a workflow, a run, a runner, a
+  webhook delivery, an interaction limit or a member. They are never part of a plan.
+- [`octoform inspect apps`](../commands/inspect.md#inspect-apps): the GitHub Apps installed in the
+  organization.
+- [Codespaces secrets](../configuration/secrets.md) of a repository and of an organization.
+- [Copilot code review](../configuration/copilot.md) settings of a repository and of an
+  organization.
+- The [pull request cap](../configuration/interactions.md): how many open pull requests one person
+  can have.
+
+### Fixed
+
+- An unknown option is reported without the value written after its `=`.
+- Characters that change the direction of the text, or that cannot be seen, are escaped when they
+  are printed.
+- More shapes of GitHub token are recognized in a configuration, which then does not load.
+
+The [0.8.0 application Release][release-080] contains the package evidence and
+[SHA-256 manifest][checksums-080].
 
 ## 0.7.0 — 2026-12-25
 
@@ -600,8 +637,10 @@ line instead of silently changing the `0.5` contract.
 
 [checksums-032]: https://github.com/hector-ae21/octoform/releases/download/v0.3.2/SHA256SUMS
 [checksums-052]: https://github.com/hector-ae21/octoform/releases/download/v0.5.2/SHA256SUMS
+[checksums-080]: https://github.com/hector-ae21/octoform/releases/download/v0.8.0/SHA256SUMS
 [checksums-070]: https://github.com/hector-ae21/octoform/releases/download/v0.7.0/SHA256SUMS
 [checksums-060]: https://github.com/hector-ae21/octoform/releases/download/v0.6.0/SHA256SUMS
+[release-080]: https://github.com/hector-ae21/octoform/releases/tag/v0.8.0
 [release-070]: https://github.com/hector-ae21/octoform/releases/tag/v0.7.0
 [release-060]: https://github.com/hector-ae21/octoform/releases/tag/v0.6.0
 [release-052]: https://github.com/hector-ae21/octoform/releases/tag/v0.5.2

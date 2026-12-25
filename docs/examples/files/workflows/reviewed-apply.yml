@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  OCTOFORM: '@hector21/octoform@0.7.0'
+  OCTOFORM: '@hector21/octoform@0.8.0'
 
 jobs:
   plan:

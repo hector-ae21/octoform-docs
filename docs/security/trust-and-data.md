@@ -33,10 +33,8 @@ An unreadable setting is not equivalent to a disabled or absent setting. When
 Octoform lacks enough evidence to compare current and desired state safely, the
 operation is blocked.
 
-The three `members` commands are the one exception to "observation precedes
-mutation", and they replace it with something narrower rather than nothing:
-each takes one login, reads the organization's current people, states what it
-is about to do and to whom, and asks. See
+The `members` and [`ops`](../commands/ops.md) commands write without a plan. Each one takes one
+target, reads its current state, says what it is about to do, and asks. See
 [why these are commands and not policy](../commands/members.md#why-these-are-commands-and-not-policy).
 
 ## Two transports, one meaning for failure
@@ -64,7 +62,8 @@ rulesets, and selected current and desired values. An organization plan also
 includes team slugs, member logins and role holders, and
 [`inspect members`](../commands/members.md) reports the organization's people
 by name, including pending invitations and the email addresses of invitations
-that were sent to one. Treat output from a private owner as private operational
+that were sent to one. The operations print addresses of webhooks, names of runners and the inputs
+of a workflow, but never the content of a webhook delivery. Treat output from a private owner as private operational
 metadata. Do not upload it to a public artifact or paste it unchanged into an
 issue.
 

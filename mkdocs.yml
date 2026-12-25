@@ -166,6 +166,8 @@ nav:
           - Autolinks: configuration/autolinks.md
           - Deploy keys: configuration/deploy-keys.md
           - GitHub Pages: configuration/pages.md
+          - Copilot code review: configuration/copilot.md
+          - Pull request cap: configuration/interactions.md
           - Files: configuration/files.md
       - Command line:
           - Command overview: commands/index.md
@@ -177,6 +179,7 @@ nav:
           - Configuration commands: commands/config.md
           - Inspection commands: commands/inspect.md
           - Members: commands/members.md
+          - Operations: commands/ops.md
           - Authentication and exit codes: commands/execution-contract.md
       - Audited evidence:
           - 0.3.1 behavior baseline: reference/v0.3.1-baseline.md
@@ -210,6 +213,8 @@ nav:
               - UC-13 inviteMember(): architecture/requirements/use-cases/invite-member.md
               - UC-14 removeMember(): architecture/requirements/use-cases/remove-member.md
               - UC-15 convertMember(): architecture/requirements/use-cases/convert-member.md
+              - UC-16 runOperation(): architecture/requirements/use-cases/run-operation.md
+              - UC-17 inspectApps(): architecture/requirements/use-cases/inspect-apps.md
           - Supplementary specification: architecture/requirements/supplementary-specification.md
       - Software structure:
           - Container view: architecture/software/container-view.md
@@ -243,6 +248,7 @@ nav:
               - ADR-010 No rollback command: architecture/decisions/adr-010-no-rollback-command.md
               - ADR-011 No ecosystem special cases: architecture/decisions/adr-011-no-ecosystem-special-cases.md
               - ADR-012 One adapter for each resource: architecture/decisions/adr-012-one-adapter-per-resource.md
+              - ADR-013 Operations outside the plan: architecture/decisions/adr-013-operations-outside-the-plan.md
           - Traceability matrix: architecture/verification/traceability-matrix.md
           - Risks and limits: architecture/verification/risks-and-limits.md
   - Security:
