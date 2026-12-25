@@ -14,6 +14,7 @@ This documentation covers every Octoform `1.x`. A setting or a command that arri
 
 | Version | In one sentence | What is new |
 | --- | --- | --- |
+| [`1.1.0`](changelog.md#110-2026-12-25) | Start and understand | [`init`](../commands/init.md) writes a configuration from an account. [`inspect config --repo`](../commands/inspect.md#where-each-value-comes-from) says where each value comes from |
 | [`1.0.1`](changelog.md#101-2026-12-25) | Correct plans | Fixes only. Update to it from `1.0.0` |
 | [`1.0.0`](changelog.md#100-2026-12-25) | A stable contract | [What works keeps working](compatibility.md) in every `1.x` |
 | [`0.x`](changelog-0.x.md) | How Octoform was built | [No longer supported](compatibility.md#older-versions) |

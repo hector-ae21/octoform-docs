@@ -171,6 +171,7 @@ nav:
           - Files: configuration/files.md
       - Command line:
           - Command overview: commands/index.md
+          - Init: commands/init.md
           - Audit: commands/audit.md
           - Plan: commands/plan.md
           - Apply: commands/apply.md

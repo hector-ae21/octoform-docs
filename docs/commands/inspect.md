@@ -11,6 +11,7 @@ inferring the answer from a plan. None of them mutates anything.
 ```console
 octoform inspect config       --config octoform.yml
 octoform inspect config       --config octoform.yml --owner example-org --format json
+octoform inspect config       --config octoform.yml --repo example-service
 octoform inspect capabilities --config octoform.yml
 octoform inspect capabilities --config octoform.yml --repo example-service
 octoform inspect members      --config octoform.yml
@@ -27,9 +28,38 @@ Use it when a repository is getting a setting you did not expect, or is not
 getting one you did. The resolved shape shows which values survived
 precedence, without having to trace the layers by hand.
 
-It shows the final resolved shape only. Which layer each value came from —
-root defaults, an account's own defaults, a type, a repository entry — is not
-reported in this release: the resolver does not track that per field.
+### Where each value comes from
+
+!!! info "Available since 1.1.0"
+
+`--repo <name>` shows the policy of one repository, and which layer and file decided each value:
+
+```console
+octoform inspect config --config octoform.yml --repo example-service
+```
+
+```text
+=== example-org ===
+Repository: example-service
+  type: library
+  merge.allow_rebase: false              from types.library in shared.yml
+  merge.delete_branch_on_merge: true     from owners.example-org.defaults in octoform.yml
+  repo.homepage: (unset)                 canceled by owners.example-org.repos.example-service in octoform.yml
+```
+
+- To change a value, edit the layer it names, or declare it in a layer that
+  [wins over it](../configuration/selection-and-precedence.md).
+- `canceled by` means that a `null` there stops managing what a wider layer declared.
+- A list has one line, because a layer replaces it whole.
+
+The command stays offline, so it does not know a type that is only stored on GitHub. When the configuration does not say
+the type of the repository, give it with `--type`:
+
+```console
+octoform inspect config --config octoform.yml --repo example-service --type library
+```
+
+With several accounts, choose one with `--owner`, or write `--repo owner/name`.
 
 ## `inspect capabilities`
 

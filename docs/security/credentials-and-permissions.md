@@ -46,7 +46,7 @@ needs:
 
 | Command | Classic scopes |
 | --- | --- |
-| `audit`, `plan`, `apply`, `classify` | `repo` |
+| `init`, `audit`, `plan`, `apply`, `classify` | `repo` |
 | `classify --apply`, `properties sync` | `repo`, `admin:org` |
 | `inspect members` | `read:org` |
 | `inspect apps`, `members`, `ops members` | `admin:org` |
