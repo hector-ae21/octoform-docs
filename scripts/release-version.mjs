@@ -68,6 +68,26 @@ export function collectPatchDocumentationPaths(entries, releaseLine) {
 }
 
 /**
+ * Tells whether no published documentation line is higher than the given one.
+ * Lines compare numerically by MAJOR and then MINOR. Records whose version is
+ * not a MAJOR.MINOR line are ignored.
+ *
+ * @param {Array<{version?: unknown}>} entries Mike version records.
+ * @param {string} releaseLine Documentation release line being published.
+ * @returns {boolean}
+ */
+export function isHighestLine(entries, releaseLine) {
+  if (!Array.isArray(entries)) throw new Error('Mike versions must be an array');
+  const line = parseReleaseLine(releaseLine);
+  return entries.every((entry) => {
+    if (typeof entry?.version !== 'string' || !RELEASE_LINE.test(entry.version)) return true;
+    const published = parseReleaseLine(entry.version);
+    return published.major < line.major ||
+      (published.major === line.major && published.minor <= line.minor);
+  });
+}
+
+/**
  * Returns the compatibility line for a complete semantic version.
  *
  * @param {string} version Complete stable semantic version.
