@@ -2,7 +2,7 @@
 title: Releases
 description: What each Octoform version brings, which versions are supported, and where the documentation of older versions is.
 application_line: "1.x"
-validated_application_version: "1.1.0"
+validated_application_version: "1.2.0"
 ---
 
 # Releases
@@ -14,6 +14,7 @@ This documentation covers every Octoform `1.x`. A setting or a command that arri
 
 | Version | In one sentence | What is new |
 | --- | --- | --- |
+| [`1.2.0`](changelog.md#120-2026-12-25) | Who may run workflows | [Actions policies](../configuration/actions-policies.md) for repositories and organizations |
 | [`1.1.0`](changelog.md#110-2026-12-25) | Start and understand | [`init`](../commands/init.md) writes a configuration from an account. [`inspect config --repo`](../commands/inspect.md#where-each-value-comes-from) says where each value comes from |
 | [`1.0.1`](changelog.md#101-2026-12-25) | Correct plans | Fixes only. Update to it from `1.0.0` |
 | [`1.0.0`](changelog.md#100-2026-12-25) | A stable contract | [What works keeps working](compatibility.md) in every `1.x` |
@@ -106,7 +107,7 @@ at their address, for whoever still runs it:
   records Octoform behavior changes and upgrade notes.
 - [npm package versions](https://www.npmjs.com/package/@hector21/octoform?activeTab=versions)
   identify immutable published application artifacts.
-- The [1.1.0 SHA-256 manifest][checksums] verifies the generated references
+- The [1.2.0 SHA-256 manifest][checksums] verifies the generated references
   attached to the latest application Release.
 
-[checksums]: https://github.com/hector-ae21/octoform/releases/download/v1.1.0/SHA256SUMS
+[checksums]: https://github.com/hector-ae21/octoform/releases/download/v1.2.0/SHA256SUMS

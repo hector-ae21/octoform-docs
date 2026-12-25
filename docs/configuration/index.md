@@ -30,6 +30,7 @@ defaults:
 | [Custom properties](custom-properties.md) | `organization.properties` definitions and repository `properties` values |
 | [Organization rulesets](organization-rulesets.md) | `organization.rulesets` and the repositories they select |
 | [Teams and membership](teams.md) | `organization.teams`, nesting, and who is on each one |
+| [Actions policies](actions-policies.md) | `organization.actions_policies`: which events and people may run workflows |
 | [Organization Actions settings](organization-actions.md) | `organization.actions`, runner groups, variables and secrets |
 | [Organization security settings](organization-security.md) | `organization.security`: security configurations, immutable releases, push protection patterns |
 | [Dependabot access](dependabot.md) | `organization.dependabot`, the repositories it may read and its secrets |
@@ -50,6 +51,7 @@ defaults:
 | [Classic branch protection](branch-protection.md) | `branch_protection`, and why one branch takes one mechanism |
 | [Repository access](access.md) | `access.users`, `access.teams`, and stating a revocation |
 | [Labels and milestones](collections.md) | `labels`, `milestones`, `rename_from`, `mode: absent` |
+| [Actions policies](actions-policies.md) | `actions_policies`: which events and people may run workflows |
 | [Repository Actions settings](actions.md) | `actions`: what may run, with which access, and how long results are kept |
 | [Environments](environments.md) | `environments`: creation, protection, variables and secrets |
 | [Secrets](secrets.md) | Where the value of a secret comes from, and how to rotate it |

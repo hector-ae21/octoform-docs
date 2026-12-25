@@ -24,7 +24,7 @@ before permitting mutation.
 Install an exact version in a reviewed branch or isolated workspace:
 
 ```console
-npm install --save-exact @hector21/octoform@1.1.0
+npm install --save-exact @hector21/octoform@1.2.0
 ```
 
 This is the version that this documentation was checked with.
@@ -89,7 +89,7 @@ These exports were deprecated in `0.6.0` and are gone, with the types that only 
 | Removed | Use instead |
 | --- | --- |
 | `APPLICABILITY` | `notApplicable`, which answers for one account |
-| `PRECEDENCE`, `collectionSemantics`, `configModel` | [`config-model.json`](https://github.com/hector-ae21/octoform/releases/download/v1.1.0/config-model.json), attached to each release |
+| `PRECEDENCE`, `collectionSemantics`, `configModel` | [`config-model.json`](https://github.com/hector-ae21/octoform/releases/download/v1.2.0/config-model.json), attached to each release |
 | `findCredentialShapedValue` | `loadConfig`, which refuses a configuration that holds a credential |
 | `parseRepoSelector`, `narrowToQualifiedRepo` | `selectOwners` and `PlanSelector` |
 | `detectLimits` | `inspectCapabilities` |

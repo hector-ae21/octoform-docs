@@ -46,6 +46,7 @@ its own page.
 | [`rulesets`](organization-rulesets.md) | Rulesets aimed at repositories the organization selects |
 | [`teams`](teams.md) | Teams, their nesting, and who is on them |
 | [`roles`](roles.md) | Who holds each organization role |
+| [`actions_policies`](actions-policies.md) | Which events and people may run workflows, in the repositories you select |
 | [`actions`](organization-actions.md) | How GitHub Actions works in the whole organization |
 | [`security`](organization-security.md) | Security configurations, immutable releases and push protection patterns |
 | [`dependabot`](dependabot.md#organizationdependabot) | The repositories Dependabot may read, and its secrets |

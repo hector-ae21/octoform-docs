@@ -159,6 +159,7 @@ nav:
           - Repository access: configuration/access.md
           - Labels and milestones: configuration/collections.md
           - Repository Actions settings: configuration/actions.md
+          - Actions policies: configuration/actions-policies.md
           - Environments: configuration/environments.md
           - Secrets: configuration/secrets.md
           - Dependabot access: configuration/dependabot.md

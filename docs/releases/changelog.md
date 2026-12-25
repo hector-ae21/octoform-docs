@@ -10,6 +10,21 @@ Each entry names the exact version that introduced a change. For a short view, s
 
 [Changes of `0.x`](changelog-0.x.md) are on a page of their own.
 
+## 1.2.0 — 2026-12-25
+
+**Applies from:** `1.2.0`  
+**Compatibility:** configurations, commands and output from `1.1` keep working.
+
+### Added
+
+- [`actions_policies`](../configuration/actions-policies.md), for repositories and organizations: which events and
+  which people may run a workflow, and whether it needs a lockfile.
+
+The [1.2.0 application Release][release-120] contains the package evidence and
+machine-readable references.
+
+[release-120]: https://github.com/hector-ae21/octoform/releases/tag/v1.2.0
+
 ## 1.1.0 — 2026-12-25
 
 **Applies from:** `1.1.0`  
