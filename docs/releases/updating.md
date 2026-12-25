@@ -21,7 +21,7 @@ the sections below first, in order.
 | Run `edit` on a configuration file that is read-only | Make it writable. It is refused now, with `config.not-written` |
 | Decide what to do by the exit status when a token expires | A token refused after something was sent ends the run with `5`. Refused before that, it still ends with `3` |
 | Import Octoform from a program | Check the table below |
-| Stay on `0.9` | It gets [security fixes for one year](compatibility.md#older-versions) |
+| Stay on `0.9` | It gets [no more fixes](compatibility.md#older-versions). Update |
 
 These exports were deprecated in `0.6.0` and are gone, with the types that only they used:
 
