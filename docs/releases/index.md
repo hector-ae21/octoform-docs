@@ -14,6 +14,7 @@ This documentation covers every Octoform `1.x`. A setting or a command that arri
 
 | Version | In one sentence | What is new |
 | --- | --- | --- |
+| [`1.3.0`](changelog.md#130-2026-12-25) | Automate | The [Octoform Action](../automation/octoform-action.md), and [saved plans](../reference/index.md#what-changed-in-130) from the library |
 | [`1.2.0`](changelog.md#120-2026-12-25) | Who may run workflows | [Actions policies](../configuration/actions-policies.md) for repositories and organizations |
 | [`1.1.0`](changelog.md#110-2026-12-25) | Start and understand | [`init`](../commands/init.md) writes a configuration from an account. [`inspect config --repo`](../commands/inspect.md#where-each-value-comes-from) says where each value comes from |
 | [`1.0.1`](changelog.md#101-2026-12-25) | Correct plans | Fixes only. Update to it from `1.0.0` |

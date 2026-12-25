@@ -66,7 +66,8 @@ The package root exports the same building blocks used by the CLI:
 | Apply | `applyRepoChanges`, `applyOrganizationChanges`, `applyPropertyValues`, `propertiesSync` |
 | Membership | `inviteMember`, `removeMember`, `convertMember` |
 | Inspection | `inspectConfig`, `inspectCapabilities`, `inspectMembers` |
-| Saved plans | `buildPlanArtifact`, `readPlanArtifact`, `verifyPlanArtifact` |
+| Starting configuration | `initConfig` |
+| Saved plans | `savePlan`, `applySavedPlan`, `buildPlanArtifact`, `readPlanArtifact`, `verifyPlanArtifact` |
 | Reporting | `formatChange`, `groupByRepo`, `printable`, `audit` |
 | Types | Configuration, organization, repository, change and owner-kind types |
 
@@ -92,6 +93,29 @@ permission, and API manifests.
   write `features.discussions`; requested only when a policy manages one of
   them.
 - Documentation edition: `1.x`; checked with Octoform `1.0.1`.
+
+## What changed in `1.3.0`
+
+`savePlan` and `applySavedPlan` do what [`plan --out`](../commands/plan.md#saving-a-plan) and
+[`apply --plan`](../commands/apply.md) do, with the same checks:
+
+```ts
+import { applySavedPlan, createClient, savePlan } from '@hector21/octoform';
+
+const client = createClient(token);
+const { owners } = await savePlan(client, 'octoform.yml', 'plan.json');
+
+// After somebody approved plan.json:
+const result = await applySavedPlan(client, 'plan.json', { yes: true });
+```
+
+- They print nothing and ask nothing, unless you give `io`.
+- Without `yes` or `io`, `applySavedPlan` applies nothing. Destructive changes also need `allowDestructive`.
+- `result.status` is the exit code that `apply --plan` would end with.
+
+## What changed in `1.1.0`
+
+- **Init.** `initConfig` writes a configuration from what an account already has.
 
 ## What changed in `1.0.0`
 

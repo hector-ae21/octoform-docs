@@ -10,6 +10,23 @@ Each entry names the exact version that introduced a change. For a short view, s
 
 [Changes of `0.x`](changelog-0.x.md) are on a page of their own.
 
+## 1.3.0 — 2026-12-25
+
+**Applies from:** `1.3.0`  
+**Compatibility:** configurations, commands and output from `1.2` keep working.
+
+### Added
+
+- The library exports [`savePlan` and `applySavedPlan`](../reference/index.md#what-changed-in-130), which save a
+  plan and apply it after somebody approved it.
+- The [Octoform Action](../automation/octoform-action.md) shows the plan of a policy in the pull request that changes it.
+  It has a repository and versions of its own.
+
+The [1.3.0 application Release][release-130] contains the package evidence and
+machine-readable references.
+
+[release-130]: https://github.com/hector-ae21/octoform/releases/tag/v1.3.0
+
 ## 1.2.0 — 2026-12-25
 
 **Applies from:** `1.2.0`  

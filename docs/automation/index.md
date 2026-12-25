@@ -10,20 +10,22 @@ job never holds more access than its own task needs.
 
 | Job | Workflow | Credential | Writes to GitHub |
 | --- | --- | --- | --- |
+| See the plan of a policy change in its pull request | [Octoform Action](octoform-action.md) | GitHub App, read only | Only the comment |
 | Check a policy change in a pull request | [Validate a policy](validate-policy.md) | None | No |
 | Find out when GitHub and the policy differ | [Report drift](drift-report.md) | GitHub App, read only | Only the drift issue |
 | Change GitHub after somebody approved it | [Apply an approved plan](reviewed-apply.md) | GitHub App, read to plan and write to apply | Yes |
 
-Start with the first two. Add the third when the policy has been reviewed and the
+Start by checking policy changes and reporting drift. Add the approved plan when the policy has been reviewed and the
 drift report shows only what you expect.
 
-All three use the same GitHub App. [Set it up](github-app.md) first.
+The ones that need a credential use the same GitHub App. [Set it up](github-app.md) first.
 
 ## Rules the workflows follow
 
 - Actions are pinned to a commit, and Octoform to an exact version.
 - `permissions` starts at `contents: read` and grows only where a job needs it.
-- Pull requests never receive a credential of the App.
+- Pull requests never receive a credential of the App, except to show a plan: then it only reads, and pull
+  requests from forks do not get it.
 - Only one workflow run writes at a time.
 - Text that comes from outside the workflow reaches a script through an
   environment variable, never inside the script itself.
