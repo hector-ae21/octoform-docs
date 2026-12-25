@@ -9,6 +9,10 @@ Treat an Octoform update as a governance-tool change: review behavior first,
 validate configuration against the exact package, and observe a narrow scope
 before permitting mutation.
 
+## Updating to `0.9.1`
+
+Nothing has to change. Make saved plans again.
+
 ## Updating to `0.9.0`
 
 Run the new version once with `octoform config validate`. If it says that the configuration is valid,
@@ -147,7 +151,7 @@ Coming from `0.5.0`, read
 Install an exact version in a reviewed branch or isolated workspace:
 
 ```console
-npm install --save-exact @hector21/octoform@0.9.0
+npm install --save-exact @hector21/octoform@0.9.1
 ```
 
 This command shows the latest patch verified by the current `0.9`

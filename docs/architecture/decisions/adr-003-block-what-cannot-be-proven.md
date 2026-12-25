@@ -7,8 +7,8 @@ description: Why Octoform reports a change as blocked instead of attempting it w
 
 | Attribute | Value |
 | --- | --- |
-| Status | In force in `0.9.0` |
-| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.9.0/CHANGELOG.md), `0.1.0`, 2026-08-09 |
+| Status | In force in `0.9.1` |
+| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.9.1/CHANGELOG.md), `0.1.0`, 2026-08-09 |
 | Decision date | Not recorded |
 | Reason | Stated in the changelog and the README |
 
@@ -38,8 +38,8 @@ change whose prerequisite failed is not attempted.
 
 ## Evidence
 
-- [`adversarial.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/test/adversarial.test.ts): "an unreadable setting blocks rather than being read as absent"
-- [`reads.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/test/reads.test.ts): "only a 404 means a file is absent"
-- [`exit-contract.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/test/exit-contract.test.ts): "a repository that cannot be read is class 4 for plan and apply"
-- [`src/config/sentinels.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/sentinels.ts)
-- [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.9.0/CHANGELOG.md), `0.5.1`
+- [`adversarial.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.1/test/adversarial.test.ts): "an unreadable setting blocks rather than being read as absent"
+- [`reads.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.1/test/reads.test.ts): "only a 404 means a file is absent"
+- [`exit-contract.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.1/test/exit-contract.test.ts): "a repository that cannot be read is class 4 for plan and apply"
+- [`src/config/sentinels.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/sentinels.ts)
+- [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.9.1/CHANGELOG.md), `0.5.1`

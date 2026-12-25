@@ -7,8 +7,8 @@ description: Why everything about a resource that Octoform manages lives in one 
 
 | Attribute | Value |
 | --- | --- |
-| Status | In force in `0.9.0` |
-| First public evidence | [`src/resources/registry.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/registry.ts), `0.6.0`, 2026-12-24 |
+| Status | In force in `0.9.1` |
+| First public evidence | [`src/resources/registry.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/registry.ts), `0.6.0`, 2026-12-24 |
 | Decision date | 2026-12 |
 | Reason | Stated in the source comments |
 
@@ -38,6 +38,6 @@ outcome for each change.
 
 ## Evidence
 
-- [`resource-conformance.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/test/resource-conformance.test.ts) runs the common tests against every adapter
-- [`resource-ownership.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/test/resource-ownership.test.ts) checks that every key has one owner
-- [`resource-engine.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.0/test/resource-engine.test.ts) checks the order and the outcomes
+- [`resource-conformance.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.1/test/resource-conformance.test.ts) runs the common tests against every adapter
+- [`resource-ownership.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.1/test/resource-ownership.test.ts) checks that every key has one owner
+- [`resource-engine.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.9.1/test/resource-engine.test.ts) checks the order and the outcomes
