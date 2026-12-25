@@ -1,5 +1,5 @@
 ---
-title: ADR-006: Read GitHub again before applying a saved plan
+title: "ADR-006: Read GitHub again before applying a saved plan"
 description: Why applying a saved Octoform plan plans the same selection again and refuses the whole file when something moved.
 ---
 

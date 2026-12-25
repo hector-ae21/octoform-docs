@@ -1,5 +1,5 @@
 ---
-title: ADR-012: One adapter for each resource family
+title: "ADR-012: One adapter for each resource family"
 description: Why everything about a resource that Octoform manages lives in one adapter, behind a registry that checks them together.
 ---
 

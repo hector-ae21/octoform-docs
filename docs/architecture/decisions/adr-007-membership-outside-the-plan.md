@@ -1,5 +1,5 @@
 ---
-title: ADR-007: Keep organization membership outside the plan
+title: "ADR-007: Keep organization membership outside the plan"
 description: Why inviting, removing and converting organization members are Octoform commands and not configuration.
 ---
 

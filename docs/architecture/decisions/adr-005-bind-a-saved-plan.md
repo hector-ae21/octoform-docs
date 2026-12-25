@@ -1,5 +1,5 @@
 ---
-title: ADR-005: Bind a saved plan to digests and identity
+title: "ADR-005: Bind a saved plan to digests and identity"
 description: Why a saved Octoform plan records digests, identities, a version and an expiry, and why it is not signed.
 ---
 

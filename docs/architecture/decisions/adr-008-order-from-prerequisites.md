@@ -1,5 +1,5 @@
 ---
-title: ADR-008: Derive apply order from prerequisites
+title: "ADR-008: Derive apply order from prerequisites"
 description: Why Octoform changes carry what they wait for, and why a dependent of a failed change is blocked.
 ---
 

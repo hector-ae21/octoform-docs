@@ -1,5 +1,5 @@
 ---
-title: ADR-002: Keep no local state
+title: "ADR-002: Keep no local state"
 description: Why Octoform reads GitHub in every run instead of keeping a record of what it did before.
 ---
 

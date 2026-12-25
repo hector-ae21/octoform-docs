@@ -1,5 +1,5 @@
 ---
-title: ADR-004: Decide capability from evidence
+title: "ADR-004: Decide capability from evidence"
 description: Why Octoform asks GitHub whether a feature is available instead of deriving it from the name of the account plan.
 ---
 
