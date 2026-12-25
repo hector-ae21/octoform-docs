@@ -6001,7 +6001,7 @@
 
 <h1 id="traceability-matrix">Traceability matrix<a class="headerlink" href="#traceability-matrix" title="Permanent link">&para;</a></h1>
 <p>This page connects what the documentation promises with the code that does it and
-the tests that show it. Every link points to the <code>v0.9.0</code> tag, so it keeps
+the tests that show it. Every link points to the <code>v0.9.1</code> tag, so it keeps
 showing the version described here.</p>
 <h2 id="how-to-read-the-coverage">How to read the coverage<a class="headerlink" href="#how-to-read-the-coverage" title="Permanent link">&para;</a></h2>
 <table>
@@ -6032,8 +6032,8 @@ showing the version described here.</p>
 </table>
 <p>The coverage was established by reading the tests, not by a coverage tool. The
 tests run against a simulated GitHub, never against the real service.</p>
-<p>One test, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/golden-plans.test.ts"><code>golden-plans.test.ts</code></a>, compares what a run prints and every request it
-sends with <a href="https://github.com/hector-ae21/octoform/tree/v0.9.0/test/golden">recorded files</a>,
+<p>One test, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/golden-plans.test.ts"><code>golden-plans.test.ts</code></a>, compares what a run prints and every request it
+sends with <a href="https://github.com/hector-ae21/octoform/tree/v0.9.1/test/golden">recorded files</a>,
 so it shows writes that were made and writes that were not.</p>
 <h2 id="use-cases">Use cases<a class="headerlink" href="#use-cases" title="Permanent link">&para;</a></h2>
 <table>
@@ -6050,134 +6050,134 @@ so it shows writes that were made and writes that were not.</p>
 <tr>
 <td><a href="../../requirements/use-cases/validate-configuration/">UC-01 <code>validateConfiguration()</code></a></td>
 <td><code>config validate</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/config.ts"><code>commands/config.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/resolve.ts"><code>config/resolve.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/shape.ts"><code>config/shape.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/credential-scan.ts"><code>config/credential-scan.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/config-command.test.ts"><code>config-command.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/imports.test.ts"><code>imports.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/multi-owner.test.ts"><code>multi-owner.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/config-shape.test.ts"><code>config-shape.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/credential-safety.test.ts"><code>credential-safety.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/config.ts"><code>commands/config.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/resolve.ts"><code>config/resolve.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/shape.ts"><code>config/shape.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/credential-scan.ts"><code>config/credential-scan.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/config-command.test.ts"><code>config-command.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/imports.test.ts"><code>imports.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/multi-owner.test.ts"><code>multi-owner.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/config-shape.test.ts"><code>config-shape.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/credential-safety.test.ts"><code>credential-safety.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/use-cases/migrate-configuration/">UC-02 <code>migrateConfiguration()</code></a></td>
 <td><code>config migrate</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/config.ts"><code>commands/config.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/migrate.ts"><code>config/migrate.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/migrate.test.ts"><code>migrate.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/config-command.test.ts"><code>config-command.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/config.ts"><code>commands/config.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/migrate.ts"><code>config/migrate.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/migrate.test.ts"><code>migrate.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/config-command.test.ts"><code>config-command.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/use-cases/inspect-configuration/">UC-03 <code>inspectConfiguration()</code></a></td>
 <td><code>inspect config</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/inspect.ts"><code>commands/inspect.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/resolve.ts"><code>config/resolve.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/selectors.ts"><code>config/selectors.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/config-command.test.ts"><code>config-command.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/inspect.ts"><code>commands/inspect.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/resolve.ts"><code>config/resolve.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/selectors.ts"><code>config/selectors.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/config-command.test.ts"><code>config-command.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/use-cases/inspect-capabilities/">UC-04 <code>inspectCapabilities()</code></a></td>
 <td><code>inspect capabilities</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/inspect.ts"><code>commands/inspect.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/applicability.ts"><code>config/applicability.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/github/client.ts"><code>github/client.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/inspect-repository.test.ts"><code>inspect-repository.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/discovery.test.ts"><code>discovery.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/applicability.test.ts"><code>applicability.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/github-client.test.ts"><code>github-client.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/token-checks.test.ts"><code>token-checks.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/inspect.ts"><code>commands/inspect.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/applicability.ts"><code>config/applicability.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/github/client.ts"><code>github/client.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/inspect-repository.test.ts"><code>inspect-repository.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/discovery.test.ts"><code>discovery.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/applicability.test.ts"><code>applicability.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/github-client.test.ts"><code>github-client.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/token-checks.test.ts"><code>token-checks.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/use-cases/audit-repositories/">UC-05 <code>auditRepositories()</code></a></td>
 <td><code>audit</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/audit.ts"><code>commands/audit.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/github/client.ts"><code>github/client.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/truthful-reads.test.ts"><code>truthful-reads.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/golden-plans.test.ts"><code>golden-plans.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/audit.ts"><code>commands/audit.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/github/client.ts"><code>github/client.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/truthful-reads.test.ts"><code>truthful-reads.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/golden-plans.test.ts"><code>golden-plans.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/use-cases/plan-changes/">UC-06 <code>planChanges()</code></a></td>
 <td><code>plan</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/plan.ts"><code>commands/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/core/plan.ts"><code>core/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/core/organization.ts"><code>core/organization.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/github/client.ts"><code>github/client.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/plan.test.ts"><code>plan.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/organization.test.ts"><code>organization.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/teams.test.ts"><code>teams.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/rulesets.test.ts"><code>rulesets.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/plan-command.test.ts"><code>plan-command.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/properties.test.ts"><code>properties.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/golden-plans.test.ts"><code>golden-plans.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/plan.ts"><code>commands/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/core/plan.ts"><code>core/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/core/organization.ts"><code>core/organization.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/github/client.ts"><code>github/client.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/plan.test.ts"><code>plan.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/organization.test.ts"><code>organization.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/teams.test.ts"><code>teams.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/rulesets.test.ts"><code>rulesets.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/plan-command.test.ts"><code>plan-command.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/properties.test.ts"><code>properties.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/golden-plans.test.ts"><code>golden-plans.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/use-cases/save-plan/">UC-07 <code>savePlan()</code></a></td>
 <td><code>plan --out</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/cli.ts"><code>cli.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/plan-artifact.ts"><code>config/plan-artifact.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/digest.ts"><code>config/digest.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/plan-artifact.test.ts"><code>plan-artifact.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/credential-safety.test.ts"><code>credential-safety.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/cli.ts"><code>cli.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/plan-artifact.ts"><code>config/plan-artifact.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/digest.ts"><code>config/digest.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/plan-artifact.test.ts"><code>plan-artifact.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/credential-safety.test.ts"><code>credential-safety.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/use-cases/apply-plan/">UC-08 <code>applyPlan()</code></a></td>
 <td><code>apply</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/apply.ts"><code>commands/apply.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/execute.ts"><code>commands/execute.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/github/apply.ts"><code>github/apply.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/core/dependencies.ts"><code>core/dependencies.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/apply.test.ts"><code>apply.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/execute.test.ts"><code>execute.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/dependencies.test.ts"><code>dependencies.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/golden-plans.test.ts"><code>golden-plans.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/confirmation.test.ts"><code>confirmation.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/apply.ts"><code>commands/apply.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/execute.ts"><code>commands/execute.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/github/apply.ts"><code>github/apply.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/core/dependencies.ts"><code>core/dependencies.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/apply.test.ts"><code>apply.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/execute.test.ts"><code>execute.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/dependencies.test.ts"><code>dependencies.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/golden-plans.test.ts"><code>golden-plans.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/confirmation.test.ts"><code>confirmation.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/use-cases/apply-saved-plan/">UC-09 <code>applySavedPlan()</code></a></td>
 <td><code>apply --plan</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/apply-plan.ts"><code>commands/apply-plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/plan-artifact.ts"><code>config/plan-artifact.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/execute.ts"><code>commands/execute.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/plan-artifact.test.ts"><code>plan-artifact.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/preserve-unmodelled.test.ts"><code>preserve-unmodelled.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/confirmation.test.ts"><code>confirmation.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/token-checks.test.ts"><code>token-checks.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/apply-plan.ts"><code>commands/apply-plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/plan-artifact.ts"><code>config/plan-artifact.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/execute.ts"><code>commands/execute.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/plan-artifact.test.ts"><code>plan-artifact.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/preserve-unmodelled.test.ts"><code>preserve-unmodelled.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/confirmation.test.ts"><code>confirmation.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/token-checks.test.ts"><code>token-checks.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/use-cases/classify-repositories/">UC-10 <code>classifyRepositories()</code></a></td>
 <td><code>classify</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/classify.ts"><code>commands/classify.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/core/classify.ts"><code>core/classify.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/github/client.ts"><code>github/client.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/classify.test.ts"><code>classify.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/truthful-reads.test.ts"><code>truthful-reads.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/golden-plans.test.ts"><code>golden-plans.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/classify.ts"><code>commands/classify.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/core/classify.ts"><code>core/classify.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/github/client.ts"><code>github/client.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/classify.test.ts"><code>classify.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/truthful-reads.test.ts"><code>truthful-reads.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/golden-plans.test.ts"><code>golden-plans.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/use-cases/sync-properties/">UC-11 <code>syncProperties()</code></a></td>
 <td><code>properties sync</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/properties.ts"><code>commands/properties.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/property-definitions/model.ts"><code>core/properties.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/github/client.ts"><code>github/client.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/properties.definitions.test.ts"><code>properties.definitions.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/golden-plans.test.ts"><code>golden-plans.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/properties.ts"><code>commands/properties.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/property-definitions/model.ts"><code>core/properties.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/github/client.ts"><code>github/client.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/properties.definitions.test.ts"><code>properties.definitions.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/golden-plans.test.ts"><code>golden-plans.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/use-cases/inspect-members/">UC-12 <code>inspectMembers()</code></a></td>
 <td><code>inspect members</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/inspect.ts"><code>commands/inspect.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/core/members.ts"><code>core/members.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/github/client.ts"><code>github/client.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/members.test.ts"><code>members.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/inspect.ts"><code>commands/inspect.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/core/members.ts"><code>core/members.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/github/client.ts"><code>github/client.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/members.test.ts"><code>members.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/use-cases/invite-member/">UC-13 <code>inviteMember()</code></a></td>
 <td><code>members invite</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/members.ts"><code>operations/members.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/github/client.ts"><code>github/client.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/members.test.ts"><code>members.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/members.ts"><code>operations/members.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/github/client.ts"><code>github/client.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/members.test.ts"><code>members.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/use-cases/remove-member/">UC-14 <code>removeMember()</code></a></td>
 <td><code>members remove</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/members.ts"><code>operations/members.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/core/members.ts"><code>core/members.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/github/client.ts"><code>github/client.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/name-identity.test.ts"><code>name-identity.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/members.test.ts"><code>members.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/members.ts"><code>operations/members.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/core/members.ts"><code>core/members.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/github/client.ts"><code>github/client.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/name-identity.test.ts"><code>name-identity.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/members.test.ts"><code>members.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/use-cases/convert-member/">UC-15 <code>convertMember()</code></a></td>
 <td><code>members convert</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/members.ts"><code>operations/members.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/core/members.ts"><code>core/members.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/github/client.ts"><code>github/client.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/members.test.ts"><code>members.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/members.ts"><code>operations/members.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/core/members.ts"><code>core/members.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/github/client.ts"><code>github/client.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/members.test.ts"><code>members.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/use-cases/run-operation/">UC-16 <code>runOperation()</code></a></td>
 <td><code>ops</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/operation.ts"><code>operations/operation.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/repository.ts"><code>operations/repository.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/workflows.ts"><code>operations/workflows.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/runs.ts"><code>operations/runs.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/runners.ts"><code>operations/runners.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/webhooks.ts"><code>operations/webhooks.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/interactions.ts"><code>operations/interactions.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/operations.test.ts"><code>operations.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/operation.ts"><code>operations/operation.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/repository.ts"><code>operations/repository.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/workflows.ts"><code>operations/workflows.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/runs.ts"><code>operations/runs.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/runners.ts"><code>operations/runners.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/webhooks.ts"><code>operations/webhooks.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/interactions.ts"><code>operations/interactions.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/operations.test.ts"><code>operations.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/use-cases/inspect-apps/">UC-17 <code>inspectApps()</code></a></td>
 <td><code>inspect apps</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/inspect.ts"><code>commands/inspect.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/operations.test.ts"><code>operations.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/inspect.ts"><code>commands/inspect.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/operations.test.ts"><code>operations.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/use-cases/edit-configuration/">UC-18 <code>editConfiguration()</code></a></td>
 <td><code>edit</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/edit.ts"><code>commands/edit.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/edit-resources.ts"><code>commands/edit-resources.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/edit/text.ts"><code>config/edit/text.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/edit/locate.ts"><code>config/edit/locate.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/edit/effect.ts"><code>config/edit/effect.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/edit-command.test.ts"><code>edit-command.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/edit-resources.test.ts"><code>edit-resources.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/edit-text.test.ts"><code>edit-text.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/edit-locate.test.ts"><code>edit-locate.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/edit-effect.test.ts"><code>edit-effect.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/edit.ts"><code>commands/edit.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/edit-resources.ts"><code>commands/edit-resources.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/edit/text.ts"><code>config/edit/text.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/edit/locate.ts"><code>config/edit/locate.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/edit/effect.ts"><code>config/edit/effect.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/edit-command.test.ts"><code>edit-command.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/edit-resources.test.ts"><code>edit-resources.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/edit-text.test.ts"><code>edit-text.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/edit-locate.test.ts"><code>edit-locate.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/edit-effect.test.ts"><code>edit-effect.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 </tbody>
 </table>
 <p>Every GitHub-facing command also passes through
-<a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/cli.ts"><code>cli.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/exit-status.ts"><code>exit-status.ts</code></a> and
-<a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/report/format.ts"><code>report/format.ts</code></a>.</p>
+<a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/cli.ts"><code>cli.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/exit-status.ts"><code>exit-status.ts</code></a> and
+<a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/report/format.ts"><code>report/format.ts</code></a>.</p>
 <h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
 <p>The statements are in the
 <a href="../../requirements/supplementary-specification/">supplementary specification</a>.</p>
@@ -6193,524 +6193,524 @@ so it shows writes that were made and writes that were not.</p>
 <tbody>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#business-rules">BR-01</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/engine.ts"><code>src/resources/engine.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/resolve.ts"><code>src/config/resolve.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/plan.test.ts"><code>plan.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/collection-boundaries.test.ts"><code>collection-boundaries.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/resource-conformance.test.ts"><code>resource-conformance.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/engine.ts"><code>src/resources/engine.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/resolve.ts"><code>src/config/resolve.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/plan.test.ts"><code>plan.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/collection-boundaries.test.ts"><code>collection-boundaries.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/resource-conformance.test.ts"><code>resource-conformance.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#business-rules">BR-02</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/resolve.ts"><code>src/config/resolve.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/merge.ts"><code>src/config/merge.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/resolve.test.ts"><code>resolve.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/resolve.ts"><code>src/config/resolve.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/merge.ts"><code>src/config/merge.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/resolve.test.ts"><code>resolve.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#business-rules">BR-03</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/resolve.ts"><code>src/config/resolve.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/resolve.test.ts"><code>resolve.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/multi-owner.test.ts"><code>multi-owner.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/resolve.ts"><code>src/config/resolve.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/resolve.test.ts"><code>resolve.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/multi-owner.test.ts"><code>multi-owner.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#business-rules">BR-04</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/teams/plan.ts"><code>src/resources/teams/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/roles/plan.ts"><code>src/resources/roles/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/labels/adapter.ts"><code>src/resources/labels/adapter.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/collection-boundaries.test.ts"><code>collection-boundaries.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/team-members.test.ts"><code>team-members.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/roles.test.ts"><code>roles.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/teams/plan.ts"><code>src/resources/teams/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/roles/plan.ts"><code>src/resources/roles/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/labels/adapter.ts"><code>src/resources/labels/adapter.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/collection-boundaries.test.ts"><code>collection-boundaries.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/team-members.test.ts"><code>team-members.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/roles.test.ts"><code>roles.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#business-rules">BR-05</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/resolve.ts"><code>src/config/resolve.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/selectors.ts"><code>src/config/selectors.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/adversarial.test.ts"><code>adversarial.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/properties.test.ts"><code>properties.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/resolve.ts"><code>src/config/resolve.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/selectors.ts"><code>src/config/selectors.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/adversarial.test.ts"><code>adversarial.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/properties.test.ts"><code>properties.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#business-rules">BR-06</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/resolve.ts"><code>src/config/resolve.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/resolve.test.ts"><code>resolve.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/resolve.ts"><code>src/config/resolve.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/resolve.test.ts"><code>resolve.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#business-rules">BR-07</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/core/classify.ts"><code>src/core/classify.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/classify.test.ts"><code>classify.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/core/classify.ts"><code>src/core/classify.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/classify.test.ts"><code>classify.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#business-rules">BR-08</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/cli.ts"><code>src/cli.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/plan.ts"><code>src/commands/plan.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/cli.ts"><code>src/cli.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/plan.ts"><code>src/commands/plan.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#business-rules">BR-09</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/core/names.ts"><code>src/core/names.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/name-identity.test.ts"><code>name-identity.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/core/names.ts"><code>src/core/names.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/name-identity.test.ts"><code>name-identity.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#business-rules">BR-10</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/plan.ts"><code>src/commands/plan.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/plan.ts"><code>src/commands/plan.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#business-rules">BR-11</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/applicability.ts"><code>src/config/applicability.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/cli.ts"><code>src/cli.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/applicability.test.ts"><code>applicability.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/cli.test.ts"><code>cli.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/applicability.ts"><code>src/config/applicability.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/cli.ts"><code>src/cli.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/applicability.test.ts"><code>applicability.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/cli.test.ts"><code>cli.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#business-rules">BR-12</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/files/adapter.ts"><code>src/resources/files/adapter.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/plan.test.ts"><code>plan.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/files/adapter.ts"><code>src/resources/files/adapter.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/plan.test.ts"><code>plan.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#business-rules">BR-13</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/members.ts"><code>src/operations/members.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/cli.ts"><code>src/cli.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/name-identity.test.ts"><code>name-identity.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/members.test.ts"><code>members.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/members.ts"><code>src/operations/members.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/cli.ts"><code>src/cli.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/name-identity.test.ts"><code>name-identity.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/members.test.ts"><code>members.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#business-rules">BR-14</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/duplicates.ts"><code>src/config/duplicates.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/config-duplicates.test.ts"><code>config-duplicates.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/duplicates.ts"><code>src/config/duplicates.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/config-duplicates.test.ts"><code>config-duplicates.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#business-rules">BR-15</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/cli/selection.ts"><code>src/cli/selection.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/operation.ts"><code>src/operations/operation.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/operations.test.ts"><code>operations.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/cli/selection.ts"><code>src/cli/selection.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/operation.ts"><code>src/operations/operation.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/operations.test.ts"><code>operations.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#business-rules">BR-16</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/repository.ts"><code>src/operations/repository.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/operations.test.ts"><code>operations.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/repository.ts"><code>src/operations/repository.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/operations.test.ts"><code>operations.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#business-rules">BR-17</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/edit.ts"><code>src/commands/edit.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/edit-command.test.ts"><code>edit-command.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/edit.ts"><code>src/commands/edit.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/edit-command.test.ts"><code>edit-command.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#business-rules">BR-18</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/edit/locate.ts"><code>src/config/edit/locate.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/edit/effect.ts"><code>src/config/edit/effect.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/edit-locate.test.ts"><code>edit-locate.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/edit-effect.test.ts"><code>edit-effect.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/edit/locate.ts"><code>src/config/edit/locate.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/edit/effect.ts"><code>src/config/edit/effect.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/edit-locate.test.ts"><code>edit-locate.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/edit-effect.test.ts"><code>edit-effect.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#business-rules">BR-19</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/edit-resources.ts"><code>src/commands/edit-resources.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/edit-resources.test.ts"><code>edit-resources.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/edit-resources.ts"><code>src/commands/edit-resources.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/edit-resources.test.ts"><code>edit-resources.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-01</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/cli.ts"><code>src/cli.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/plan.ts"><code>src/commands/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/audit.ts"><code>src/commands/audit.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/inspect.ts"><code>src/commands/inspect.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/classify.ts"><code>src/commands/classify.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/permission-fixtures.test.ts"><code>permission-fixtures.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/golden-plans.test.ts"><code>golden-plans.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/read-only-commands.test.ts"><code>read-only-commands.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/config-command.test.ts"><code>config-command.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/cli.ts"><code>src/cli.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/plan.ts"><code>src/commands/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/audit.ts"><code>src/commands/audit.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/inspect.ts"><code>src/commands/inspect.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/classify.ts"><code>src/commands/classify.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/permission-fixtures.test.ts"><code>permission-fixtures.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/golden-plans.test.ts"><code>golden-plans.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/read-only-commands.test.ts"><code>read-only-commands.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/config-command.test.ts"><code>config-command.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-02</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/confirmation.ts"><code>src/commands/confirmation.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/cli-prompt.ts"><code>src/cli-prompt.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/confirmation.test.ts"><code>confirmation.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/confirmation.ts"><code>src/commands/confirmation.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/cli-prompt.ts"><code>src/cli-prompt.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/confirmation.test.ts"><code>confirmation.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-03</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/reads.ts"><code>src/resources/reads.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/sentinels.ts"><code>src/config/sentinels.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/adversarial.test.ts"><code>adversarial.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/plan.test.ts"><code>plan.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/reads.test.ts"><code>reads.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/resource-conformance.test.ts"><code>resource-conformance.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/reads.ts"><code>src/resources/reads.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/sentinels.ts"><code>src/config/sentinels.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/adversarial.test.ts"><code>adversarial.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/plan.test.ts"><code>plan.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/reads.test.ts"><code>reads.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/resource-conformance.test.ts"><code>resource-conformance.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-04</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/core/dependencies.ts"><code>src/core/dependencies.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/engine.ts"><code>src/resources/engine.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/dependencies.test.ts"><code>dependencies.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/apply.test.ts"><code>apply.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/golden-plans.test.ts"><code>golden-plans.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/core/dependencies.ts"><code>src/core/dependencies.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/engine.ts"><code>src/resources/engine.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/dependencies.test.ts"><code>dependencies.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/apply.test.ts"><code>apply.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/golden-plans.test.ts"><code>golden-plans.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-05</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/plan-artifact.ts"><code>src/config/plan-artifact.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/apply-plan.ts"><code>src/commands/apply-plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/files/adapter.ts"><code>src/resources/files/adapter.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/plan-artifact.test.ts"><code>plan-artifact.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/planning-safety.test.ts"><code>planning-safety.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/plan-artifact.ts"><code>src/config/plan-artifact.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/apply-plan.ts"><code>src/commands/apply-plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/files/adapter.ts"><code>src/resources/files/adapter.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/plan-artifact.test.ts"><code>plan-artifact.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/planning-safety.test.ts"><code>planning-safety.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-06</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/core/members.ts"><code>src/core/members.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/members.ts"><code>src/operations/members.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/access/plan.ts"><code>src/resources/access/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/teams/model.ts"><code>src/resources/teams/model.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/teams/plan.ts"><code>src/resources/teams/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/roles/model.ts"><code>src/resources/roles/model.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/roles/plan.ts"><code>src/resources/roles/plan.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/members.test.ts"><code>members.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/name-identity.test.ts"><code>name-identity.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/plan.test.ts"><code>plan.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/team-members.test.ts"><code>team-members.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/roles.test.ts"><code>roles.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/planning-safety.test.ts"><code>planning-safety.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/core/members.ts"><code>src/core/members.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/members.ts"><code>src/operations/members.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/access/plan.ts"><code>src/resources/access/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/teams/model.ts"><code>src/resources/teams/model.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/teams/plan.ts"><code>src/resources/teams/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/roles/model.ts"><code>src/resources/roles/model.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/roles/plan.ts"><code>src/resources/roles/plan.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/members.test.ts"><code>members.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/name-identity.test.ts"><code>name-identity.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/plan.test.ts"><code>plan.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/team-members.test.ts"><code>team-members.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/roles.test.ts"><code>roles.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/planning-safety.test.ts"><code>planning-safety.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-07</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/rules/rulesets.ts"><code>src/resources/rules/rulesets.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/protection/branch-model.ts"><code>src/resources/protection/branch-model.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/property-definitions/model.ts"><code>src/resources/property-definitions/model.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/preserve-unmodelled.test.ts"><code>preserve-unmodelled.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/branch-protection.test.ts"><code>branch-protection.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/truthful-reads.test.ts"><code>truthful-reads.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/rules/rulesets.ts"><code>src/resources/rules/rulesets.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/protection/branch-model.ts"><code>src/resources/protection/branch-model.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/property-definitions/model.ts"><code>src/resources/property-definitions/model.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/preserve-unmodelled.test.ts"><code>preserve-unmodelled.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/branch-protection.test.ts"><code>branch-protection.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/truthful-reads.test.ts"><code>truthful-reads.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-08</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/engine.ts"><code>src/resources/engine.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/types/repository.ts"><code>src/types/repository.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/collection-boundaries.test.ts"><code>collection-boundaries.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/organization.test.ts"><code>organization.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/teams.test.ts"><code>teams.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/team-members.test.ts"><code>team-members.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/roles.test.ts"><code>roles.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/properties.definitions.test.ts"><code>properties.definitions.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/engine.ts"><code>src/resources/engine.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/types/repository.ts"><code>src/types/repository.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/collection-boundaries.test.ts"><code>collection-boundaries.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/organization.test.ts"><code>organization.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/teams.test.ts"><code>teams.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/team-members.test.ts"><code>team-members.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/roles.test.ts"><code>roles.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/properties.definitions.test.ts"><code>properties.definitions.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-09</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/confirmation.ts"><code>src/commands/confirmation.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/confirmation.test.ts"><code>confirmation.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/confirmation.ts"><code>src/commands/confirmation.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/confirmation.test.ts"><code>confirmation.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-10</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/core/dependencies.ts"><code>src/core/dependencies.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/settings/adapter.ts"><code>src/resources/settings/adapter.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/core/dependencies.ts"><code>src/core/dependencies.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/settings/adapter.ts"><code>src/resources/settings/adapter.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-11</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/environments/plan.ts"><code>src/resources/environments/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/core/dependencies.ts"><code>src/core/dependencies.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/secrets.test.ts"><code>secrets.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/environments/plan.ts"><code>src/resources/environments/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/core/dependencies.ts"><code>src/core/dependencies.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/secrets.test.ts"><code>secrets.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-12</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/replaceable.ts"><code>src/resources/replaceable.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/links-keys.test.ts"><code>links-keys.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/replaceable.ts"><code>src/resources/replaceable.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/links-keys.test.ts"><code>links-keys.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-13</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/webhooks/apply.ts"><code>src/resources/webhooks/apply.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/webhooks.test.ts"><code>webhooks.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/webhooks/apply.ts"><code>src/resources/webhooks/apply.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/webhooks.test.ts"><code>webhooks.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-14</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/scripts/verify-source-policy.mjs"><code>scripts/verify-source-policy.mjs</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/source-policy.test.ts"><code>source-policy.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/scripts/verify-source-policy.mjs"><code>scripts/verify-source-policy.mjs</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/source-policy.test.ts"><code>source-policy.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-15</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/operation.ts"><code>src/operations/operation.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/operations.test.ts"><code>operations.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/operation.ts"><code>src/operations/operation.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/operations.test.ts"><code>operations.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-16</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/operation.ts"><code>src/operations/operation.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/runners.ts"><code>src/operations/runners.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/members.ts"><code>src/operations/members.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/operations.test.ts"><code>operations.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/members.test.ts"><code>members.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/operation.ts"><code>src/operations/operation.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/runners.ts"><code>src/operations/runners.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/members.ts"><code>src/operations/members.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/operations.test.ts"><code>operations.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/members.test.ts"><code>members.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-17</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/edit.ts"><code>src/commands/edit.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/edit/write.ts"><code>src/config/edit/write.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/edit-command.test.ts"><code>edit-command.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/edit.ts"><code>src/commands/edit.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/edit/write.ts"><code>src/config/edit/write.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/edit-command.test.ts"><code>edit-command.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-18</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/edit/text.ts"><code>src/config/edit/text.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/edit-text.test.ts"><code>edit-text.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/edit-text-property.test.ts"><code>edit-text-property.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/edit/text.ts"><code>src/config/edit/text.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/edit-text.test.ts"><code>edit-text.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/edit-text-property.test.ts"><code>edit-text-property.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-19</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/edit.ts"><code>src/commands/edit.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/edit-command.test.ts"><code>edit-command.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/edit.ts"><code>src/commands/edit.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/edit-command.test.ts"><code>edit-command.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#safety">SAF-20</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/edit/write.ts"><code>src/config/edit/write.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/source-policy.test.ts"><code>source-policy.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/edit/write.ts"><code>src/config/edit/write.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/source-policy.test.ts"><code>source-policy.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#security">SEC-01</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/credential-scan.ts"><code>src/config/credential-scan.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/credential-safety.test.ts"><code>credential-safety.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/credential-scan.ts"><code>src/config/credential-scan.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/credential-safety.test.ts"><code>credential-safety.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#security">SEC-02</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/plan-artifact.ts"><code>src/config/plan-artifact.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/credential-safety.test.ts"><code>credential-safety.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/plan-artifact.ts"><code>src/config/plan-artifact.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/credential-safety.test.ts"><code>credential-safety.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#security">SEC-03</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/report/format.ts"><code>src/report/format.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/report/io.ts"><code>src/report/io.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/printed-text.test.ts"><code>printed-text.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/adversarial.test.ts"><code>adversarial.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/report/format.ts"><code>src/report/format.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/report/io.ts"><code>src/report/io.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/printed-text.test.ts"><code>printed-text.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/adversarial.test.ts"><code>adversarial.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#security">SEC-04</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/plan-artifact.ts"><code>src/config/plan-artifact.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/plan-artifact.test.ts"><code>plan-artifact.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/plan-artifact.ts"><code>src/config/plan-artifact.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/plan-artifact.test.ts"><code>plan-artifact.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#security">SEC-05</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/resolve.ts"><code>src/config/resolve.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/files/adapter.ts"><code>src/resources/files/adapter.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/imports.test.ts"><code>imports.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/resolve.ts"><code>src/config/resolve.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/files/adapter.ts"><code>src/resources/files/adapter.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/imports.test.ts"><code>imports.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#security">SEC-06</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/transports/rest.ts"><code>src/transports/rest.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/token-checks.test.ts"><code>token-checks.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/transports/rest.ts"><code>src/transports/rest.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/token-checks.test.ts"><code>token-checks.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#security">SEC-07</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/.github/workflows/release.yml"><code>.github/workflows/release.yml</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/.github/workflows/release.yml"><code>.github/workflows/release.yml</code></a></td>
 <td>None</td>
 <td>Pipeline</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#security">SEC-08</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/transports/identity.ts"><code>src/transports/identity.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/plan-artifact.ts"><code>src/config/plan-artifact.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/app-identity.test.ts"><code>app-identity.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/transports/identity.ts"><code>src/transports/identity.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/plan-artifact.ts"><code>src/config/plan-artifact.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/app-identity.test.ts"><code>app-identity.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#security">SEC-09</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/transports/rest.ts"><code>src/transports/rest.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/transports/rest.ts"><code>src/transports/rest.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#security">SEC-10</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/core/names.ts"><code>src/core/names.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/rules/resolve.ts"><code>src/resources/rules/resolve.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/organization-actions/read.ts"><code>src/resources/organization-actions/read.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/core/names.ts"><code>src/core/names.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/rules/resolve.ts"><code>src/resources/rules/resolve.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/organization-actions/read.ts"><code>src/resources/organization-actions/read.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/security-boundaries.test.ts"><code>security-boundaries.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#security">SEC-11</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/secrets/environment.ts"><code>src/secrets/environment.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/shape.ts"><code>src/config/shape.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/secrets.test.ts"><code>secrets.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/authoring-attempts.test.ts"><code>authoring-attempts.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/secrets/environment.ts"><code>src/secrets/environment.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/shape.ts"><code>src/config/shape.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/secrets.test.ts"><code>secrets.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/authoring-attempts.test.ts"><code>authoring-attempts.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#security">SEC-12</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/secrets/redaction.ts"><code>src/secrets/redaction.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/secrets/value.ts"><code>src/secrets/value.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/secret-leaks.test.ts"><code>secret-leaks.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/secrets/redaction.ts"><code>src/secrets/redaction.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/secrets/value.ts"><code>src/secrets/value.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/secret-leaks.test.ts"><code>secret-leaks.test.ts</code></a></td>
 <td>Partial</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#security">SEC-13</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/secrets/seal.ts"><code>src/secrets/seal.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/secrets.test.ts"><code>secrets.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/secrets/seal.ts"><code>src/secrets/seal.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/secrets.test.ts"><code>secrets.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#security">SEC-14</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/deploy-keys/adapter.ts"><code>src/resources/deploy-keys/adapter.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/links-keys.test.ts"><code>links-keys.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/deploy-keys/adapter.ts"><code>src/resources/deploy-keys/adapter.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/links-keys.test.ts"><code>links-keys.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#security">SEC-15</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/webhooks.ts"><code>src/operations/webhooks.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/operations.test.ts"><code>operations.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/webhooks.ts"><code>src/operations/webhooks.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/operations.test.ts"><code>operations.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#security">SEC-16</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/workflows.ts"><code>src/operations/workflows.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/credential-scan.ts"><code>src/config/credential-scan.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/operations.test.ts"><code>operations.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/workflows.ts"><code>src/operations/workflows.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/credential-scan.ts"><code>src/config/credential-scan.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/operations.test.ts"><code>operations.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#security">SEC-17</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/edit.ts"><code>src/commands/edit.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/secrets/redaction.ts"><code>src/secrets/redaction.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/edit-command.test.ts"><code>edit-command.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/edit.ts"><code>src/commands/edit.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/secrets/redaction.ts"><code>src/secrets/redaction.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/edit-command.test.ts"><code>edit-command.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#security">SEC-18</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/yaml.ts"><code>src/config/yaml.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/config-text.test.ts"><code>config-text.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/yaml.ts"><code>src/config/yaml.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/config-text.test.ts"><code>config-text.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#reliability">REL-01</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/execute.ts"><code>src/commands/execute.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/execute.test.ts"><code>execute.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/execute.ts"><code>src/commands/execute.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/execute.test.ts"><code>execute.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#reliability">REL-02</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/engine.ts"><code>src/resources/engine.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/plan.ts"><code>src/commands/plan.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/properties.test.ts"><code>properties.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/engine.ts"><code>src/resources/engine.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/plan.ts"><code>src/commands/plan.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/properties.test.ts"><code>properties.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#reliability">REL-03</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/plan.ts"><code>src/commands/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/execute.ts"><code>src/commands/execute.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/default-values.test.ts"><code>default-values.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/golden-plans.test.ts"><code>golden-plans.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/plan.ts"><code>src/commands/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/execute.ts"><code>src/commands/execute.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/default-values.test.ts"><code>default-values.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/golden-plans.test.ts"><code>golden-plans.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#reliability">REL-04</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/execute.ts"><code>src/commands/execute.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/engine.ts"><code>src/resources/engine.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/apply.test.ts"><code>apply.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/execute.test.ts"><code>execute.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/properties.test.ts"><code>properties.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/execute.ts"><code>src/commands/execute.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/engine.ts"><code>src/resources/engine.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/apply.test.ts"><code>apply.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/execute.test.ts"><code>execute.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/properties.test.ts"><code>properties.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#reliability">REL-05</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/github/client.ts"><code>src/github/client.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/protection/read.ts"><code>src/resources/protection/read.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/environments/read.ts"><code>src/resources/environments/read.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/truthful-reads.test.ts"><code>truthful-reads.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/reads.test.ts"><code>reads.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/github/client.ts"><code>src/github/client.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/protection/read.ts"><code>src/resources/protection/read.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/environments/read.ts"><code>src/resources/environments/read.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/truthful-reads.test.ts"><code>truthful-reads.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/reads.test.ts"><code>reads.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#reliability">REL-06</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/transports/graphql.ts"><code>src/transports/graphql.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/graphql.test.ts"><code>graphql.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/transports/graphql.ts"><code>src/transports/graphql.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/graphql.test.ts"><code>graphql.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#reliability">REL-07</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/core/concurrency.ts"><code>src/core/concurrency.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/concurrency.test.ts"><code>concurrency.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/core/concurrency.ts"><code>src/core/concurrency.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/concurrency.test.ts"><code>concurrency.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#reliability">REL-08</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/transports/resilience.ts"><code>src/transports/resilience.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/resilience.test.ts"><code>resilience.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/transports/resilience.ts"><code>src/transports/resilience.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/resilience.test.ts"><code>resilience.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#reliability">REL-09</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/transports/resilience.ts"><code>src/transports/resilience.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/resilience.test.ts"><code>resilience.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/transports/resilience.ts"><code>src/transports/resilience.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/resilience.test.ts"><code>resilience.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#reliability">REL-10</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/engine.ts"><code>src/resources/engine.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/index.ts"><code>src/resources/index.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/resource-conformance.test.ts"><code>resource-conformance.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/engine.ts"><code>src/resources/engine.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/index.ts"><code>src/resources/index.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/resource-conformance.test.ts"><code>resource-conformance.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#reliability">REL-11</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/transports/resilience.ts"><code>src/transports/resilience.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/request-limit.test.ts"><code>request-limit.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/transports/resilience.ts"><code>src/transports/resilience.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/request-limit.test.ts"><code>request-limit.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#reliability">REL-12</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/github/client.ts"><code>src/github/client.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/scale.test.ts"><code>scale.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/github/client.ts"><code>src/github/client.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/scale.test.ts"><code>scale.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#usability">USA-01</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/exit-status.ts"><code>src/exit-status.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/cli-exit-codes.ts"><code>src/cli-exit-codes.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/exit-status.ts"><code>src/exit-status.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/cli-exit-codes.ts"><code>src/cli-exit-codes.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#usability">USA-02</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/cli/run.ts"><code>src/cli/run.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/types/output.ts"><code>src/types/output.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/json-output.test.ts"><code>json-output.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/cli/run.ts"><code>src/cli/run.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/types/output.ts"><code>src/types/output.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/json-output.test.ts"><code>json-output.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#usability">USA-03</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/shape.ts"><code>src/config/shape.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/resolve.ts"><code>src/config/resolve.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/multi-owner.test.ts"><code>multi-owner.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/shape.ts"><code>src/config/shape.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/resolve.ts"><code>src/config/resolve.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/multi-owner.test.ts"><code>multi-owner.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#usability">USA-04</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/cli-contract.ts"><code>src/cli-contract.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/diagnostics.ts"><code>src/resources/diagnostics.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/diagnostic-codes.test.ts"><code>diagnostic-codes.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/cli-contract.ts"><code>src/cli-contract.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/diagnostics.ts"><code>src/resources/diagnostics.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/diagnostic-codes.test.ts"><code>diagnostic-codes.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#usability">USA-05</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/cli-contract.ts"><code>src/cli-contract.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/reference-artifacts.test.ts"><code>reference-artifacts.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/cli-contract.ts"><code>src/cli-contract.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/reference-artifacts.test.ts"><code>reference-artifacts.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#usability">USA-06</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/github/client.ts"><code>src/github/client.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/discovery.test.ts"><code>discovery.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/token-checks.test.ts"><code>token-checks.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/github/client.ts"><code>src/github/client.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/discovery.test.ts"><code>discovery.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/token-checks.test.ts"><code>token-checks.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#compatibility">COM-01</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/bin/octoform.js"><code>bin/octoform.js</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/package.json"><code>package.json</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/.github/workflows/ci.yml"><code>.github/workflows/ci.yml</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/bin/octoform.js"><code>bin/octoform.js</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/package.json"><code>package.json</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/.github/workflows/ci.yml"><code>.github/workflows/ci.yml</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/exit-contract.test.ts"><code>exit-contract.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#compatibility">COM-02</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/transports/rest.ts"><code>src/transports/rest.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/api-version.test.ts"><code>api-version.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/transports/rest.ts"><code>src/transports/rest.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/api-version.test.ts"><code>api-version.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#compatibility">COM-03</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/resolve.ts"><code>src/config/resolve.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/multi-owner.test.ts"><code>multi-owner.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/resolve.ts"><code>src/config/resolve.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/multi-owner.test.ts"><code>multi-owner.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#compatibility">COM-04</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/shape.ts"><code>src/config/shape.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/config-shape.test.ts"><code>config-shape.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/shape.ts"><code>src/config/shape.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/config-shape.test.ts"><code>config-shape.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#compatibility">COM-05</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/plan-artifact.ts"><code>src/config/plan-artifact.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/plan-artifact.test.ts"><code>plan-artifact.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/plan-artifact.ts"><code>src/config/plan-artifact.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/plan-artifact.test.ts"><code>plan-artifact.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#compatibility">COM-06</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/resolve.ts"><code>src/config/resolve.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/upgrade.test.ts"><code>upgrade.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/resolve.ts"><code>src/config/resolve.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/upgrade.test.ts"><code>upgrade.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#supportability">SUP-01</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/scripts/check-github-api-drift.mjs"><code>scripts/check-github-api-drift.mjs</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/.github/workflows/api-contract-drift.yml"><code>.github/workflows/api-contract-drift.yml</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/github-api-drift.test.ts"><code>github-api-drift.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/scripts/check-github-api-drift.mjs"><code>scripts/check-github-api-drift.mjs</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/.github/workflows/api-contract-drift.yml"><code>.github/workflows/api-contract-drift.yml</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/github-api-drift.test.ts"><code>github-api-drift.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#supportability">SUP-02</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/scripts/generate-api-surface.mjs"><code>scripts/generate-api-surface.mjs</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/reference-artifacts.test.ts"><code>reference-artifacts.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/api-surface.test.ts"><code>api-surface.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/scripts/generate-api-surface.mjs"><code>scripts/generate-api-surface.mjs</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/reference-artifacts.test.ts"><code>reference-artifacts.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/api-surface.test.ts"><code>api-surface.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#supportability">SUP-03</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/core/plan.ts"><code>src/core/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/resolve.ts"><code>src/config/resolve.ts</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/no-plan-names-in-planning.test.ts"><code>no-plan-names-in-planning.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/core/plan.ts"><code>src/core/plan.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/resolve.ts"><code>src/config/resolve.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/no-plan-names-in-planning.test.ts"><code>no-plan-names-in-planning.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#supportability">SUP-04</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a></td>
 <td>None</td>
 <td>Gap</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#supportability">SUP-05</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/index.ts"><code>src/index.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/scripts/generate-api-docs.mjs"><code>scripts/generate-api-docs.mjs</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/api-docs.test.ts"><code>api-docs.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/index.ts"><code>src/index.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/scripts/generate-api-docs.mjs"><code>scripts/generate-api-docs.mjs</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/api-docs.test.ts"><code>api-docs.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 <tr>
 <td><a href="../../requirements/supplementary-specification/#supportability">SUP-06</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/scripts/release-metadata.mjs"><code>scripts/release-metadata.mjs</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/.github/workflows/release.yml"><code>.github/workflows/release.yml</code></a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/release-metadata.test.ts"><code>release-metadata.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/scripts/release-metadata.mjs"><code>scripts/release-metadata.mjs</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/.github/workflows/release.yml"><code>.github/workflows/release.yml</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/release-metadata.test.ts"><code>release-metadata.test.ts</code></a></td>
 <td>Tested</td>
 </tr>
 </tbody>
@@ -6784,7 +6784,7 @@ These points were confirmed against the real API:</p>
 </tbody>
 </table>
 <p>Before <code>0.6.0</code> was published, a
-<a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/CONTRIBUTING.md#live-test">live suite</a> ran
+<a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/CONTRIBUTING.md#live-test">live suite</a> ran
 against an organization of the free plan and one public repository. Through the commands it
 created, changed and removed a custom property, a team and its members, a role assignment,
 labels, milestones, a ruleset, branch protection, an environment and variables, and it changed

@@ -5984,84 +5984,84 @@ about it and what is left to the operator.</p>
 <td>A run ends halfway. GitHub has no transaction across requests.</td>
 <td>Every change has its own outcome; what depended on a failure is not attempted</td>
 <td>Read the outcomes and plan again. Nothing is rolled back.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/execute.test.ts"><code>execute.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/README.md"><code>README.md</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/execute.test.ts"><code>execute.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/README.md"><code>README.md</code></a></td>
 </tr>
 <tr>
 <td>RSK-02</td>
 <td>Somebody changes GitHub between the reading and the write</td>
 <td><code>apply</code> plans in the same run; <code>apply --plan</code> reads again before the first write</td>
 <td>A short interval remains, and it grows with the time spent at the prompt of <code>apply</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/apply-plan.ts"><code>src/commands/apply-plan.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/apply-plan.ts"><code>src/commands/apply-plan.ts</code></a></td>
 </tr>
 <tr>
 <td>RSK-03</td>
 <td>A saved plan is altered. It is not signed.</td>
 <td>Its checks detect a changed configuration, actor, account, version or GitHub state</td>
 <td>Protect the file. Somebody who can rewrite it can also rewrite its digests. Pass <code>--config</code>, so that it cannot choose another configuration.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/config/plan-artifact.ts"><code>src/config/plan-artifact.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/config/plan-artifact.ts"><code>src/config/plan-artifact.ts</code></a></td>
 </tr>
 <tr>
 <td>RSK-04</td>
 <td>The content of a seed file changes after the plan was reviewed</td>
 <td>A plan shows its size and digest. <code>apply</code> does not write a file that differs from the one it planned, and a saved plan is refused</td>
 <td>Review seed files in the same change as the configuration</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/files/adapter.ts"><code>src/resources/files/adapter.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/planning-safety.test.ts"><code>planning-safety.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/files/adapter.ts"><code>src/resources/files/adapter.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/planning-safety.test.ts"><code>planning-safety.test.ts</code></a></td>
 </tr>
 <tr>
 <td>RSK-05</td>
 <td><code>classify --apply</code>, <code>properties sync</code>, <code>members</code> and <code>ops</code> write outside a plan</td>
 <td>Each one shows what it would write and asks. Removing a member or a runner also needs the login of the account, or <code>--allow-destructive</code>.</td>
 <td>Read the question. In automation, <code>--yes</code> answers it for you.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/classify.ts"><code>src/commands/classify.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/properties.ts"><code>src/commands/properties.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/operation.ts"><code>src/operations/operation.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/classify.ts"><code>src/commands/classify.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/properties.ts"><code>src/commands/properties.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/operation.ts"><code>src/operations/operation.ts</code></a></td>
 </tr>
 <tr>
 <td>RSK-06</td>
 <td>An existing team moves under a parent that the same run creates, and is sent first</td>
 <td>GitHub refuses it and it is reported as failed</td>
 <td>Plan again: the parent exists the second time</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/teams/plan.ts"><code>src/resources/teams/plan.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/teams/plan.ts"><code>src/resources/teams/plan.ts</code></a></td>
 </tr>
 <tr>
 <td>RSK-07</td>
 <td>Repositories that share a property value share one request and one outcome</td>
 <td>Up to 30 repositories a request; the failure is reported for each</td>
 <td>Plan again to see what remains</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/apply.test.ts"><code>apply.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/apply.test.ts"><code>apply.test.ts</code></a></td>
 </tr>
 <tr>
 <td>RSK-08</td>
 <td>A team membership or a repository grant makes GitHub invite a person</td>
 <td>A pending invitation counts as asked, so it is not repeated</td>
 <td>Check <code>inspect members</code> for people the configuration names who are not in the organization</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/team-members.test.ts"><code>team-members.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/members.test.ts"><code>members.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/team-members.test.ts"><code>team-members.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/members.test.ts"><code>members.test.ts</code></a></td>
 </tr>
 <tr>
 <td>RSK-11</td>
 <td>An autolink or a deploy key is replaced by removing it and creating it again, because GitHub cannot update one</td>
 <td>The previous one is put back when the new one is refused</td>
 <td>It does not exist for a moment. Replace a key in use when nothing is being deployed.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/links-keys.test.ts"><code>links-keys.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/links-keys.test.ts"><code>links-keys.test.ts</code></a></td>
 </tr>
 <tr>
 <td>RSK-13</td>
 <td>Running a workflow, or sending a webhook delivery again, starts work outside GitHub's settings: a deployment, a message, a charge</td>
 <td>The question names the workflow, its ref and its inputs, or the event and the address</td>
 <td>Know what it does before you confirm. It cannot be taken back.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/operations.test.ts"><code>operations.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/operations.test.ts"><code>operations.test.ts</code></a></td>
 </tr>
 <tr>
 <td>RSK-14</td>
 <td>An interaction limit on an organization reaches every public repository, also those the configuration excludes</td>
 <td>The question says so, and the limit ends by itself</td>
 <td>Prefer the limit of one repository</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/operations/interactions.ts"><code>src/operations/interactions.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/operations/interactions.ts"><code>src/operations/interactions.ts</code></a></td>
 </tr>
 <tr>
 <td>RSK-15</td>
 <td><code>edit</code> changes the configuration file, and an imported file can serve other accounts too</td>
 <td>It shows the lines, says when the file is an import, and refuses a file outside the folder</td>
 <td>Commit the change, and validate every configuration that imports the file</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/edit.ts"><code>src/commands/edit.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/edit.ts"><code>src/commands/edit.ts</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -6082,21 +6082,21 @@ about it and what is left to the operator.</p>
 <td>Output and saved plans name private repositories, people and settings</td>
 <td>No credential is ever part of them</td>
 <td>Restrict who can read logs and files, and for how long</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/credential-safety.test.ts"><code>credential-safety.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/credential-safety.test.ts"><code>credential-safety.test.ts</code></a></td>
 </tr>
 <tr>
 <td>RSK-10</td>
 <td>A token can do more than the policy needs</td>
 <td>Missing classic scopes are named before the run</td>
 <td>Choose the narrowest token. The permissions of other token types cannot be checked in advance; a refused read says which one it was.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/transports/rest.ts"><code>src/transports/rest.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/transports/rest.ts"><code>src/transports/rest.ts</code></a></td>
 </tr>
 <tr>
 <td>RSK-12</td>
 <td>Whoever edits the configuration chooses where a secret goes</td>
 <td>Only variables that start with <code>OCTOFORM_SECRET_</code> can be sent, and the plan shows each destination</td>
 <td>Review a change of a secret like a change of access, and give the job only the values it needs</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/authoring-attempts.test.ts"><code>authoring-attempts.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/authoring-attempts.test.ts"><code>authoring-attempts.test.ts</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -6115,43 +6115,43 @@ about it and what is left to the operator.</p>
 <td>LIM-01</td>
 <td>The token of a GitHub App cannot remove or convert an organization owner, and no guard protects a person from it</td>
 <td>Review changes that take people off a team or a role. The guards protect only the account that runs Octoform, and here that is a bot.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/app-identity.test.ts"><code>app-identity.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/app-identity.test.ts"><code>app-identity.test.ts</code></a></td>
 </tr>
 <tr>
 <td>LIM-02</td>
 <td>GitHub does not say which Actions settings an enterprise or an organization fixes</td>
 <td>A setting that cannot be changed is known only when GitHub refuses it, and is then reported as blocked</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/actions.test.ts"><code>actions.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/organization-actions.test.ts"><code>organization-actions.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/actions.test.ts"><code>actions.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/organization-actions.test.ts"><code>organization-actions.test.ts</code></a></td>
 </tr>
 <tr>
 <td>LIM-03</td>
 <td>A secret team that the token cannot see looks absent</td>
 <td>A plan can propose to create a team that already exists</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/github/client.ts"><code>src/github/client.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/github/client.ts"><code>src/github/client.ts</code></a></td>
 </tr>
 <tr>
 <td>LIM-04</td>
 <td>Personal accounts have no teams, roles, organization rulesets or custom properties</td>
 <td>The declarations are reported as not applicable or blocked</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/applicability.test.ts"><code>applicability.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/applicability.test.ts"><code>applicability.test.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/end-to-end.test.ts"><code>end-to-end.test.ts</code></a></td>
 </tr>
 <tr>
 <td>LIM-05</td>
 <td><code>inspect config</code> does not say which layer a value came from</td>
 <td>Follow the <a href="../../behavior/policy-resolution/">precedence</a> by hand</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/commands/inspect.ts"><code>src/commands/inspect.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/commands/inspect.ts"><code>src/commands/inspect.ts</code></a></td>
 </tr>
 <tr>
 <td>LIM-06</td>
 <td>The <code>apply --plan</code> command is not exported to library callers</td>
 <td>An application has to read GitHub again itself before it writes a saved plan</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/index.ts"><code>src/index.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/index.ts"><code>src/index.ts</code></a></td>
 </tr>
 <tr>
 <td>LIM-08</td>
 <td>A write is not repeated after a network or server failure</td>
 <td>It may have taken effect, so it ends as a failed change. Plan again to see.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/resilience.test.ts"><code>resilience.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/resilience.test.ts"><code>resilience.test.ts</code></a></td>
 </tr>
 <tr>
 <td>LIM-09</td>
@@ -6163,49 +6163,49 @@ about it and what is left to the operator.</p>
 <td>LIM-10</td>
 <td>One person maintains the project</td>
 <td>The time to answer is not guaranteed</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/.github/SECURITY.md"><code>.github/SECURITY.md</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/.github/SECURITY.md"><code>.github/SECURITY.md</code></a></td>
 </tr>
 <tr>
 <td>LIM-11</td>
 <td>A repository renamed in a run is not found under its new name by the organization changes of the same run</td>
 <td>Rulesets, runner groups and variables that name it are blocked. Plan again after the rename.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/organization-actions.test.ts"><code>organization-actions.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/organization-actions.test.ts"><code>organization-actions.test.ts</code></a></td>
 </tr>
 <tr>
 <td>LIM-12</td>
 <td>Variables are printed in plans and kept in saved plans</td>
 <td>Never store a credential in a variable</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/actions.test.ts"><code>actions.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/actions.test.ts"><code>actions.test.ts</code></a></td>
 </tr>
 <tr>
 <td>LIM-13</td>
 <td>Deleting a team deletes its child teams on GitHub</td>
 <td>The plan warns with the names of the ones the configuration does not declare</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/teams.test.ts"><code>teams.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/teams.test.ts"><code>teams.test.ts</code></a></td>
 </tr>
 <tr>
 <td>LIM-14</td>
 <td>The guards on the account of the run do not cover every way it can lose access</td>
 <td>See <a href="../../behavior/owner-reconciliation/#the-account-the-run-uses">the account the run uses</a></td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/src/resources/account.ts"><code>src/resources/account.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/planning-safety.test.ts"><code>planning-safety.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/src/resources/account.ts"><code>src/resources/account.ts</code></a>, <a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/planning-safety.test.ts"><code>planning-safety.test.ts</code></a></td>
 </tr>
 <tr>
 <td>LIM-15</td>
 <td>A team can have access through an organization role, the enterprise or its parent team</td>
 <td><a href="../../../configuration/access/#access-that-does-not-come-from-the-repository">What the repository did not grant</a> cannot be removed there, and the change is blocked</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/planning-safety.test.ts"><code>planning-safety.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/planning-safety.test.ts"><code>planning-safety.test.ts</code></a></td>
 </tr>
 <tr>
 <td>LIM-16</td>
 <td>GitHub never returns the value of a secret</td>
 <td>A value replaced by hand is not noticed. Use <a href="../../../configuration/secrets/#rotate-a-secret"><code>updated_since</code></a> to send yours again.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/secrets.test.ts"><code>secrets.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/secrets.test.ts"><code>secrets.test.ts</code></a></td>
 </tr>
 <tr>
 <td>LIM-17</td>
 <td>GitHub keeps one date for a whole webhook</td>
 <td>Any edit after <code>updated_since</code> counts as a rotation of its secret</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/webhooks.test.ts"><code>webhooks.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/webhooks.test.ts"><code>webhooks.test.ts</code></a></td>
 </tr>
 <tr>
 <td>LIM-18</td>
@@ -6229,7 +6229,7 @@ about it and what is left to the operator.</p>
 <td>LIM-21</td>
 <td>A run uses up to 11 requests for each repository, and GitHub gives a user token 5,000 an hour</td>
 <td>When the limit is spent, the run stops: <code>plan</code> names what it could not read, and <code>apply</code> writes nothing more. Split a large account with <code>--type</code>.</td>
-<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/scale.test.ts"><code>scale.test.ts</code></a></td>
+<td><a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/scale.test.ts"><code>scale.test.ts</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -6237,8 +6237,8 @@ about it and what is left to the operator.</p>
 <p>GitHub can change its API at any time. A weekly workflow compares the reviewed
 REST and GraphQL contracts with the published ones and opens an issue when they
 differ. It reports; a person decides what to change. See
-<a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/.github/workflows/api-contract-drift.yml"><code>.github/workflows/api-contract-drift.yml</code></a> and
-<a href="https://github.com/hector-ae21/octoform/blob/v0.9.0/test/github-api-drift.test.ts"><code>github-api-drift.test.ts</code></a>.</p>
+<a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/.github/workflows/api-contract-drift.yml"><code>.github/workflows/api-contract-drift.yml</code></a> and
+<a href="https://github.com/hector-ae21/octoform/blob/v0.9.1/test/github-api-drift.test.ts"><code>github-api-drift.test.ts</code></a>.</p>
 <p>Report a vulnerability in private, as the
 <a href="../../../security/">security overview</a> explains.</p>
 
