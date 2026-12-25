@@ -49,11 +49,14 @@ An arrow to a group means that the actor reaches every use case in it.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML use-case diagram of GitHub-facing Octoform governance goals" tabindex="0" markdown>
 
-![UML use-case diagram connecting a repository operator and a change reviewer to five groups of goals: reads only, planned change, repository typing, membership, and operations](../../assets/diagrams/governance-use-cases.svg)
+![UML use-case diagram connecting a repository operator and a change reviewer to five groups of goals: reads only, among them writing a first configuration, planned change, repository typing, membership, and operations](../../assets/diagrams/governance-use-cases.svg)
 
 </div>
 
 [Open the PlantUML source](../../assets/diagrams/sources/governance-use-cases.puml)
+
+`initConfiguration()` belongs to the group that only reads, because GitHub does not change. It writes one local
+file, and it plans that file before it does.
 
 Four relationships connect planning and applying:
 
@@ -95,7 +98,7 @@ the one thing nobody saw a diff for.
 
 <div class="octoform-diagram" role="region" aria-label="Scrollable UML use-case diagram of non-interactive Octoform use" tabindex="0" markdown>
 
-![UML use-case diagram connecting an automation workflow and an integrating application to the ten use cases that run without a prompt, classifyRepositories() among them while it only proposes, and the eight that need --yes](../../assets/diagrams/automation-use-cases.svg)
+![UML use-case diagram connecting an automation workflow and an integrating application to the eleven use cases that run without a prompt, classifyRepositories() among them while it only proposes, and the eight that need --yes](../../assets/diagrams/automation-use-cases.svg)
 
 </div>
 

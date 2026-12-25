@@ -85,6 +85,9 @@ its properties, rulesets, teams and roles — does go through
 `PLAN_PRESENTED`, because a setting that reaches every repository an account
 owns should never be the one thing nobody saw a diff for.
 
+`initConfiguration()` is the only one that needs GitHub to reach `CONFIGURATION_RESOLVED`. The others work on a file that
+somebody wrote.
+
 ## Self-transitions are not idle
 
 Three transitions return to the state they left, and each says something.

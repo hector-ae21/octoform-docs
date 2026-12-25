@@ -46,7 +46,7 @@ needs:
 
 | Command | Classic scopes |
 | --- | --- |
-| `audit`, `plan`, `apply`, `classify` | `repo` |
+| `init`, `audit`, `plan`, `apply`, `classify` | `repo` |
 | `classify --apply`, `properties sync` | `repo`, `admin:org` |
 | `inspect members` | `read:org` |
 | `inspect apps`, `members`, `ops members` | `admin:org` |
@@ -118,7 +118,7 @@ environment reviewers that are teams still take Members (read).
 ### The generated permission model
 
 `permissions.json` is attached to every
-[application Release](https://github.com/hector-ae21/octoform/releases/tag/v1.0.1)
+[application Release](https://github.com/hector-ae21/octoform/releases/tag/v1.1.0)
 and states, per route and per capability, which classic scope or fine-grained
 profile it needs, and whether the route is a read or a write. It is not part of
 the npm package.

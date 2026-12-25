@@ -9,6 +9,11 @@ Begin with one reversible setting. A small policy makes the relationship
 between declared intent, observed GitHub state, and the resulting plan easy to
 inspect.
 
+!!! tip "Start from what you have"
+
+    Since `1.1.0`, [`octoform init`](../commands/init.md) writes a configuration from an account that already
+    has settings. This page writes one by hand, which shows how a policy works.
+
 ## Create `octoform.yml`
 
 ```yaml title="octoform.yml"

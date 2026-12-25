@@ -10,6 +10,7 @@ explicit commands. Start with a read-only command and narrow the account and
 repository set before introducing writes.
 
 ```text
+octoform init       --owner <login> [--repo <name>]... [--out <path>] [--include <labels|milestones>]...
 octoform audit      [--config <path>] [--owner <login>]... [--repo <name>] [--strict] [--fail-fast]
 octoform plan       [--config <path>] [--owner <login>]... [--repo <name>] [--type <type>] [--strict]
                     [--concurrency <n>] [--fail-fast] [--out <path>] [--expires-in <minutes>]
@@ -27,7 +28,7 @@ octoform classify   [--config <path>] [--owner <login>]... [--apply] [--yes] [--
 octoform properties sync [--config <path>] [--owner <login>]... [--yes] [--strict] [--fail-fast]
 octoform config validate [--config <path>]
 octoform config migrate  [--config <path>] [--write]
-octoform inspect config       [--config <path>] [--owner <login>]...
+octoform inspect config       [--config <path>] [--owner <login>]... [--repo <name>] [--type <type>]
 octoform inspect capabilities [--config <path>] [--owner <login>]... [--repo <name>] [--strict] [--fail-fast]
 octoform inspect members      [--config <path>] [--owner <login>]... [--strict] [--fail-fast]
 octoform inspect apps         [--config <path>] [--owner <login>]... [--strict] [--fail-fast]
@@ -55,6 +56,7 @@ Every command also takes `--format <text|json>`. The operations of `ops` also ta
 
 | Command | Primary purpose | Writes to GitHub |
 | --- | --- | --- |
+| [`init`](init.md) | Write a configuration from what an account already has | Never |
 | [`audit`](audit.md) | Inventory repositories and report compliance findings | Never |
 | [`plan`](plan.md) | Compare resolved policy with observed state, and optionally save the result | Never |
 | [`apply`](apply.md) | Show, confirm, and execute a plan | Yes, after asking |
@@ -63,7 +65,7 @@ Every command also takes `--format <text|json>`. The operations of `ops` also ta
 | [`properties sync`](properties-sync.md) | Synchronize the organization type property and declared values | Yes, after asking |
 | [`config validate`](config.md) | Load and report a configuration offline | Never |
 | [`config migrate`](config.md) | Convert a single-owner file to the multi-owner shape | Never |
-| [`inspect config`](inspect.md) | Print the fully resolved configuration for the selection | Never |
+| [`inspect config`](inspect.md) | Print the fully resolved configuration, or where each value of a repository comes from | Never |
 | [`inspect capabilities`](inspect.md) | Print what each selected account supports, and why | Never |
 | [`inspect members`](members.md) | Print who is in the organization, and which named people are not | Never |
 | [`inspect apps`](inspect.md#inspect-apps) | Print which GitHub Apps are installed in the organization | Never |

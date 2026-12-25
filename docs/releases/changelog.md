@@ -10,6 +10,24 @@ Each entry names the exact version that introduced a change. For a short view, s
 
 [Changes of `0.x`](changelog-0.x.md) are on a page of their own.
 
+## 1.1.0 — 2026-12-25
+
+**Applies from:** `1.1.0`  
+**Compatibility:** configurations, commands and output from `1.0` keep working.
+
+### Added
+
+- [`octoform init`](../commands/init.md) writes a configuration that declares what an account already has. The
+  plan of that file is empty.
+- [`inspect config --repo`](../commands/inspect.md#where-each-value-comes-from) shows the policy of a repository,
+  and the layer and file that decided each value.
+- The library exports `initConfig`.
+
+The [1.1.0 application Release][release-110] contains the package evidence and
+machine-readable references.
+
+[release-110]: https://github.com/hector-ae21/octoform/releases/tag/v1.1.0
+
 ## 1.0.1 — 2026-12-25
 
 **Applies from:** `1.0.1`  
