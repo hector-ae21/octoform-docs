@@ -1,6 +1,6 @@
 ---
 title: Command-line reference
-description: Choose and operate every command exposed by Octoform 0.7.
+description: Choose and operate every command exposed by Octoform 0.8.
 ---
 
 # Command-line reference
@@ -23,13 +23,23 @@ octoform config migrate  [--config <path>] [--write]
 octoform inspect config       [--config <path>] [--owner <login>]...
 octoform inspect capabilities [--config <path>] [--owner <login>]... [--repo <name>] [--strict] [--fail-fast]
 octoform inspect members      [--config <path>] [--owner <login>]... [--strict] [--fail-fast]
-octoform members invite  --user <login> [--role <role>] [--config <path>] [--owner <login>] [--yes]
-                         [--strict] [--fail-fast]
-octoform members remove  --user <login> [--config <path>] [--owner <login>] [--yes] [--strict] [--fail-fast]
-octoform members convert --user <login> [--config <path>] [--owner <login>] [--yes] [--strict] [--fail-fast]
+octoform inspect apps         [--config <path>] [--owner <login>]... [--strict] [--fail-fast]
+octoform members invite  --user <login> [--role <role>] [--config <path>] [--owner <login>] [--yes] [--strict]
+octoform members remove  --user <login> [--config <path>] [--owner <login>] [--yes] [--allow-destructive]
+                         [--strict]
+octoform members convert --user <login> [--config <path>] [--owner <login>] [--yes] [--allow-destructive]
+                         [--strict]
+octoform ops members   <invite|remove|convert|withdraw> --user <login>
+octoform ops workflow  <dispatch|enable|disable> --repo <name> --workflow <file|id> [--ref <ref>]
+                       [--input <name=value>]...
+octoform ops run       <cancel|rerun> --repo <name> --run <id> [--failed]
+octoform ops runners   <list|remove> [--repo <name>] [--runner <name>]
+octoform ops webhooks  <deliveries|redeliver> --url <address> [--repo <name>] [--delivery <id>]
+octoform ops interactions <show|limit|clear> [--repo <name>] [--to <group>] [--for <duration>]
 ```
 
-Every command also takes `--format <text|json>`.
+Every command also takes `--format <text|json>`. The operations of `ops` also take `--config`,
+`--owner`, `--strict` and, when they write, `--yes`.
 
 ## Choose a command
 
@@ -45,14 +55,16 @@ Every command also takes `--format <text|json>`.
 | [`inspect config`](inspect.md) | Print the fully resolved configuration for the selection | Never |
 | [`inspect capabilities`](inspect.md) | Print what each selected account supports, and why | Never |
 | [`inspect members`](members.md) | Print who is in the organization, and which named people are not | Never |
+| [`inspect apps`](inspect.md#inspect-apps) | Print which GitHub Apps are installed in the organization | Never |
 | [`members invite`](members.md) | Invite one person, who is emailed about it | Yes, after asking |
 | [`members remove`](members.md) | Remove one person, or withdraw their unanswered invitation | Yes, after asking |
 | [`members convert`](members.md) | Turn one member into an outside collaborator | Yes, after asking |
+| [`ops`](ops.md) | Act once on a workflow, a run, a runner, a webhook delivery, an interaction limit or a member | Yes, after asking. Its listings never |
 
 `config validate`, `config migrate`, and `inspect config` never contact GitHub
 at all. They need no token.
 
-The three `members` commands are the only writes that are not part of a plan.
+The `members` and `ops` commands write outside a plan, and `apply` never does what they do.
 Organization membership is deliberately not declarative; see
 [why these are commands and not policy](members.md#why-these-are-commands-and-not-policy).
 
@@ -62,20 +74,20 @@ Organization membership is deliberately not declarative; see
 | --- | --- | --- |
 | `--config <path>` | All | Root configuration; defaults to `octoform.yml` in the working directory. |
 | `--owner <login>` | All GitHub-facing commands, `inspect config` | Limit the run to the named account. Repeatable. A login the configuration does not declare is an error, never a silent no-op. |
-| `--repo <name>` | `audit`, `plan`, `apply`, `inspect capabilities` | Limit to one repository. Accepts a qualified `owner/name`. |
+| `--repo <name>` | `audit`, `plan`, `apply`, `inspect capabilities`, `ops` | Limit to one repository. Accepts a qualified `owner/name`. |
 | `--type <type>` | `plan`, `apply` | Limit policy evaluation to repositories with one resolved type. |
-| `--user <login>` | `members invite`, `remove`, `convert` | The one person the command is about. Required. |
+| `--user <login>` | `members`, `ops members` | The one person the command is about. Required. |
 | `--role <role>` | `members invite` | `admin`, `direct_member` or `billing_manager`. Defaults to `direct_member`. |
 | `--concurrency <n>` | `plan`, `apply` | Repositories worked on at once within an account. Defaults to `4`. |
-| `--fail-fast` | All GitHub-facing commands | [Stop at the first account that fails](#stopping-at-the-first-failure), instead of continuing through the rest. |
+| `--fail-fast` | GitHub-facing commands that can reach several accounts | [Stop at the first account that fails](#stopping-at-the-first-failure), instead of continuing through the rest. |
 | `--format <text\|json>` | All | Output format. `json` writes [one document](execution-contract.md#json-output). Defaults to `text`. |
 | `--out <path>` | `plan` | Save the reviewed plan for a later `apply --plan`. |
 | `--expires-in <minutes>` | `plan --out` | How long the saved plan stays valid. Defaults to `60`. |
 | `--plan <path>` | `apply` | Apply exactly a previously saved plan. `--config` [pins its configuration](apply.md#pin-the-configuration). Only `--yes`, `--allow-destructive`, `--concurrency` and `--format` can also accompany it. |
 | `--strict` | All GitHub-facing commands | Fail the run when [`classify.property` is declared for a personal account](inspect.md#declarations-that-do-not-apply). |
 | `--write` | `config migrate` | Update the file in place instead of previewing. |
-| `--yes`, `-y` | `apply`, `classify --apply`, `properties sync`, `members invite`, `members remove`, `members convert` | Write without asking. It does not authorize destructive changes. |
-| `--allow-destructive` | `apply` | [Authorize destructive changes](apply.md#destructive-changes). |
+| `--yes`, `-y` | `apply`, `classify --apply`, `properties sync`, `members`, `ops` | Write without asking. It does not authorize destructive changes. |
+| `--allow-destructive` | `apply`, `members remove`, `members convert`, `ops runners remove` | [Authorize destructive changes](apply.md#destructive-changes). |
 | `--apply` | `classify` | Persist proposals instead of printing them only. |
 | `--help`, `-h` | All | Print usage and exit successfully. |
 

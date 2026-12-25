@@ -41,6 +41,8 @@ Grant what the policy declares and nothing else.
 | Variables and secrets of an environment | Environments | |
 | Actions secrets of a repository | Secrets | |
 | Dependabot secrets of a repository | Dependabot secrets | |
+| Codespaces secrets of a repository | Codespaces secrets | |
+| Copilot code review and the pull request cap of a repository | Administration | |
 | Webhooks of a repository | Webhooks | |
 | Autolinks and deploy keys | Administration | |
 | GitHub Pages | Pages and Administration | |
@@ -50,10 +52,14 @@ Grant what the policy declares and nothing else.
 | Variables of the organization | | Variables |
 | Actions secrets of the organization | | Secrets |
 | Dependabot secrets of the organization | | Dependabot secrets |
+| Codespaces secrets of the organization | | Codespaces secrets |
+| Pull request cap of the organization | | Administration |
 | Webhooks of the organization | | Webhooks |
 | Security configurations and Dependabot access of the organization | | Administration |
 | Teams, their members and organization roles | | Members, Custom organization roles (read) |
 | Custom property definitions | | Custom properties (admin) |
+
+GitHub takes only a classic token for the Copilot settings of an organization.
 
 Choose *Read and write* for what Octoform applies. The token of a job that only plans
 can ask for *read*, except for organization rulesets: GitHub asks for write there even

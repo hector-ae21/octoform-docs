@@ -15,6 +15,9 @@ octoform members remove  --user example-leaver
 octoform members convert --user example-contractor
 ```
 
+The last three can also be written `octoform ops members …`, which adds
+[`withdraw`](ops.md#ops-members).
+
 All four are organizations only. A personal account has no members, no outside
 collaborators and no invitations.
 
@@ -36,11 +39,13 @@ converge on. Organization membership is not, for three reasons:
 So each command takes one login, says what it is about to do, asks, and does it
 once.
 
-!!! warning "Name the account when you declare more than one"
+!!! warning "Changed in 0.8.0"
 
-    Without `--owner`, the three write commands run for every declared account
-    in turn, asking for each. With `--yes` nothing asks. Pass `--owner`
-    whenever the configuration declares several.
+    The three write commands act on one account. When the configuration declares several, pass
+    `--owner`; without it they stop with exit `2`. Before, they ran for every declared account.
+
+    `remove` and `convert` are destructive now. You confirm them by typing the login of the
+    account, and `--yes` needs `--allow-destructive` beside it.
 
 ## `inspect members`
 
@@ -122,7 +127,7 @@ octoform members invite --user example-newcomer --role direct_member
 | --- | --- |
 | `--user <login>` | The one person. Required. |
 | `--role <role>` | `admin`, `direct_member` or `billing_manager`. Defaults to `direct_member`. |
-| `--owner <login>` | Which declared account. All of them when omitted. |
+| `--owner <login>` | Which declared account. Required when there are several. |
 | `--yes`, `-y` | Skip the confirmation |
 
 The command stops early, successfully, in two cases: the person is already a
@@ -146,8 +151,9 @@ octoform members remove --user example-leaver
 | Option | Meaning |
 | --- | --- |
 | `--user <login>` | The one person. Required. |
-| `--owner <login>` | Which declared account. All of them when omitted. |
-| `--yes`, `-y` | Skip the confirmation |
+| `--owner <login>` | Which declared account. Required when there are several. |
+| `--yes`, `-y` | Skip the confirmation. Needs `--allow-destructive` |
+| `--allow-destructive` | Authorize the removal |
 
 One endpoint removes an active member and cancels a pending invitation, so one
 command covers both states — and says which of the two it found before it asks.
@@ -211,9 +217,9 @@ where they take the form of a refused authoritative block.
 | --- | --- |
 | `0` | The change was made, or there was nothing to do |
 | `1` | The confirmation was declined; nothing was sent |
-| `2` | The command line or the configuration could not be understood, the role is not one of the three, or the account is a personal one |
+| `2` | The command line or the configuration could not be understood, several accounts are declared and none is named, the role is not one of the three, or the account is a personal one |
 | `3` | The token is missing, lacks a scope, or was rejected |
-| `4` | A guard refused it, the login does not exist or could not be read, or the person to convert is not a member |
+| `4` | A guard refused it, `--yes` was given without `--allow-destructive`, the login does not exist or could not be read, or the person to convert is not a member |
 | `5` | GitHub refused the change, or the run itself failed |
 
 ## Permissions

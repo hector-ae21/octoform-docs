@@ -38,7 +38,10 @@ fails early with a remediation message rather than partway through a run:
 | `audit`, `plan`, `apply`, `classify` | `repo` |
 | `classify --apply`, `properties sync` | `repo`, `admin:org` |
 | `inspect members` | `read:org` |
-| `members invite`, `members remove`, `members convert` | `admin:org` |
+| `inspect apps`, `members`, `ops members` | `admin:org` |
+| `ops` on a repository | `repo` |
+| `ops runners`, `ops interactions` on an organization | `admin:org` |
+| `ops webhooks` on an organization | `admin:org_hook` |
 
 `apply --plan` makes the same check as `apply`, before it compares anything with GitHub.
 `inspect capabilities` needs `repo` to see private repositories, but a missing scope does
@@ -112,7 +115,7 @@ included.
 ```json
 {
   "schemaVersion": 2,
-  "octoformVersion": "0.7.0",
+  "octoformVersion": "0.8.0",
   "command": "plan",
   "exitCode": 5,
   "owners": [
