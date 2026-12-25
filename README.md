@@ -47,8 +47,8 @@ security boundaries, and the pull-request workflow.
 Every revision merged into the default `v1.x` branch passes the complete verification suite,
 receives the next immutable editorial publication tag and GitHub Release, and
 updates the Pages path named after the Octoform `MAJOR.MINOR` line it documents.
-The exact-patch, `latest`, and `stable` redirects move only after the pushed
-Pages tree matches the generated site.
+The exact-patch redirects move only after the pushed Pages tree matches the generated site;
+`latest` and `stable` move only with the highest line. The `v0.x` branch does the same for `0.9`.
 
 ## Privacy
 
