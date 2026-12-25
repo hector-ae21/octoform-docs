@@ -34,6 +34,7 @@ These are in `error.code`, `warnings[].code` and the `code` of an audit finding.
 | `config.unknown-key` | The configuration has a key that is not declared. |
 | `config.not-applicable` | A declaration or a command does not apply to the owner. |
 | `config.legacy-owner` | The configuration uses the single "owner" form. |
+| `config.yaml-warning` | The YAML parser warns about a configuration file, which was still read. Since `0.8.1`. |
 | `config.unknown-selection` | A selector names something the run does not have. |
 
 ### Credentials

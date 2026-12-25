@@ -11,6 +11,28 @@ Each entry names the exact version that introduced a change. A page marked **Ava
 Earlier lines keep their own published documentation; the `0.4` and `0.3`
 entries below remain here as the patch index for those lines.
 
+## 0.8.1 — 2026-12-25
+
+**Applies from:** `0.8.1`  
+**Compatibility:** a valid configuration means the same as in `0.8.0`.
+
+A security fix. Update to it from any earlier version.
+
+### Security
+
+- **No message repeats the text of a configuration file.** When a YAML file had a mistake, the error or the
+  warning could show the whole line: a token written in it by accident, or characters that change what the
+  terminal displays. If that happened in a job whose log others can read, revoke the token.
+- More characters that cannot be seen are escaped when they are printed.
+
+### Fixed
+
+- An unknown YAML tag is reported as a warning of the run, with the code
+  [`config.yaml-warning`](../reference/codes.md).
+
+The [0.8.1 application Release][release-081] contains the package evidence and
+[SHA-256 manifest][checksums-081].
+
 ## 0.8.0 — 2026-12-25
 
 **Applies from:** `0.8.0`  
@@ -637,6 +659,8 @@ line instead of silently changing the `0.5` contract.
 
 [checksums-032]: https://github.com/hector-ae21/octoform/releases/download/v0.3.2/SHA256SUMS
 [checksums-052]: https://github.com/hector-ae21/octoform/releases/download/v0.5.2/SHA256SUMS
+[checksums-081]: https://github.com/hector-ae21/octoform/releases/download/v0.8.1/SHA256SUMS
+[release-081]: https://github.com/hector-ae21/octoform/releases/tag/v0.8.1
 [checksums-080]: https://github.com/hector-ae21/octoform/releases/download/v0.8.0/SHA256SUMS
 [checksums-070]: https://github.com/hector-ae21/octoform/releases/download/v0.7.0/SHA256SUMS
 [checksums-060]: https://github.com/hector-ae21/octoform/releases/download/v0.6.0/SHA256SUMS

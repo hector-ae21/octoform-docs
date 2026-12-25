@@ -7,8 +7,8 @@ description: Why Octoform changes carry what they wait for, and why a dependent 
 
 | Attribute | Value |
 | --- | --- |
-| Status | In force in `0.8.0` |
-| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.8.0/CHANGELOG.md), `0.5.0`, 2026-08-16 |
+| Status | In force in `0.8.1` |
+| First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v0.8.1/CHANGELOG.md), `0.5.0`, 2026-08-16 |
 | Decision date | Not recorded |
 | Reason | Stated in the changelog and the source comments |
 
@@ -36,6 +36,6 @@ everything else in it, and archiving comes last.
 
 ## Evidence
 
-- [`dependencies.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.8.0/test/dependencies.test.ts): "ordering puts a prerequisite before what needs it, whatever order it was planned in"; "a failed rename stops the ruleset that was going to name the new branch"
-- [`teams.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.8.0/test/teams.test.ts): "a child waits for a parent the same run is creating, and only then"
-- [`src/core/dependencies.ts`](https://github.com/hector-ae21/octoform/blob/v0.8.0/src/core/dependencies.ts)
+- [`dependencies.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.8.1/test/dependencies.test.ts): "ordering puts a prerequisite before what needs it, whatever order it was planned in"; "a failed rename stops the ruleset that was going to name the new branch"
+- [`teams.test.ts`](https://github.com/hector-ae21/octoform/blob/v0.8.1/test/teams.test.ts): "a child waits for a parent the same run is creating, and only then"
+- [`src/core/dependencies.ts`](https://github.com/hector-ae21/octoform/blob/v0.8.1/src/core/dependencies.ts)

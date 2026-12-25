@@ -58,7 +58,7 @@ defining them again.
 
 ## Where the requirements come from
 
-These requirements were recovered from the released `0.8.0` package: its source,
+These requirements were recovered from the released `0.8.1` package: its source,
 its tests, its public documents and its changelog. They describe what the product
 does. Where a reason or a date is not public, the page says that it is not
 recorded. The
