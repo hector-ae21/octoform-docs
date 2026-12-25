@@ -37,18 +37,13 @@ description: Specification of the offline use case that shows the fully resolved
 | 3 | Octoform | Prints the final resolved shape, optionally wrapped in the versioned JSON envelope |
 | 4 | Repository operator | Compares the resolved shape against what they expected to be managed |
 
-## What this use case deliberately does not answer
+## Two questions
 
-It shows the final resolved shape only. Which layer contributed each value —
-root defaults, an account's own defaults, a type, a repository entry — is not
-reported in this release, because the resolver does not track provenance per
-field.
+"What will apply?" is answered for a whole account. "Why did this win?" is answered for one repository, since
+`1.1.0`: with `--repo`, each value names the layer and the file that decided it.
 
-That limit is recorded here rather than hidden, because it changes how the use
-case is used. It answers "what will apply?" but not "why did this win?". For
-the second question, read
-[selection and precedence](../../../configuration/selection-and-precedence.md)
-and trace the layers by hand.
+It stays offline, so it does not know a type that is only stored on GitHub. The operator can give it. See
+[where each value comes from](../../../commands/inspect.md#where-each-value-comes-from).
 
 ## Why nothing is redacted
 

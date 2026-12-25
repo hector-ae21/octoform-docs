@@ -55,6 +55,8 @@ owners:
   `--repo`, or when a repository could not be read, everything stays under each repository.
 - Descriptions, visibility, topics and lists stay under each repository.
 - Archived repositories are left out.
+- [Actions policies](../configuration/actions-policies.md) are written since `1.2.0`. GitHub gives the people and apps of
+  a policy as numbers, so a policy that names them is written without its `allowed_actors`, and a comment says so.
 
 Before it writes the file, `init` plans with it. Whatever would propose a change is taken out and named in a
 comment.
