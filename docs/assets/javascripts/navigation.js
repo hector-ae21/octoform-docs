@@ -1,18 +1,43 @@
 const updateSidebars = () => {
-  for (const sidebar of document.querySelectorAll('.md-sidebar')) {
-    const primaryNavigation = sidebar.querySelector('.md-nav--primary.md-nav--lifted');
-    const activeTopLevelItem = primaryNavigation?.querySelector(
-      ':scope > .md-nav__list > .md-nav__item--active',
-    );
+  for (const sidebar of document.querySelectorAll('.md-sidebar--secondary')) {
     const links = [...sidebar.querySelectorAll('a.md-nav__link[href]')]
       .filter((link) => !link.closest('[hidden]'))
       .map((link) => link.href);
-    const sparse = activeTopLevelItem
-      ? !activeTopLevelItem.classList.contains('md-nav__item--nested')
-      : new Set(links).size <= 1;
-    sidebar.classList.toggle('site-sidebar--sparse', sparse);
+    sidebar.classList.toggle('site-sidebar--sparse', new Set(links).size <= 1);
   }
 };
+
+/* The chevrons of the navigation tree are labels of a checkbox. They are
+   announced as buttons that say whether their branch is open. */
+const describeToggle = (label) => {
+  const toggle = document.getElementById(label.htmlFor);
+  if (toggle) label.setAttribute('aria-expanded', String(toggle.checked));
+};
+
+const nameToggles = () => {
+  for (const label of document.querySelectorAll('.md-sidebar--primary label.md-nav__link[tabindex]')) {
+    const branch = document.querySelector(`[aria-labelledby="${label.id}"]`);
+    const title = branch?.querySelector(':scope > .md-nav__title')?.textContent.trim();
+    if (!title) continue;
+    label.setAttribute('role', 'button');
+    label.setAttribute('aria-label', title);
+    describeToggle(label);
+  }
+};
+
+document.addEventListener('change', (event) => {
+  if (!event.target.matches?.('.md-nav__toggle')) return;
+  for (const label of document.querySelectorAll(`label[role="button"][for="${event.target.id}"]`)) {
+    describeToggle(label);
+  }
+});
+
+/* Enter is bound by the theme; Space completes the button behaviour. */
+document.addEventListener('keydown', (event) => {
+  if (event.key !== ' ' || !event.target.matches?.('label[role="button"]')) return;
+  event.preventDefault();
+  event.target.click();
+});
 
 /* What scrolls sideways has to be reachable with the keyboard. The theme only
    does it for code blocks once they have been on screen. */
@@ -78,18 +103,26 @@ document.addEventListener('keydown', (event) => {
   input.focus();
 });
 
-/* The language menu closes on Escape and on a click outside it. */
-const closeLanguageMenu = (event) => {
-  const menu = document.querySelector('.site-lang[open]');
-  if (menu && (event.key === 'Escape' || (event.type === 'click' && !menu.contains(event.target)))) {
-    menu.open = false;
+/* The header menus close on Escape, on a click outside them and on following
+   one of their links. A click on the other menu is a click outside, so only one
+   is open at a time. */
+const closeMenus = (event) => {
+  for (const menu of document.querySelectorAll('.site-lang[open], .site-menu[open]')) {
+    if (event.type === 'keydown') {
+      if (event.key !== 'Escape') continue;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    } else if (!menu.contains(event.target) || event.target.closest('a')) {
+      menu.open = false;
+    }
   }
 };
-document.addEventListener('keydown', closeLanguageMenu);
-document.addEventListener('click', closeLanguageMenu);
+document.addEventListener('keydown', closeMenus);
+document.addEventListener('click', closeMenus);
 
 const updatePage = () => {
   updateSidebars();
+  nameToggles();
   watchVersion();
   linkDiagrams();
   updateScrollable();

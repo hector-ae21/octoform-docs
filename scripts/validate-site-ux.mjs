@@ -16,6 +16,7 @@ const HEADER_CONTROLS = [
   '.md-header__inner .site-tools :is(a[href], label, summary)',
 ].join(',');
 const PHONE_WIDTHS = [320, 360, 412, 390];
+const DOCS_MENU_WIDTH = 1220;
 const HEADER_PARTS = [
   '.md-header__inner > label',
   '.md-header__inner .site-tile',
@@ -76,9 +77,12 @@ try {
     const t = (label) => edition.labels[label] ?? label;
 
     await page.goto(url('/'), { waitUntil: 'networkidle' });
-    const tabs = await page.locator('.md-tabs__link').allTextContents();
-    const normalizedTabs = tabs.map((tab) => tab.trim()).filter(Boolean);
-    const expectedTabs = [
+    const sections = await page
+      .locator('.md-nav--primary > .md-nav__list > li')
+      .evaluateAll((items) => items.map((item) => (
+        item.querySelector(':scope > .md-nav__link .md-ellipsis')?.textContent.trim()
+      )));
+    const expectedSections = [
       'Home',
       'Get started',
       'Guides & examples',
@@ -87,49 +91,38 @@ try {
       'Security',
       'Releases',
     ];
-    if (JSON.stringify(normalizedTabs) !== JSON.stringify(expectedTabs.map(t))) {
-      throw new Error(`Unexpected primary navigation: ${normalizedTabs.join(', ')}`);
+    if (JSON.stringify(sections) !== JSON.stringify(expectedSections.map(t))) {
+      throw new Error(`Unexpected primary navigation: ${sections.join(', ')}`);
+    }
+    const menuSections = (await page.locator('.site-menu__title').allTextContents()).map((title) => title.trim());
+    if (JSON.stringify(menuSections) !== JSON.stringify(expectedSections.slice(1).map(t))) {
+      throw new Error(`Unexpected docs menu sections: ${menuSections.join(', ')}`);
     }
     if (await page.locator('.md-sidebar:visible').count()) {
       throw new Error('Home must not render an empty sidebar');
     }
-    const activeHomeTab = page.locator('.md-tabs__item--active .md-tabs__link');
-    const homeTabStyle = await activeHomeTab.evaluate((element) => {
-      const style = getComputedStyle(element);
-      const inactive = document.querySelector('.md-tabs__item:not(.md-tabs__item--active) .md-tabs__link');
-      return {
-        width: Number.parseFloat(style.borderBottomWidth),
-        color: style.borderBottomColor,
-        inactiveColor: inactive ? getComputedStyle(inactive).borderBottomColor : undefined,
-      };
-    });
-    if (
-      homeTabStyle.width < 2
-      || opacityOf(homeTabStyle.color) === 0
-      || opacityOf(homeTabStyle.inactiveColor ?? '') !== 0
-    ) {
-      throw new Error(`Only the active primary tab must be underlined: ${JSON.stringify(homeTabStyle)}`);
+    if (await page.locator('.site-menu__card--current').count()) {
+      throw new Error('No section may be marked as current on Home');
     }
-    const tabGeometry = await page.evaluate(() => {
-      const links = [...document.querySelectorAll('.md-tabs__link')];
-      return links.slice(0, -1).map((link, index) => {
-        const current = link.getBoundingClientRect();
-        const next = links[index + 1].getBoundingClientRect();
-        return next.left - current.right;
-      });
+    await page.locator('.site-menu > summary').click();
+    const cardOverlaps = await page.evaluate(() => {
+      const boxes = [...document.querySelectorAll('.site-menu__card')].map((card) => card.getBoundingClientRect());
+      return boxes.flatMap((box, index) => boxes.slice(index + 1).filter((other) => (
+        Math.min(box.right, other.right) - Math.max(box.left, other.left) > 0.5
+        && Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top) > 0.5
+      ))).length;
     });
-    if (tabGeometry.some((gap) => Math.abs(gap) > 1)) {
-      throw new Error(`Primary tabs are not contiguous: ${tabGeometry.join(', ')}`);
-    }
+    if (cardOverlaps) throw new Error(`Docs menu cards overlap ${cardOverlaps} times`);
+    await page.keyboard.press('Escape');
     const homeSpacing = await page.evaluate(() => {
-      const tabs = document.querySelector('.md-tabs');
+      const header = document.querySelector('.md-header');
       const parts = [...document.querySelectorAll('.site-hero > *')];
-      if (!tabs || !parts.length) return undefined;
+      if (!header || !parts.length) return undefined;
       return Math.min(...parts.map((part) => part.getBoundingClientRect().top))
-        - tabs.getBoundingClientRect().bottom;
+        - header.getBoundingClientRect().bottom;
     });
     if (homeSpacing === undefined || homeSpacing < 8 || homeSpacing > 80) {
-      throw new Error(`Unexpected Home spacing below primary navigation: ${homeSpacing}`);
+      throw new Error(`Unexpected Home spacing below the header: ${homeSpacing}`);
     }
 
     await page.goto(url('/getting-started/'), { waitUntil: 'networkidle' });
@@ -155,30 +148,14 @@ try {
     if (!activeSidebarShadow.includes('inset')) {
       throw new Error(`Primary sidebar active state retains an elevated title shadow: ${activeSidebarShadow}`);
     }
-    const liftedSection = page.locator(
-      '.md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > ' +
-        '.md-nav__link.md-nav__container',
-    );
-    if (await liftedSection.count()) {
-      const liftedStyle = await liftedSection.evaluate((element) => {
+    const currentRow = await page
+      .locator('.md-sidebar--primary .site-nav__section.md-nav__item--active > .md-nav__link')
+      .evaluate((element) => {
         const style = getComputedStyle(element);
-        return {
-          background: style.backgroundColor,
-          position: style.position,
-          shadow: style.boxShadow,
-        };
+        return { position: style.position, shadow: style.boxShadow };
       });
-      if (liftedStyle.shadow !== 'none') {
-        throw new Error(
-          `Lifted primary section retains Material elevation: ${JSON.stringify(liftedStyle)}`,
-        );
-      }
-      if (liftedStyle.position === 'sticky' && opacityOf(liftedStyle.background) < 1) {
-        throw new Error(
-          `Pinned primary section is not opaque, so navigation shows through it: ` +
-            JSON.stringify(liftedStyle),
-        );
-      }
+    if (currentRow.position !== 'static' || currentRow.shadow !== 'none') {
+      throw new Error(`The current section row is pinned or elevated: ${JSON.stringify(currentRow)}`);
     }
     await page.goto(url('/getting-started/first-policy/'), { waitUntil: 'networkidle' });
     const sidebarAlignment = await page.evaluate(([sectionLabel, childLabel]) => {
@@ -272,8 +249,7 @@ try {
     ];
     for (const [label, path] of securityPages) {
       await page.goto(url(path), { waitUntil: 'networkidle' });
-      const securityTab = (await page.locator('.md-tabs__item--active .md-tabs__link').textContent())?.trim();
-      if (securityTab !== t('Security')) {
+      if (await currentSection(page) !== t('Security')) {
         throw new Error(`${path} is not represented inside Security navigation`);
       }
       if (!(await page.locator('.md-sidebar--primary:visible').count())) {
@@ -298,9 +274,9 @@ try {
     }
 
     await page.goto(url('/examples/minimal/'), { waitUntil: 'networkidle' });
-    const activeTab = (await page.locator('.md-tabs__item--active .md-tabs__link').textContent())?.trim();
-    if (activeTab !== t('Guides & examples')) {
-      throw new Error(`Expected Guides & examples to be active, received ${activeTab}`);
+    const examplesSection = await currentSection(page);
+    if (examplesSection !== t('Guides & examples')) {
+      throw new Error(`Expected Guides & examples to be active, received ${examplesSection}`);
     }
     if (!(await page.locator('.md-sidebar--primary .md-nav__link--active:visible').count())) {
       throw new Error('Example page has no visible active entry in the primary sidebar');
@@ -517,8 +493,7 @@ try {
     ];
     for (const path of referencePages) {
       await page.goto(url(path), { waitUntil: 'networkidle' });
-      const section = (await page.locator('.md-tabs__item--active .md-tabs__link').textContent())?.trim();
-      if (section !== t('Reference')) throw new Error(`${path} is not represented inside Reference navigation`);
+      if (await currentSection(page) !== t('Reference')) throw new Error(`${path} is not represented inside Reference navigation`);
       const activeLinks = await page.locator('.md-sidebar--primary .md-nav__link--active:visible').count();
       if (!activeLinks) throw new Error(`${path} has no visible active reference entry`);
     }
@@ -540,8 +515,7 @@ try {
     ];
     for (const path of architecturePages) {
       await page.goto(url(path), { waitUntil: 'networkidle' });
-      const section = (await page.locator('.md-tabs__item--active .md-tabs__link').textContent())?.trim();
-      if (section !== t('Architecture')) throw new Error(`${path} is not represented inside Architecture navigation`);
+      if (await currentSection(page) !== t('Architecture')) throw new Error(`${path} is not represented inside Architecture navigation`);
       if (!(await page.locator('.site-diagram img').count())) {
         throw new Error(`${path} does not expose its architecture diagram`);
       }
@@ -638,21 +612,20 @@ try {
         if ((await page.locator('header').count()) !== 1 || (await page.locator('footer').count()) !== 1) {
           throw new Error(`${path} is missing a header or footer landmark at the ${name} viewport`);
         }
-        const tabsVisible = await page.locator('.md-tabs').isVisible();
-        if (!tabsVisible) {
-          const drawerControl = page.locator('.md-header label[for="__drawer"]');
-          if (!(await drawerControl.isVisible())) {
-            throw new Error(`${path} has no visible navigation drawer control at the ${name} viewport`);
-          }
+        const wide = width >= DOCS_MENU_WIDTH;
+        if (await page.locator('.site-menu > summary').isVisible() !== wide) {
+          throw new Error(`${path} ${wide ? 'hides' : 'exposes'} the docs menu at the ${name} viewport`);
+        }
+        const drawerControl = page.locator('.md-header label[for="__drawer"]');
+        if (await drawerControl.isVisible() === wide) {
+          throw new Error(`${path} ${wide ? 'exposes' : 'hides'} the drawer control at the ${name} viewport`);
+        }
+        if (!wide) {
           await drawerControl.click();
           if (!(await page.locator('.md-sidebar--primary').isVisible())) {
             throw new Error(`${path} navigation drawer does not open at the ${name} viewport`);
           }
           await page.keyboard.press('Escape');
-        } else {
-          if (await page.locator('.md-header label[for="__drawer"]:visible').count()) {
-            throw new Error(`${path} unexpectedly exposes a drawer control at the ${name} viewport`);
-          }
         }
       },
     };
@@ -667,14 +640,16 @@ try {
 }
 
 console.log(
-  'Validated selected navigation, uniform card grids, Security navigation, sidebar hierarchy, code actions, diagrams, header controls, both editions, and responsive layouts.',
+  'Validated the navigation tree and docs menu, uniform card grids, Security navigation, sidebar hierarchy, code actions, diagrams, header controls, both editions, and responsive layouts.',
 );
 
 /**
  * Checks on a phone, for every page, that nothing scrolls sideways, the header
  * fits every phone width without its parts overlapping, header controls are
- * large enough to touch, the footer points to the sister product, images load and both editions are named; then that no home page has a sidebar
- * and that each edition searches only its own language.
+ * large enough to touch, the footer points to the sister product, images load,
+ * both editions are named and no navigation tabs are rendered; then that no home
+ * page has a sidebar, that each edition searches only its own language and that
+ * the navigation tree and the docs menu work on its deepest page.
  *
  * @param {import('playwright').BrowserContext} context
  * @returns {Promise<void>}
@@ -703,7 +678,115 @@ async function auditLayout(context) {
       .map((result) => `${prefix}/: search offers ${result}, of another language`));
   }
   await page.close();
+  const pages = sitePages(site);
+  const homes = EDITIONS.map(({ prefix }) => `${prefix}/`);
+  for (const home of homes) {
+    const [deepest] = pages
+      .filter((path) => path !== home && path.startsWith('/es/') === (home === '/es/'))
+      .sort((one, other) => other.split('/').length - one.split('/').length);
+    if (!deepest) continue;
+    const reader = await context.newPage();
+    await reader.setViewportSize({ width: 1280, height: 800 });
+    failures.push(...await navigationFailures(reader, deepest));
+    await reader.setViewportSize({ width: 390, height: 844 });
+    await reader.goto(`${origin}${deepest}`, { waitUntil: 'networkidle' });
+    failures.push(...(await unevenSiblings(reader)).map((list) => `${deepest}: uneven drawer entries: ${list}`));
+    await reader.close();
+  }
   if (failures.length) throw new Error(`Layout failures:\n${failures.join('\n')}`);
+}
+
+/**
+ * Reads the name of the only section that the navigation tree has open as the
+ * current one.
+ *
+ * @param {import('playwright').Page} page
+ * @returns {Promise<string | undefined>}
+ */
+async function currentSection(page) {
+  const open = await page
+    .locator('.md-sidebar--primary .site-nav__section:has(> .md-nav__toggle:checked)')
+    .evaluateAll((sections) => sections.map((section) => (
+      section.classList.contains('md-nav__item--active')
+        ? section.querySelector(':scope > .md-nav__link .md-ellipsis')?.textContent.trim()
+        : undefined
+    )));
+  return open.length === 1 ? open[0] : undefined;
+}
+
+/**
+ * Finds the lists of the navigation tree whose entries do not start their text at
+ * the same left edge.
+ *
+ * @param {import('playwright').Page} page
+ * @returns {Promise<string[]>} The entries of each uneven list with their edges.
+ */
+function unevenSiblings(page) {
+  return page.evaluate(() => [...document.querySelectorAll('.md-nav--primary .md-nav__list')]
+    .map((list) => [...list.querySelectorAll(':scope > li')].flatMap((item) => {
+      const text = [...item.querySelectorAll(':scope > .md-nav__link .md-ellipsis, :scope > .md-nav__link.md-ellipsis')]
+        .find((label) => label.getBoundingClientRect().width > 0);
+      return text ? [{ name: text.textContent.trim(), left: text.getBoundingClientRect().left }] : [];
+    }))
+    .filter((entries) => entries.some(({ left }) => Math.abs(left - entries[0].left) > 0.5))
+    .map((entries) => entries.map(({ name, left }) => `${name} ${Math.round(left)}px`).join(', ')));
+}
+
+/**
+ * Checks the two ways through the documentation on a desktop page that has a
+ * navigation tree: the tree shows every top-level section with only the current
+ * one open, the current page in view and sibling entries aligned, and the docs menu opens inside the
+ * screen, lists those sections and closes with Escape.
+ *
+ * @param {import('playwright').Page} desktop
+ * @param {string} path Path of an inner page within the site.
+ * @returns {Promise<string[]>}
+ */
+async function navigationFailures(desktop, path) {
+  await desktop.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
+  const tree = await desktop.evaluate(() => {
+    const items = [...document.querySelectorAll('.md-nav--primary > .md-nav__list > li:not(.site-nav__home)')];
+    const current = [...document.querySelectorAll('.md-sidebar--primary a.md-nav__link--active')]
+      .find((link) => link.clientHeight);
+    const frame = document.querySelector('.md-sidebar--primary .md-sidebar__scrollwrap')?.getBoundingClientRect();
+    const box = current?.getBoundingClientRect();
+    return {
+      sections: items.map((item) => {
+        const row = item.querySelector(':scope > .md-nav__link');
+        return {
+          name: row?.querySelector('.md-ellipsis')?.textContent.trim() ?? '',
+          shown: Boolean(row?.checkVisibility({ visibilityProperty: true })),
+          open: Boolean(item.querySelector(':scope > .md-nav__toggle:not(#__toc):checked')),
+          current: item.classList.contains('md-nav__item--active') && item.classList.contains('md-nav__item--nested'),
+        };
+      }),
+      inView: Boolean(box && frame && box.top >= frame.top - 0.5 && box.bottom <= frame.bottom + 0.5),
+    };
+  });
+  if (!tree.sections.length) return [];
+  const failures = [];
+  for (const { name, shown, open, current } of tree.sections) {
+    if (!shown) failures.push(`${path}: the tree hides the section ${name}`);
+    if (open !== current) failures.push(`${path}: the section ${name} is ${open ? 'open' : 'closed'}`);
+  }
+  if (!tree.inView) failures.push(`${path}: the current page is not visible in the sidebar`);
+  failures.push(...(await unevenSiblings(desktop)).map((list) => `${path}: uneven entries: ${list}`));
+  const summary = desktop.locator('.site-menu > summary');
+  if (!(await summary.isVisible())) return [...failures, `${path}: no docs menu`];
+  await summary.click();
+  const listed = await desktop.locator('.site-menu__title').allInnerTexts();
+  for (const { name } of tree.sections) {
+    if (!listed.some((title) => title.trim() === name)) failures.push(`${path}: the docs menu does not list ${name}`);
+  }
+  const inside = await desktop.locator('.site-menu__panel').evaluate((panel) => {
+    const box = panel.getBoundingClientRect();
+    return box.width > 0 && box.left >= 0 && box.top >= 0 && box.right <= innerWidth && box.bottom <= innerHeight;
+  });
+  if (!inside) failures.push(`${path}: the docs menu leaves the screen`);
+  await desktop.keyboard.press('Escape');
+  const closed = await summary.evaluate((element) => !element.parentElement.open && document.activeElement === element);
+  if (!closed) failures.push(`${path}: Escape does not close the docs menu and return to it`);
+  return failures;
 }
 
 /**
@@ -787,6 +870,7 @@ async function phonePageFailures(phone, path) {
   const unwatch = watchPage(phone, path, failures);
   await phone.goto(`${origin}/${VERSION}${path}`, { waitUntil: 'networkidle' });
   failures.push(...await phoneWidthFailures(phone, path));
+  if (await phone.locator('.md-tabs').count()) failures.push(`${path}: renders navigation tabs`);
   if (!(await phone.locator(`.md-footer a[href^="${SISTER}"]`).count())) {
     failures.push(`${path}: the footer does not point to Kitsuform`);
   }

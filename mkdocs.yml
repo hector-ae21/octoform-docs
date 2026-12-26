@@ -23,9 +23,6 @@ theme:
     - content.tabs.link
     - navigation.footer
     - navigation.indexes
-    - navigation.sections
-    - navigation.tabs
-    - navigation.tabs.sticky
     - navigation.top
     - navigation.tracking
     - search.highlight
@@ -278,6 +275,13 @@ extra:
       name: Kitsuform
       platform: GitLab
       url: https://hector-ae21.github.io/kitsuform-docs/
+  section_icons:
+    getting-started: material/rocket-launch-outline
+    guides: material/compass-outline
+    reference: material/book-open-variant-outline
+    architecture: material/sitemap-outline
+    security: material/shield-lock-outline
+    releases: material/tag-outline
   version:
     provider: mike
     default: latest
