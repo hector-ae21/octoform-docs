@@ -422,7 +422,14 @@
   }
 
   .site-version .md-version__list {
+    max-width: 8.5rem;
     top: 2.2rem;
+  }
+
+  .site-version .md-version__link {
+    line-height: 1.4;
+    padding-block: 0.6rem;
+    white-space: normal;
   }
 }
 
