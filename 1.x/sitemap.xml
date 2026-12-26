@@ -1,615 +1,2145 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/behavior/configuration-loading/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/behavior/configuration-loading/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/behavior/configuration-loading/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/behavior/configuration-loading/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/behavior/owner-reconciliation/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/behavior/owner-reconciliation/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/behavior/owner-reconciliation/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/behavior/owner-reconciliation/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/behavior/plan-and-apply/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/behavior/plan-and-apply/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/behavior/plan-and-apply/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/behavior/plan-and-apply/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/behavior/policy-resolution/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/behavior/policy-resolution/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/behavior/policy-resolution/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/behavior/policy-resolution/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/behavior/repository-selection/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/behavior/repository-selection/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/behavior/repository-selection/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/behavior/repository-selection/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/behavior/state-models/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/behavior/state-models/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/behavior/state-models/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/behavior/state-models/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/decisions/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-001-omission-means-unmanaged/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-001-omission-means-unmanaged/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-001-omission-means-unmanaged/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/decisions/adr-001-omission-means-unmanaged/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-002-no-local-state/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-002-no-local-state/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-002-no-local-state/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/decisions/adr-002-no-local-state/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-003-block-what-cannot-be-proven/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-003-block-what-cannot-be-proven/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-003-block-what-cannot-be-proven/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/decisions/adr-003-block-what-cannot-be-proven/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-004-capability-from-evidence/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-004-capability-from-evidence/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-004-capability-from-evidence/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/decisions/adr-004-capability-from-evidence/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-005-bind-a-saved-plan/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-005-bind-a-saved-plan/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-005-bind-a-saved-plan/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/decisions/adr-005-bind-a-saved-plan/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-006-read-again-before-writing/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-006-read-again-before-writing/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-006-read-again-before-writing/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/decisions/adr-006-read-again-before-writing/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-007-membership-outside-the-plan/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-007-membership-outside-the-plan/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-007-membership-outside-the-plan/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/decisions/adr-007-membership-outside-the-plan/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-008-order-from-prerequisites/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-008-order-from-prerequisites/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-008-order-from-prerequisites/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/decisions/adr-008-order-from-prerequisites/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-009-graphql-only-where-needed/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-009-graphql-only-where-needed/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-009-graphql-only-where-needed/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/decisions/adr-009-graphql-only-where-needed/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-010-no-rollback-command/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-010-no-rollback-command/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-010-no-rollback-command/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/decisions/adr-010-no-rollback-command/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-011-no-ecosystem-special-cases/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-011-no-ecosystem-special-cases/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-011-no-ecosystem-special-cases/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/decisions/adr-011-no-ecosystem-special-cases/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-012-one-adapter-per-resource/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-012-one-adapter-per-resource/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-012-one-adapter-per-resource/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/decisions/adr-012-one-adapter-per-resource/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-013-operations-outside-the-plan/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-013-operations-outside-the-plan/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-013-operations-outside-the-plan/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/decisions/adr-013-operations-outside-the-plan/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-014-edit-the-file-first/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-014-edit-the-file-first/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-014-edit-the-file-first/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/decisions/adr-014-edit-the-file-first/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-015-compare-the-contract/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-015-compare-the-contract/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/decisions/adr-015-compare-the-contract/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/decisions/adr-015-compare-the-contract/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/delivery/automation-patterns/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/delivery/automation-patterns/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/delivery/automation-patterns/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/delivery/automation-patterns/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/delivery/release-pipelines/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/delivery/release-pipelines/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/delivery/release-pipelines/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/delivery/release-pipelines/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/actors-and-use-cases/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/actors-and-use-cases/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/actors-and-use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/actors-and-use-cases/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/glossary/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/glossary/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/glossary/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/glossary/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/operator-context/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/operator-context/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/operator-context/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/operator-context/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/stakeholders/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/stakeholders/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/stakeholders/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/stakeholders/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/supplementary-specification/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/supplementary-specification/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/supplementary-specification/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/supplementary-specification/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/system-context/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/system-context/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/system-context/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/system-context/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/vision/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/vision/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/vision/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/vision/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/apply-plan/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/apply-plan/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/apply-plan/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/apply-plan/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/apply-saved-plan/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/apply-saved-plan/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/apply-saved-plan/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/apply-saved-plan/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/audit-repositories/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/audit-repositories/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/audit-repositories/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/audit-repositories/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/classify-repositories/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/classify-repositories/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/classify-repositories/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/classify-repositories/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/convert-member/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/convert-member/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/convert-member/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/convert-member/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/edit-configuration/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/edit-configuration/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/edit-configuration/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/edit-configuration/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/init-configuration/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/init-configuration/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/init-configuration/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/init-configuration/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/inspect-apps/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/inspect-apps/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/inspect-apps/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/inspect-apps/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/inspect-capabilities/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/inspect-capabilities/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/inspect-capabilities/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/inspect-capabilities/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/inspect-configuration/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/inspect-configuration/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/inspect-configuration/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/inspect-configuration/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/inspect-members/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/inspect-members/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/inspect-members/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/inspect-members/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/invite-member/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/invite-member/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/invite-member/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/invite-member/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/migrate-configuration/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/migrate-configuration/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/migrate-configuration/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/migrate-configuration/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/plan-changes/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/plan-changes/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/plan-changes/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/plan-changes/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/remove-member/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/remove-member/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/remove-member/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/remove-member/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/run-operation/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/run-operation/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/run-operation/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/run-operation/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/save-plan/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/save-plan/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/save-plan/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/save-plan/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/sync-properties/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/sync-properties/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/sync-properties/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/sync-properties/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/validate-configuration/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/validate-configuration/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/requirements/use-cases/validate-configuration/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/requirements/use-cases/validate-configuration/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/software/container-view/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/software/container-view/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/software/container-view/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/software/container-view/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/software/deployment-view/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/software/deployment-view/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/software/deployment-view/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/software/deployment-view/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/software/domain-model/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/software/domain-model/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/software/domain-model/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/software/domain-model/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/software/runtime-components/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/software/runtime-components/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/software/runtime-components/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/software/runtime-components/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/software/use-case-realizations/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/software/use-case-realizations/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/software/use-case-realizations/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/software/use-case-realizations/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/trust/trust-and-data-flow/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/trust/trust-and-data-flow/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/trust/trust-and-data-flow/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/trust/trust-and-data-flow/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/verification/risks-and-limits/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/verification/risks-and-limits/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/verification/risks-and-limits/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/verification/risks-and-limits/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/verification/traceability-matrix/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/architecture/verification/traceability-matrix/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/architecture/verification/traceability-matrix/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/architecture/verification/traceability-matrix/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/automation/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/automation/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/automation/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/automation/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/automation/drift-report/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/automation/drift-report/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/automation/drift-report/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/automation/drift-report/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/automation/github-app/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/automation/github-app/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/automation/github-app/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/automation/github-app/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/automation/octoform-action/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/automation/octoform-action/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/automation/octoform-action/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/automation/octoform-action/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/automation/reviewed-apply/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/automation/reviewed-apply/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/automation/reviewed-apply/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/automation/reviewed-apply/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/automation/validate-policy/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/automation/validate-policy/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/automation/validate-policy/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/automation/validate-policy/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/commands/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/commands/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/apply/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/apply/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/commands/apply/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/commands/apply/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/audit/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/audit/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/commands/audit/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/commands/audit/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/classify/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/classify/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/commands/classify/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/commands/classify/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/config/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/config/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/commands/config/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/commands/config/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/edit/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/edit/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/commands/edit/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/commands/edit/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/execution-contract/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/execution-contract/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/commands/execution-contract/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/commands/execution-contract/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/init/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/init/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/commands/init/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/commands/init/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/inspect/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/inspect/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/commands/inspect/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/commands/inspect/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/members/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/members/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/commands/members/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/commands/members/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/ops/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/ops/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/commands/ops/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/commands/ops/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/plan/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/plan/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/commands/plan/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/commands/plan/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/properties-sync/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/commands/properties-sync/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/commands/properties-sync/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/commands/properties-sync/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/concepts/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/concepts/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/concepts/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/concepts/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/access/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/access/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/access/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/access/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/actions-policies/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/actions-policies/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/actions-policies/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/actions-policies/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/actions/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/actions/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/actions/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/actions/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/autolinks/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/autolinks/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/autolinks/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/autolinks/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/branch-protection/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/branch-protection/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/branch-protection/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/branch-protection/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/branches-and-rulesets/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/branches-and-rulesets/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/branches-and-rulesets/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/branches-and-rulesets/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/classification-and-audit/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/classification-and-audit/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/classification-and-audit/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/classification-and-audit/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/collections/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/collections/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/collections/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/collections/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/copilot/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/copilot/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/copilot/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/copilot/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/custom-properties/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/custom-properties/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/custom-properties/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/custom-properties/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/dependabot/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/dependabot/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/dependabot/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/dependabot/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/deploy-keys/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/deploy-keys/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/deploy-keys/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/deploy-keys/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/document-composition/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/document-composition/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/document-composition/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/document-composition/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/environments/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/environments/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/environments/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/environments/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/files/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/files/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/files/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/files/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/interactions/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/interactions/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/interactions/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/interactions/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/organization-actions/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/organization-actions/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/organization-actions/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/organization-actions/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/organization-rulesets/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/organization-rulesets/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/organization-rulesets/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/organization-rulesets/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/organization-security/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/organization-security/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/organization-security/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/organization-security/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/organization/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/organization/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/organization/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/organization/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/pages/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/pages/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/pages/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/pages/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/repository-settings/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/repository-settings/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/repository-settings/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/repository-settings/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/roles/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/roles/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/roles/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/roles/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/ruleset-rules/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/ruleset-rules/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/ruleset-rules/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/ruleset-rules/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/secrets/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/secrets/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/secrets/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/secrets/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/security-settings/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/security-settings/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/security-settings/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/security-settings/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/selection-and-precedence/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/selection-and-precedence/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/selection-and-precedence/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/selection-and-precedence/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/teams/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/teams/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/teams/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/teams/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/webhooks/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/configuration/webhooks/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/configuration/webhooks/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/configuration/webhooks/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/contributing/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/contributing/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/contributing/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/contributing/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/examples/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/examples/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/audit-only/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/audit-only/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/examples/audit-only/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/examples/audit-only/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/branch-patterns/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/branch-patterns/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/examples/branch-patterns/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/examples/branch-patterns/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/minimal/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/minimal/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/examples/minimal/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/examples/minimal/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/multi-owner/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/multi-owner/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/examples/multi-owner/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/examples/multi-owner/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/organization/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/organization/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/examples/organization/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/examples/organization/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/personal-account/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/personal-account/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/examples/personal-account/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/examples/personal-account/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/reviewed-plan/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/reviewed-plan/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/examples/reviewed-plan/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/examples/reviewed-plan/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/scheduled-audit/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/scheduled-audit/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/examples/scheduled-audit/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/examples/scheduled-audit/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/shared-presets/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/shared-presets/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/examples/shared-presets/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/examples/shared-presets/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/teams-and-access/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/examples/teams-and-access/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/examples/teams-and-access/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/examples/teams-and-access/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/getting-started/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/getting-started/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/getting-started/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/getting-started/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/getting-started/authentication/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/getting-started/authentication/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/getting-started/authentication/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/getting-started/authentication/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/getting-started/first-plan/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/getting-started/first-plan/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/getting-started/first-plan/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/getting-started/first-plan/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/getting-started/first-policy/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/getting-started/first-policy/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/getting-started/first-policy/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/getting-started/first-policy/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/getting-started/installation/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/getting-started/installation/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/getting-started/installation/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/getting-started/installation/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/getting-started/safe-apply/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/getting-started/safe-apply/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/getting-started/safe-apply/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/getting-started/safe-apply/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/guides/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/guides/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/guides/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/guides/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/guides/multi-account/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/guides/multi-account/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/guides/multi-account/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/guides/multi-account/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/guides/organization-governance/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/guides/organization-governance/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/guides/organization-governance/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/guides/organization-governance/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/guides/plan-and-apply/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/guides/plan-and-apply/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/guides/plan-and-apply/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/guides/plan-and-apply/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/guides/test-organization/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/guides/test-organization/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/guides/test-organization/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/guides/test-organization/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/reference/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/reference/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/reference/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/reference/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/reference/codes/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/reference/codes/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/reference/codes/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/reference/codes/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/reference/github-api-surface/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/reference/github-api-surface/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/reference/github-api-surface/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/reference/github-api-surface/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/reference/v0.3.1-baseline/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/reference/v0.3.1-baseline/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/reference/v0.3.1-baseline/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/reference/v0.3.1-baseline/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/releases/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/releases/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/releases/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/releases/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/releases/changelog-0.x/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/releases/changelog-0.x/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/releases/changelog-0.x/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/releases/changelog-0.x/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/releases/changelog/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/releases/changelog/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/releases/changelog/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/releases/changelog/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/releases/compatibility/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/releases/compatibility/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/releases/compatibility/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/releases/compatibility/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/releases/publication/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/releases/publication/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/releases/publication/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/releases/publication/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/releases/updating-0.x/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/releases/updating-0.x/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/releases/updating-0.x/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/releases/updating-0.x/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/releases/updating/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/releases/updating/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/releases/updating/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/releases/updating/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/releases/versioning/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/releases/versioning/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/releases/versioning/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/releases/versioning/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/security/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/security/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/security/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/security/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/security/credentials-and-permissions/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/security/credentials-and-permissions/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/security/credentials-and-permissions/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/security/credentials-and-permissions/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/security/incidents-and-recovery/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/security/incidents-and-recovery/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/security/incidents-and-recovery/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/security/incidents-and-recovery/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/security/secure-automation/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/security/secure-automation/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/security/secure-automation/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/security/secure-automation/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/security/trust-and-data/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/security/trust-and-data/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/security/trust-and-data/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/security/trust-and-data/"/>
     </url>
     <url>
-         <loc>https://hector-ae21.github.io/octoform-docs/1.x/troubleshooting/</loc>
-         <lastmod>2026-12-26</lastmod>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/troubleshooting/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/troubleshooting/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/troubleshooting/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/behavior/configuration-loading/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/behavior/configuration-loading/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/behavior/configuration-loading/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/behavior/owner-reconciliation/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/behavior/owner-reconciliation/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/behavior/owner-reconciliation/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/behavior/plan-and-apply/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/behavior/plan-and-apply/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/behavior/plan-and-apply/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/behavior/policy-resolution/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/behavior/policy-resolution/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/behavior/policy-resolution/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/behavior/repository-selection/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/behavior/repository-selection/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/behavior/repository-selection/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/behavior/state-models/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/behavior/state-models/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/behavior/state-models/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/decisions/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-001-omission-means-unmanaged/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-001-omission-means-unmanaged/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/decisions/adr-001-omission-means-unmanaged/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-002-no-local-state/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-002-no-local-state/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/decisions/adr-002-no-local-state/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-003-block-what-cannot-be-proven/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-003-block-what-cannot-be-proven/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/decisions/adr-003-block-what-cannot-be-proven/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-004-capability-from-evidence/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-004-capability-from-evidence/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/decisions/adr-004-capability-from-evidence/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-005-bind-a-saved-plan/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-005-bind-a-saved-plan/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/decisions/adr-005-bind-a-saved-plan/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-006-read-again-before-writing/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-006-read-again-before-writing/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/decisions/adr-006-read-again-before-writing/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-007-membership-outside-the-plan/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-007-membership-outside-the-plan/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/decisions/adr-007-membership-outside-the-plan/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-008-order-from-prerequisites/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-008-order-from-prerequisites/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/decisions/adr-008-order-from-prerequisites/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-009-graphql-only-where-needed/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-009-graphql-only-where-needed/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/decisions/adr-009-graphql-only-where-needed/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-010-no-rollback-command/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-010-no-rollback-command/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/decisions/adr-010-no-rollback-command/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-011-no-ecosystem-special-cases/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-011-no-ecosystem-special-cases/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/decisions/adr-011-no-ecosystem-special-cases/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-012-one-adapter-per-resource/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-012-one-adapter-per-resource/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/decisions/adr-012-one-adapter-per-resource/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-013-operations-outside-the-plan/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-013-operations-outside-the-plan/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/decisions/adr-013-operations-outside-the-plan/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-014-edit-the-file-first/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-014-edit-the-file-first/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/decisions/adr-014-edit-the-file-first/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-015-compare-the-contract/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/decisions/adr-015-compare-the-contract/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/decisions/adr-015-compare-the-contract/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/delivery/automation-patterns/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/delivery/automation-patterns/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/delivery/automation-patterns/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/delivery/release-pipelines/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/delivery/release-pipelines/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/delivery/release-pipelines/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/actors-and-use-cases/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/actors-and-use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/actors-and-use-cases/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/glossary/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/glossary/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/glossary/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/operator-context/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/operator-context/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/operator-context/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/stakeholders/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/stakeholders/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/stakeholders/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/supplementary-specification/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/supplementary-specification/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/supplementary-specification/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/system-context/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/system-context/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/system-context/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/vision/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/vision/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/vision/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/apply-plan/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/apply-plan/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/apply-plan/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/apply-saved-plan/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/apply-saved-plan/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/apply-saved-plan/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/audit-repositories/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/audit-repositories/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/audit-repositories/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/classify-repositories/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/classify-repositories/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/classify-repositories/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/convert-member/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/convert-member/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/convert-member/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/edit-configuration/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/edit-configuration/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/edit-configuration/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/init-configuration/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/init-configuration/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/init-configuration/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/inspect-apps/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/inspect-apps/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/inspect-apps/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/inspect-capabilities/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/inspect-capabilities/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/inspect-capabilities/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/inspect-configuration/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/inspect-configuration/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/inspect-configuration/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/inspect-members/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/inspect-members/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/inspect-members/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/invite-member/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/invite-member/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/invite-member/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/migrate-configuration/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/migrate-configuration/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/migrate-configuration/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/plan-changes/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/plan-changes/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/plan-changes/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/remove-member/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/remove-member/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/remove-member/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/run-operation/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/run-operation/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/run-operation/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/save-plan/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/save-plan/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/save-plan/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/sync-properties/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/sync-properties/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/sync-properties/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/validate-configuration/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/requirements/use-cases/validate-configuration/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/requirements/use-cases/validate-configuration/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/software/container-view/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/software/container-view/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/software/container-view/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/software/deployment-view/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/software/deployment-view/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/software/deployment-view/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/software/domain-model/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/software/domain-model/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/software/domain-model/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/software/runtime-components/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/software/runtime-components/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/software/runtime-components/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/software/use-case-realizations/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/software/use-case-realizations/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/software/use-case-realizations/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/trust/trust-and-data-flow/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/trust/trust-and-data-flow/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/trust/trust-and-data-flow/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/verification/risks-and-limits/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/verification/risks-and-limits/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/verification/risks-and-limits/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/verification/traceability-matrix/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/architecture/verification/traceability-matrix/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xarchitecture/verification/traceability-matrix/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/automation/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/automation/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xautomation/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/automation/drift-report/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/automation/drift-report/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xautomation/drift-report/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/automation/github-app/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/automation/github-app/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xautomation/github-app/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/automation/octoform-action/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/automation/octoform-action/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xautomation/octoform-action/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/automation/reviewed-apply/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/automation/reviewed-apply/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xautomation/reviewed-apply/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/automation/validate-policy/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/automation/validate-policy/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xautomation/validate-policy/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/commands/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/commands/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xcommands/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/commands/apply/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/commands/apply/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xcommands/apply/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/commands/audit/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/commands/audit/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xcommands/audit/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/commands/classify/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/commands/classify/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xcommands/classify/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/commands/config/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/commands/config/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xcommands/config/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/commands/edit/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/commands/edit/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xcommands/edit/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/commands/execution-contract/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/commands/execution-contract/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xcommands/execution-contract/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/commands/init/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/commands/init/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xcommands/init/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/commands/inspect/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/commands/inspect/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xcommands/inspect/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/commands/members/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/commands/members/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xcommands/members/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/commands/ops/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/commands/ops/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xcommands/ops/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/commands/plan/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/commands/plan/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xcommands/plan/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/commands/properties-sync/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/commands/properties-sync/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xcommands/properties-sync/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/concepts/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/concepts/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconcepts/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/access/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/access/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/access/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/actions-policies/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/actions-policies/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/actions-policies/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/actions/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/actions/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/actions/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/autolinks/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/autolinks/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/autolinks/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/branch-protection/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/branch-protection/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/branch-protection/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/branches-and-rulesets/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/branches-and-rulesets/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/branches-and-rulesets/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/classification-and-audit/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/classification-and-audit/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/classification-and-audit/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/collections/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/collections/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/collections/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/copilot/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/copilot/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/copilot/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/custom-properties/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/custom-properties/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/custom-properties/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/dependabot/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/dependabot/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/dependabot/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/deploy-keys/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/deploy-keys/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/deploy-keys/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/document-composition/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/document-composition/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/document-composition/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/environments/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/environments/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/environments/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/files/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/files/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/files/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/interactions/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/interactions/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/interactions/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/organization-actions/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/organization-actions/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/organization-actions/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/organization-rulesets/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/organization-rulesets/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/organization-rulesets/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/organization-security/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/organization-security/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/organization-security/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/organization/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/organization/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/organization/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/pages/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/pages/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/pages/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/repository-settings/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/repository-settings/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/repository-settings/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/roles/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/roles/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/roles/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/ruleset-rules/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/ruleset-rules/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/ruleset-rules/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/secrets/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/secrets/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/secrets/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/security-settings/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/security-settings/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/security-settings/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/selection-and-precedence/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/selection-and-precedence/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/selection-and-precedence/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/teams/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/teams/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/teams/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/webhooks/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/configuration/webhooks/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xconfiguration/webhooks/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/contributing/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/contributing/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xcontributing/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/examples/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/examples/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xexamples/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/examples/audit-only/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/examples/audit-only/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xexamples/audit-only/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/examples/branch-patterns/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/examples/branch-patterns/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xexamples/branch-patterns/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/examples/minimal/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/examples/minimal/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xexamples/minimal/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/examples/multi-owner/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/examples/multi-owner/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xexamples/multi-owner/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/examples/organization/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/examples/organization/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xexamples/organization/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/examples/personal-account/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/examples/personal-account/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xexamples/personal-account/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/examples/reviewed-plan/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/examples/reviewed-plan/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xexamples/reviewed-plan/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/examples/scheduled-audit/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/examples/scheduled-audit/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xexamples/scheduled-audit/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/examples/shared-presets/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/examples/shared-presets/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xexamples/shared-presets/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/examples/teams-and-access/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/examples/teams-and-access/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xexamples/teams-and-access/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/getting-started/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/getting-started/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xgetting-started/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/getting-started/authentication/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/getting-started/authentication/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xgetting-started/authentication/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/getting-started/first-plan/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/getting-started/first-plan/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xgetting-started/first-plan/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/getting-started/first-policy/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/getting-started/first-policy/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xgetting-started/first-policy/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/getting-started/installation/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/getting-started/installation/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xgetting-started/installation/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/getting-started/safe-apply/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/getting-started/safe-apply/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xgetting-started/safe-apply/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/guides/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/guides/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xguides/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/guides/multi-account/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/guides/multi-account/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xguides/multi-account/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/guides/organization-governance/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/guides/organization-governance/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xguides/organization-governance/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/guides/plan-and-apply/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/guides/plan-and-apply/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xguides/plan-and-apply/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/guides/test-organization/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/guides/test-organization/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xguides/test-organization/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/reference/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/reference/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xreference/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/reference/codes/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/reference/codes/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xreference/codes/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/reference/github-api-surface/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/reference/github-api-surface/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xreference/github-api-surface/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/reference/v0.3.1-baseline/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/reference/v0.3.1-baseline/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xreference/v0.3.1-baseline/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/releases/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/releases/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xreleases/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/releases/changelog-0.x/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/releases/changelog-0.x/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xreleases/changelog-0.x/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/releases/changelog/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/releases/changelog/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xreleases/changelog/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/releases/compatibility/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/releases/compatibility/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xreleases/compatibility/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/releases/publication/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/releases/publication/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xreleases/publication/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/releases/updating-0.x/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/releases/updating-0.x/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xreleases/updating-0.x/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/releases/updating/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/releases/updating/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xreleases/updating/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/releases/versioning/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/releases/versioning/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xreleases/versioning/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/security/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/security/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xsecurity/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/security/credentials-and-permissions/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/security/credentials-and-permissions/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xsecurity/credentials-and-permissions/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/security/incidents-and-recovery/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/security/incidents-and-recovery/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xsecurity/incidents-and-recovery/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/security/secure-automation/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/security/secure-automation/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xsecurity/secure-automation/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/security/trust-and-data/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/security/trust-and-data/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xsecurity/trust-and-data/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/troubleshooting/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/troubleshooting/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xtroubleshooting/"/>
     </url>
 </urlset>
