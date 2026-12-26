@@ -1,0 +1,57 @@
+{% from "partials/strings.html" import t with context %}
+{% set product = config.extra.product %}
+{% set home = nav.homepage.url | url %}
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid site-head" aria-label="{{ lang.t('header') }}">
+    <label class="md-header__button md-icon site-iconbtn site-drawer" for="__drawer">
+      {% include ".icons/material/menu.svg" %}
+    </label>
+    <a class="site-brand" href="{{ home }}" data-md-component="logo">
+      <span class="site-tile"><img src="{{ config.theme.logo | url }}" alt=""></span>
+      <span class="site-wordmark">
+        <b>{{ config.site_name }}</b>
+        <small>{{ t.by }} {{ config.extra.author.name }}</small>
+      </span>
+    </a>
+    <div class="md-header__topic site-version"></div>
+    <div class="site-head__search">
+      {% if "material/search" in config.plugins %}
+        <label class="md-header__button md-icon site-iconbtn site-search-open" for="__search">
+          {% include ".icons/material/magnify.svg" %}
+        </label>
+        {% include "partials/search.html" %}
+      {% endif %}
+    </div>
+    <div class="site-tools">
+      {% if config.extra.alternate %}
+        <details class="site-lang">
+          <summary aria-label="{{ t.language }}: {{ config.theme.language | upper }}">
+            {% include ".icons/material/translate.svg" %}
+            <span aria-hidden="true">{{ config.theme.language | upper }}</span>
+          </summary>
+          <ul>
+            {% for alt in config.extra.alternate %}
+              <li>
+                <a href="{{ alt.link | url }}" hreflang="{{ alt.lang }}" lang="{{ alt.lang }}" {% if alt.lang == config.theme.language %}aria-current="true"{% endif %}>{{ alt.name }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </details>
+      {% endif %}
+      {% include "partials/palette.html" %}
+      {% include "partials/javascripts/palette.html" %}
+      {% if config.extra.funding and config.extra.funding.url %}
+        <a class="site-iconbtn site-heart site-wide" href="{{ config.extra.funding.url }}" rel="noopener" aria-label="{{ t.support_link }}" title="{{ t.support_link }}">
+          {% include ".icons/material/heart.svg" %}
+        </a>
+      {% endif %}
+      <a class="site-iconbtn site-wide" href="{{ product.npm }}" aria-label="{{ t.npm }}" title="{{ t.npm }}">
+        {% include ".icons/fontawesome/brands/npm.svg" %}
+      </a>
+      <a class="site-iconbtn site-wide" href="{{ product.source }}" aria-label="GitHub" title="GitHub">
+        {% include ".icons/fontawesome/brands/github.svg" %}
+      </a>
+    </div>
+  </nav>
+  {% include "partials/tabs.html" %}
+</header>

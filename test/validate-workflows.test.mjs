@@ -156,7 +156,7 @@ test('rejects pull_request_target in every form of on', () => {
 });
 
 test('accepts the example workflows', () => {
-  const directory = 'docs/examples/files/workflows';
+  const directory = 'docs/en/examples/files/workflows';
   const files = new Map(
     readdirSync(directory)
       .filter((name) => name.endsWith('.yml'))

@@ -34,7 +34,7 @@ async function main() {
   const applicationVersion = process.argv[3];
   const [packageJson, releasePage] = await Promise.all([
     readFile(resolve(root, 'package.json'), 'utf8'),
-    readFile(resolve(root, 'docs/releases/index.md'), 'utf8'),
+    readFile(resolve(root, 'docs/en/releases/index.md'), 'utf8'),
   ]);
   validateReleaseIdentity({ publicationVersion, applicationVersion, packageJson, releasePage });
   console.log(

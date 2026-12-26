@@ -49,11 +49,18 @@ receives the next immutable editorial publication tag and GitHub Release, and
 updates the edition of its major version in place. Exact versions redirect to their
 edition; `latest` and `stable` move only with the highest one.
 
+## Languages
+
+The English pages are under `docs/en/` and publish at the root of the edition.
+The Spanish pages are under `docs/es/`, with the same file names, and publish
+under `es/`. A page without a translation is shown in English with a notice.
+
 ## Privacy
 
 The site has no analytics, advertising, cookie banner, remote font request, or
-third-party diagram renderer. Fonts use the reader's system stack and PlantUML
-diagrams are rendered locally to static SVG during verification.
+third-party diagram renderer. The fonts are served by the site itself, as listed
+in the [third-party notices](THIRD_PARTY_NOTICES.md), and PlantUML diagrams are
+rendered locally to static SVG during verification.
 
 ## License
 

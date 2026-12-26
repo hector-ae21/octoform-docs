@@ -76,9 +76,10 @@ async function main() {
   }
 
   const docs = resolve(root, 'docs');
-  const changelogs = ['changelog.md', 'changelog-0.x.md'].map((name) => resolve(docs, 'releases', name));
+  const changelogs = ['en', 'es'].flatMap((language) =>
+    ['changelog.md', 'changelog-0.x.md'].map((name) => resolve(docs, language, 'releases', name)));
   const pages = new Map();
-  const workflows = resolve(docs, 'examples/files/workflows');
+  const workflows = resolve(docs, 'en/examples/files/workflows');
   const sources = [
     ...(await filesEndingIn(docs, '.md')),
     ...(await filesEndingIn(workflows, '.yml')),

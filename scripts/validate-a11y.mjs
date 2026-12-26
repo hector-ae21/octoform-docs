@@ -4,6 +4,7 @@ import { dirname, extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
+import { inParallel } from './site.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const site = resolve(root, 'site');
@@ -67,25 +68,29 @@ try {
     ['mobile', { width: 390, height: 844 }, mobilePaths],
   ];
   for (const [name, viewport, scenarioPaths] of scenarios) {
-    const context = await browser.newContext({ viewport });
-    const page = await context.newPage();
-    for (const path of scenarioPaths) {
-      await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
-      const result = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-        .analyze();
-      scanCount += 1;
-      for (const violation of result.violations) {
-        for (const node of violation.nodes) {
-          violations.push(
-            `${name} ${path}: ${violation.id} (${violation.impact ?? 'unknown'}) ${violation.help}\n` +
-              `  target: ${node.target.join(' ')}\n` +
-              `  ${node.failureSummary ?? node.html}`,
-          );
-        }
-      }
+    const translated = scenarioPaths.flatMap((path) => [path, `/es${path}`]);
+    for (const colorScheme of ['light', 'dark']) {
+      const found = await inParallel(translated, async () => {
+        const context = await browser.newContext({ viewport, colorScheme, reducedMotion: 'reduce' });
+        const page = await context.newPage();
+        return {
+          visit: async (path) => {
+            const response = await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
+            if (!response?.ok()) return [`${name} ${colorScheme} ${path}: the page does not load`];
+            const result = await new AxeBuilder({ page })
+              .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+              .analyze();
+            return result.violations.flatMap((violation) => violation.nodes.map((node) =>
+              `${name} ${colorScheme} ${path}: ${violation.id} (${violation.impact ?? 'unknown'}) ${violation.help}\n` +
+                `  target: ${node.target.join(' ')}\n` +
+                `  ${node.failureSummary ?? node.html}`));
+          },
+          close: () => context.close(),
+        };
+      });
+      scanCount += found.length;
+      violations.push(...found.flat());
     }
-    await context.close();
   }
 } finally {
   await browser.close();

@@ -21,8 +21,8 @@ theme:
     - content.code.annotate
     - content.code.copy
     - content.tabs.link
+    - navigation.footer
     - navigation.indexes
-    - navigation.instant
     - navigation.sections
     - navigation.tabs
     - navigation.tabs.sticky
@@ -50,8 +50,172 @@ theme:
 
 plugins:
   - privacy
-  - search:
-      lang: en
+  - search
+  - i18n:
+      docs_structure: folder
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: es
+          name: Español
+          build: true
+          site_description: Gobernanza declarativa de organizaciones y repositorios de GitHub con plan y apply
+          nav_translations:
+            "Home": "Inicio"
+            "Get started": "Primeros pasos"
+            "Get started overview": "Introducción"
+            "Install Octoform": "Instalar Octoform"
+            "Authenticate safely": "Autenticarse de forma segura"
+            "Write the first policy": "Escribir la primera política"
+            "Produce the first plan": "Generar el primer plan"
+            "Apply and verify": "Aplicar y verificar"
+            "Core concepts": "Conceptos básicos"
+            "Guides & examples": "Guías y ejemplos"
+            "Guides overview": "Introducción a las guías"
+            "Plan and apply": "Plan y apply"
+            "Govern the organization": "Gobernar la organización"
+            "Verify against a test organization": "Verificar con una organización de pruebas"
+            "Several accounts": "Varias cuentas"
+            "CI/CD automation": "Automatización de CI/CD"
+            "Automation overview": "Introducción a la automatización"
+            "Set up a GitHub App": "Configurar una GitHub App"
+            "Octoform Action": "Octoform Action"
+            "Validate a policy": "Validar una política"
+            "Report drift": "Informar de desviaciones"
+            "Apply an approved plan": "Aplicar un plan aprobado"
+            "Examples": "Ejemplos"
+            "Example catalogue": "Catálogo de ejemplos"
+            "Organization": "Organización"
+            "Teams and access": "Equipos y accesos"
+            "Multi-owner": "Varios propietarios"
+            "Reviewed plan": "Plan revisado"
+            "Minimal policy": "Política mínima"
+            "Audit only": "Solo auditoría"
+            "Personal account": "Cuenta personal"
+            "Branch patterns": "Patrones de ramas"
+            "Scheduled audit": "Auditoría programada"
+            "Shared presets": "Ajustes compartidos"
+            "Troubleshooting": "Resolución de problemas"
+            "Reference": "Referencia"
+            "Reference overview": "Introducción a la referencia"
+            "Configuration": "Configuración"
+            "Configuration overview": "Introducción a la configuración"
+            "Document composition": "Composición de documentos"
+            "Selection and precedence": "Selección y precedencia"
+            "Classification and audit": "Clasificación y auditoría"
+            "The organization block": "El bloque organization"
+            "Custom properties": "Propiedades personalizadas"
+            "Organization rulesets": "Rulesets de organización"
+            "Organization Actions settings": "Ajustes de Actions de la organización"
+            "Organization security settings": "Ajustes de seguridad de la organización"
+            "Teams and membership": "Equipos y membresía"
+            "Organization roles": "Roles de organización"
+            "Repository settings": "Ajustes de repositorio"
+            "Security settings": "Ajustes de seguridad"
+            "Branches and rulesets": "Ramas y rulesets"
+            "Ruleset rules": "Reglas de los rulesets"
+            "Classic branch protection": "Protección de ramas clásica"
+            "Repository access": "Acceso a los repositorios"
+            "Labels and milestones": "Labels y milestones"
+            "Repository Actions settings": "Ajustes de Actions del repositorio"
+            "Actions policies": "Políticas de Actions"
+            "Environments": "Entornos"
+            "Secrets": "Secretos"
+            "Dependabot access": "Acceso de Dependabot"
+            "Webhooks": "Webhooks"
+            "Autolinks": "Autolinks"
+            "Deploy keys": "Claves de despliegue"
+            "GitHub Pages": "GitHub Pages"
+            "Copilot code review": "Revisión de código de Copilot"
+            "Pull request cap": "Límite de pull requests"
+            "Files": "Ficheros"
+            "Command line": "Línea de comandos"
+            "Command overview": "Introducción a los comandos"
+            "Init": "Init"
+            "Audit": "Audit"
+            "Plan": "Plan"
+            "Apply": "Apply"
+            "Edit": "Edit"
+            "Classify": "Classify"
+            "Properties sync": "Properties sync"
+            "Configuration commands": "Comandos de configuración"
+            "Inspection commands": "Comandos de inspección"
+            "Members": "Members"
+            "Operations": "Operaciones"
+            "Authentication and exit codes": "Autenticación y códigos de salida"
+            "Audited evidence": "Evidencia auditada"
+            "0.3.1 behavior baseline": "Comportamiento de referencia de 0.3.1"
+            "Codes": "Códigos"
+            "GitHub API surface": "Superficie de la API de GitHub"
+            "Architecture": "Arquitectura"
+            "Architecture overview": "Introducción a la arquitectura"
+            "Requirements": "Requisitos"
+            "Requirements overview": "Introducción a los requisitos"
+            "Vision and context": "Visión y contexto"
+            "Vision": "Visión"
+            "Stakeholders": "Partes interesadas"
+            "Glossary": "Glosario"
+            "Operator context": "Contexto del operador"
+            "System context": "Contexto del sistema"
+            "Actors and use cases": "Actores y casos de uso"
+            "Use-case specifications": "Especificaciones de casos de uso"
+            "Specification catalog": "Catálogo de especificaciones"
+            "Supplementary specification": "Especificación complementaria"
+            "Software structure": "Estructura del software"
+            "Container view": "Vista de contenedores"
+            "Runtime components": "Componentes en ejecución"
+            "Domain model": "Modelo de dominio"
+            "Deployment view": "Vista de despliegue"
+            "Use-case realizations": "Realizaciones de casos de uso"
+            "Behavior": "Comportamiento"
+            "Configuration loading": "Carga de la configuración"
+            "Policy resolution": "Resolución de la política"
+            "Repository selection": "Selección de repositorios"
+            "Owner reconciliation": "Reconciliación por propietario"
+            "State models": "Modelos de estados"
+            "Trust and delivery": "Confianza y entrega"
+            "Trust and data flow": "Confianza y flujo de datos"
+            "Automation patterns": "Patrones de automatización"
+            "Release pipelines": "Pipelines de publicación"
+            "Decisions and verification": "Decisiones y verificación"
+            "Decision records": "Registro de decisiones"
+            "Decision overview": "Introducción a las decisiones"
+            "ADR-001 Omission means unmanaged": "ADR-001 Lo omitido no se gestiona"
+            "ADR-002 No local state": "ADR-002 Sin estado local"
+            "ADR-003 Block what cannot be proven": "ADR-003 Bloquear lo que no se puede demostrar"
+            "ADR-004 Capability from evidence": "ADR-004 La capacidad sale de la evidencia"
+            "ADR-005 Bind a saved plan": "ADR-005 Vincular un plan guardado"
+            "ADR-006 Read again before writing": "ADR-006 Releer antes de escribir"
+            "ADR-007 Membership outside the plan": "ADR-007 La membresía fuera del plan"
+            "ADR-008 Order from prerequisites": "ADR-008 El orden sale de los requisitos previos"
+            "ADR-009 GraphQL only where needed": "ADR-009 GraphQL solo donde hace falta"
+            "ADR-010 No rollback command": "ADR-010 Sin comando de rollback"
+            "ADR-011 No ecosystem special cases": "ADR-011 Sin casos especiales de ecosistema"
+            "ADR-012 One adapter for each resource": "ADR-012 Un adaptador por recurso"
+            "ADR-013 Operations outside the plan": "ADR-013 Operaciones fuera del plan"
+            "ADR-014 Edit the file first": "ADR-014 Primero se edita el fichero"
+            "ADR-015 Compare the contract": "ADR-015 Comparar el contrato"
+            "Traceability matrix": "Matriz de trazabilidad"
+            "Risks and limits": "Riesgos y límites"
+            "Security overview": "Resumen de seguridad"
+            "Trust and data boundaries": "Fronteras de confianza y datos"
+            "Credentials and permissions": "Credenciales y permisos"
+            "Secure automation": "Automatización segura"
+            "Incidents and recovery": "Incidentes y recuperación"
+            "Security": "Seguridad"
+            "Releases": "Versiones"
+            "Release overview": "Introducción a las versiones"
+            "Changelog of 1.x": "Registro de cambios de 1.x"
+            "What stays the same in 1.x": "Lo que se mantiene en 1.x"
+            "Versioning and URLs": "Versionado y URL"
+            "Update Octoform": "Actualizar Octoform"
+            "Versions 0.x": "Versiones 0.x"
+            "Changelog of 0.x": "Registro de cambios de 0.x"
+            "Notes for updating from 0.x": "Notas para actualizar desde 0.x"
+            "Publication guarantees": "Garantías de publicación"
+            "Contributing": "Contribuir"
   - tags
 
 markdown_extensions:
@@ -81,7 +245,10 @@ markdown_extensions:
       custom_checkbox: true
 
 extra_css:
-  - assets/stylesheets/extra.css
+  - assets/stylesheets/tokens.css
+  - assets/stylesheets/layout.css
+  - assets/stylesheets/components.css
+  - assets/stylesheets/home.css
 
 extra_javascript:
   - assets/javascripts/navigation.js
@@ -91,13 +258,26 @@ extra:
   # cannot use it to reach the site root. This alias of the source site_url
   # stays untouched by the version plugin.
   documentation_root: *documentation_root
-  social:
-    - icon: fontawesome/brands/github
-      link: https://github.com/hector-ae21/octoform
-      name: Octoform on GitHub
-    - icon: fontawesome/brands/npm
-      link: https://www.npmjs.com/package/@hector21/octoform
-      name: Octoform on npm
+  author:
+    name: Hector Arrechea
+    url: https://github.com/hector-ae21
+    avatar: assets/brand/author.jpg
+  funding:
+    url: https://ko-fi.com/hectorae21
+  product:
+    source: https://github.com/hector-ae21/octoform
+    npm: https://www.npmjs.com/package/@hector21/octoform
+    security: https://github.com/hector-ae21/octoform/security/advisories/new
+    first_plan: getting-started/first-plan/
+    reference:
+      - { text: commands, url: commands/ }
+      - { text: policy_file, url: configuration/ }
+      - { text: exit_codes, url: commands/execution-contract/ }
+      - { text: architecture, url: architecture/ }
+    sister:
+      name: Kitsuform
+      platform: GitLab
+      url: https://hector-ae21.github.io/kitsuform-docs/
   version:
     provider: mike
     default: latest

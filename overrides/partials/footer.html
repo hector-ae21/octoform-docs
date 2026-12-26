@@ -1,0 +1,77 @@
+{% from "partials/strings.html" import t with context %}
+{% set product = config.extra.product %}
+{% set author = config.extra.author %}
+<footer class="md-footer">
+  {% if "navigation.footer" in features and (page.previous_page or page.next_page) and not (page.meta and page.meta.hide and "footer" in page.meta.hide) %}
+    <nav class="md-footer__inner md-grid site-pager" aria-label="{{ lang.t('footer') }}">
+      {% if page.previous_page %}
+        <a href="{{ page.previous_page.url | url }}" class="md-footer__link md-footer__link--prev site-pager__card">
+          <span class="site-pager__direction">{{ lang.t("footer.previous") }}</span>
+          <span class="site-pager__title">{{ page.previous_page.title }}</span>
+        </a>
+      {% endif %}
+      {% if page.next_page %}
+        <a href="{{ page.next_page.url | url }}" class="md-footer__link md-footer__link--next site-pager__card site-pager__card--next">
+          <span class="site-pager__direction">{{ lang.t("footer.next") }}</span>
+          <span class="site-pager__title">{{ page.next_page.title }}</span>
+        </a>
+      {% endif %}
+    </nav>
+  {% endif %}
+  <div class="site-foot">
+    <div class="md-grid site-foot__in">
+      <div class="site-foot__about">
+        <a class="site-brand" href="{{ nav.homepage.url | url }}">
+          <span class="site-tile"><img src="{{ config.theme.logo | url }}" alt=""></span>
+          <span class="site-wordmark"><b>{{ config.site_name }}</b></span>
+        </a>
+        <p>{{ config.site_description }}</p>
+        <a class="site-author" href="{{ author.url }}">
+          <img src="{{ author.avatar | url }}" alt="" width="32" height="32" loading="lazy">
+          <span>{{ author.name }}</span>
+        </a>
+      </div>
+      <div class="site-foot__column">
+        <p>{{ t.get_started }}</p>
+        <ul>
+          <li><a href="{{ 'getting-started/' | url }}">{{ t.get_started }}</a></li>
+          <li><a href="{{ product.first_plan | url }}">{{ t.first_plan }}</a></li>
+        </ul>
+      </div>
+      <div class="site-foot__column">
+        <p>{{ t.reference }}</p>
+        <ul>
+          {% for item in product.reference %}
+            <li><a href="{{ item.url | url }}">{{ t[item.text] }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="site-foot__column">
+        <p>{{ t.releases }}</p>
+        <ul>
+          <li><a href="{{ 'releases/' | url }}">{{ t.releases }}</a></li>
+          <li><a href="{{ 'releases/compatibility/' | url }}">{{ t.compatibility }}</a></li>
+        </ul>
+      </div>
+      <div class="site-foot__column">
+        <p>{{ t.project }}</p>
+        <ul>
+          <li><a href="{{ product.sister.url }}">{{ product.sister.name }} ({{ product.sister.platform }})</a></li>
+          <li><a href="{{ product.source }}">{{ t.source }}</a></li>
+          <li><a href="{{ product.npm }}">{{ t.npm }}</a></li>
+          <li><a href="{{ product.security }}">{{ t.security }}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="md-grid site-foot__bar">
+      <span>{{ config.copyright }} · {{ t.licence }}</span>
+      {% if config.extra.funding and config.extra.funding.url %}
+        <a class="site-support" href="{{ config.extra.funding.url }}" rel="noopener">{% include ".icons/material/heart.svg" %} {{ t.support_link }}</a>
+      {% endif %}
+      {% if not config.extra.generator == false %}
+        <span>{{ t.built_with }} <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener">Material for MkDocs</a></span>
+      {% endif %}
+      <span class="site-foot__marks">{{ t.trademarks }}</span>
+    </div>
+  </div>
+</footer>

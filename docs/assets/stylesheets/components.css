@@ -1,0 +1,336 @@
+/* Text, buttons, cards, tables, code and admonitions. */
+
+.md-typeset {
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+
+.md-content__inner {
+  padding-bottom: 3rem;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  color: var(--site-ink);
+  font-family: var(--site-display);
+}
+
+.md-typeset h1 {
+  font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  margin-bottom: 1rem;
+}
+
+.md-typeset h2 {
+  border-top: 1px solid var(--site-line);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-top: 2.4rem;
+  padding-top: 1.2rem;
+}
+
+.md-typeset h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.md-typeset a:not(.md-button, .site-card, .headerlink) {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+}
+
+.md-typeset .md-button {
+  border: 1px solid var(--site-line);
+  border-radius: 0.6rem;
+  color: var(--site-ink);
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+}
+
+.md-typeset .md-button--primary {
+  background: var(--site-accent);
+  border-color: var(--site-accent);
+  color: var(--site-accent-ink);
+}
+
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus-visible {
+  background: var(--site-accent-soft);
+  border-color: var(--site-accent);
+  color: var(--site-accent);
+}
+
+.md-typeset code {
+  border-radius: 0.3rem;
+}
+
+.md-typeset .highlight > .filename {
+  background: var(--site-surface-2);
+  border: 1px solid var(--site-line);
+  border-bottom: 0;
+  border-radius: 0.7rem 0.7rem 0 0;
+  box-shadow: none;
+  color: var(--site-muted);
+  font: 500 0.66rem var(--md-code-font-family);
+}
+
+.md-typeset .highlight pre {
+  border: 1px solid var(--site-line);
+  border-radius: 0.7rem;
+  overflow: auto;
+}
+
+.md-typeset .highlight > .filename + pre {
+  border-radius: 0 0 0.7rem 0.7rem;
+}
+
+.md-typeset .md-clipboard {
+  color: var(--site-muted);
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  background: var(--site-surface);
+  border: 1px solid var(--site-line);
+  border-radius: 0.7rem;
+  box-shadow: none;
+  border-top-width: 3px;
+}
+
+.md-typeset .admonition.warning {
+  border-top-color: #b26b00;
+}
+
+.md-typeset .admonition.danger {
+  border-top-color: #d1243c;
+}
+
+.md-typeset .admonition-title {
+  font-weight: 700;
+}
+
+.md-typeset .md-typeset__scrollwrap,
+.md-typeset .admonition .md-typeset__scrollwrap {
+  margin-inline: 0;
+}
+
+.md-typeset__table {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0;
+  scrollbar-color: var(--site-line) transparent;
+  vertical-align: top;
+}
+
+.md-typeset table:not([class]) {
+  max-width: none;
+  overflow: clip;
+  background: var(--site-surface);
+  border: 1px solid var(--site-line);
+  border-radius: 0.7rem;
+  box-shadow: none;
+  font-size: 0.68rem;
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--site-surface-2);
+  color: var(--site-muted);
+  font-weight: 600;
+}
+
+.md-typeset table:not([class]) :is(th, td) {
+  border-top: 1px solid var(--site-line);
+}
+
+.md-typeset table:not([class]) code {
+  white-space: nowrap;
+  word-break: keep-all;
+}
+
+.md-typeset .go,
+.md-typeset .nv {
+  color: var(--site-code-comment);
+}
+
+.site-fallback {
+  background: var(--site-accent-soft);
+  border: 1px solid var(--site-line);
+  border-radius: 0.6rem;
+  font-size: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.9rem;
+}
+
+.site-grid,
+.site-split {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 1.2rem 0 2rem;
+}
+
+.site-grid--two,
+.site-split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.site-split {
+  align-items: start;
+  gap: 2rem;
+}
+
+.site-grid > *,
+.site-split > * {
+  min-width: 0;
+}
+
+.site-card {
+  background: var(--site-surface);
+  border: 1px solid var(--site-line);
+  border-radius: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  padding: 1.2rem;
+}
+
+.md-typeset .site-card h2,
+.md-typeset .site-card h3 {
+  border: 0;
+  font-size: 0.95rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+}
+
+.site-card p:last-child {
+  margin-bottom: 0;
+}
+
+.site-card > p:last-child a {
+  display: inline-block;
+  padding-block: 0.3rem;
+}
+
+.site-card:has(a):hover {
+  border-color: var(--site-accent);
+}
+
+.md-typeset .site-card--linked :is(h2, h3) {
+  border-bottom: 1px solid var(--site-line);
+  margin-bottom: 0.7rem;
+  padding-bottom: 0.6rem;
+}
+
+.site-card--linked > p:last-child {
+  margin-top: auto;
+  padding-top: 0.6rem;
+}
+
+.site-step {
+  border-top: 3px solid var(--site-accent);
+}
+
+.site-section-intro {
+  color: var(--site-muted);
+  max-width: 52rem;
+}
+
+.site-grid--journey {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.site-step-number,
+.site-eyebrow {
+  color: var(--site-accent);
+  display: block;
+  font: 500 0.62rem var(--md-code-font-family);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.7rem;
+  text-transform: uppercase;
+}
+
+.site-callout {
+  background: var(--site-surface);
+  border: 1px solid var(--site-line);
+  border-left: 3px solid var(--site-highlight);
+  border-radius: 0.7rem;
+  margin: 1.5rem 0;
+  padding: 0.8rem 1.1rem;
+}
+
+.site-example {
+  margin-bottom: 1.5rem;
+}
+
+.site-example > p:last-child {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0.55rem 0 0;
+}
+
+.site-example-download {
+  align-items: center;
+  background: var(--site-accent-soft);
+  border: 1px solid var(--site-line);
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.66rem;
+  font-weight: 600;
+  gap: 0.35rem;
+  min-height: 2rem;
+  padding: 0 0.8rem;
+  text-decoration: none !important;
+}
+
+.site-example-download svg {
+  fill: currentcolor;
+  height: 0.9rem;
+  width: 0.9rem;
+}
+
+@media screen and (max-width: 44.9844em) {
+  .site-grid,
+  .site-split {
+    gap: 0.8rem;
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Diagrams are drawn for a dark panel, which they keep in both schemes. */
+.site-diagram {
+  background: var(--site-diagram);
+  border: 1px solid var(--site-diagram-line);
+  border-radius: 0.7rem;
+  margin: 1.5rem 0 0.7rem;
+  overflow: auto;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.site-diagram p {
+  margin: 0;
+}
+
+.site-diagram img {
+  display: block;
+  margin: 0 auto;
+  max-width: none;
+}
+
+.site-diagram + p {
+  display: flex;
+  font-size: 0.68rem;
+  justify-content: flex-end;
+  margin-top: 0;
+}
+
+@media screen and (min-width: 76.25em) {
+  .site-diagram img {
+    max-width: 100%;
+  }
+}
