@@ -836,7 +836,7 @@ function serveStaticFile(request, response) {
   const { pathname } = new URL(request.url ?? '/', 'http://localhost');
   if (pathname === '/versions.json') {
     response.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    response.end(JSON.stringify([{ version: VERSION, title: `${VERSION} (0.0.0)`, aliases: ['latest'] }]));
+    response.end(JSON.stringify([{ version: VERSION, title: `${VERSION} (0.0.0)`, aliases: ['latest'] }, { version: '0.x', title: '0.x (0.0.0, no longer supported)', aliases: [] }]));
     return;
   }
   const requestPath = decodeURIComponent(pathname).replace(`/${VERSION}/`, '/');
