@@ -9,7 +9,7 @@ const applicationVersion = packageData.devDependencies?.['@hector21/octoform'];
 if (typeof applicationVersion !== 'string') {
   throw new Error('package.json must pin @hector21/octoform exactly');
 }
-const examples = resolve(root, 'docs/examples/files');
+const examples = resolve(root, 'docs/en/examples/files');
 const roots = [
   'audit-only/octoform.yml',
   'branch-patterns/octoform.yml',

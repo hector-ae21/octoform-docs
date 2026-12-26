@@ -3,12 +3,17 @@ import { readFile, readdir } from 'node:fs/promises';
 import { dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
+import { inParallel } from './site.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const site = resolve(root, 'site');
 const publishedBase = new URL('https://hector-ae21.github.io/octoform-docs/');
 /** An edition published by an earlier build, which this one does not contain. */
 const frozenEdition = /^\d+\.\d+(?:\/|$)/;
+/** Hosts whose links cannot be checked by a request, each with the only status accepted and why. */
+const NOT_CHECKABLE = new Map([
+  ['ko-fi.com', { status: 403, reason: 'its bot protection answers every automated request with 403' }],
+]);
 const files = await htmlFiles(site);
 const pages = new Map();
 const failures = [];
@@ -57,10 +62,8 @@ for (const [file, page] of pages) {
   }
 }
 
-for (const link of externalLinks) {
-  const failure = await validateExternalLink(link);
-  if (failure) failures.push(failure);
-}
+const checked = await inParallel([...externalLinks], async () => ({ visit: validateExternalLink }));
+failures.push(...checked.filter(Boolean));
 
 if (failures.length) throw new Error(`Broken links:\n${failures.join('\n')}`);
 console.log(
@@ -88,6 +91,7 @@ async function validateExternalLink(url) {
       if (head.ok || head.status < 400) return '';
       const response = head.status === 403 || head.status === 405 ? await request(target, 'GET') : head;
       if (response.ok || response.status < 400) return '';
+      if (response.status === NOT_CHECKABLE.get(new URL(url).hostname)?.status) return '';
       lastFailure = `${url} returned HTTP ${response.status}`;
       if (response.status !== 429 && response.status < 500) return lastFailure;
     } catch (error) {

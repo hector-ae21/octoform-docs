@@ -3,9 +3,49 @@ import { createServer } from 'node:http';
 import { dirname, extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { inParallel, sitePages } from './site.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const site = resolve(root, 'site');
+const SISTER = 'https://hector-ae21.github.io/kitsuform-docs/';
+const MINIMUM_TARGET = 40;
+const VERSION = '1.x';
+const HEADER_CONTROLS = [
+  '.md-header__inner > :is(a[href], label)',
+  '.md-header__inner .site-head__search > label',
+  '.md-header__inner .site-tools :is(a[href], label, summary)',
+].join(',');
+const EDITIONS = [
+  { language: 'en', prefix: '', labels: {} },
+  {
+    language: 'es',
+    prefix: '/es',
+    labels: {
+      Home: 'Inicio',
+      'Get started': 'Primeros pasos',
+      'Guides & examples': 'Guías y ejemplos',
+      Reference: 'Referencia',
+      Architecture: 'Arquitectura',
+      Security: 'Seguridad',
+      Releases: 'Versiones',
+      'Install Octoform': 'Instalar Octoform',
+      'Authenticate safely': 'Autenticarse de forma segura',
+      'Write the first policy': 'Escribir la primera política',
+      'Produce the first plan': 'Generar el primer plan',
+      'Apply and verify': 'Aplicar y verificar',
+      'Core concepts': 'Conceptos básicos',
+      'Document composition': 'Composición de documentos',
+      'Selection and precedence': 'Selección y precedencia',
+      'Trust and data boundaries': 'Fronteras de confianza y datos',
+      'Credentials and permissions': 'Credenciales y permisos',
+      'Secure automation': 'Automatización segura',
+      'Incidents and recovery': 'Incidentes y recuperación',
+      Examples: 'Ejemplos',
+      'Minimal policy': 'Política mínima',
+      'Download YAML': 'Descargar YAML',
+    },
+  },
+];
 const server = createServer(serveStaticFile);
 await new Promise((resolveListen) => server.listen(0, '127.0.0.1', resolveListen));
 const address = server.address();
@@ -22,478 +62,490 @@ try {
   });
   const page = await context.newPage();
 
-  await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
-  const tabs = await page.locator('.md-tabs__link').allTextContents();
-  const normalizedTabs = tabs.map((tab) => tab.trim()).filter(Boolean);
-  const expectedTabs = [
-    'Home',
-    'Get started',
-    'Guides & examples',
-    'Reference',
-    'Architecture',
-    'Security',
-    'Releases',
-  ];
-  if (JSON.stringify(normalizedTabs) !== JSON.stringify(expectedTabs)) {
-    throw new Error(`Unexpected primary navigation: ${normalizedTabs.join(', ')}`);
-  }
-  if (await page.locator('.md-sidebar:visible').count()) {
-    throw new Error('Home must not render an empty sidebar');
-  }
-  const activeHomeTab = page.locator('.md-tabs__item--active .md-tabs__link');
-  const homeTabStyle = await activeHomeTab.evaluate((element) => {
-    const style = getComputedStyle(element);
-    return { background: style.backgroundColor, decoration: style.textDecorationLine };
-  });
-  if (homeTabStyle.background === 'rgba(0, 0, 0, 0)' || homeTabStyle.decoration !== 'none') {
-    throw new Error('The active primary tab must use a filled selected state without an underline');
-  }
-  const tabGeometry = await page.evaluate(() => {
-    const links = [...document.querySelectorAll('.md-tabs__link')];
-    return links.slice(0, -1).map((link, index) => {
-      const current = link.getBoundingClientRect();
-      const next = links[index + 1].getBoundingClientRect();
-      return next.left - current.right;
-    });
-  });
-  if (tabGeometry.some((gap) => Math.abs(gap) > 1)) {
-    throw new Error(`Primary tabs are not contiguous: ${tabGeometry.join(', ')}`);
-  }
-  const homeSpacing = await page.evaluate(() => {
-    const tabs = document.querySelector('.md-tabs');
-    const hero = document.querySelector('.octoform-hero');
-    if (!tabs || !hero) return undefined;
-    return hero.getBoundingClientRect().top - tabs.getBoundingClientRect().bottom;
-  });
-  if (homeSpacing === undefined || homeSpacing < 8 || homeSpacing > 55) {
-    throw new Error(`Unexpected Home spacing below primary navigation: ${homeSpacing}`);
-  }
+  for (const edition of EDITIONS) {
+    const url = (path) => `${origin}${edition.prefix}${path}`;
+    const t = (label) => edition.labels[label] ?? label;
 
-  await page.goto(`${origin}/getting-started/`, { waitUntil: 'networkidle' });
-  const journeyLinks = await page.locator('.octoform-grid--journey .octoform-card > p a').count();
-  if (journeyLinks !== 6) throw new Error(`Get started exposes ${journeyLinks} journey links; expected 6`);
-  const getStartedEntries = await page.locator('.md-sidebar--primary a.md-nav__link:visible').allTextContents();
-  for (const expected of [
-    'Install Octoform',
-    'Authenticate safely',
-    'Write the first policy',
-    'Produce the first plan',
-    'Apply and verify',
-    'Core concepts',
-  ]) {
-    if (!getStartedEntries.some((entry) => entry.trim() === expected)) {
-      throw new Error(`Get started sidebar does not expose ${expected}`);
+    await page.goto(url('/'), { waitUntil: 'networkidle' });
+    const tabs = await page.locator('.md-tabs__link').allTextContents();
+    const normalizedTabs = tabs.map((tab) => tab.trim()).filter(Boolean);
+    const expectedTabs = [
+      'Home',
+      'Get started',
+      'Guides & examples',
+      'Reference',
+      'Architecture',
+      'Security',
+      'Releases',
+    ];
+    if (JSON.stringify(normalizedTabs) !== JSON.stringify(expectedTabs.map(t))) {
+      throw new Error(`Unexpected primary navigation: ${normalizedTabs.join(', ')}`);
     }
-  }
-  const activeSidebarShadow = await page
-    .locator('.md-sidebar--primary .md-nav__link--active:visible')
-    .first()
-    .evaluate((element) => getComputedStyle(element).boxShadow);
-  if (!activeSidebarShadow.includes('inset')) {
-    throw new Error(`Primary sidebar active state retains an elevated title shadow: ${activeSidebarShadow}`);
-  }
-  const liftedSection = page.locator(
-    '.md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > ' +
-      '.md-nav__link.md-nav__container',
-  );
-  if (await liftedSection.count()) {
-    const liftedStyle = await liftedSection.evaluate((element) => {
+    if (await page.locator('.md-sidebar:visible').count()) {
+      throw new Error('Home must not render an empty sidebar');
+    }
+    const activeHomeTab = page.locator('.md-tabs__item--active .md-tabs__link');
+    const homeTabStyle = await activeHomeTab.evaluate((element) => {
       const style = getComputedStyle(element);
+      const inactive = document.querySelector('.md-tabs__item:not(.md-tabs__item--active) .md-tabs__link');
       return {
-        background: style.backgroundColor,
-        position: style.position,
-        shadow: style.boxShadow,
+        width: Number.parseFloat(style.borderBottomWidth),
+        color: style.borderBottomColor,
+        inactiveColor: inactive ? getComputedStyle(inactive).borderBottomColor : undefined,
       };
     });
-    if (liftedStyle.shadow !== 'none') {
-      throw new Error(
-        `Lifted primary section retains Material elevation: ${JSON.stringify(liftedStyle)}`,
-      );
-    }
-    if (liftedStyle.position === 'sticky' && opacityOf(liftedStyle.background) < 1) {
-      throw new Error(
-        `Pinned primary section is not opaque, so navigation shows through it: ` +
-          JSON.stringify(liftedStyle),
-      );
-    }
-  }
-  await page.goto(`${origin}/getting-started/first-policy/`, { waitUntil: 'networkidle' });
-  const sidebarAlignment = await page.evaluate(() => {
-    const visibleLink = (label) => [...document.querySelectorAll(
-      '.md-sidebar--primary a.md-nav__link',
-    )].find((link) => (
-      link.textContent.trim() === label && link.getClientRects().length > 0
-    ));
-    const section = visibleLink('Get started');
-    const child = visibleLink('Install Octoform');
-    if (!section || !child) return undefined;
-    return {
-      childLeft: child.getBoundingClientRect().left,
-      sectionLeft: section.getBoundingClientRect().left,
-    };
-  });
-  if (!sidebarAlignment || sidebarAlignment.sectionLeft > sidebarAlignment.childLeft + 1) {
-    throw new Error(`Primary sidebar hierarchy is reversed: ${JSON.stringify(sidebarAlignment)}`);
-  }
-  if (await page.locator('.md-footer__inner').count()) {
-    throw new Error('Previous and next page navigation must not be rendered');
-  }
-
-  await page.goto(`${origin}/reference/`, { waitUntil: 'networkidle' });
-  const tableGeometry = await page.evaluate(() => {
-    const heading = document.querySelector('#programmatic-api');
-    const tableWrapper = heading
-      ? [...document.querySelectorAll('.md-typeset__table')]
-        .find((wrapper) => heading.compareDocumentPosition(wrapper) & Node.DOCUMENT_POSITION_FOLLOWING)
-      : undefined;
-    const table = tableWrapper?.querySelector('table');
-    const article = document.querySelector('.md-content__inner');
-    if (!tableWrapper || !table || !article) return undefined;
-    return {
-      articleWidth: article.getBoundingClientRect().width,
-      tableWidth: table.getBoundingClientRect().width,
-      wrapperWidth: tableWrapper.getBoundingClientRect().width,
-    };
-  });
-  if (
-    !tableGeometry
-    || Math.abs(tableGeometry.wrapperWidth - tableGeometry.tableWidth) > 2
-    || tableGeometry.tableWidth >= tableGeometry.articleWidth - 20
-  ) {
-    throw new Error(`Desktop table does not fit its content: ${JSON.stringify(tableGeometry)}`);
-  }
-
-  const navigationMetrics = new Map();
-  for (const path of [
-    '/configuration/document-composition/',
-    '/configuration/selection-and-precedence/',
-  ]) {
-    await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
-    navigationMetrics.set(path, await page.evaluate(() => Object.fromEntries(
-      [...document.querySelectorAll('.md-sidebar--primary a.md-nav__link')]
-        .filter((link) => link.getClientRects().length > 0)
-        .filter((link) => ['Document composition', 'Selection and precedence'].includes(link.textContent.trim()))
-        .map((link) => {
-          const style = getComputedStyle(link);
-          return [link.textContent.trim(), {
-            fontWeight: style.fontWeight,
-            height: link.getBoundingClientRect().height,
-          }];
-        }),
-    )));
-  }
-  const firstNavigation = navigationMetrics.get('/configuration/document-composition/');
-  const secondNavigation = navigationMetrics.get('/configuration/selection-and-precedence/');
-  for (const label of ['Document composition', 'Selection and precedence']) {
-    if (!firstNavigation?.[label] || !secondNavigation?.[label]) {
-      throw new Error(`Unable to compare navigation metrics for ${label}`);
-    }
     if (
-      firstNavigation[label].fontWeight !== secondNavigation[label].fontWeight ||
-      Math.abs(firstNavigation[label].height - secondNavigation[label].height) > 1
+      homeTabStyle.width < 2
+      || opacityOf(homeTabStyle.color) === 0
+      || opacityOf(homeTabStyle.inactiveColor ?? '') !== 0
+    ) {
+      throw new Error(`Only the active primary tab must be underlined: ${JSON.stringify(homeTabStyle)}`);
+    }
+    const tabGeometry = await page.evaluate(() => {
+      const links = [...document.querySelectorAll('.md-tabs__link')];
+      return links.slice(0, -1).map((link, index) => {
+        const current = link.getBoundingClientRect();
+        const next = links[index + 1].getBoundingClientRect();
+        return next.left - current.right;
+      });
+    });
+    if (tabGeometry.some((gap) => Math.abs(gap) > 1)) {
+      throw new Error(`Primary tabs are not contiguous: ${tabGeometry.join(', ')}`);
+    }
+    const homeSpacing = await page.evaluate(() => {
+      const tabs = document.querySelector('.md-tabs');
+      const parts = [...document.querySelectorAll('.site-hero > *')];
+      if (!tabs || !parts.length) return undefined;
+      return Math.min(...parts.map((part) => part.getBoundingClientRect().top))
+        - tabs.getBoundingClientRect().bottom;
+    });
+    if (homeSpacing === undefined || homeSpacing < 8 || homeSpacing > 80) {
+      throw new Error(`Unexpected Home spacing below primary navigation: ${homeSpacing}`);
+    }
+
+    await page.goto(url('/getting-started/'), { waitUntil: 'networkidle' });
+    const journeyLinks = await page.locator('.site-grid--journey .site-card > p a').count();
+    if (journeyLinks !== 6) throw new Error(`Get started exposes ${journeyLinks} journey links; expected 6`);
+    const getStartedEntries = await page.locator('.md-sidebar--primary a.md-nav__link:visible').allTextContents();
+    for (const expected of [
+      'Install Octoform',
+      'Authenticate safely',
+      'Write the first policy',
+      'Produce the first plan',
+      'Apply and verify',
+      'Core concepts',
+    ]) {
+      if (!getStartedEntries.some((entry) => entry.trim() === t(expected))) {
+        throw new Error(`Get started sidebar does not expose ${expected}`);
+      }
+    }
+    const activeSidebarShadow = await page
+      .locator('.md-sidebar--primary .md-nav__link--active:visible')
+      .first()
+      .evaluate((element) => getComputedStyle(element).boxShadow);
+    if (!activeSidebarShadow.includes('inset')) {
+      throw new Error(`Primary sidebar active state retains an elevated title shadow: ${activeSidebarShadow}`);
+    }
+    const liftedSection = page.locator(
+      '.md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > ' +
+        '.md-nav__link.md-nav__container',
+    );
+    if (await liftedSection.count()) {
+      const liftedStyle = await liftedSection.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          background: style.backgroundColor,
+          position: style.position,
+          shadow: style.boxShadow,
+        };
+      });
+      if (liftedStyle.shadow !== 'none') {
+        throw new Error(
+          `Lifted primary section retains Material elevation: ${JSON.stringify(liftedStyle)}`,
+        );
+      }
+      if (liftedStyle.position === 'sticky' && opacityOf(liftedStyle.background) < 1) {
+        throw new Error(
+          `Pinned primary section is not opaque, so navigation shows through it: ` +
+            JSON.stringify(liftedStyle),
+        );
+      }
+    }
+    await page.goto(url('/getting-started/first-policy/'), { waitUntil: 'networkidle' });
+    const sidebarAlignment = await page.evaluate(([sectionLabel, childLabel]) => {
+      const visibleLink = (label) => [...document.querySelectorAll(
+        '.md-sidebar--primary a.md-nav__link',
+      )].find((link) => (
+        link.textContent.trim() === label && link.getClientRects().length > 0
+      ));
+      const section = visibleLink(sectionLabel);
+      const child = visibleLink(childLabel);
+      if (!section || !child) return undefined;
+      return {
+        childLeft: child.getBoundingClientRect().left,
+        sectionLeft: section.getBoundingClientRect().left,
+      };
+    }, [t('Get started'), t('Install Octoform')]);
+    if (!sidebarAlignment || sidebarAlignment.sectionLeft > sidebarAlignment.childLeft + 1) {
+      throw new Error(`Primary sidebar hierarchy is reversed: ${JSON.stringify(sidebarAlignment)}`);
+    }
+    if ((await page.locator('.md-footer__inner.site-pager .site-pager__card').count()) !== 2) {
+      throw new Error('Previous and next page navigation must be rendered as two cards');
+    }
+
+    await page.goto(url('/reference/'), { waitUntil: 'networkidle' });
+    const tableGeometry = await page.evaluate(() => {
+      const heading = document.querySelector('#programmatic-api');
+      const tableWrapper = heading
+        ? [...document.querySelectorAll('.md-typeset__table')]
+          .find((wrapper) => heading.compareDocumentPosition(wrapper) & Node.DOCUMENT_POSITION_FOLLOWING)
+        : undefined;
+      const table = tableWrapper?.querySelector('table');
+      const article = document.querySelector('.md-content__inner');
+      if (!tableWrapper || !table || !article) return undefined;
+      return {
+        articleWidth: article.getBoundingClientRect().width,
+        tableWidth: table.getBoundingClientRect().width,
+        wrapperWidth: tableWrapper.getBoundingClientRect().width,
+      };
+    });
+    if (
+      !tableGeometry
+      || Math.abs(tableGeometry.wrapperWidth - tableGeometry.tableWidth) > 2
+      || tableGeometry.tableWidth >= tableGeometry.articleWidth - 20
+    ) {
+      throw new Error(`Desktop table does not fit its content: ${JSON.stringify(tableGeometry)}`);
+    }
+
+    const compared = ['Document composition', 'Selection and precedence'].map(t);
+    const navigationMetrics = new Map();
+    for (const path of [
+      '/configuration/document-composition/',
+      '/configuration/selection-and-precedence/',
+    ]) {
+      await page.goto(url(path), { waitUntil: 'networkidle' });
+      navigationMetrics.set(path, await page.evaluate((labels) => Object.fromEntries(
+        [...document.querySelectorAll('.md-sidebar--primary a.md-nav__link')]
+          .filter((link) => link.getClientRects().length > 0)
+          .filter((link) => labels.includes(link.textContent.trim()))
+          .map((link) => {
+            const style = getComputedStyle(link);
+            return [link.textContent.trim(), {
+              fontWeight: style.fontWeight,
+              height: link.getBoundingClientRect().height,
+            }];
+          }),
+      ), compared));
+    }
+    const firstNavigation = navigationMetrics.get('/configuration/document-composition/');
+    const secondNavigation = navigationMetrics.get('/configuration/selection-and-precedence/');
+    for (const label of compared) {
+      if (!firstNavigation?.[label] || !secondNavigation?.[label]) {
+        throw new Error(`Unable to compare navigation metrics for ${label}`);
+      }
+      if (
+        firstNavigation[label].fontWeight !== secondNavigation[label].fontWeight ||
+        Math.abs(firstNavigation[label].height - secondNavigation[label].height) > 1
+      ) {
+        throw new Error(
+          `${label} changes typography when selected: ` +
+            `${JSON.stringify(firstNavigation[label])} -> ${JSON.stringify(secondNavigation[label])}`,
+        );
+      }
+    }
+
+    const securityPages = [
+      ['Security', '/security/'],
+      ['Trust and data boundaries', '/security/trust-and-data/'],
+      ['Credentials and permissions', '/security/credentials-and-permissions/'],
+      ['Secure automation', '/security/secure-automation/'],
+      ['Incidents and recovery', '/security/incidents-and-recovery/'],
+    ];
+    for (const [label, path] of securityPages) {
+      await page.goto(url(path), { waitUntil: 'networkidle' });
+      const securityTab = (await page.locator('.md-tabs__item--active .md-tabs__link').textContent())?.trim();
+      if (securityTab !== t('Security')) {
+        throw new Error(`${path} is not represented inside Security navigation`);
+      }
+      if (!(await page.locator('.md-sidebar--primary:visible').count())) {
+        throw new Error(`${path} does not expose the Security primary sidebar`);
+      }
+      const sidebarEntries = (await page
+        .locator('.md-sidebar--primary a.md-nav__link:visible')
+        .allTextContents())
+        .map((entry) => entry.trim());
+      for (const [expectedLabel] of securityPages) {
+        if (!sidebarEntries.includes(t(expectedLabel))) {
+          throw new Error(`${path} does not expose the ${expectedLabel} Security entry`);
+        }
+      }
+      const activeEntry = (await page
+        .locator('.md-sidebar--primary a.md-nav__link--active:visible')
+        .first()
+        .textContent())?.trim();
+      if (activeEntry !== t(label)) {
+        throw new Error(`${path} selects ${activeEntry} instead of ${label}`);
+      }
+    }
+
+    await page.goto(url('/examples/minimal/'), { waitUntil: 'networkidle' });
+    const activeTab = (await page.locator('.md-tabs__item--active .md-tabs__link').textContent())?.trim();
+    if (activeTab !== t('Guides & examples')) {
+      throw new Error(`Expected Guides & examples to be active, received ${activeTab}`);
+    }
+    if (!(await page.locator('.md-sidebar--primary .md-nav__link--active:visible').count())) {
+      throw new Error('Example page has no visible active entry in the primary sidebar');
+    }
+
+    const readExamplesSectionMetrics = () => page.evaluate(([sectionLabel, childLabel]) => {
+      const link = [...document.querySelectorAll('.md-sidebar--primary a.md-nav__link')]
+        .find((candidate) => (
+          candidate.textContent.trim() === sectionLabel && candidate.getClientRects().length > 0
+        ));
+      const child = [...document.querySelectorAll('.md-sidebar--primary a.md-nav__link')]
+        .find((candidate) => (
+          candidate.textContent.trim() === childLabel && candidate.getClientRects().length > 0
+        ));
+      const textLeft = (element) => {
+        const node = [...element.querySelectorAll('*')]
+          .flatMap((descendant) => [...descendant.childNodes])
+          .find((childNode) => childNode.nodeType === Node.TEXT_NODE && childNode.textContent.trim());
+        if (!node) return undefined;
+        const range = document.createRange();
+        const firstCharacter = node.textContent.search(/\S/);
+        range.setStart(node, firstCharacter);
+        range.setEnd(node, firstCharacter + 1);
+        return range.getBoundingClientRect().left;
+      };
+      if (!link || !child) return undefined;
+      const style = getComputedStyle(link);
+      return {
+        active: link.classList.contains('md-nav__link--active'),
+        childTextLeft: textLeft(child),
+        fontWeight: style.fontWeight,
+        height: link.getBoundingClientRect().height,
+        markerGap: textLeft(link) - link.getBoundingClientRect().left,
+        paddingLeft: Number.parseFloat(style.paddingLeft),
+        sectionTextLeft: textLeft(link),
+      };
+    }, [t('Examples'), t('Minimal policy')]);
+    const inactiveExamplesSection = await readExamplesSectionMetrics();
+    await page.goto(url('/examples/'), { waitUntil: 'networkidle' });
+    const activeExamplesSection = await readExamplesSectionMetrics();
+    if (
+      !activeExamplesSection?.active
+      || inactiveExamplesSection?.active
+      || activeExamplesSection.markerGap < 6
+      || activeExamplesSection.sectionTextLeft > activeExamplesSection.childTextLeft + 1
+      || activeExamplesSection.paddingLeft !== inactiveExamplesSection.paddingLeft
+      || activeExamplesSection.fontWeight !== inactiveExamplesSection.fontWeight
+      || Math.abs(activeExamplesSection.height - inactiveExamplesSection.height) > 1
     ) {
       throw new Error(
-        `${label} changes typography when selected: ` +
-          `${JSON.stringify(firstNavigation[label])} -> ${JSON.stringify(secondNavigation[label])}`,
+        'Selected section marker overlaps or changes its label geometry: ' +
+          `${JSON.stringify(activeExamplesSection)} -> ${JSON.stringify(inactiveExamplesSection)}`,
       );
     }
-  }
+    await page.goto(url('/examples/minimal/'), { waitUntil: 'networkidle' });
 
-  const securityPages = [
-    ['Security', '/security/'],
-    ['Trust and data boundaries', '/security/trust-and-data/'],
-    ['Credentials and permissions', '/security/credentials-and-permissions/'],
-    ['Secure automation', '/security/secure-automation/'],
-    ['Incidents and recovery', '/security/incidents-and-recovery/'],
-  ];
-  for (const [label, path] of securityPages) {
-    await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
-    const securityTab = (await page.locator('.md-tabs__item--active .md-tabs__link').textContent())?.trim();
-    if (securityTab !== 'Security') {
-      throw new Error(`${path} is not represented inside Security navigation`);
+    const downloadLink = page.locator('.site-example-download');
+    if ((await downloadLink.getAttribute('download')) !== 'octoform.yml') {
+      throw new Error('Minimal policy download does not declare the expected filename');
     }
-    if (!(await page.locator('.md-sidebar--primary:visible').count())) {
-      throw new Error(`${path} does not expose the Security primary sidebar`);
+    if ((await downloadLink.textContent())?.trim() !== t('Download YAML')) {
+      throw new Error('Minimal policy download must expose a readable action label');
     }
-    const sidebarEntries = (await page
-      .locator('.md-sidebar--primary a.md-nav__link:visible')
-      .allTextContents())
-      .map((entry) => entry.trim());
-    for (const [expectedLabel] of securityPages) {
-      if (!sidebarEntries.includes(expectedLabel)) {
-        throw new Error(`${path} does not expose the ${expectedLabel} Security entry`);
-      }
-    }
-    const activeEntry = (await page
-      .locator('.md-sidebar--primary a.md-nav__link--active:visible')
-      .first()
-      .textContent())?.trim();
-    if (activeEntry !== label) {
-      throw new Error(`${path} selects ${activeEntry} instead of ${label}`);
-    }
-  }
-
-  await page.goto(`${origin}/examples/minimal/`, { waitUntil: 'networkidle' });
-  const activeTab = (await page.locator('.md-tabs__item--active .md-tabs__link').textContent())?.trim();
-  if (activeTab !== 'Guides & examples') {
-    throw new Error(`Expected Guides & examples to be active, received ${activeTab}`);
-  }
-  if (!(await page.locator('.md-sidebar--primary .md-nav__link--active:visible').count())) {
-    throw new Error('Example page has no visible active entry in the primary sidebar');
-  }
-
-  const readExamplesSectionMetrics = () => page.evaluate(() => {
-    const link = [...document.querySelectorAll('.md-sidebar--primary a.md-nav__link')]
-      .find((candidate) => (
-        candidate.textContent.trim() === 'Examples' && candidate.getClientRects().length > 0
-      ));
-    const child = [...document.querySelectorAll('.md-sidebar--primary a.md-nav__link')]
-      .find((candidate) => (
-        candidate.textContent.trim() === 'Minimal policy' && candidate.getClientRects().length > 0
-      ));
-    const textLeft = (element) => {
-      const node = [...element.querySelectorAll('*')]
-        .flatMap((descendant) => [...descendant.childNodes])
-        .find((childNode) => childNode.nodeType === Node.TEXT_NODE && childNode.textContent.trim());
-      if (!node) return undefined;
-      const range = document.createRange();
-      const firstCharacter = node.textContent.search(/\S/);
-      range.setStart(node, firstCharacter);
-      range.setEnd(node, firstCharacter + 1);
-      return range.getBoundingClientRect().left;
-    };
-    if (!link || !child) return undefined;
-    const style = getComputedStyle(link);
-    return {
-      active: link.classList.contains('md-nav__link--active'),
-      childTextLeft: textLeft(child),
-      fontWeight: style.fontWeight,
-      height: link.getBoundingClientRect().height,
-      markerGap: textLeft(link) - link.getBoundingClientRect().left,
-      paddingLeft: Number.parseFloat(style.paddingLeft),
-      sectionTextLeft: textLeft(link),
-    };
-  });
-  const inactiveExamplesSection = await readExamplesSectionMetrics();
-  await page.goto(`${origin}/examples/`, { waitUntil: 'networkidle' });
-  const activeExamplesSection = await readExamplesSectionMetrics();
-  if (
-    !activeExamplesSection?.active
-    || inactiveExamplesSection?.active
-    || activeExamplesSection.markerGap < 6
-    || activeExamplesSection.sectionTextLeft > activeExamplesSection.childTextLeft + 1
-    || activeExamplesSection.paddingLeft !== inactiveExamplesSection.paddingLeft
-    || activeExamplesSection.fontWeight !== inactiveExamplesSection.fontWeight
-    || Math.abs(activeExamplesSection.height - inactiveExamplesSection.height) > 1
-  ) {
-    throw new Error(
-      'Selected section marker overlaps or changes its label geometry: ' +
-        `${JSON.stringify(activeExamplesSection)} -> ${JSON.stringify(inactiveExamplesSection)}`,
-    );
-  }
-  await page.goto(`${origin}/examples/minimal/`, { waitUntil: 'networkidle' });
-
-  const downloadLink = page.locator('.octoform-example-download');
-  if ((await downloadLink.getAttribute('download')) !== 'octoform.yml') {
-    throw new Error('Minimal policy download does not declare the expected filename');
-  }
-  if ((await downloadLink.textContent())?.trim() !== 'Download YAML') {
-    throw new Error('Minimal policy download must expose a readable action label');
-  }
-  const exampleGeometry = await page.evaluate(() => {
-    const code = document.querySelector('.octoform-example .highlight');
-    const download = document.querySelector('.octoform-example-download');
-    const filename = code?.querySelector(':scope > .filename');
-    const codeSurface = code?.querySelector(':scope > pre');
-    if (!code || !download || !filename || !codeSurface) return undefined;
-    const codeRect = code.getBoundingClientRect();
-    const filenameRect = filename.getBoundingClientRect();
-    const surfaceRect = codeSurface.getBoundingClientRect();
-    const downloadRect = download.getBoundingClientRect();
-    return {
-      downloadBelowCode: downloadRect.top >= codeRect.bottom,
-      filenameAboveCode: filenameRect.bottom <= surfaceRect.top,
-      filenameBackground: getComputedStyle(filename).backgroundColor,
-      surfaceShadow: getComputedStyle(codeSurface).boxShadow,
-      wrapperShadow: getComputedStyle(code).boxShadow,
-    };
-  });
-  if (
-    !exampleGeometry?.downloadBelowCode
-    || !exampleGeometry.filenameAboveCode
-    || exampleGeometry.filenameBackground !== 'rgba(0, 0, 0, 0)'
-    || exampleGeometry.surfaceShadow === 'none'
-    || exampleGeometry.wrapperShadow !== 'none'
-  ) {
-    throw new Error(
-      `Code filename and source do not use distinct surfaces: ${JSON.stringify(exampleGeometry)}`,
-    );
-  }
-  const [download] = await Promise.all([page.waitForEvent('download'), downloadLink.click()]);
-  if (download.suggestedFilename() !== 'octoform.yml') {
-    throw new Error(`Unexpected downloaded filename: ${download.suggestedFilename()}`);
-  }
-
-  const examplePages = [
-    ['/examples/audit-only/', 1],
-    ['/examples/branch-patterns/', 1],
-    ['/examples/organization/', 1],
-    ['/examples/personal-account/', 1],
-    ['/examples/scheduled-audit/', 1],
-    ['/examples/shared-presets/', 4],
-    ['/examples/teams-and-access/', 1],
-  ];
-  for (const [path, expectedDownloads] of examplePages) {
-    await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
-    const links = page.locator('.octoform-example-download[download][aria-label]');
-    const count = await links.count();
-    if (count !== expectedDownloads) {
-      throw new Error(`${path} exposes ${count} downloads; expected ${expectedDownloads}`);
-    }
-    for (let index = 0; index < count; index += 1) {
-      const href = await links.nth(index).getAttribute('href');
-      if (!href) throw new Error(`${path} has a download without an href`);
-      const response = await page.request.get(new URL(href, page.url()).href);
-      if (!response.ok()) throw new Error(`${path} download returned HTTP ${response.status()}`);
-    }
-  }
-
-  const linkedCardPages = [
-    ['/getting-started/', 6],
-    ['/guides/', 6],
-    ['/examples/', 10],
-    ['/reference/', 3],
-    ['/security/', 4],
-    ['/releases/', 5],
-  ];
-  for (const [path, expectedCards] of linkedCardPages) {
-    await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
-    const cardGeometry = await page.evaluate(() => [...document.querySelectorAll(
-      '.octoform-card--linked',
-    )].map((card) => {
-      const heading = card.querySelector(':scope > h2, :scope > h3');
-      const body = heading
-        ? [...card.children].find((element) => (
-          element.tagName === 'P'
-          && (heading.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING)
-        ))
-        : undefined;
-      const action = card.querySelector(':scope > p:last-child > a');
-      const headingStyle = heading ? getComputedStyle(heading) : undefined;
-      const dividerStyle = heading ? getComputedStyle(heading, '::after') : undefined;
+    const exampleGeometry = await page.evaluate(() => {
+      const code = document.querySelector('.site-example .highlight');
+      const download = document.querySelector('.site-example-download');
+      const filename = code?.querySelector(':scope > .filename');
+      const codeSurface = code?.querySelector(':scope > pre');
+      if (!code || !download || !filename || !codeSurface) return undefined;
+      const codeRect = code.getBoundingClientRect();
+      const filenameRect = filename.getBoundingClientRect();
+      const surfaceRect = codeSurface.getBoundingClientRect();
+      const downloadRect = download.getBoundingClientRect();
       return {
-        actionBottom: action?.getBoundingClientRect().bottom,
-        cardTop: card.getBoundingClientRect().top,
-        dividerContent: dividerStyle?.content,
-        dividerDisplay: dividerStyle?.display,
-        headingBeforeBody: Boolean(
-          heading && body && (heading.compareDocumentPosition(body) & Node.DOCUMENT_POSITION_FOLLOWING),
-        ),
-        headingBorderTop: headingStyle?.borderTopWidth,
+        downloadBelowCode: downloadRect.top >= codeRect.bottom,
+        filenameAboveCode: filenameRect.bottom <= surfaceRect.top,
+        filenameBackground: getComputedStyle(filename).backgroundColor,
+        surfaceBackground: getComputedStyle(codeSurface).backgroundColor,
+        wrapperShadow: getComputedStyle(code).boxShadow,
       };
-    }));
-    if (cardGeometry.length !== expectedCards) {
-      throw new Error(`${path} exposes ${cardGeometry.length} linked cards; expected ${expectedCards}`);
-    }
-    if (cardGeometry.some((card) => (
-      !card.headingBeforeBody
-      || card.headingBorderTop !== '0px'
-      || card.dividerDisplay !== 'block'
-      || card.dividerContent === 'none'
-      || card.actionBottom === undefined
-    ))) {
-      throw new Error(
-        `${path} does not render title, divider, content, and action in order: ` +
-          JSON.stringify(cardGeometry),
-      );
-    }
-    const rows = Map.groupBy(cardGeometry, (card) => Math.round(card.cardTop ?? 0));
-    for (const row of rows.values()) {
-      const actionBottoms = row.map((card) => card.actionBottom);
-      if (Math.max(...actionBottoms) - Math.min(...actionBottoms) > 2) {
-        throw new Error(`${path} does not bottom-align actions within a card row`);
-      }
-    }
-  }
-
-  const cardGridPages = [
-    '/',
-    '/getting-started/',
-    '/guides/',
-    '/examples/',
-    '/reference/',
-    '/security/',
-    '/releases/',
-  ];
-  for (const path of cardGridPages) {
-    await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
-    const gridVariants = await page.evaluate(() => [...document.querySelectorAll(
-      '.octoform-grid',
-    )].map((grid) => {
-      const cards = [...grid.querySelectorAll(':scope > .octoform-card')];
-      return {
-        cards: cards.length,
-        linked: new Set(cards.map((card) => card.classList.contains('octoform-card--linked'))).size,
-        stepLabels: cards.filter((card) => card.querySelector(
-          ':scope > .octoform-step-number, :scope > p > .octoform-step-number',
-        )).length,
-        steps: new Set(cards.map((card) => card.classList.contains('octoform-step'))).size,
-        stepCards: cards.filter((card) => card.classList.contains('octoform-step')).length,
-      };
-    }));
-    if (gridVariants.some((grid) => (
-      grid.cards === 0
-      || grid.linked !== 1
-      || grid.steps !== 1
-      || (grid.stepCards > 0 && grid.stepLabels !== grid.cards)
-    ))) {
-      throw new Error(`${path} mixes incompatible card variants in one grid: ${JSON.stringify(gridVariants)}`);
-    }
-  }
-
-  const referencePages = [
-    '/configuration/branches-and-rulesets/',
-    '/commands/apply/',
-  ];
-  for (const path of referencePages) {
-    await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
-    const section = (await page.locator('.md-tabs__item--active .md-tabs__link').textContent())?.trim();
-    if (section !== 'Reference') throw new Error(`${path} is not represented inside Reference navigation`);
-    const activeLinks = await page.locator('.md-sidebar--primary .md-nav__link--active:visible').count();
-    if (!activeLinks) throw new Error(`${path} has no visible active reference entry`);
-  }
-
-  const architecturePages = [
-    '/architecture/requirements/actors-and-use-cases/',
-    '/architecture/requirements/system-context/',
-    '/architecture/software/container-view/',
-    '/architecture/software/runtime-components/',
-    '/architecture/software/domain-model/',
-    '/architecture/behavior/configuration-loading/',
-    '/architecture/behavior/policy-resolution/',
-    '/architecture/behavior/repository-selection/',
-    '/architecture/behavior/plan-and-apply/',
-    '/architecture/behavior/state-models/',
-    '/architecture/trust/trust-and-data-flow/',
-    '/architecture/delivery/automation-patterns/',
-    '/architecture/delivery/release-pipelines/',
-  ];
-  for (const path of architecturePages) {
-    await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
-    const section = (await page.locator('.md-tabs__item--active .md-tabs__link').textContent())?.trim();
-    if (section !== 'Architecture') throw new Error(`${path} is not represented inside Architecture navigation`);
-    if (!(await page.locator('.octoform-diagram img').count())) {
-      throw new Error(`${path} does not expose its architecture diagram`);
-    }
-    if (!(await page.locator('a[href*="/assets/diagrams/sources/"]').count())) {
-      throw new Error(`${path} does not link to reviewed PlantUML source`);
-    }
-    const sourceBelowDiagram = await page.evaluate(() => {
-      const diagram = document.querySelector('.octoform-diagram');
-      const source = diagram?.nextElementSibling?.querySelector('a[href*="/assets/diagrams/sources/"]');
-      return Boolean(source);
     });
-    if (!sourceBelowDiagram) throw new Error(`${path} does not group its diagram with the source action`);
+    if (
+      !exampleGeometry?.downloadBelowCode
+      || !exampleGeometry.filenameAboveCode
+      || exampleGeometry.filenameBackground === exampleGeometry.surfaceBackground
+      || exampleGeometry.wrapperShadow !== 'none'
+    ) {
+      throw new Error(
+        `Code filename and source do not use distinct surfaces: ${JSON.stringify(exampleGeometry)}`,
+      );
+    }
+    const [download] = await Promise.all([page.waitForEvent('download'), downloadLink.click()]);
+    if (download.suggestedFilename() !== 'octoform.yml') {
+      throw new Error(`Unexpected downloaded filename: ${download.suggestedFilename()}`);
+    }
+
+    const examplePages = [
+      ['/examples/audit-only/', 1],
+      ['/examples/branch-patterns/', 1],
+      ['/examples/organization/', 1],
+      ['/examples/personal-account/', 1],
+      ['/examples/scheduled-audit/', 1],
+      ['/examples/shared-presets/', 4],
+      ['/examples/teams-and-access/', 1],
+    ];
+    for (const [path, expectedDownloads] of examplePages) {
+      await page.goto(url(path), { waitUntil: 'networkidle' });
+      const links = page.locator('.site-example-download[download][aria-label]');
+      const count = await links.count();
+      if (count !== expectedDownloads) {
+        throw new Error(`${path} exposes ${count} downloads; expected ${expectedDownloads}`);
+      }
+      for (let index = 0; index < count; index += 1) {
+        const href = await links.nth(index).getAttribute('href');
+        if (!href) throw new Error(`${path} has a download without an href`);
+        const response = await page.request.get(new URL(href, page.url()).href);
+        if (!response.ok()) throw new Error(`${path} download returned HTTP ${response.status()}`);
+      }
+    }
+
+    const linkedCardPages = [
+      ['/getting-started/', 6],
+      ['/guides/', 6],
+      ['/examples/', 10],
+      ['/reference/', 3],
+      ['/security/', 4],
+      ['/releases/', 5],
+    ];
+    for (const [path, expectedCards] of linkedCardPages) {
+      await page.goto(url(path), { waitUntil: 'networkidle' });
+      const cardGeometry = await page.evaluate(() => [...document.querySelectorAll(
+        '.site-card--linked',
+      )].map((card) => {
+        const heading = card.querySelector(':scope > h2, :scope > h3');
+        const body = heading
+          ? [...card.children].find((element) => (
+            element.tagName === 'P'
+            && (heading.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING)
+          ))
+          : undefined;
+        const action = card.querySelector(':scope > p:last-child > a');
+        const headingStyle = heading ? getComputedStyle(heading) : undefined;
+        return {
+          actionBottom: action?.getBoundingClientRect().bottom,
+          cardTop: card.getBoundingClientRect().top,
+          dividerWidth: headingStyle?.borderBottomWidth,
+          headingBeforeBody: Boolean(
+            heading && body && (heading.compareDocumentPosition(body) & Node.DOCUMENT_POSITION_FOLLOWING),
+          ),
+          headingBorderTop: headingStyle?.borderTopWidth,
+        };
+      }));
+      if (cardGeometry.length !== expectedCards) {
+        throw new Error(`${path} exposes ${cardGeometry.length} linked cards; expected ${expectedCards}`);
+      }
+      if (cardGeometry.some((card) => (
+        !card.headingBeforeBody
+        || card.headingBorderTop !== '0px'
+        || card.dividerWidth === '0px'
+        || card.actionBottom === undefined
+      ))) {
+        throw new Error(
+          `${path} does not render title, divider, content, and action in order: ` +
+            JSON.stringify(cardGeometry),
+        );
+      }
+      const rows = Map.groupBy(cardGeometry, (card) => Math.round(card.cardTop ?? 0));
+      for (const row of rows.values()) {
+        const actionBottoms = row.map((card) => card.actionBottom);
+        if (Math.max(...actionBottoms) - Math.min(...actionBottoms) > 2) {
+          throw new Error(`${path} does not bottom-align actions within a card row`);
+        }
+      }
+    }
+
+    const cardGridPages = [
+      '/',
+      '/getting-started/',
+      '/guides/',
+      '/examples/',
+      '/reference/',
+      '/security/',
+      '/releases/',
+    ];
+    for (const path of cardGridPages) {
+      await page.goto(url(path), { waitUntil: 'networkidle' });
+      const gridVariants = await page.evaluate(() => [...document.querySelectorAll(
+        '.site-grid',
+      )].map((grid) => {
+        const cards = [...grid.querySelectorAll(':scope > .site-card')];
+        return {
+          cards: cards.length,
+          linked: new Set(cards.map((card) => card.classList.contains('site-card--linked'))).size,
+          stepLabels: cards.filter((card) => card.querySelector(
+            ':scope > .site-step-number, :scope > p > .site-step-number',
+          )).length,
+          steps: new Set(cards.map((card) => card.classList.contains('site-step'))).size,
+          stepCards: cards.filter((card) => card.classList.contains('site-step')).length,
+        };
+      }));
+      if (gridVariants.some((grid) => (
+        grid.cards === 0
+        || grid.linked !== 1
+        || grid.steps !== 1
+        || (grid.stepCards > 0 && grid.stepLabels !== grid.cards)
+      ))) {
+        throw new Error(`${path} mixes incompatible card variants in one grid: ${JSON.stringify(gridVariants)}`);
+      }
+    }
+
+    const referencePages = [
+      '/configuration/branches-and-rulesets/',
+      '/commands/apply/',
+    ];
+    for (const path of referencePages) {
+      await page.goto(url(path), { waitUntil: 'networkidle' });
+      const section = (await page.locator('.md-tabs__item--active .md-tabs__link').textContent())?.trim();
+      if (section !== t('Reference')) throw new Error(`${path} is not represented inside Reference navigation`);
+      const activeLinks = await page.locator('.md-sidebar--primary .md-nav__link--active:visible').count();
+      if (!activeLinks) throw new Error(`${path} has no visible active reference entry`);
+    }
+
+    const architecturePages = [
+      '/architecture/requirements/actors-and-use-cases/',
+      '/architecture/requirements/system-context/',
+      '/architecture/software/container-view/',
+      '/architecture/software/runtime-components/',
+      '/architecture/software/domain-model/',
+      '/architecture/behavior/configuration-loading/',
+      '/architecture/behavior/policy-resolution/',
+      '/architecture/behavior/repository-selection/',
+      '/architecture/behavior/plan-and-apply/',
+      '/architecture/behavior/state-models/',
+      '/architecture/trust/trust-and-data-flow/',
+      '/architecture/delivery/automation-patterns/',
+      '/architecture/delivery/release-pipelines/',
+    ];
+    for (const path of architecturePages) {
+      await page.goto(url(path), { waitUntil: 'networkidle' });
+      const section = (await page.locator('.md-tabs__item--active .md-tabs__link').textContent())?.trim();
+      if (section !== t('Architecture')) throw new Error(`${path} is not represented inside Architecture navigation`);
+      if (!(await page.locator('.site-diagram img').count())) {
+        throw new Error(`${path} does not expose its architecture diagram`);
+      }
+      if (!(await page.locator('a[href*="/assets/diagrams/sources/"]').count())) {
+        throw new Error(`${path} does not link to reviewed PlantUML source`);
+      }
+      const sourceBelowDiagram = await page.evaluate(() => {
+        const diagram = document.querySelector('.site-diagram');
+        const source = diagram?.nextElementSibling?.querySelector('a[href*="/assets/diagrams/sources/"]');
+        return Boolean(source);
+      });
+      if (!sourceBelowDiagram) throw new Error(`${path} does not group its diagram with the source action`);
+    }
   }
 
   const responsivePages = [
@@ -516,79 +568,88 @@ try {
     ['mobile', 390, 844],
     ['compact mobile', 320, 720],
   ];
-  for (const [name, width, height] of viewports) {
-    await page.setViewportSize({ width, height });
-    for (const path of responsivePages) {
-      await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
-      await page.evaluate(() => new Promise((resolveFrame) => {
-        requestAnimationFrame(() => requestAnimationFrame(resolveFrame));
-      }));
-      const geometry = await page.evaluate(() => {
-        const clientWidth = document.documentElement.clientWidth;
-        const visibleOverflow = [...document.querySelectorAll('header, main, main *, footer, footer *')]
-          .map((element) => {
-            const rect = element.getBoundingClientRect();
-            const scrollSurface = element.closest(
-              '.highlight, .md-sidebar__scrollwrap, .md-typeset__table, .octoform-diagram',
-            );
-            return {
-              element: `${element.tagName.toLowerCase()}${element.id ? `#${element.id}` : ''}${[
-                ...element.classList,
-              ].map((name) => `.${name}`).join('')}`,
-              insideScrollSurface: Boolean(scrollSurface && scrollSurface !== element),
-              left: Math.round(rect.left * 10) / 10,
-              right: Math.round(rect.right * 10) / 10,
-            };
-          })
-          .filter(({ insideScrollSurface, left, right }) => !insideScrollSurface && (
-            (left < -1 && right > 1) || (right > clientWidth + 1 && left < clientWidth - 1)
-          ))
-          .slice(0, 12);
-        return {
-          clientWidth,
-          documentScrollWidth: document.documentElement.scrollWidth,
-          rootOverflowX: getComputedStyle(document.documentElement).overflowX,
-          visibleOverflow,
-        };
-      });
-      if (geometry.visibleOverflow.length > 0) {
-        throw new Error(
-          `${path} exposes content outside the ${name} viewport: ${JSON.stringify(geometry)}`,
-        );
-      }
-      const containedSurfaces = await page.evaluate(() => [
-        ...document.querySelectorAll('.highlight, .md-typeset__table, .octoform-diagram'),
-      ].map((element) => {
-        const rect = element.getBoundingClientRect();
-        return { left: rect.left, right: rect.right };
-      }));
-      if (containedSurfaces.some(({ left, right }) => left < -1 || right > width + 1)) {
-        throw new Error(`${path} exposes code, table, or diagram content outside its viewport at ${name}`);
-      }
-      if ((await page.locator('main').count()) !== 1 || !(await page.locator('main h1').isVisible())) {
-        throw new Error(`${path} does not expose one visible main heading at the ${name} viewport`);
-      }
-      if ((await page.locator('header').count()) !== 1 || (await page.locator('footer').count()) !== 1) {
-        throw new Error(`${path} is missing a header or footer landmark at the ${name} viewport`);
-      }
-      const tabsVisible = await page.locator('.md-tabs').isVisible();
-      if (!tabsVisible) {
-        const drawerControl = page.locator('.md-header label[for="__drawer"]');
-        if (!(await drawerControl.isVisible())) {
-          throw new Error(`${path} has no visible navigation drawer control at the ${name} viewport`);
+  const combinations = EDITIONS.flatMap(({ prefix }) => viewports.flatMap(
+    (viewport) => responsivePages.map((path) => [viewport, `${prefix}${path}`]),
+  ));
+  await inParallel(combinations, async () => {
+    const page = await context.newPage();
+    return {
+      close: () => page.close(),
+      visit: async ([[name, width, height], path]) => {
+        await page.setViewportSize({ width, height });
+        await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
+        await page.evaluate(() => new Promise((resolveFrame) => {
+          requestAnimationFrame(() => requestAnimationFrame(resolveFrame));
+        }));
+        const geometry = await page.evaluate(() => {
+          const clientWidth = document.documentElement.clientWidth;
+          const visibleOverflow = [...document.querySelectorAll('header, main, main *, footer, footer *')]
+            .map((element) => {
+              const rect = element.getBoundingClientRect();
+              const scrollSurface = element.closest(
+                '.highlight, .md-sidebar__scrollwrap, .md-typeset__table, .site-diagram',
+              );
+              return {
+                element: `${element.tagName.toLowerCase()}${element.id ? `#${element.id}` : ''}${[
+                  ...element.classList,
+                ].map((name) => `.${name}`).join('')}`,
+                insideScrollSurface: Boolean(scrollSurface && scrollSurface !== element),
+                left: Math.round(rect.left * 10) / 10,
+                right: Math.round(rect.right * 10) / 10,
+              };
+            })
+            .filter(({ insideScrollSurface, left, right }) => !insideScrollSurface && (
+              (left < -1 && right > 1) || (right > clientWidth + 1 && left < clientWidth - 1)
+            ))
+            .slice(0, 12);
+          return {
+            clientWidth,
+            documentScrollWidth: document.documentElement.scrollWidth,
+            rootOverflowX: getComputedStyle(document.documentElement).overflowX,
+            visibleOverflow,
+          };
+        });
+        if (geometry.visibleOverflow.length > 0) {
+          throw new Error(
+            `${path} exposes content outside the ${name} viewport: ${JSON.stringify(geometry)}`,
+          );
         }
-        await drawerControl.click();
-        if (!(await page.locator('.md-sidebar--primary').isVisible())) {
-          throw new Error(`${path} navigation drawer does not open at the ${name} viewport`);
+        const containedSurfaces = await page.evaluate(() => [
+          ...document.querySelectorAll('.highlight, .md-typeset__table, .site-diagram'),
+        ].map((element) => {
+          const rect = element.getBoundingClientRect();
+          return { left: rect.left, right: rect.right };
+        }));
+        if (containedSurfaces.some(({ left, right }) => left < -1 || right > width + 1)) {
+          throw new Error(`${path} exposes code, table, or diagram content outside its viewport at ${name}`);
         }
-        await page.keyboard.press('Escape');
-      } else {
-        if (await page.locator('.md-header label[for="__drawer"]:visible').count()) {
-          throw new Error(`${path} unexpectedly exposes a drawer control at the ${name} viewport`);
+        if ((await page.locator('main').count()) !== 1 || !(await page.locator('main h1').isVisible())) {
+          throw new Error(`${path} does not expose one visible main heading at the ${name} viewport`);
         }
-      }
-    }
-  }
+        if ((await page.locator('header').count()) !== 1 || (await page.locator('footer').count()) !== 1) {
+          throw new Error(`${path} is missing a header or footer landmark at the ${name} viewport`);
+        }
+        const tabsVisible = await page.locator('.md-tabs').isVisible();
+        if (!tabsVisible) {
+          const drawerControl = page.locator('.md-header label[for="__drawer"]');
+          if (!(await drawerControl.isVisible())) {
+            throw new Error(`${path} has no visible navigation drawer control at the ${name} viewport`);
+          }
+          await drawerControl.click();
+          if (!(await page.locator('.md-sidebar--primary').isVisible())) {
+            throw new Error(`${path} navigation drawer does not open at the ${name} viewport`);
+          }
+          await page.keyboard.press('Escape');
+        } else {
+          if (await page.locator('.md-header label[for="__drawer"]:visible').count()) {
+            throw new Error(`${path} unexpectedly exposes a drawer control at the ${name} viewport`);
+          }
+        }
+      },
+    };
+  });
+
+  await auditLayout(context);
 
   await context.close();
 } finally {
@@ -597,8 +658,115 @@ try {
 }
 
 console.log(
-  'Validated selected navigation, uniform card grids, Security navigation, sidebar hierarchy, code actions, diagrams, and responsive layouts.',
+  'Validated selected navigation, uniform card grids, Security navigation, sidebar hierarchy, code actions, diagrams, header controls, both editions, and responsive layouts.',
 );
+
+/**
+ * Checks on a phone, for every page, that nothing scrolls sideways, header
+ * controls are large enough to touch, the footer points to the sister product,
+ * images load and both editions are named; then that no home page has a sidebar
+ * and that each edition searches only its own language.
+ *
+ * @param {import('playwright').BrowserContext} context
+ * @returns {Promise<void>}
+ */
+async function auditLayout(context) {
+  const found = await inParallel(sitePages(site), async () => {
+    const phone = await context.newPage();
+    await phone.setViewportSize({ width: 390, height: 844 });
+    return { visit: (path) => phonePageFailures(phone, path), close: () => phone.close() };
+  });
+  const failures = found.flat();
+  const page = await context.newPage();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const { language, prefix } of EDITIONS) {
+    await page.goto(`${origin}${prefix}/`, { waitUntil: 'networkidle' });
+    if (await page.locator('.md-sidebar:visible').count()) {
+      failures.push(`${prefix}/: the home page renders a sidebar`);
+    }
+    await page.locator('.md-search__input').click();
+    await page.locator('.md-search__input').pressSequentially('token');
+    await page.locator('.md-search-result__link').first().waitFor();
+    const results = await page.locator('.md-search-result__link')
+      .evaluateAll((links) => links.map((link) => new URL(link.href).pathname));
+    failures.push(...results
+      .filter((result) => result.startsWith('/es/') !== (language === 'es'))
+      .map((result) => `${prefix}/: search offers ${result}, of another language`));
+  }
+  await page.close();
+  if (failures.length) throw new Error(`Layout failures:\n${failures.join('\n')}`);
+}
+
+/**
+ * Records the page errors, the failed requests and the requests to other origins
+ * of a page until the returned function is called.
+ *
+ * @param {import('playwright').Page} page
+ * @param {string} path Path of the page within the site.
+ * @param {string[]} failures Receives one line for each problem.
+ * @returns {() => void}
+ */
+function watchPage(page, path, failures) {
+  const listeners = {
+    pageerror: (error) => failures.push(`${path}: page error ${error.message}`),
+    requestfailed: (request) => failures.push(`${path}: request failed ${request.url()}`),
+    response: (response) => {
+      if (response.status() >= 400) failures.push(`${path}: ${response.status()} from ${response.url()}`);
+    },
+    request: (request) => {
+      const url = new URL(request.url());
+      if (url.protocol.startsWith('http') && url.origin !== origin) {
+        failures.push(`${path}: third-party request to ${url.href}`);
+      }
+    },
+  };
+  for (const [event, listener] of Object.entries(listeners)) page.on(event, listener);
+  return () => {
+    for (const [event, listener] of Object.entries(listeners)) page.off(event, listener);
+  };
+}
+
+/**
+ * Checks one page on a phone, served under a version as published.
+ *
+ * @param {import('playwright').Page} phone
+ * @param {string} path Path of the page within the site.
+ * @returns {Promise<string[]>}
+ */
+async function phonePageFailures(phone, path) {
+  const failures = [];
+  const unwatch = watchPage(phone, path, failures);
+  await phone.goto(`${origin}/${VERSION}${path}`, { waitUntil: 'networkidle' });
+  const overflow = await phone.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  if (overflow > 0) failures.push(`${path}: scrolls ${overflow}px sideways on a phone`);
+  if (!(await phone.locator(`.md-footer a[href^="${SISTER}"]`).count())) {
+    failures.push(`${path}: the footer does not point to Kitsuform`);
+  }
+  const small = await phone.evaluate(({ selector, minimum }) => [...document.querySelectorAll(selector)]
+    .filter((control) => control.checkVisibility({ visibilityProperty: true }))
+    .map((control) => ({ control, box: control.getBoundingClientRect() }))
+    .filter(({ box }) => Math.round(box.width) < minimum || Math.round(box.height) < minimum)
+    .map(({ control, box }) =>
+      `${control.className || control.tagName.toLowerCase()} is ${Math.round(box.width)}x${Math.round(box.height)}px`),
+  { selector: HEADER_CONTROLS, minimum: MINIMUM_TARGET });
+  failures.push(...small.map((target) => `${path}: header control ${target}`));
+  for (const { language } of EDITIONS) {
+    const alternate = phone.locator(`link[rel~="alternate"][hreflang="${language}"]`);
+    if (!(await alternate.count())) {
+      failures.push(`${path}: no ${language} alternate`);
+    } else if ((await alternate.first().getAttribute('href'))?.startsWith('/')) {
+      failures.push(`${path}: the ${language} alternate leaves the edition`);
+    }
+  }
+  const broken = await phone.evaluate(() => [...document.images]
+    .filter((image) => image.complete && image.naturalWidth === 0)
+    .map((image) => image.getAttribute('src')));
+  failures.push(...broken.map((source) => `${path}: image ${source} does not load`));
+  unwatch();
+  return failures;
+}
 
 /**
  * Reads the alpha channel out of a computed background colour.
@@ -619,7 +787,13 @@ function opacityOf(color) {
 }
 
 function serveStaticFile(request, response) {
-  const requestPath = decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname);
+  const { pathname } = new URL(request.url ?? '/', 'http://localhost');
+  if (pathname === '/versions.json') {
+    response.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    response.end(JSON.stringify([{ version: VERSION, title: VERSION, aliases: ['latest'] }]));
+    return;
+  }
+  const requestPath = decodeURIComponent(pathname).replace(`/${VERSION}/`, '/');
   const safePath = normalize(requestPath).replace(/^(\.\.[/\\])+/, '');
   let file = join(site, safePath);
   if (requestPath.endsWith('/')) file = join(file, 'index.html');
@@ -634,6 +808,7 @@ function serveStaticFile(request, response) {
     '.html': 'text/html; charset=utf-8',
     '.js': 'text/javascript; charset=utf-8',
     '.json': 'application/json; charset=utf-8',
+    '.woff2': 'font/woff2',
     '.svg': 'image/svg+xml',
     '.yml': 'application/yaml; charset=utf-8',
   };

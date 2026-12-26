@@ -8,6 +8,9 @@ securing, troubleshooting, or contributing to the product.
 
 - Describe released, version-specific behavior unless a page is explicitly a roadmap.
 - Lead with the reader's goal and use product language.
+- Change both languages together. A Spanish page keeps the code blocks and the
+  anchors of its English page, addresses the reader as `tú` and leaves code,
+  options, keys and command output as they are.
 - State prerequisites, permissions, scope, expected plan, result, and recovery for procedures.
 - Never include real tokens, private repository data, or identifiable production examples.
 - Do not expose private planning or development context in public content.
@@ -58,9 +61,9 @@ GitHub Release, and updates that edition in place. The tag shares the
 `MAJOR.MINOR` of the documented version; its patch advances independently of the
 npm package. A page about something that arrived after `1.0.0` carries an
 `Available since` notice, and the version gets a row in
-[what each version brings](docs/releases/index.md). For an earlier
+[what each version brings](docs/en/releases/index.md). For an earlier
 snapshot of the text, use its publication tag. See
-[versioning and URLs](docs/releases/versioning.md).
+[versioning and URLs](docs/en/releases/versioning.md).
 
 ## Pull requests
 

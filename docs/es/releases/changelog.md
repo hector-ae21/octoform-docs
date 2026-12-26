@@ -1,0 +1,173 @@
+---
+title: Registro de cambios de 1.x
+description: Qué cambió en cada versión de Octoform 1.x y desde qué versión se aplica una página.
+---
+
+# Registro de cambios de `1.x`
+
+Cada entrada nombra la versión exacta que introdujo un cambio. Para una vista
+resumida, consulta [qué aporta cada versión](index.md#what-each-version-brings).
+
+Los [cambios de `0.x`](changelog-0.x.md) están en una página aparte.
+
+## 1.3.0 — 2026-12-25 {#130-2026-12-25}
+
+**Se aplica desde:** `1.3.0`
+**Compatibilidad:** las configuraciones, los comandos y la salida de `1.2` siguen funcionando.
+
+### Añadido {#added}
+
+- La librería exporta
+  [`savePlan` y `applySavedPlan`](../reference/index.md#what-changed-in-130), que
+  guardan un plan y lo aplican después de que alguien lo apruebe.
+- La [Octoform Action](../automation/octoform-action.md) muestra el plan de una
+  política en la pull request que la cambia. Tiene repositorio y versiones propios.
+
+La [Release 1.3.0 de la aplicación][release-130] contiene la evidencia del paquete
+y las referencias legibles por máquina.
+
+[release-130]: https://github.com/hector-ae21/octoform/releases/tag/v1.3.0
+
+## 1.2.0 — 2026-12-25 {#120-2026-12-25}
+
+**Se aplica desde:** `1.2.0`
+**Compatibilidad:** las configuraciones, los comandos y la salida de `1.1` siguen funcionando.
+
+### Añadido {#added_1}
+
+- [`actions_policies`](../configuration/actions-policies.md), para repositorios y
+  organizaciones: qué eventos y qué personas pueden ejecutar un workflow, y si
+  necesita un fichero de bloqueo.
+
+La [Release 1.2.0 de la aplicación][release-120] contiene la evidencia del paquete
+y las referencias legibles por máquina.
+
+[release-120]: https://github.com/hector-ae21/octoform/releases/tag/v1.2.0
+
+## 1.1.0 — 2026-12-25 {#110-2026-12-25}
+
+**Se aplica desde:** `1.1.0`
+**Compatibilidad:** las configuraciones, los comandos y la salida de `1.0` siguen funcionando.
+
+### Añadido {#added_2}
+
+- [`octoform init`](../commands/init.md) escribe una configuración que declara lo
+  que una cuenta ya tiene. El plan de ese fichero está vacío.
+- [`inspect config --repo`](../commands/inspect.md#where-each-value-comes-from)
+  muestra la política de un repositorio, y la capa y el fichero que decidieron
+  cada valor.
+- La librería exporta `initConfig`.
+
+La [Release 1.1.0 de la aplicación][release-110] contiene la evidencia del paquete
+y las referencias legibles por máquina.
+
+[release-110]: https://github.com/hector-ae21/octoform/releases/tag/v1.1.0
+
+## 1.0.1 — 2026-12-25 {#101-2026-12-25}
+
+**Se aplica desde:** `1.0.1`
+**Compatibilidad:** las configuraciones, los comandos y la salida de `1.0.0` siguen
+funcionando. Algunas configuraciones que GitHub habría rechazado, o cambiado, ahora
+se notifican antes de enviar nada.
+
+La `1.0.1` corrige casos en los que un plan decía algo que GitHub no haría, y no
+añade nada nuevo.
+
+### Antes de actualizar {#before-upgrading}
+
+- **Busca campos vacíos dentro de listas,** como `required_approvals:` o `bypass:`
+  en un conjunto de reglas (ruleset). Ahora significan "no gestionado". Hasta que
+  actualices, pueden
+  [rebajar o quitar una protección](../configuration/document-composition.md#empty-is-not-null).
+
+### Cambiado {#changed}
+
+- `0.x` [no recibe más correcciones](compatibility.md#older-versions).
+
+### Corregido {#fixed}
+
+Planes que podían debilitar algo:
+
+- Un [campo vacío en una entrada de una lista](../configuration/document-composition.md#empty-is-not-null)
+  ya no se lee como cero, como una lista vacía ni como "quitar".
+- Un [conjunto de reglas heredado de la organización](../configuration/branches-and-rulesets.md#comparison-boundary)
+  ya no se toma por uno del repositorio que se llame igual.
+- El cambio a repositorios `selected`, para Actions y grupos de runners, espera a
+  su lista. Si la lista está bloqueada, el cambio también.
+
+Planes que reaparecían en cada ejecución:
+
+- Los [hitos](../configuration/collections.md#colors-and-dates) conservan el día
+  que declaras.
+- Los temas con mayúsculas y los nombres de ref completos de los conjuntos de
+  reglas coinciden con lo que GitHub guarda.
+- Los [equipos](../configuration/teams.md#the-slug-is-the-key) cuyo nombre lleva a
+  otro slug, y un cambio del tipo de una propiedad personalizada, se bloquean con
+  el motivo.
+- `prevent_self_review` sin revisores no se vuelve a planificar. GitHub no lo
+  guarda.
+- Una [invitación caducada](../configuration/access.md#pending-invitations-are-read)
+  se sustituye por una nueva.
+
+Comandos:
+
+- `edit` [conserva los comentarios](../commands/edit.md) de las entradas que no
+  cambian, indica cuándo un cambio elimina alguno y ya no da por hecha una
+  eliminación que no cambió nada.
+- `inspect members` e `inspect capabilities` fallan cuando algo no se pudo leer.
+- `config migrate` conserva los comentarios y los finales de línea, y nunca deja
+  la mitad de los ficheros escritos.
+- `properties sync` y `classify` no tocan lo que la configuración excluye ni los
+  repositorios archivados.
+- Las opciones aceptan `--option=value`.
+
+La [Release 1.0.1 de la aplicación][release-101] contiene la evidencia del paquete
+y el [manifiesto SHA-256][checksums-101].
+
+## 1.0.0 — 2026-12-25 {#100-2026-12-25}
+
+**Se aplica desde:** `1.0.0`
+**Compatibilidad:** las configuraciones, los comandos y la salida de `0.9` siguen
+funcionando. Han desaparecido dieciséis exportaciones de la librería.
+
+Desde esta versión,
+[lo que funciona sigue funcionando](compatibility.md) en todas las `1.x`.
+
+### Antes de actualizar {#before-upgrading_1}
+
+- **Si usas la librería,** comprueba que no importas una función eliminada. La
+  [guía de actualización](updating.md#updating-to-100) dice qué usar en su lugar.
+
+### Añadido {#added_3}
+
+- [Qué se mantiene en `1.x`](compatibility.md) y durante cuánto tiempo tienen
+  soporte las versiones antiguas.
+- `cli.json`, adjunto a cada release, enumera los valores que acepta una opción y
+  su valor por defecto.
+
+### Cambiado {#changed_1}
+
+- `0.x` [no recibe más correcciones](compatibility.md#older-versions).
+
+### Corregido {#fixed_1}
+
+- **Un token que deja de funcionar durante una ejecución la detiene.** No se envía
+  nada más, y el informe dice qué no se intentó. Consulta
+  [cómo continuar](../security/incidents-and-recovery.md#a-token-that-stops-working-during-a-run).
+- `edit` rechaza también en Linux y macOS un fichero de configuración de solo
+  lectura. Antes lo sustituía.
+- `inspect capabilities` falla cuando el token se rechaza o se agota el límite de
+  peticiones mientras lee. Antes informaba como desconocido lo que no podía leer y
+  terminaba con `0`.
+
+### Eliminado {#removed}
+
+- Las exportaciones de la librería que se marcaron como obsoletas en la `0.6.0`.
+
+La [Release 1.0.0 de la aplicación][release-100] contiene la evidencia del paquete
+y el [manifiesto SHA-256][checksums-100].
+
+[release-101]: https://github.com/hector-ae21/octoform/releases/tag/v1.0.1
+[checksums-101]: https://github.com/hector-ae21/octoform/releases/download/v1.0.1/SHA256SUMS
+[release-100]: https://github.com/hector-ae21/octoform/releases/tag/v1.0.0
+[checksums-100]: https://github.com/hector-ae21/octoform/releases/download/v1.0.0/SHA256SUMS

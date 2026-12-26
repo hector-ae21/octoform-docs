@@ -141,7 +141,7 @@ function trailingText(document, source, path) {
 }
 
 async function main() {
-  const directory = resolve(root, 'docs/examples/files/workflows');
+  const directory = resolve(root, 'docs/en/examples/files/workflows');
   const files = new Map();
   for (const entry of await readdir(directory)) {
     if (!entry.endsWith('.yml')) continue;

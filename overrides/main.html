@@ -1,8 +1,32 @@
 {% extends "base.html" %}
 
+{% block site_meta %}
+  {% if page and nav.homepage and page.url == nav.homepage.url %}
+    {% for alt in config.extra.alternate %}
+      {% set _ = alt.update({"link": "./" if alt.lang == "en" else alt.lang ~ "/"}) %}
+    {% endfor %}
+  {% endif %}
+  {{ super() | string | replace('rel="alternate" href=', 'rel="alternate " href=') | safe }}
+{% endblock %}
+
+{% block extrahead %}
+  <script src="{{ 'assets/javascripts/search-language.js' | url }}"></script>
+{% endblock %}
+
 {% block outdated %}
-  You are viewing documentation for an older Octoform release.
+  {% from "partials/strings.html" import t with context %}
+  {{ t.older }}
   <a href="{{ config.extra.documentation_root }}">
-    <strong>Open the current documentation.</strong>
+    <strong>{{ t.current }}</strong>
   </a>
+{% endblock %}
+
+{% block content %}
+  {% from "partials/strings.html" import t with context %}
+  {% if i18n_page_locale and i18n_file_locale and i18n_page_locale != i18n_file_locale %}
+    <div class="site-fallback" lang="{{ i18n_page_locale }}">{{ t.fallback }}</div>
+    <div lang="{{ i18n_file_locale }}">{{ super() }}</div>
+  {% else %}
+    {{ super() }}
+  {% endif %}
 {% endblock %}
