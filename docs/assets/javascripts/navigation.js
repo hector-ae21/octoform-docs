@@ -23,6 +23,49 @@ const updateScrollable = () => {
   }
 };
 
+/* The version selector arrives once the version list has been read. Its release
+   is set apart so that phones can drop it, and the button keeps the full label
+   as its name. */
+const labelVersion = () => {
+  const button = document.querySelector('.site-version .md-version__current');
+  if (!button || button.querySelector('.site-version__detail')) return false;
+  const text = button.firstChild?.textContent.trim() ?? '';
+  const [, line = text, release = ''] = /^(\S+)(\s+\(.*\))$/.exec(text) ?? [];
+  const detail = document.createElement('span');
+  detail.className = 'site-version__detail';
+  detail.textContent = release;
+  button.setAttribute('aria-label', `${button.getAttribute('aria-label')}: ${text}`);
+  button.firstChild.replaceWith(line, detail);
+  return true;
+};
+
+const watchVersion = () => {
+  const slot = document.querySelector('.site-version');
+  if (!slot || labelVersion()) return;
+  const observer = new MutationObserver(() => {
+    if (labelVersion()) observer.disconnect();
+  });
+  observer.observe(slot, { childList: true, subtree: true });
+};
+
+/* On phones a diagram is fitted to the page, so it opens full size on a tap. */
+const linkDiagrams = () => {
+  const { enlargeHint, enlargeName } = document.querySelector('.md-header')?.dataset ?? {};
+  if (!enlargeHint) return;
+  for (const diagram of document.querySelectorAll('.site-diagram')) {
+    const image = diagram.querySelector('img');
+    if (!image || diagram.querySelector('.site-diagram__open')) continue;
+    const link = document.createElement('a');
+    const hint = document.createElement('span');
+    link.className = 'site-diagram__open';
+    link.href = image.src;
+    link.setAttribute('aria-label', enlargeName);
+    hint.textContent = enlargeHint;
+    link.append(hint);
+    diagram.append(link);
+  }
+};
+
 /* Ctrl K or Cmd K opens the search; "/" and "s" are bound by the theme. */
 document.addEventListener('keydown', (event) => {
   if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k') return;
@@ -47,6 +90,8 @@ document.addEventListener('click', closeLanguageMenu);
 
 const updatePage = () => {
   updateSidebars();
+  watchVersion();
+  linkDiagrams();
   updateScrollable();
   document.fonts.ready.then(updateScrollable);
 };

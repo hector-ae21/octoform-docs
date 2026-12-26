@@ -1,4 +1,4 @@
-skinparam backgroundColor transparent
+skinparam backgroundColor #07111F
 skinparam shadowing false
 skinparam roundCorner 12
 skinparam defaultFontName Arial

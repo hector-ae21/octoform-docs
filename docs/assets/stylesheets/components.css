@@ -132,7 +132,9 @@
 .md-typeset table:not([class]) {
   max-width: none;
   overflow: clip;
-  background: var(--site-surface);
+  display: table;
+  margin: 0;
+  background: transparent;
   border: 1px solid var(--site-line);
   border-radius: 0.7rem;
   box-shadow: none;
@@ -152,6 +154,25 @@
 .md-typeset table:not([class]) code {
   white-space: nowrap;
   word-break: keep-all;
+}
+
+/* Edge shadows that show only on the side that still has content to scroll to:
+   the covers move with the content and hide them at either end. */
+.md-typeset pre > code,
+.md-typeset__table {
+  --site-scroll-cover: var(--md-code-bg-color);
+  --site-scroll-shadow: color-mix(in srgb, var(--site-accent) 40%, transparent);
+  background:
+    linear-gradient(90deg, var(--site-scroll-cover) 40%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(270deg, var(--site-scroll-cover) 40%, transparent) right / 2rem 100% no-repeat local,
+    linear-gradient(90deg, var(--site-scroll-shadow), transparent) left / 0.9rem 100% no-repeat scroll,
+    linear-gradient(270deg, var(--site-scroll-shadow), transparent) right / 0.9rem 100% no-repeat scroll,
+    var(--site-scroll-cover);
+}
+
+.md-typeset__table {
+  --site-scroll-cover: var(--site-surface);
+  border-radius: 0.7rem;
 }
 
 .md-typeset .go,
@@ -297,8 +318,40 @@
 @media screen and (max-width: 44.9844em) {
   .site-grid,
   .site-split {
-    gap: 0.8rem;
+    gap: 0.6rem;
     grid-template-columns: 1fr;
+  }
+
+  .site-card {
+    padding: 0.8rem 0.9rem;
+  }
+
+  .site-card .headerlink {
+    display: none;
+  }
+
+  .md-typeset .site-card p {
+    margin-block: 0.5rem 0;
+  }
+
+  .md-typeset .site-card :is(h2, h3) {
+    margin-bottom: 0;
+  }
+
+  .md-typeset .site-card--linked :is(h2, h3) {
+    padding-bottom: 0.5rem;
+  }
+
+  .site-card--linked > p:last-child {
+    padding-top: 0;
+  }
+
+  .md-content__inner {
+    padding-bottom: 1.5rem;
+  }
+
+  .md-content__inner > .highlight {
+    margin-inline: 0;
   }
 }
 
@@ -329,8 +382,48 @@
   margin-top: 0;
 }
 
+.site-diagram__open {
+  display: none;
+}
+
 @media screen and (min-width: 76.25em) {
   .site-diagram img {
     max-width: 100%;
+  }
+}
+
+@media screen and (max-width: 44.9844em) {
+  .site-diagram {
+    padding: 0.6rem;
+    position: relative;
+  }
+
+  .site-diagram img {
+    height: auto;
+    max-width: 100%;
+  }
+
+  .site-diagram:has(.site-diagram__open) {
+    padding-bottom: 2.4rem;
+  }
+
+  .md-typeset .site-diagram .site-diagram__open {
+    align-items: flex-end;
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    padding-bottom: 0.5rem;
+    position: absolute;
+    text-decoration: none;
+  }
+
+  .site-diagram__open span {
+    border: 1px solid var(--site-diagram-line);
+    border-radius: 999px;
+    color: #ffffff;
+    font-size: 0.6rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+    padding-inline: 0.7rem;
   }
 }
