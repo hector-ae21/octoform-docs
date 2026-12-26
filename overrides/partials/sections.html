@@ -1,0 +1,14 @@
+{# Where a navigation entry leads and the icon of a top-level section. #}
+{% macro landing(item) -%}
+  {%- if item.children -%}
+    {%- set indexes = item.children | selectattr("is_index") | list -%}
+    {{- landing((indexes or item.children) | first) -}}
+  {%- else -%}
+    {{- item.url -}}
+  {%- endif -%}
+{%- endmacro %}
+{% macro section_icon(item) %}
+  {% set parts = landing(item).split("/") | reject("equalto", "") | reject("equalto", config.theme.language) | list %}
+  {% set icons = config.extra.section_icons or {} %}
+  {% include ".icons/" ~ icons.get(parts[0] if parts else "", "material/file-document-outline") ~ ".svg" %}
+{% endmacro %}

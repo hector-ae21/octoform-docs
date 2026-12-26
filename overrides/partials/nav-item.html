@@ -1,3 +1,4 @@
+{% from "partials/sections.html" import section_icon with context %}
 {% macro render_status(nav_item, type) %}
   {% set class = "md-status md-status--" ~ type %}
   {% if config.extra.status and config.extra.status[type] %}
@@ -18,6 +19,9 @@
 {% endmacro %}
 {% macro render_content(nav_item, ref) %}
   {% set ref = ref or nav_item %}
+  {% if nav_item is sameas nav.homepage %}
+    {% include ".icons/material/home-outline.svg" %}
+  {% endif %}
   {% if nav_item.meta and nav_item.meta.icon %}
     {% include ".icons/" ~ nav_item.meta.icon ~ ".svg" %}
   {% endif %}
@@ -59,7 +63,13 @@
       {% set nav_item = page %}
     {% endif %}
   {% endif %}
+  {% if level == 1 and nav_item is sameas nav.homepage %}
+    {% set class = class ~ " site-nav__home" %}
+  {% endif %}
   {% if nav_item.children %}
+    {% if level == 1 %}
+      {% set class = class ~ " site-nav__section" %}
+    {% endif %}
     {% set _ = namespace(index = none) %}
     {% if "navigation.indexes" in features %}
       {% for item in nav_item.children %}
@@ -102,6 +112,9 @@
         {% if not index %}
           {% set tabindex = "0" if not is_section %}
           <label class="md-nav__link" for="{{ path }}" id="{{ path }}_label"{% if tabindex %} tabindex="{{ tabindex }}"{% endif %}>
+            {% if level == 1 %}
+              {{ section_icon(nav_item) }}
+            {% endif %}
             {{ render_content(nav_item) }}
             <span class="md-nav__icon md-icon"></span>
           </label>
@@ -109,6 +122,9 @@
           {% set class = "md-nav__link--active" if index == page %}
           <div class="md-nav__link md-nav__container">
             <a href="{{ index.url | url }}" class="md-nav__link {{ class }}">
+              {% if level == 1 %}
+                {{ section_icon(nav_item) }}
+              {% endif %}
               {{ render_content(index, nav_item) }}
             </a>
             {% if nav_item.children | length > 1 %}
