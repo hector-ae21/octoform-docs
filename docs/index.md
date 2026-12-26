@@ -202,3 +202,18 @@ stops managing something; it never destroys it.
 which version it works. See [what each version brings](releases/index.md#what-each-version-brings).
 
 </div>
+
+## GitHub or GitLab?
+
+<div class="octoform-callout" markdown>
+
+**Which one do you need?** Octoform is for GitHub. The same approach for GitLab
+is [Kitsuform](https://hector-ae21.github.io/kitsuform-docs/). They are two
+separate tools, and their policy files are not interchangeable.
+
+| Your projects are on | Use |
+| --- | --- |
+| GitHub | Octoform, documented here |
+| GitLab | [Kitsuform](https://hector-ae21.github.io/kitsuform-docs/) |
+
+</div>

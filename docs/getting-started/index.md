@@ -9,6 +9,9 @@ Build confidence before granting write access. This journey begins with an
 exact package version and a narrow read-only plan, then introduces `apply` only
 after the desired and observed states are clear.
 
+On GitLab? [Kitsuform](https://hector-ae21.github.io/kitsuform-docs/) is the tool
+for that; its policy files are not interchangeable with Octoform's.
+
 <div class="octoform-callout" markdown>
 
 **Safe starting point:** the first four stages do not change GitHub. The final

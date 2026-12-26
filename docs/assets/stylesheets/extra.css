@@ -366,6 +366,14 @@
   color: #b9c8dc;
 }
 
+.octoform-footer-note {
+  margin-bottom: 0.2rem;
+}
+
+.md-copyright a {
+  text-decoration: underline;
+}
+
 .octoform-hero {
   align-items: center;
   background:
