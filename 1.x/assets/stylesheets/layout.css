@@ -390,6 +390,25 @@
     padding-inline: 0.4rem;
   }
 
+  .site-brand {
+    flex: none;
+  }
+
+  .site-tools {
+    gap: 0.3rem;
+  }
+
+  .site-lang summary {
+    box-sizing: border-box;
+    padding: 0;
+    width: 2rem;
+  }
+
+  .site-lang summary span,
+  .site-version__detail {
+    display: none;
+  }
+
   .site-head .site-tile {
     display: none;
   }
@@ -400,6 +419,31 @@
 
   .site-version .md-version__current {
     padding-left: 0.4rem;
+  }
+
+  .site-version .md-version__list {
+    top: 2.2rem;
+  }
+}
+
+/* Narrower than 360px the tile stands for the wordmark, which stays the name of the link. */
+@media screen and (max-width: 22.4844em) {
+  .site-head .site-brand {
+    gap: 0;
+  }
+
+  .site-head .site-tile {
+    display: grid;
+  }
+
+  .site-head .site-wordmark {
+    font-size: 0;
+    overflow: hidden;
+    width: 0;
+  }
+
+  .site-head .site-wordmark b {
+    font-size: 0;
   }
 }
 
@@ -637,8 +681,10 @@
     grid-template-columns: 1fr;
   }
 
-  .site-pager__card--next {
+  .md-footer__inner .site-pager__card {
     grid-column: 1;
+    margin: 0;
+    max-width: none;
   }
 }
 
