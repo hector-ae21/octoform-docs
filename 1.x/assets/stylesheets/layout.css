@@ -116,41 +116,28 @@
 
 .site-version .md-version {
   animation: none;
-  font-size: 0.65rem;
   height: auto;
   margin: 0;
 }
 
 .site-version .md-version__current {
-  border: 1px solid var(--site-line);
-  border-radius: 999px;
-  color: var(--site-ink);
-  font-family: var(--md-code-font-family);
-  margin: 0;
-  min-height: 2rem;
-  padding: 0 1.3rem 0 0.6rem;
-  position: relative;
+  box-sizing: content-box;
+  line-height: inherit;
   top: 0;
   white-space: nowrap;
 }
 
 .site-version .md-version__current::after {
-  position: absolute;
-  right: 0.45rem;
+  height: 0.9rem;
+  margin: 0;
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7.41 8.58 12 13.17l4.59-4.59L18 10l-6 6-6-6z'/></svg>");
+  mask-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7.41 8.58 12 13.17l4.59-4.59L18 10l-6 6-6-6z'/></svg>");
+  transition: transform 0.2s;
+  width: 0.9rem;
 }
 
-.site-version .md-version__list {
-  background: var(--site-surface);
-  border: 1px solid var(--site-line);
-  border-radius: 0.6rem;
-  color: var(--site-ink);
-  min-width: 8rem;
-  top: 0.2rem;
-}
-
-.site-version .md-version__link {
-  line-height: 2rem;
-  white-space: nowrap;
+.site-version .md-version__current[aria-expanded="true"]::after {
+  transform: rotate(180deg);
 }
 
 .site-head__search {
@@ -171,7 +158,8 @@
 .md-header .site-iconbtn,
 .md-header__option label.md-header__button,
 .site-lang summary,
-.site-menu summary {
+.site-menu summary,
+.site-version .md-version__current {
   align-items: center;
   background: var(--site-surface);
   border: 1px solid var(--site-line);
@@ -189,7 +177,8 @@
 .md-header .site-iconbtn:hover,
 .md-header__option label.md-header__button:hover,
 .site-lang summary:hover,
-.site-menu summary:hover {
+.site-menu summary:hover,
+.site-version .md-version__current:hover {
   background: var(--site-surface-2);
   color: var(--site-ink);
   opacity: 1;
@@ -227,7 +216,8 @@
   display: none;
 }
 
-.site-lang ul {
+.site-lang ul,
+.site-version .md-version__list {
   background: var(--site-surface);
   border: 1px solid var(--site-line);
   border-radius: 0.6rem;
@@ -237,12 +227,39 @@
   min-width: 8rem;
   padding: 0.3rem;
   position: absolute;
-  right: 0;
   top: calc(100% + 0.3rem);
   z-index: 10;
 }
 
-.site-lang a {
+.site-lang ul {
+  right: 0;
+}
+
+/* Without a horizontal offset the list starts under its button and wraps before the edge of the screen. */
+.site-version .md-version__list {
+  color: var(--site-ink);
+  display: none;
+  margin-inline-end: 0.4rem;
+  white-space: normal;
+}
+
+.site-version .md-version__list,
+.site-version .md-version:is(:hover, :focus-within) .md-version__list {
+  animation: none;
+  max-height: calc(100vh - 4rem);
+  opacity: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: none;
+  transition: none;
+}
+
+.site-version .md-version__current[aria-expanded="true"] + .md-version__list {
+  display: block;
+}
+
+.site-lang a,
+.site-version .md-version__link {
   border-radius: 0.4rem;
   color: var(--site-ink);
   display: block;
@@ -251,8 +268,16 @@
   padding-inline: 0.6rem;
 }
 
+.site-version .md-version__link {
+  line-height: 1.4;
+  padding-block: 0.55rem;
+  white-space: normal;
+}
+
 .site-lang a:hover,
-.site-lang a[aria-current="true"] {
+.site-lang a[aria-current="true"],
+.site-version .md-version__link:hover,
+.site-version .md-version__link[aria-current="true"] {
   background: var(--site-accent-soft);
   color: var(--site-accent);
 }
@@ -332,12 +357,16 @@
   display: none;
 }
 
-.md-header .site-menu summary {
+.md-header .site-menu summary,
+.md-header .site-version .md-version__current {
   font-size: 0.68rem;
   font-weight: 600;
   gap: 0.25rem;
-  list-style: none;
   padding-inline: 0.7rem 0.5rem;
+}
+
+.md-header .site-menu summary {
+  list-style: none;
 }
 
 .site-menu summary::-webkit-details-marker {
@@ -520,19 +549,8 @@
     display: none;
   }
 
-  .site-version .md-version__current {
-    padding-left: 0.4rem;
-  }
-
-  .site-version .md-version__list {
-    max-width: 8.5rem;
-    top: 2.2rem;
-  }
-
-  .site-version .md-version__link {
-    line-height: 1.4;
-    padding-block: 0.6rem;
-    white-space: normal;
+  .md-header .site-version .md-version__current {
+    padding-inline: 0.4rem 0.3rem;
   }
 }
 
