@@ -49,12 +49,17 @@ const updateScrollable = () => {
 };
 
 /* The version selector arrives once the version list has been read. Its release
-   is set apart so that phones can drop it, and the button keeps the full label
-   as its name. */
+   is set apart so that phones can drop it, the button keeps the full label as its
+   name and says whether the list is open, and the list marks the current one. */
 const labelVersion = () => {
   const button = document.querySelector('.site-version .md-version__current');
-  if (!button || button.querySelector('.site-version__detail')) return false;
+  if (!button) return false;
+  if (button.querySelector('.site-version__detail')) return true;
   const text = button.firstChild?.textContent.trim() ?? '';
+  button.setAttribute('aria-expanded', 'false');
+  for (const link of document.querySelectorAll('.site-version .md-version__link')) {
+    if (link.firstChild?.textContent.trim() === text) link.setAttribute('aria-current', 'true');
+  }
   const [, line = text, release = ''] = /^(\S+)(\s+\(.*\))$/.exec(text) ?? [];
   const detail = document.createElement('span');
   detail.className = 'site-version__detail';
@@ -103,18 +108,28 @@ document.addEventListener('keydown', (event) => {
   input.focus();
 });
 
+/* The version list opens from its button, which Enter and Space click. */
+document.addEventListener('click', (event) => {
+  const button = event.target.closest?.('.site-version .md-version__current');
+  if (button) button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
+});
+
 /* The header menus close on Escape, on a click outside them and on following
-   one of their links. A click on the other menu is a click outside, so only one
+   one of their links. A click on another menu is a click outside, so only one
    is open at a time. */
 const closeMenus = (event) => {
-  for (const menu of document.querySelectorAll('.site-lang[open], .site-menu[open]')) {
+  for (const menu of document.querySelectorAll('.site-lang, .site-menu, .site-version')) {
+    const trigger = menu.querySelector('summary, .md-version__current');
+    const open = menu.open || trigger?.getAttribute('aria-expanded') === 'true';
+    if (!open) continue;
     if (event.type === 'keydown') {
       if (event.key !== 'Escape') continue;
-      menu.open = false;
-      menu.querySelector('summary')?.focus();
-    } else if (!menu.contains(event.target) || event.target.closest('a')) {
-      menu.open = false;
+      trigger.focus();
+    } else if (menu.contains(event.target) && !event.target.closest('a')) {
+      continue;
     }
+    if (menu.matches('details')) menu.open = false;
+    else trigger.setAttribute('aria-expanded', 'false');
   }
 };
 document.addEventListener('keydown', closeMenus);
