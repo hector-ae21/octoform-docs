@@ -200,7 +200,7 @@
                   
                     <li><a href="../../../commands/" >Línea de comandos</a></li>
                   
-                    <li><a href="../../../reference/v0.3.1-baseline/" >Evidencia auditada</a></li>
+                    <li><a href="../../../reference/api/" >API de la biblioteca</a></li>
                   
                 </ul>
               
@@ -397,9 +397,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../../" title="Octoform" class="md-nav__button md-logo" aria-label="Octoform" data-md-component="logo">
-      
-  <img src="../../../../assets/brand/octoform-mark.png" alt="logo">
-
+      <img src="../../../../assets/brand/octoform-mark.png" alt="logo" width="160" height="160">
     </a>
     Octoform
   </label>
@@ -1612,6 +1610,8 @@
       
         
           
+        
+      
         
       
         
@@ -3144,6 +3144,36 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API de la biblioteca
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
     
     
     
@@ -3162,10 +3192,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
             
             
   
@@ -3185,8 +3215,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label">
+          <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -6485,7 +6515,7 @@
 <p>La carga convierte un grafo de documentos YAML en un único <code>Config</code> normalizado
 antes de que empiece el descubrimiento de repositorios.</p>
 <div aria-label="Diagrama de actividad UML desplazable de la carga de la configuración" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de actividad UML con la resolución de la ruta raíz, las importaciones recursivas, las rutas relativas de las semillas, la composición, las comprobaciones de credenciales y propietarios, la validación de tipos, las comprobaciones de los ficheros semilla y la salida normalizada" src="../../../../assets/diagrams/configuration-loading.svg" /></p>
+<p><img alt="Diagrama de actividad UML: ruta raíz, importaciones, rutas de semillas, composición, comprobaciones de credenciales, tipos y semillas, y salida normalizada" height="1497" src="../../../../assets/diagrams/configuration-loading.svg" width="382" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/configuration-loading.puml">Abrir la fuente PlantUML</a></p>
 <h2 id="invariants">Invariantes<a class="headerlink" href="#invariants" title="Permanent link">&para;</a></h2>
@@ -6506,6 +6536,8 @@ antes de que empiece el descubrimiento de repositorios.</p>
 <li>Cada política con nombre que use una capa debe estar declarada, sin ciclos.</li>
 <li>Un fichero semilla debe ser un fichero normal que se pueda leer. Su ruta real
   está dentro del directorio del fichero que lo declara y fuera de <code>.git</code>.</li>
+<li>Un nombre que sea <code>.</code> o <code>..</code>, y una ruta de fichero con un segmento así, se
+  rechazan cuando <a href="../../../configuration/#names-and-paths">una petición los llevaría</a>.</li>
 <li>Un fichero importado debe terminar en <code>.yml</code>, <code>.yaml</code> o <code>.json</code>.</li>
 <li>Las importaciones circulares fallan mostrando la cadena activa en lugar de
   recorrerse en silencio.</li>

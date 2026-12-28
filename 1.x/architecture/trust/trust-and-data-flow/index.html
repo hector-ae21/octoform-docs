@@ -200,7 +200,7 @@
                   
                     <li><a href="../../../commands/" >Command line</a></li>
                   
-                    <li><a href="../../../reference/v0.3.1-baseline/" >Audited evidence</a></li>
+                    <li><a href="../../../reference/api/" >Library API</a></li>
                   
                 </ul>
               
@@ -397,9 +397,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="Octoform" class="md-nav__button md-logo" aria-label="Octoform" data-md-component="logo">
-      
-  <img src="../../../assets/brand/octoform-mark.png" alt="logo">
-
+      <img src="../../../assets/brand/octoform-mark.png" alt="logo" width="160" height="160">
     </a>
     Octoform
   </label>
@@ -1612,6 +1610,8 @@
       
         
           
+        
+      
         
       
         
@@ -3144,6 +3144,36 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
     
     
     
@@ -3162,10 +3192,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
             
             
   
@@ -3185,8 +3215,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label">
+          <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -6485,7 +6515,7 @@
 <p>The data-flow view focuses on information crossing operator-controlled,
 network, and GitHub-controlled boundaries.</p>
 <div aria-label="Scrollable UML trust and data-flow diagram" class="site-diagram" role="region" tabindex="0">
-<p><img alt="UML data-flow diagram showing reviewed configuration, seed files, environment secrets, the Octoform process, saved plans, logs, HTTPS transport, GitHub API, and repository state" src="../../../assets/diagrams/trust-and-data-flow.svg" /></p>
+<p><img alt="UML data-flow diagram of configuration, seed files, secrets, the Octoform process, saved plans, logs, the GitHub API and repository state" height="624" src="../../../assets/diagrams/trust-and-data-flow.svg" width="750" /></p>
 </div>
 <p><a href="../../../assets/diagrams/sources/trust-and-data-flow.puml">Open the PlantUML source</a></p>
 <h2 id="sensitive-inputs-and-outputs">Sensitive inputs and outputs<a class="headerlink" href="#sensitive-inputs-and-outputs" title="Permanent link">&para;</a></h2>
@@ -6519,7 +6549,7 @@ network, and GitHub-controlled boundaries.</p>
 </tr>
 <tr>
 <td>Process ↔ GitHub</td>
-<td>Use authenticated HTTPS; treat response fields and status codes as state and capability evidence.</td>
+<td>Use authenticated HTTPS; treat response fields and status codes as state and capability evidence. A request whose resolved path differs from the written one is not sent.</td>
 </tr>
 <tr>
 <td>Secret values → GitHub</td>

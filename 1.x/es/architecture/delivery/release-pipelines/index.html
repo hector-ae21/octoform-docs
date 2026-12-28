@@ -200,7 +200,7 @@
                   
                     <li><a href="../../../commands/" >Línea de comandos</a></li>
                   
-                    <li><a href="../../../reference/v0.3.1-baseline/" >Evidencia auditada</a></li>
+                    <li><a href="../../../reference/api/" >API de la biblioteca</a></li>
                   
                 </ul>
               
@@ -397,9 +397,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../../" title="Octoform" class="md-nav__button md-logo" aria-label="Octoform" data-md-component="logo">
-      
-  <img src="../../../../assets/brand/octoform-mark.png" alt="logo">
-
+      <img src="../../../../assets/brand/octoform-mark.png" alt="logo" width="160" height="160">
     </a>
     Octoform
   </label>
@@ -1612,6 +1610,8 @@
       
         
           
+        
+      
         
       
         
@@ -3144,6 +3144,36 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API de la biblioteca
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
     
     
     
@@ -3162,10 +3192,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
             
             
   
@@ -3185,8 +3215,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label">
+          <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -6511,7 +6541,7 @@ editorial del origen, mientras que Mike expone la edición de la versión mayor 
 describe la revisión.</p>
 <h2 id="application-release">Publicación de la aplicación<a class="headerlink" href="#application-release" title="Permanent link">&para;</a></h2>
 <div aria-label="Diagrama de secuencia UML desplazable de la publicación de la aplicación" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de secuencia UML de la publicación de la aplicación: una fusión revisada en la rama de versión, una versión comprobada y etiquetada, publicación de confianza en npm y una GitHub Release con los ficheros de referencia" src="../../../../assets/diagrams/release-pipelines.svg" /></p>
+<p><img alt="Diagrama de secuencia UML de una publicación: fusión revisada, versión comprobada y etiquetada, publicación de confianza en npm y GitHub Release" height="552" src="../../../../assets/diagrams/release-pipelines.svg" width="832" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/release-pipelines.puml">Abrir la fuente PlantUML</a></p>
 <p>La verificación completa se ejecuta en cada pull request, en Node.js 22, 24 y 26.
@@ -6524,7 +6554,7 @@ procedencia, crea la GitHub Release y adjunta los ficheros de referencia con sus
 sumas de comprobación.</p>
 <h2 id="documentation-release">Publicación de la documentación<a class="headerlink" href="#documentation-release" title="Permanent link">&para;</a></h2>
 <div aria-label="Diagrama de secuencia UML desplazable de la publicación de la documentación" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de secuencia UML de la publicación de la documentación: una fusión revisada en la rama por defecto, verificación, una etiqueta de publicación, un despliegue versionado en GitHub Pages y una comprobación de las direcciones publicadas" src="../../../../assets/diagrams/documentation-release-pipeline.svg" /></p>
+<p><img alt="Diagrama de secuencia UML de la publicación de la documentación: fusión revisada, verificación, etiqueta, despliegue versionado en Pages y comprobación" height="582" src="../../../../assets/diagrams/documentation-release-pipeline.svg" width="841" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/documentation-release-pipeline.puml">Abrir la fuente PlantUML</a></p>
 <p>Cada revisión revisada que llega a la rama por defecto <code>v1.x</code> se verifica y

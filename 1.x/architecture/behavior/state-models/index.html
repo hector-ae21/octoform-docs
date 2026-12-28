@@ -200,7 +200,7 @@
                   
                     <li><a href="../../../commands/" >Command line</a></li>
                   
-                    <li><a href="../../../reference/v0.3.1-baseline/" >Audited evidence</a></li>
+                    <li><a href="../../../reference/api/" >Library API</a></li>
                   
                 </ul>
               
@@ -397,9 +397,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="Octoform" class="md-nav__button md-logo" aria-label="Octoform" data-md-component="logo">
-      
-  <img src="../../../assets/brand/octoform-mark.png" alt="logo">
-
+      <img src="../../../assets/brand/octoform-mark.png" alt="logo" width="160" height="160">
     </a>
     Octoform
   </label>
@@ -1612,6 +1610,8 @@
       
         
           
+        
+      
         
       
         
@@ -3144,6 +3144,36 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
     
     
     
@@ -3162,10 +3192,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
             
             
   
@@ -3185,8 +3215,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label">
+          <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -6531,7 +6561,7 @@ desired-state difference ends, and how one person moves in and out of an
 organization.</p>
 <h2 id="configuration-lifecycle">Configuration lifecycle<a class="headerlink" href="#configuration-lifecycle" title="Permanent link">&para;</a></h2>
 <div aria-label="Scrollable UML configuration lifecycle state diagram" class="site-diagram" role="region" tabindex="0">
-<p><img alt="UML state diagram showing unloaded, loading, invalid, normalized, resolving, inventory-only, skipped, unresolved, effective, observing, planned, and unexamined configuration states" src="../../../assets/diagrams/configuration-lifecycle.svg" /></p>
+<p><img alt="UML state diagram of a configuration, from unloaded through loading, normalizing, resolving and observing to planned, skipped or unexamined" height="1056" src="../../../assets/diagrams/configuration-lifecycle.svg" width="864" /></p>
 </div>
 <p><a href="../../../assets/diagrams/sources/configuration-lifecycle.puml">Open the PlantUML source</a></p>
 <p>A configuration becomes normalized only after composition and validation.
@@ -6543,7 +6573,7 @@ repository that cannot be read at all is reported as not examined, and the rest
 of the run continues.</p>
 <h2 id="change-lifecycle">Change lifecycle<a class="headerlink" href="#change-lifecycle" title="Permanent link">&para;</a></h2>
 <div aria-label="Scrollable UML change lifecycle state diagram" class="site-diagram" role="region" tabindex="0">
-<p><img alt="UML state diagram showing candidate, no-drift, blocked, planned, declined, stale, accepted, and the applied, failed, and blocked outcomes of a change" src="../../../assets/diagrams/change-lifecycle.svg" /></p>
+<p><img alt="UML state diagram showing candidate, no-drift, blocked, planned, declined, stale, accepted, and the applied, failed, and blocked outcomes of a change" height="705" src="../../../assets/diagrams/change-lifecycle.svg" width="1292" /></p>
 </div>
 <p><a href="../../../assets/diagrams/sources/change-lifecycle.puml">Open the PlantUML source</a></p>
 <p>A candidate becomes executable only when current state is readable, drift
@@ -6558,7 +6588,7 @@ something it waits for failed. In neither case is a request sent.</p>
 change, and a new invocation must observe and plan again.</p>
 <h2 id="membership-lifecycle">Membership lifecycle<a class="headerlink" href="#membership-lifecycle" title="Permanent link">&para;</a></h2>
 <div aria-label="Scrollable UML organization membership lifecycle state diagram" class="site-diagram" role="region" tabindex="0">
-<p><img alt="UML state diagram showing how one person moves between not known, invited, failed invitation, member, owner, and outside collaborator, and which member command causes each move" src="../../../assets/diagrams/membership-lifecycle.svg" /></p>
+<p><img alt="UML state diagram of how a person moves between unknown, invited, member, owner and outside collaborator, and the member command behind each move" height="619" src="../../../assets/diagrams/membership-lifecycle.svg" width="1244" /></p>
 </div>
 <p><a href="../../../assets/diagrams/sources/membership-lifecycle.puml">Open the PlantUML source</a></p>
 <p>The three member commands cause some of these moves; the person or GitHub causes

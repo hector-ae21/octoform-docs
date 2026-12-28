@@ -200,7 +200,7 @@
                   
                     <li><a href="../../../commands/" >Línea de comandos</a></li>
                   
-                    <li><a href="../../../reference/v0.3.1-baseline/" >Evidencia auditada</a></li>
+                    <li><a href="../../../reference/api/" >API de la biblioteca</a></li>
                   
                 </ul>
               
@@ -397,9 +397,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../../" title="Octoform" class="md-nav__button md-logo" aria-label="Octoform" data-md-component="logo">
-      
-  <img src="../../../../assets/brand/octoform-mark.png" alt="logo">
-
+      <img src="../../../../assets/brand/octoform-mark.png" alt="logo" width="160" height="160">
     </a>
     Octoform
   </label>
@@ -1612,6 +1610,8 @@
       
         
           
+        
+      
         
       
         
@@ -3144,6 +3144,36 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API de la biblioteca
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
     
     
     
@@ -3162,10 +3192,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
             
             
   
@@ -3185,8 +3215,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label">
+          <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -6553,7 +6583,7 @@ llama una sola vez a la implementación de planificación compartida y conserva 
 resultado para la confirmación y la ejecución. Con varias cuentas lo repite, una
 cada vez.</p>
 <div aria-label="Diagrama de secuencia UML desplazable de plan y apply" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de secuencia UML de una ejecución de apply entre la CLI, los comandos apply, plan y execute, el motor de recursos y GitHub, desde la carga de la configuración hasta un resultado por cambio" src="../../../../assets/diagrams/plan-apply-sequence.svg" /></p>
+<p><img alt="Diagrama de secuencia UML de apply entre la CLI, los comandos, el motor de recursos y GitHub, de la carga de la configuración a un resultado por cambio" height="970" src="../../../../assets/diagrams/plan-apply-sequence.svg" width="1208" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/plan-apply-sequence.puml">Abrir la fuente PlantUML</a></p>
 <h2 id="consistency-boundary">Frontera de consistencia<a class="headerlink" href="#consistency-boundary" title="Permanent link">&para;</a></h2>
@@ -6570,7 +6600,7 @@ nada, y cada fallo es un motivo distinto con nombre propio en lugar de un único
 y genérico "plan caducado": el operador necesita saber qué comprobación ha
 fallado para decidir si vuelve a planificar o investiga.</p>
 <div aria-label="Diagrama de actividad UML desplazable de la verificación del plan guardado" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de actividad UML que comprueba el fichero de un plan guardado, su versión y caducidad, el actor autenticado y las cuentas y los resúmenes de la configuración, y después vuelve a leer GitHub antes de aplicar sus operaciones" src="../../../../assets/diagrams/saved-plan-verification.svg" /></p>
+<p><img alt="Diagrama de actividad UML que comprueba un plan guardado, su versión, caducidad, actor, cuentas y resúmenes, y vuelve a leer GitHub antes de aplicarlo" height="1346" src="../../../../assets/diagrams/saved-plan-verification.svg" width="451" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/saved-plan-verification.puml">Abrir la fuente PlantUML</a></p>
 <p>Hay dos grupos de comprobaciones:</p>

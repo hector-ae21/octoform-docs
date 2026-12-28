@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Audited behavior, public programmatic exports, and GitHub API coverage for Octoform 1.0.">
+        <meta name="description" content="Audited behavior, public programmatic exports, and GitHub API coverage for Octoform 1.x.">
       
       
         <meta name="author" content="Hector Arrechea">
@@ -200,7 +200,7 @@
                   
                     <li><a href="../commands/" >Command line</a></li>
                   
-                    <li><a href="v0.3.1-baseline/" >Audited evidence</a></li>
+                    <li><a href="api/" >Library API</a></li>
                   
                 </ul>
               
@@ -397,9 +397,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="Octoform" class="md-nav__button md-logo" aria-label="Octoform" data-md-component="logo">
-      
-  <img src="../assets/brand/octoform-mark.png" alt="logo">
-
+      <img src="../assets/brand/octoform-mark.png" alt="logo" width="160" height="160">
     </a>
     Octoform
   </label>
@@ -1614,6 +1612,8 @@
       
         
           
+        
+      
         
       
         
@@ -3146,6 +3146,36 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
     
     
     
@@ -3164,10 +3194,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
             
             
   
@@ -3187,8 +3217,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label">
+          <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -6459,6 +6489,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-changed-in-131" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changed in 1.3.1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-changed-in-130" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6696,9 +6737,9 @@ contains the complete generated operation data.</p>
 </tr>
 </tbody>
 </table>
-<p>That table names the entry point of each area rather than every export. The
-<a href="https://github.com/hector-ae21/octoform/releases/download/v1.3.0/api.json">TypeDoc JSON reference</a> published with each release is the complete
-list.</p>
+<p>That table names the entry point of each area rather than every export.
+<a href="api/">Library API</a> describes every function, class and constant, and the
+<a href="https://github.com/hector-ae21/octoform/releases/download/v1.3.1/api.json">TypeDoc JSON reference</a> published with each release lists every type.</p>
 <p>Prefer the CLI unless an integration already owns authentication, complete
 repository observation, output, and error handling. The latest verified <code>1.x</code>
 version publishes that reference and checksummed configuration, CLI, capability,
@@ -6715,8 +6756,11 @@ permission, and API manifests.</p>
 <li>GraphQL transport: used to read and write four repository settings, and to
   write <code>features.discussions</code>; requested only when a policy manages one of
   them.</li>
-<li>Documentation edition: <code>1.x</code>; checked with Octoform <code>1.3.0</code>.</li>
+<li>Documentation edition: <code>1.x</code>; checked with Octoform <code>1.3.1</code>.</li>
 </ul>
+<h2 id="what-changed-in-131">What changed in <code>1.3.1</code><a class="headerlink" href="#what-changed-in-131" title="Permanent link">&para;</a></h2>
+<p>A client from <code>createClient</code> refuses, without sending it, a request whose resolved path differs from the written
+one, as with a name that is <code>..</code>. See <a href="../configuration/#names-and-paths">names and paths</a>.</p>
 <h2 id="what-changed-in-130">What changed in <code>1.3.0</code><a class="headerlink" href="#what-changed-in-130" title="Permanent link">&para;</a></h2>
 <p><code>savePlan</code> and <code>applySavedPlan</code> do what <a href="../commands/plan/#saving-a-plan"><code>plan --out</code></a> and
 <a href="../commands/apply/"><code>apply --plan</code></a> do, with the same checks:</p>
@@ -6789,7 +6833,7 @@ permission, and API manifests.</p>
 <li><strong>Structure built by hand.</strong> <code>planRepo</code> blocks a file without <code>seedFiles</code>, and a team that
   loses <code>admin</code> without <code>teamReach</code>.</li>
 <li><strong>Deprecated.</strong> Sixteen exports that served the internals of a plan. They still work, and
-  the <a href="https://github.com/hector-ae21/octoform/releases/download/v1.3.0/api.json">TypeDoc reference</a> names what replaces each one.</li>
+  the <a href="https://github.com/hector-ae21/octoform/releases/download/v1.3.1/api.json">TypeDoc reference</a> names what replaces each one.</li>
 </ul>
 <h2 id="what-changed-in-052">What changed in <code>0.5.2</code><a class="headerlink" href="#what-changed-in-052" title="Permanent link">&para;</a></h2>
 <p><code>0.5.2</code> is a corrective release. No exported function changed its arguments and

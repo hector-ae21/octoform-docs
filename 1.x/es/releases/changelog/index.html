@@ -200,7 +200,7 @@
                   
                     <li><a href="../../commands/" >Línea de comandos</a></li>
                   
-                    <li><a href="../../reference/v0.3.1-baseline/" >Evidencia auditada</a></li>
+                    <li><a href="../../reference/api/" >API de la biblioteca</a></li>
                   
                 </ul>
               
@@ -397,9 +397,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../" title="Octoform" class="md-nav__button md-logo" aria-label="Octoform" data-md-component="logo">
-      
-  <img src="../../../assets/brand/octoform-mark.png" alt="logo">
-
+      <img src="../../../assets/brand/octoform-mark.png" alt="logo" width="160" height="160">
     </a>
     Octoform
   </label>
@@ -1612,6 +1610,8 @@
       
         
           
+        
+      
         
       
         
@@ -3144,6 +3144,36 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API de la biblioteca
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
     
     
     
@@ -3162,10 +3192,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
             
             
   
@@ -3185,8 +3215,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label">
+          <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -6118,6 +6148,34 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#131-2026-12-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.1 — 2026-12-28
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3.1 — 2026-12-28">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seguridad
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#130-2026-12-25" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6641,6 +6699,34 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#131-2026-12-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.1 — 2026-12-28
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3.1 — 2026-12-28">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seguridad
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#130-2026-12-25" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6873,6 +6959,21 @@
 <p>Cada entrada nombra la versión exacta que introdujo un cambio. Para una vista
 resumida, consulta <a href="../#what-each-version-brings">qué aporta cada versión</a>.</p>
 <p>Los <a href="../changelog-0.x/">cambios de <code>0.x</code></a> están en una página aparte.</p>
+<h2 id="131-2026-12-28">1.3.1 — 2026-12-28<a class="headerlink" href="#131-2026-12-28" title="Permanent link">&para;</a></h2>
+<p><strong>Se aplica desde:</strong> <code>1.3.1</code><br />
+<strong>Compatibilidad:</strong> los comandos y la salida de <code>1.3</code> siguen funcionando, y también una configuración, salvo que
+contenga un nombre o una ruta que ahora se rechaza.</p>
+<h3 id="security">Seguridad<a class="headerlink" href="#security" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Un nombre que sea <code>.</code> o <code>..</code>, como el de una etiqueta o un entorno, se rechaza antes de enviar nada. Antes se
+  resolvía dentro de la ruta de la petición, de modo que esta actuaba sobre otro recurso. El cambio que lo
+  contiene falla, o su lectura se notifica como fallida, indicando qué parte de la ruta es.</li>
+<li>Una configuración se <a href="../../configuration/#names-and-paths">rechaza al cargarse</a>, nombrando la clave, si
+  contiene <code>.</code> o <code>..</code> como nombre de algo que una petición nombra por su dirección. Lo mismo ocurre con un
+  <code>files[].path</code> o un <code>file_exists</code> que tenga un segmento <code>.</code> o <code>..</code>.</li>
+</ul>
+<p>La <a href="https://github.com/hector-ae21/octoform/releases/tag/v1.3.1">Release 1.3.1 de la aplicación</a> contiene la evidencia del paquete
+y las referencias legibles por máquina.</p>
 <h2 id="130-2026-12-25">1.3.0 — 2026-12-25<a class="headerlink" href="#130-2026-12-25" title="Permanent link">&para;</a></h2>
 <p><strong>Se aplica desde:</strong> <code>1.3.0</code>
 <strong>Compatibilidad:</strong> las configuraciones, los comandos y la salida de <code>1.2</code> siguen funcionando.</p>

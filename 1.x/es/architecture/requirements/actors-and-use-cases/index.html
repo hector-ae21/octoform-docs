@@ -200,7 +200,7 @@
                   
                     <li><a href="../../../commands/" >Línea de comandos</a></li>
                   
-                    <li><a href="../../../reference/v0.3.1-baseline/" >Evidencia auditada</a></li>
+                    <li><a href="../../../reference/api/" >API de la biblioteca</a></li>
                   
                 </ul>
               
@@ -397,9 +397,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../../" title="Octoform" class="md-nav__button md-logo" aria-label="Octoform" data-md-component="logo">
-      
-  <img src="../../../../assets/brand/octoform-mark.png" alt="logo">
-
+      <img src="../../../../assets/brand/octoform-mark.png" alt="logo" width="160" height="160">
     </a>
     Octoform
   </label>
@@ -1612,6 +1610,8 @@
       
         
           
+        
+      
         
       
         
@@ -3144,6 +3144,36 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API de la biblioteca
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
     
     
     
@@ -3162,10 +3192,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
             
             
   
@@ -3185,8 +3215,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label">
+          <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -6668,7 +6698,7 @@ con las personas cuyas preocupaciones representan.</p>
 <p>Nada de esta vista contacta con GitHub ni lee un token, y eso hace que estas sean las
 comprobaciones más baratas que se pueden poner delante de una pull request.</p>
 <div aria-label="Diagrama UML de casos de uso de los objetivos de configuración de Octoform sin conexión, con desplazamiento" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama UML de casos de uso que conecta a un autor de políticas y a un operador del repositorio con los objetivos de configuración de Octoform sin conexión" src="../../../../assets/diagrams/actors-and-use-cases.svg" /></p>
+<p><img alt="Diagrama UML de casos de uso que une a un autor de políticas y a un operador con los objetivos de configuración de Octoform sin conexión" height="464" src="../../../../assets/diagrams/actors-and-use-cases.svg" width="668" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/actors-and-use-cases.puml">Abrir el código fuente PlantUML</a></p>
 <p><code>migrateConfiguration()</code> e <code>inspectConfiguration()</code> incluyen ambos
@@ -6678,7 +6708,7 @@ no haya resuelto antes.</p>
 <p>Una flecha hacia un grupo significa que el actor llega a todos los casos de uso que
 contiene.</p>
 <div aria-label="Diagrama UML de casos de uso de los objetivos de gobierno de Octoform de cara a GitHub, con desplazamiento" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama UML de casos de uso que conecta a un operador del repositorio y a un revisor de cambios con cinco grupos de objetivos: solo lecturas, entre ellos escribir una primera configuración, cambio planificado, tipado de repositorios, pertenencia y operaciones" src="../../../../assets/diagrams/governance-use-cases.svg" /></p>
+<p><img alt="Diagrama UML de casos de uso de un operador y un revisor con cinco grupos de objetivos: lecturas, cambio planificado, tipado, pertenencia y operaciones" height="1595" src="../../../../assets/diagrams/governance-use-cases.svg" width="1186" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/governance-use-cases.puml">Abrir el código fuente PlantUML</a></p>
 <p><code>initConfiguration()</code> pertenece al grupo que solo lee, porque GitHub no cambia.
@@ -6719,7 +6749,7 @@ a todos los repositorios de una cuenta nunca debería ser lo único de lo que na
 un diff.</p>
 <h2 id="non-interactive-use">Uso no interactivo<a class="headerlink" href="#non-interactive-use" title="Permanent link">&para;</a></h2>
 <div aria-label="Diagrama UML de casos de uso del uso no interactivo de Octoform, con desplazamiento" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama UML de casos de uso que conecta un workflow de automatización y una aplicación integradora con los once casos de uso que se ejecutan sin preguntar, entre ellos classifyRepositories() mientras solo propone, y con los ocho que necesitan --yes" src="../../../../assets/diagrams/automation-use-cases.svg" /></p>
+<p><img alt="Diagrama UML de casos de uso de un workflow y una aplicación con los once casos que se ejecutan sin preguntar y los ocho que necesitan --yes" height="667" src="../../../../assets/diagrams/automation-use-cases.svg" width="1497" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/automation-use-cases.puml">Abrir el código fuente PlantUML</a></p>
 <p>A un workflow de automatización no se le asigna un conjunto propio de objetivos,

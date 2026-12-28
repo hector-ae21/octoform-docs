@@ -200,7 +200,7 @@
                   
                     <li><a href="../" >Línea de comandos</a></li>
                   
-                    <li><a href="../../reference/v0.3.1-baseline/" >Evidencia auditada</a></li>
+                    <li><a href="../../reference/api/" >API de la biblioteca</a></li>
                   
                 </ul>
               
@@ -397,9 +397,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../" title="Octoform" class="md-nav__button md-logo" aria-label="Octoform" data-md-component="logo">
-      
-  <img src="../../../assets/brand/octoform-mark.png" alt="logo">
-
+      <img src="../../../assets/brand/octoform-mark.png" alt="logo" width="160" height="160">
     </a>
     Octoform
   </label>
@@ -1614,6 +1612,8 @@
       
         
           
+        
+      
         
       
         
@@ -3345,6 +3345,36 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API de la biblioteca
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
     
     
     
@@ -3363,10 +3393,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
             
             
   
@@ -3386,8 +3416,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label">
+          <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -6765,6 +6795,7 @@ antes, tras comprobar que sigue siendo válido.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">octoform apply --config octoform.yml --repo example-org/octoform</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">octoform apply --plan plan.json</span>
 </span></code></pre></div>
+<p><code>--repo</code> y <code>--type</code> acotan la ejecución igual que en <a href="../plan/"><code>plan</code></a>, y ninguna acompaña a <code>--plan</code>.</p>
 <h2 id="confirmation">Confirmación<a class="headerlink" href="#confirmation" title="Permanent link">&para;</a></h2>
 <p>La ejecución interactiva pregunta antes de modificar y por defecto rechaza. Rechazar
 devuelve el código de salida <code>1</code> y no escribe nada, igual que una pregunta cuya

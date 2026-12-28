@@ -200,7 +200,7 @@
                   
                     <li><a href="../../../commands/" >Línea de comandos</a></li>
                   
-                    <li><a href="../../../reference/v0.3.1-baseline/" >Evidencia auditada</a></li>
+                    <li><a href="../../../reference/api/" >API de la biblioteca</a></li>
                   
                 </ul>
               
@@ -397,9 +397,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../../" title="Octoform" class="md-nav__button md-logo" aria-label="Octoform" data-md-component="logo">
-      
-  <img src="../../../../assets/brand/octoform-mark.png" alt="logo">
-
+      <img src="../../../../assets/brand/octoform-mark.png" alt="logo" width="160" height="160">
     </a>
     Octoform
   </label>
@@ -1612,6 +1610,8 @@
       
         
           
+        
+      
         
       
         
@@ -3144,6 +3144,36 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API de la biblioteca
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
     
     
     
@@ -3162,10 +3192,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
             
             
   
@@ -3185,8 +3215,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label">
+          <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -6608,7 +6638,7 @@
 planificación produce un <code>Change</code> explícito; la aplicación produce un resultado
 ligado a ese cambio en lugar de mutar en el sitio los modelos deseado u observado.</p>
 <div aria-label="Diagrama de clases UML desplazable del dominio" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de clases UML que conecta la política de configuración, la observación de cuentas y repositorios, la evidencia de capacidad, los cambios planificados, los planes guardados y los resultados aplicados" src="../../../../assets/diagrams/domain-model.svg" /></p>
+<p><img alt="Diagrama de clases UML: política, observación de cuentas y repositorios, evidencia de capacidad, cambios, planes guardados y resultados" height="982" src="../../../../assets/diagrams/domain-model.svg" width="1018" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/domain-model.puml">Abrir la fuente PlantUML</a></p>
 <h2 id="declared-state-concepts">Conceptos del estado declarado<a class="headerlink" href="#declared-state-concepts" title="Permanent link">&para;</a></h2>
@@ -6668,7 +6698,7 @@ ligado a ese cambio en lugar de mutar en el sitio los modelos deseado u observad
 </table>
 <p>Las partes de un <code>PolicySet</code> que son recursos por sí mismas tienen estos campos:</p>
 <div aria-label="Diagrama de clases UML desplazable del conjunto de políticas de repositorio de Octoform" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de clases UML de un conjunto de políticas y los recursos que puede declarar: acceso, conjuntos de reglas, protección de ramas, etiquetas, milestones, entornos, ajustes de Actions y ficheros" src="../../../../assets/diagrams/policy-set-model.svg" /></p>
+<p><img alt="Diagrama de clases UML de un conjunto de políticas: acceso, rulesets, protección de ramas, labels, milestones, entornos, Actions y ficheros" height="488" src="../../../../assets/diagrams/policy-set-model.svg" width="2164" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/policy-set-model.puml">Abrir la fuente PlantUML</a></p>
 <p>El modelo de la organización tiene sus propios diagramas, en
@@ -6759,13 +6789,13 @@ existe. Consulta la
 <a href="../../behavior/owner-reconciliation/">reconciliación del propietario</a>.</p>
 <h2 id="the-organization-model">El modelo de la organización<a class="headerlink" href="#the-organization-model" title="Permanent link">&para;</a></h2>
 <div aria-label="Diagrama de clases UML desplazable del modelo de ajustes de organización de Octoform" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de clases UML de los ajustes de una política de organización: perfil, políticas de miembros, definiciones de propiedades y conjuntos de reglas de la organización con los repositorios a los que llegan" src="../../../../assets/diagrams/organization-domain-model.svg" /></p>
+<p><img alt="Diagrama de clases UML de una política de organización: perfil, políticas de miembros, propiedades y rulesets con sus repositorios" height="888" src="../../../../assets/diagrams/organization-domain-model.svg" width="1109" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/organization-domain-model.puml">Abrir la fuente PlantUML</a></p>
 <p>Los equipos, los roles y el acceso a repositorios se refieren unos a otros, así
 que tienen su propio diagrama:</p>
 <div aria-label="Diagrama de clases UML desplazable de equipos, roles y acceso de Octoform" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de clases UML de equipos con un padre y una pertenencia, titulares de roles que conceden un rol a equipos y la política de acceso de un repositorio que se lo concede a equipos" src="../../../../assets/diagrams/organization-people-model.svg" /></p>
+<p><img alt="Diagrama de clases UML de equipos con padre y miembros, roles concedidos a equipos y la política de acceso de un repositorio que concede a equipos" height="657" src="../../../../assets/diagrams/organization-people-model.svg" width="569" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/organization-people-model.puml">Abrir la fuente PlantUML</a></p>
 <p>Tres relaciones de estos diagramas encierran decisiones que merece la pena

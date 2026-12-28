@@ -200,7 +200,7 @@
                   
                     <li><a href="../../../commands/" >Línea de comandos</a></li>
                   
-                    <li><a href="../../../reference/v0.3.1-baseline/" >Evidencia auditada</a></li>
+                    <li><a href="../../../reference/api/" >API de la biblioteca</a></li>
                   
                 </ul>
               
@@ -397,9 +397,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../../" title="Octoform" class="md-nav__button md-logo" aria-label="Octoform" data-md-component="logo">
-      
-  <img src="../../../../assets/brand/octoform-mark.png" alt="logo">
-
+      <img src="../../../../assets/brand/octoform-mark.png" alt="logo" width="160" height="160">
     </a>
     Octoform
   </label>
@@ -1612,6 +1610,8 @@
       
         
           
+        
+      
         
       
         
@@ -3144,6 +3144,36 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API de la biblioteca
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
     
     
     
@@ -3162,10 +3192,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
             
             
   
@@ -3185,8 +3215,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label">
+          <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -6578,7 +6608,7 @@ módulos de maneras más sencillas, y la
 <p>Los nombres de los módulos son rutas bajo <code>src/</code> en la versión <code>1.0.0</code>.</p>
 <h2 id="uc-06-planchanges">UC-06 <code>planChanges()</code><a class="headerlink" href="#uc-06-planchanges" title="Permanent link">&para;</a></h2>
 <div aria-label="Realización UML desplazable de planChanges" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de secuencia UML de los módulos que planifican: la CLI carga la configuración, el comando plan encuentra los repositorios mediante el cliente, el motor de recursos hace pasar cada familia por la lectura y la planificación, y el informe imprime el resultado" src="../../../../assets/diagrams/realization-plan.svg" /></p>
+<p><img alt="Diagrama de secuencia UML de la planificación: cargar la configuración, buscar repositorios, leer y planificar cada familia e imprimir el informe" height="828" src="../../../../assets/diagrams/realization-plan.svg" width="1743" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/realization-plan.puml">Abrir la fuente PlantUML</a></p>
 <table>
@@ -6629,7 +6659,7 @@ GitHub.</p>
 <p><a href="../../requirements/use-cases/plan-changes/">Especificación</a></p>
 <h2 id="uc-08-applyplan">UC-08 <code>applyPlan()</code><a class="headerlink" href="#uc-08-applyplan" title="Permanent link">&para;</a></h2>
 <div aria-label="Realización UML desplazable de applyPlan" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de secuencia UML de una ejecución de apply entre la CLI, los comandos apply, plan y execute, el motor de recursos y GitHub, desde la carga de la configuración hasta un resultado por cambio" src="../../../../assets/diagrams/plan-apply-sequence.svg" /></p>
+<p><img alt="Diagrama de secuencia UML de apply entre la CLI, los comandos, el motor de recursos y GitHub, de la carga de la configuración a un resultado por cambio" height="970" src="../../../../assets/diagrams/plan-apply-sequence.svg" width="1208" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/plan-apply-sequence.puml">Abrir la fuente PlantUML</a></p>
 <table>
@@ -6668,7 +6698,7 @@ comparación propia, así que no puede enviar algo que un plan no mostraría.</p
 <a href="../../behavior/plan-and-apply/#order-of-the-writes">Orden de las escrituras</a></p>
 <h2 id="uc-09-applysavedplan">UC-09 <code>applySavedPlan()</code><a class="headerlink" href="#uc-09-applysavedplan" title="Permanent link">&para;</a></h2>
 <div aria-label="Realización UML desplazable de applySavedPlan" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de secuencia UML de los módulos que aplican un plan guardado: se lee y verifica el fichero, un plan sin nada que aplicar o una pregunta rechazada terminan la ejecución, la selección registrada se planifica de nuevo y se compara, y solo entonces se ejecutan los cambios registrados" src="../../../../assets/diagrams/realization-apply-saved-plan.svg" /></p>
+<p><img alt="Diagrama de secuencia UML al aplicar un plan guardado: leer y verificar el fichero, preguntar, planificar de nuevo, comparar y ejecutar los cambios" height="880" src="../../../../assets/diagrams/realization-apply-saved-plan.svg" width="1235" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/realization-apply-saved-plan.puml">Abrir la fuente PlantUML</a></p>
 <table>
@@ -6710,7 +6740,7 @@ y un apply directo envían las mismas peticiones en el mismo orden.</p>
 <p><a href="../../requirements/use-cases/apply-saved-plan/">Especificación</a></p>
 <h2 id="uc-10-classifyrepositories">UC-10 <code>classifyRepositories()</code><a class="headerlink" href="#uc-10-classifyrepositories" title="Permanent link">&para;</a></h2>
 <div aria-label="Realización UML desplazable de classifyRepositories" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de secuencia UML de los módulos que clasifican: primero se leen los tipos registrados, después los ficheros que necesita cada regla, las reglas se evalúan sin acceso a la red y los valores solo se escriben con la opción de apply" src="../../../../assets/diagrams/realization-classify.svg" /></p>
+<p><img alt="Diagrama de secuencia UML de classify: leer los tipos registrados y los ficheros de cada regla, evaluar sin red y escribir solo con la opción apply" height="618" src="../../../../assets/diagrams/realization-classify.svg" width="1110" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/realization-classify.puml">Abrir la fuente PlantUML</a></p>
 <table>
@@ -6745,7 +6775,7 @@ escribirlos, y solo escribe la propiedad personalizada que nombra
 <p><a href="../../requirements/use-cases/classify-repositories/">Especificación</a></p>
 <h2 id="uc-18-editconfiguration">UC-18 <code>editConfiguration()</code><a class="headerlink" href="#uc-18-editconfiguration" title="Permanent link">&para;</a></h2>
 <div aria-label="Realización UML desplazable de editConfiguration" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de secuencia UML de los módulos que editan la configuración: el editor prepara el texto nuevo, el cargador y el planificador lo comprueban en memoria, y tras la confirmación se sustituye el fichero y solo se ejecutan los cambios de la edición" src="../../../../assets/diagrams/realization-edit.svg" /></p>
+<p><img alt="Diagrama de secuencia UML de edit: preparar el texto, comprobarlo en memoria, preguntar, sustituir el fichero y ejecutar solo sus cambios" height="630" src="../../../../assets/diagrams/realization-edit.svg" width="1395" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/realization-edit.puml">Abrir la fuente PlantUML</a></p>
 <table>

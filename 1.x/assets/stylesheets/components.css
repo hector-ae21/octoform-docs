@@ -375,7 +375,7 @@
   max-width: none;
 }
 
-.site-diagram + p {
+.site-diagram + p:has(> a[href$=".puml"]:only-child) {
   display: flex;
   font-size: 0.68rem;
   justify-content: flex-end;
@@ -388,6 +388,7 @@
 
 @media screen and (min-width: 76.25em) {
   .site-diagram img {
+    height: auto;
     max-width: 100%;
   }
 }

@@ -200,7 +200,7 @@
                   
                     <li><a href="../../commands/" >Command line</a></li>
                   
-                    <li><a href="../../reference/v0.3.1-baseline/" >Audited evidence</a></li>
+                    <li><a href="../../reference/api/" >Library API</a></li>
                   
                 </ul>
               
@@ -397,9 +397,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Octoform" class="md-nav__button md-logo" aria-label="Octoform" data-md-component="logo">
-      
-  <img src="../../assets/brand/octoform-mark.png" alt="logo">
-
+      <img src="../../assets/brand/octoform-mark.png" alt="logo" width="160" height="160">
     </a>
     Octoform
   </label>
@@ -1719,6 +1717,8 @@
       
         
           
+        
+      
         
       
         
@@ -3251,6 +3251,36 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
     
     
     
@@ -3269,10 +3299,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
             
             
   
@@ -3292,8 +3322,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label">
+          <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -6685,7 +6715,7 @@ anyone who can read the pull request.</p>
 <h2 id="choose-the-versions">Choose the versions<a class="headerlink" href="#choose-the-versions" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>@v1</code> follows the fixes of the Action. Pin a commit if you need a reference that never moves.</li>
-<li>Each version of the Action has a default version of Octoform. Set <code>version</code> to an exact one to choose it.</li>
+<li>Each version of the Action has a default version of Octoform. Set <code>version</code> to an exact one to choose it. Action <code>1.1.2</code> runs Octoform <code>1.3.1</code> by default. Versions <code>1.1.0</code> and <code>1.1.1</code> run <code>1.3.0</code>, which lacks its security fix.</li>
 </ul>
 <p>Before it runs, the Action checks the registry signature and the provenance of the package.</p>
 <p>The <a href="https://github.com/hector-ae21/octoform-action#readme">README of the Action</a> lists every input and output.</p>

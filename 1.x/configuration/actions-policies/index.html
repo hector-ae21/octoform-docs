@@ -200,7 +200,7 @@
                   
                     <li><a href="../../commands/" >Command line</a></li>
                   
-                    <li><a href="../../reference/v0.3.1-baseline/" >Audited evidence</a></li>
+                    <li><a href="../../reference/api/" >Library API</a></li>
                   
                 </ul>
               
@@ -397,9 +397,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Octoform" class="md-nav__button md-logo" aria-label="Octoform" data-md-component="logo">
-      
-  <img src="../../assets/brand/octoform-mark.png" alt="logo">
-
+      <img src="../../assets/brand/octoform-mark.png" alt="logo" width="160" height="160">
     </a>
     Octoform
   </label>
@@ -1622,6 +1620,8 @@
       
         
       
+        
+      
     
     
     
@@ -2425,6 +2425,17 @@
   
     <nav class="md-nav" aria-label="actions_policies">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#allowed_events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        allowed_events
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#allowed_actors" class="md-nav__link">
@@ -3268,6 +3279,36 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
     
     
     
@@ -3286,10 +3327,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
             
             
   
@@ -3309,8 +3350,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label">
+          <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -6521,6 +6562,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#allowed_events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        allowed_events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#allowed_actors" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6682,6 +6734,13 @@ them workflow execution protection policies.</p>
 </tr>
 </tbody>
 </table>
+<h3 id="allowed_events"><code>allowed_events</code><a class="headerlink" href="#allowed_events" title="Permanent link">&para;</a></h3>
+<p>The values of <code>allowed_events</code> are the names of these GitHub events: <code>branch_protection_rule</code>, <code>check_run</code>,
+<code>check_suite</code>, <code>create</code>, <code>delete</code>, <code>deployment</code>, <code>deployment_status</code>, <code>discussion</code>, <code>discussion_comment</code>,
+<code>fork</code>, <code>gollum</code>, <code>image_version</code>, <code>issue_comment</code>, <code>issues</code>, <code>label</code>, <code>merge_group</code>, <code>milestone</code>,
+<code>page_build</code>, <code>project</code>, <code>project_card</code>, <code>project_column</code>, <code>public</code>, <code>pull_request</code>, <code>pull_request_review</code>,
+<code>pull_request_review_comment</code>, <code>pull_request_target</code>, <code>push</code>, <code>registry_package</code>, <code>release</code>,
+<code>repository_dispatch</code>, <code>schedule</code>, <code>status</code>, <code>watch</code>, <code>workflow_call</code>, <code>workflow_dispatch</code> and <code>workflow_run</code>.</p>
 <h3 id="allowed_actors"><code>allowed_actors</code><a class="headerlink" href="#allowed_actors" title="Permanent link">&para;</a></h3>
 <table>
 <thead>

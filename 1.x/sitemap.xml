@@ -953,6 +953,13 @@
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/reference/"/>
     </url>
     <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/reference/api/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.x/reference/api/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.xes/reference/api/"/>
+    </url>
+    <url>
         <loc>https://hector-ae21.github.io/octoform-docs/1.x/reference/codes/</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
@@ -2022,6 +2029,13 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/reference/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xreference/"/>
+    </url>
+    <url>
+        <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/reference/api/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/octoform-docs/1.x/es/reference/api/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/octoform-docs/1.xreference/api/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/octoform-docs/1.x/es/reference/codes/</loc>

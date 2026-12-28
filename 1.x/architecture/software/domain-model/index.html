@@ -200,7 +200,7 @@
                   
                     <li><a href="../../../commands/" >Command line</a></li>
                   
-                    <li><a href="../../../reference/v0.3.1-baseline/" >Audited evidence</a></li>
+                    <li><a href="../../../reference/api/" >Library API</a></li>
                   
                 </ul>
               
@@ -397,9 +397,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="Octoform" class="md-nav__button md-logo" aria-label="Octoform" data-md-component="logo">
-      
-  <img src="../../../assets/brand/octoform-mark.png" alt="logo">
-
+      <img src="../../../assets/brand/octoform-mark.png" alt="logo" width="160" height="160">
     </a>
     Octoform
   </label>
@@ -1612,6 +1610,8 @@
       
         
           
+        
+      
         
       
         
@@ -3144,6 +3144,36 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
     
     
     
@@ -3162,10 +3192,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
             
             
   
@@ -3185,8 +3215,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label">
+          <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -6608,7 +6638,7 @@
 Planning produces an explicit <code>Change</code>; applying produces an outcome linked to
 that change rather than mutating the desired or observed models in place.</p>
 <div aria-label="Scrollable UML domain class diagram" class="site-diagram" role="region" tabindex="0">
-<p><img alt="UML class diagram connecting configuration policy, account and repository observation, capability evidence, planned changes, saved plans, and applied outcomes" src="../../../assets/diagrams/domain-model.svg" /></p>
+<p><img alt="UML class diagram of configuration policy, account and repository observation, capability evidence, changes, saved plans and outcomes" height="982" src="../../../assets/diagrams/domain-model.svg" width="1018" /></p>
 </div>
 <p><a href="../../../assets/diagrams/sources/domain-model.puml">Open the PlantUML source</a></p>
 <h2 id="declared-state-concepts">Declared-state concepts<a class="headerlink" href="#declared-state-concepts" title="Permanent link">&para;</a></h2>
@@ -6668,7 +6698,7 @@ that change rather than mutating the desired or observed models in place.</p>
 </table>
 <p>The parts of a <code>PolicySet</code> that are resources of their own have these fields:</p>
 <div aria-label="Scrollable UML class diagram of the Octoform repository policy set" class="site-diagram" role="region" tabindex="0">
-<p><img alt="UML class diagram of a policy set and the resources it can declare: access, rulesets, branch protection, labels, milestones, environments, Actions settings, and files" src="../../../assets/diagrams/policy-set-model.svg" /></p>
+<p><img alt="UML class diagram of a policy set and its resources: access, rulesets, branch protection, labels, milestones, environments, Actions and files" height="488" src="../../../assets/diagrams/policy-set-model.svg" width="2164" /></p>
 </div>
 <p><a href="../../../assets/diagrams/sources/policy-set-model.puml">Open the PlantUML source</a></p>
 <p>The organization model has diagrams of its own, in
@@ -6756,13 +6786,13 @@ prerequisite failed instead of attempted against a resource that does not
 exist. See <a href="../../behavior/owner-reconciliation/">owner reconciliation</a>.</p>
 <h2 id="the-organization-model">The organization model<a class="headerlink" href="#the-organization-model" title="Permanent link">&para;</a></h2>
 <div aria-label="Scrollable UML class diagram of the Octoform organization settings model" class="site-diagram" role="region" tabindex="0">
-<p><img alt="UML class diagram of the settings in an organization policy: profile, member policies, property definitions, and organization rulesets with the repositories they reach" src="../../../assets/diagrams/organization-domain-model.svg" /></p>
+<p><img alt="UML class diagram of an organization policy: profile, member policies, property definitions and organization rulesets with their repositories" height="888" src="../../../assets/diagrams/organization-domain-model.svg" width="1109" /></p>
 </div>
 <p><a href="../../../assets/diagrams/sources/organization-domain-model.puml">Open the PlantUML source</a></p>
 <p>Teams, roles and repository access refer to each other, so they have a diagram of
 their own:</p>
 <div aria-label="Scrollable UML class diagram of Octoform teams, roles, and access" class="site-diagram" role="region" tabindex="0">
-<p><img alt="UML class diagram of teams with a parent and a membership, role holders that grant a role to teams, and the access policy of a repository that grants it to teams" src="../../../assets/diagrams/organization-people-model.svg" /></p>
+<p><img alt="UML class diagram of teams with parent and members, roles granted to teams and the repository access policy that grants to teams" height="657" src="../../../assets/diagrams/organization-people-model.svg" width="569" /></p>
 </div>
 <p><a href="../../../assets/diagrams/sources/organization-people-model.puml">Open the PlantUML source</a></p>
 <p>Three relationships in these diagrams carry decisions worth stating.</p>
