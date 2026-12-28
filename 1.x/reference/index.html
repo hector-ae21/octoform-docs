@@ -6489,6 +6489,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-changed-in-132" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changed in 1.3.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-changed-in-131" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6739,7 +6750,7 @@ contains the complete generated operation data.</p>
 </table>
 <p>That table names the entry point of each area rather than every export.
 <a href="api/">Library API</a> describes every function, class and constant, and the
-<a href="https://github.com/hector-ae21/octoform/releases/download/v1.3.1/api.json">TypeDoc JSON reference</a> published with each release lists every type.</p>
+<a href="https://github.com/hector-ae21/octoform/releases/download/v1.3.2/api.json">TypeDoc JSON reference</a> published with each release lists every type.</p>
 <p>Prefer the CLI unless an integration already owns authentication, complete
 repository observation, output, and error handling. The latest verified <code>1.x</code>
 version publishes that reference and checksummed configuration, CLI, capability,
@@ -6756,8 +6767,12 @@ permission, and API manifests.</p>
 <li>GraphQL transport: used to read and write four repository settings, and to
   write <code>features.discussions</code>; requested only when a policy manages one of
   them.</li>
-<li>Documentation edition: <code>1.x</code>; checked with Octoform <code>1.3.1</code>.</li>
+<li>Documentation edition: <code>1.x</code>; checked with Octoform <code>1.3.2</code>.</li>
 </ul>
+<h2 id="what-changed-in-132">What changed in <code>1.3.2</code><a class="headerlink" href="#what-changed-in-132" title="Permanent link">&para;</a></h2>
+<p><code>plan</code>, <code>apply</code>, <code>savePlan</code> and <code>applySavedPlan</code> throw <code>ConfigError</code> for a <code>concurrency</code> that is not a positive
+integer, before anything is asked of GitHub. The package now exports <a href="api/#errors"><code>StoppedError</code> and
+<code>RateLimitError</code></a>.</p>
 <h2 id="what-changed-in-131">What changed in <code>1.3.1</code><a class="headerlink" href="#what-changed-in-131" title="Permanent link">&para;</a></h2>
 <p>A client from <code>createClient</code> refuses, without sending it, a request whose resolved path differs from the written
 one, as with a name that is <code>..</code>. See <a href="../configuration/#names-and-paths">names and paths</a>.</p>
@@ -6833,7 +6848,7 @@ one, as with a name that is <code>..</code>. See <a href="../configuration/#name
 <li><strong>Structure built by hand.</strong> <code>planRepo</code> blocks a file without <code>seedFiles</code>, and a team that
   loses <code>admin</code> without <code>teamReach</code>.</li>
 <li><strong>Deprecated.</strong> Sixteen exports that served the internals of a plan. They still work, and
-  the <a href="https://github.com/hector-ae21/octoform/releases/download/v1.3.1/api.json">TypeDoc reference</a> names what replaces each one.</li>
+  the <a href="https://github.com/hector-ae21/octoform/releases/download/v1.3.2/api.json">TypeDoc reference</a> names what replaces each one.</li>
 </ul>
 <h2 id="what-changed-in-052">What changed in <code>0.5.2</code><a class="headerlink" href="#what-changed-in-052" title="Permanent link">&para;</a></h2>
 <p><code>0.5.2</code> is a corrective release. No exported function changed its arguments and
