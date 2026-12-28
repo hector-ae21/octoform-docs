@@ -149,7 +149,7 @@ Refused: "<login>" is the only owner of this organization, and an organization w
 ### Una pertenencia autoritativa que no nombra a nadie {#an-authoritative-membership-that-names-nobody}
 
 ```yaml
-sandbox-oncall:
+sandbox-on-call:
   membership:
     authoritative: true
 ```
@@ -162,7 +162,7 @@ La `0.5.1` la ignoraba, sin ninguna línea en el plan.
 ### Una pertenencia autoritativa que te dejaría fuera {#an-authoritative-membership-that-would-remove-you}
 
 ```yaml
-sandbox-oncall:
+sandbox-on-call:
   membership:
     authoritative: true
     members: [example-someone-else]
@@ -178,13 +178,13 @@ sandbox-platform:
   mode: absent
 ```
 
-> deleting it would delete sandbox-oncall with it, which the configuration
+> deleting it would delete sandbox-on-call with it, which the configuration
 > declares should exist
 
 ### Un equipo secreto con padre {#a-secret-team-with-a-parent}
 
 ```yaml
-sandbox-oncall:
+sandbox-on-call:
   parent: sandbox-platform
   privacy: secret
 ```
@@ -196,12 +196,12 @@ sandbox-oncall:
 
 ```yaml
 sandbox-platform:
-  parent: sandbox-oncall
-sandbox-oncall:
+  parent: sandbox-on-call
+sandbox-on-call:
   parent: sandbox-platform
 ```
 
-> its parents lead back to itself: sandbox-platform under sandbox-oncall under
+> its parents lead back to itself: sandbox-platform under sandbox-on-call under
 > sandbox-platform
 
 ### Un rol que no existe {#a-role-that-does-not-exist}
