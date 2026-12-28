@@ -33,7 +33,7 @@ these the cheapest checks to put in front of a pull request.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML use-case diagram of offline Octoform configuration goals" tabindex="0" markdown>
 
-![UML use-case diagram connecting a policy author and a repository operator to offline Octoform configuration goals](../../../assets/diagrams/actors-and-use-cases.svg)
+![UML use-case diagram connecting a policy author and a repository operator to offline Octoform configuration goals](../../../assets/diagrams/actors-and-use-cases.svg){ width="668" height="464" }
 
 </div>
 
@@ -49,7 +49,7 @@ An arrow to a group means that the actor reaches every use case in it.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML use-case diagram of GitHub-facing Octoform governance goals" tabindex="0" markdown>
 
-![UML use-case diagram connecting a repository operator and a change reviewer to five groups of goals: reads only, among them writing a first configuration, planned change, repository typing, membership, and operations](../../../assets/diagrams/governance-use-cases.svg)
+![UML use-case diagram of an operator and a reviewer with five groups of goals: reads, planned change, repository typing, membership and operations](../../../assets/diagrams/governance-use-cases.svg){ width="1186" height="1595" }
 
 </div>
 
@@ -98,7 +98,7 @@ the one thing nobody saw a diff for.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML use-case diagram of non-interactive Octoform use" tabindex="0" markdown>
 
-![UML use-case diagram connecting an automation workflow and an integrating application to the eleven use cases that run without a prompt, classifyRepositories() among them while it only proposes, and the eight that need --yes](../../../assets/diagrams/automation-use-cases.svg)
+![UML use-case diagram of a workflow and an application with the eleven use cases that run without a prompt and the eight that need --yes](../../../assets/diagrams/automation-use-cases.svg){ width="1497" height="667" }
 
 </div>
 

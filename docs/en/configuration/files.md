@@ -21,7 +21,7 @@ files:
 
 | Field | Required | Meaning |
 | --- | --- | --- |
-| `path` | Yes | Repository-relative destination path. |
+| `path` | Yes | Repository-relative destination path, without `.` or `..` segments ([since 1.3.1](index.md#names-and-paths)). |
 | `from` | Yes | Local source path, relative to the configuration file declaring this entry. |
 | `mode` | Yes | Must be `create-if-missing`. |
 | `message` | No | Message of the commit that creates the file. Defaults to `chore: add <path>`. |

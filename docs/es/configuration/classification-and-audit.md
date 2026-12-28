@@ -39,7 +39,7 @@ classify:
 
 | Condición | Valor admitido | Evidencia |
 | --- | --- | --- |
-| `file_exists` | Ruta relativa al repositorio | Búsqueda del fichero en GitHub |
+| `file_exists` | Ruta relativa al repositorio, sin segmentos `.` ni `..` ([desde 1.3.1](index.md#names-and-paths)) | Búsqueda del fichero en GitHub |
 | `json` | Objeto clave/valor superficial | Fichero analizado que nombra `file_exists` |
 | `visibility` | `public` o `private` | Metadatos del repositorio |
 

@@ -11,7 +11,7 @@ operator holds; each transition is a use case with its own
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML state diagram of the Octoform operator context" tabindex="0" markdown>
 
-![UML state diagram whose states are what an Octoform operator holds and whose transitions are named use cases, with one ending for each group of states](../../../assets/diagrams/operator-context.svg)
+![UML state diagram whose states are what an Octoform operator holds and whose transitions are named use cases, with one ending for each group of states](../../../assets/diagrams/operator-context.svg){ width="1165" height="1107" }
 
 </div>
 

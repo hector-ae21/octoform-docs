@@ -17,7 +17,7 @@ Module names are paths under `src/` in version `1.0.0`.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML realization of planChanges" tabindex="0" markdown>
 
-![UML sequence diagram of the modules that plan: the CLI loads the configuration, the plan command finds the repositories through the client, the resource engine takes each family through reading and planning, and the report prints the result](../../../assets/diagrams/realization-plan.svg)
+![UML sequence diagram of planning: load the configuration, find the repositories, read and plan each family of resources and print the report](../../../assets/diagrams/realization-plan.svg){ width="1743" height="828" }
 
 </div>
 
@@ -43,7 +43,7 @@ produce the same plan, and what lets the tests check decisions without GitHub.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML realization of applyPlan" tabindex="0" markdown>
 
-![UML sequence diagram of an apply run across the CLI, the apply, plan and execute commands, the resource engine, and GitHub, from configuration loading to one outcome per change](../../../assets/diagrams/plan-apply-sequence.svg)
+![UML sequence diagram of apply across the CLI, the commands, the resource engine and GitHub, from loading the configuration to one outcome per change](../../../assets/diagrams/plan-apply-sequence.svg){ width="1208" height="970" }
 
 </div>
 
@@ -67,7 +67,7 @@ cannot send something that a plan would not show.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML realization of applySavedPlan" tabindex="0" markdown>
 
-![UML sequence diagram of the modules that apply a saved plan: the file is read and verified, a plan with nothing to apply or a declined prompt ends the run, the recorded selection is planned again and compared, and only then are the recorded changes executed](../../../assets/diagrams/realization-apply-saved-plan.svg)
+![UML sequence diagram of applying a saved plan: read and verify the file, ask, plan the selection again, compare and execute the recorded changes](../../../assets/diagrams/realization-apply-saved-plan.svg){ width="1235" height="880" }
 
 </div>
 
@@ -91,7 +91,7 @@ apply send the same requests in the same order.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML realization of classifyRepositories" tabindex="0" markdown>
 
-![UML sequence diagram of the modules that classify: the recorded types are read first, then the files each rule needs, the rules are evaluated without network access, and the values are written only with the apply option](../../../assets/diagrams/realization-classify.svg)
+![UML sequence diagram of classify: read recorded types and the files of each rule, evaluate offline and write only with the apply option](../../../assets/diagrams/realization-classify.svg){ width="1110" height="618" }
 
 </div>
 
@@ -113,7 +113,7 @@ and it writes only the custom property named in `classify.property`.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML realization of editConfiguration" tabindex="0" markdown>
 
-![UML sequence diagram of the modules that edit the configuration: the editor prepares the new text, the loader and the planner check it in memory, and after the confirmation the file is replaced and only the changes of the edit are executed](../../../assets/diagrams/realization-edit.svg)
+![UML sequence diagram of edit: prepare the new text, check it in memory, ask, replace the file and execute only the changes of the edit](../../../assets/diagrams/realization-edit.svg){ width="1395" height="630" }
 
 </div>
 

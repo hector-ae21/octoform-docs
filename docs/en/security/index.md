@@ -75,6 +75,7 @@ and report suspected vulnerabilities through a private channel.
 | Unreadable state | Blocked instead of treated as absent or disabled, whichever transport failed to read it |
 | Unsupported capability | Reported from owner, repository, token, and API evidence when available |
 | Files | Create-if-missing; no overwrite or deletion |
+| Request address | A name or path that would reach another address is refused, since `1.3.1` |
 | Removal | Never implied by an omission. Every removable resource has a word that has to be written. |
 | Lockout | Refused: removing the only organization owner, removing the account the run is authenticated as, lowering that account's own `admin` access, or taking it out of an authoritative [team](../configuration/teams.md#authoritative-and-its-two-guards) or [role](../configuration/roles.md#authoritative-and-its-two-guards). When that account is unknown, nobody's is taken. `0.5.1` did not cover a role that lists only teams |
 | Empty authoritative list | Refused: a team or a role is never emptied because its lists name nobody. It is reported as blocked since `0.5.2` |

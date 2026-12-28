@@ -22,7 +22,7 @@ description: Especificación del caso de uso que convierte un plan revisado en u
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación de savePlan, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de estados que especifica la conversación de savePlan](../../../../assets/diagrams/uc-save-plan.svg)
+![Diagrama UML de estados que especifica la conversación de savePlan](../../../../assets/diagrams/uc-save-plan.svg){ width="743" height="902" }
 
 </div>
 

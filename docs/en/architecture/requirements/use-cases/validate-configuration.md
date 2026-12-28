@@ -22,7 +22,7 @@ description: Specification of the offline use case that proves an Octoform confi
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for validateConfiguration" tabindex="0" markdown>
 
-![UML state diagram specifying the validateConfiguration conversation](../../../../assets/diagrams/uc-validate-configuration.svg)
+![UML state diagram specifying the validateConfiguration conversation](../../../../assets/diagrams/uc-validate-configuration.svg){ width="627" height="873" }
 
 </div>
 

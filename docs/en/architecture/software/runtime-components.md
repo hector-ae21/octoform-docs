@@ -11,7 +11,7 @@ path between the CLI and an integrating application explicit.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML runtime component diagram" tabindex="0" markdown>
 
-![UML component diagram of Octoform interfaces, application services, domain services, configuration services, GitHub infrastructure, and reports](../../../assets/diagrams/runtime-components.svg)
+![UML component diagram of Octoform interfaces, application services, domain services, configuration services, GitHub infrastructure, and reports](../../../assets/diagrams/runtime-components.svg){ width="1279" height="907" }
 
 </div>
 

@@ -11,7 +11,7 @@ política.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de actividad UML desplazable de la selección de repositorios" tabindex="0" markdown>
 
-![Diagrama de actividad UML con la detección del propietario, el descubrimiento personal autenticado, las exclusiones, los filtros de repositorio y tipo, los tipos ilegibles, los archivados, manage false y la observación](../../../assets/diagrams/repository-selection.svg)
+![Diagrama de actividad UML: detección del propietario, descubrimiento, exclusiones, filtros de repositorio y tipo, archivados, manage false y observación](../../../assets/diagrams/repository-selection.svg){ width="598" height="1123" }
 
 </div>
 

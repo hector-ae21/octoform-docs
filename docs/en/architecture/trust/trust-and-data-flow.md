@@ -10,7 +10,7 @@ network, and GitHub-controlled boundaries.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML trust and data-flow diagram" tabindex="0" markdown>
 
-![UML data-flow diagram showing reviewed configuration, seed files, environment secrets, the Octoform process, saved plans, logs, HTTPS transport, GitHub API, and repository state](../../../assets/diagrams/trust-and-data-flow.svg)
+![UML data-flow diagram of configuration, seed files, secrets, the Octoform process, saved plans, logs, the GitHub API and repository state](../../../assets/diagrams/trust-and-data-flow.svg){ width="750" height="624" }
 
 </div>
 
@@ -25,7 +25,7 @@ network, and GitHub-controlled boundaries.
 | Configuration → process | Require repository review because it selects owners, repositories, desired values, and local content. |
 | Seed files → process | Octoform refuses a seed path outside the directory of the file that declares it. Review the content before permitting creation. |
 | Process ↔ saved plan | Keep the file where only the people and jobs that apply it can read or replace it. Its checks show that the configuration, the token, an account or GitHub changed; they do not prove who wrote it. |
-| Process ↔ GitHub | Use authenticated HTTPS; treat response fields and status codes as state and capability evidence. |
+| Process ↔ GitHub | Use authenticated HTTPS; treat response fields and status codes as state and capability evidence. A request whose resolved path differs from the written one is not sent. |
 | Secret values → GitHub | Each one is encrypted with the public key of its repository, environment or organization before it is sent. GitHub takes the secret of a webhook as text, under HTTPS. |
 | Process → terminal | Names, values and the message of each change are escaped in findings, plans and outcomes, so they cannot carry terminal control sequences. The key of a change is printed as the configuration writes it. The error that ends a run or an account, and the errors of `properties sync`, are printed as received. |
 | Process → logs | Restrict retention and audience because names, private topology, current settings, and API errors can be sensitive. |

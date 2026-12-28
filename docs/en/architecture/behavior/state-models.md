@@ -13,7 +13,7 @@ organization.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML configuration lifecycle state diagram" tabindex="0" markdown>
 
-![UML state diagram showing unloaded, loading, invalid, normalized, resolving, inventory-only, skipped, unresolved, effective, observing, planned, and unexamined configuration states](../../../assets/diagrams/configuration-lifecycle.svg)
+![UML state diagram of a configuration, from unloaded through loading, normalizing, resolving and observing to planned, skipped or unexamined](../../../assets/diagrams/configuration-lifecycle.svg){ width="864" height="1056" }
 
 </div>
 
@@ -31,7 +31,7 @@ of the run continues.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML change lifecycle state diagram" tabindex="0" markdown>
 
-![UML state diagram showing candidate, no-drift, blocked, planned, declined, stale, accepted, and the applied, failed, and blocked outcomes of a change](../../../assets/diagrams/change-lifecycle.svg)
+![UML state diagram showing candidate, no-drift, blocked, planned, declined, stale, accepted, and the applied, failed, and blocked outcomes of a change](../../../assets/diagrams/change-lifecycle.svg){ width="1292" height="705" }
 
 </div>
 
@@ -54,7 +54,7 @@ change, and a new invocation must observe and plan again.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML organization membership lifecycle state diagram" tabindex="0" markdown>
 
-![UML state diagram showing how one person moves between not known, invited, failed invitation, member, owner, and outside collaborator, and which member command causes each move](../../../assets/diagrams/membership-lifecycle.svg)
+![UML state diagram of how a person moves between unknown, invited, member, owner and outside collaborator, and the member command behind each move](../../../assets/diagrams/membership-lifecycle.svg){ width="1244" height="619" }
 
 </div>
 

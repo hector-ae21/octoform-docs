@@ -22,7 +22,7 @@ description: Specification of the confirmed write use case that removes one pers
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for removeMember" tabindex="0" markdown>
 
-![UML state diagram specifying the removeMember conversation](../../../../assets/diagrams/uc-remove-member.svg)
+![UML state diagram specifying the removeMember conversation](../../../../assets/diagrams/uc-remove-member.svg){ width="759" height="1053" }
 
 </div>
 

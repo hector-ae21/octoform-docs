@@ -33,7 +33,7 @@ comprobaciones más baratas que se pueden poner delante de una pull request.
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de casos de uso de los objetivos de configuración de Octoform sin conexión, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de casos de uso que conecta a un autor de políticas y a un operador del repositorio con los objetivos de configuración de Octoform sin conexión](../../../assets/diagrams/actors-and-use-cases.svg)
+![Diagrama UML de casos de uso que une a un autor de políticas y a un operador con los objetivos de configuración de Octoform sin conexión](../../../assets/diagrams/actors-and-use-cases.svg){ width="668" height="464" }
 
 </div>
 
@@ -50,7 +50,7 @@ contiene.
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de casos de uso de los objetivos de gobierno de Octoform de cara a GitHub, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de casos de uso que conecta a un operador del repositorio y a un revisor de cambios con cinco grupos de objetivos: solo lecturas, entre ellos escribir una primera configuración, cambio planificado, tipado de repositorios, pertenencia y operaciones](../../../assets/diagrams/governance-use-cases.svg)
+![Diagrama UML de casos de uso de un operador y un revisor con cinco grupos de objetivos: lecturas, cambio planificado, tipado, pertenencia y operaciones](../../../assets/diagrams/governance-use-cases.svg){ width="1186" height="1595" }
 
 </div>
 
@@ -99,7 +99,7 @@ un diff.
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de casos de uso del uso no interactivo de Octoform, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de casos de uso que conecta un workflow de automatización y una aplicación integradora con los once casos de uso que se ejecutan sin preguntar, entre ellos classifyRepositories() mientras solo propone, y con los ocho que necesitan --yes](../../../assets/diagrams/automation-use-cases.svg)
+![Diagrama UML de casos de uso de un workflow y una aplicación con los once casos que se ejecutan sin preguntar y los ocho que necesitan --yes](../../../assets/diagrams/automation-use-cases.svg){ width="1497" height="667" }
 
 </div>
 

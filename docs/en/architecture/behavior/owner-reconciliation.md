@@ -27,7 +27,7 @@ So a change carries its prerequisites, and the applier reads them.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML activity diagram of the Octoform owner-level dependency graph" tabindex="0" markdown>
 
-![UML activity diagram showing prerequisites collected from planned changes, attempted in dependency order, with dependents of a failed prerequisite blocked and one outcome reported per change](../../../assets/diagrams/owner-dependency-graph.svg)
+![UML activity diagram: prerequisites of planned changes, attempts in dependency order, dependents of a failure blocked and one outcome per change](../../../assets/diagrams/owner-dependency-graph.svg){ width="794" height="632" }
 
 </div>
 
@@ -47,7 +47,7 @@ work says what it was waiting for.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML sequence diagram of the order Octoform applies owner-level changes in" tabindex="0" markdown>
 
-![UML sequence diagram of apply order: organization settings, then property definitions, then Actions settings, then teams and membership and roles ordered by dependency, then organization rulesets, then shared property values, then repositories](../../../assets/diagrams/owner-apply-order.svg)
+![UML sequence diagram of apply order: organization settings, properties, Actions, teams and roles, organization rulesets, property values and repositories](../../../assets/diagrams/owner-apply-order.svg){ width="1562" height="562" }
 
 </div>
 

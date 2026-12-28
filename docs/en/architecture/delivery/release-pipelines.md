@@ -14,7 +14,7 @@ the edition of the major version that the revision describes.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML application release sequence diagram" tabindex="0" markdown>
 
-![UML sequence diagram of an application release: a reviewed merge to the version branch, a checked and tagged version, trusted publishing to npm, and a GitHub Release with the reference files](../../../assets/diagrams/release-pipelines.svg)
+![UML sequence diagram of an application release: reviewed merge, checked and tagged version, trusted publishing to npm and a GitHub Release](../../../assets/diagrams/release-pipelines.svg){ width="832" height="552" }
 
 </div>
 
@@ -32,7 +32,7 @@ attaches the reference files with their checksums.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML documentation release sequence diagram" tabindex="0" markdown>
 
-![UML sequence diagram of a documentation release: a reviewed merge to the default branch, verification, a publication tag, a versioned deployment to GitHub Pages, and a check of the published addresses](../../../assets/diagrams/documentation-release-pipeline.svg)
+![UML sequence diagram of a documentation release: reviewed merge, verification, publication tag, versioned deployment to Pages and address check](../../../assets/diagrams/documentation-release-pipeline.svg){ width="841" height="582" }
 
 </div>
 

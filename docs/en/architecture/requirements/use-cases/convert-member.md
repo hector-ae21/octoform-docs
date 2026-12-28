@@ -22,7 +22,7 @@ description: Specification of the confirmed write use case that turns one organi
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for convertMember" tabindex="0" markdown>
 
-![UML state diagram specifying the convertMember conversation](../../../../assets/diagrams/uc-convert-member.svg)
+![UML state diagram specifying the convertMember conversation](../../../../assets/diagrams/uc-convert-member.svg){ width="731" height="1008" }
 
 </div>
 

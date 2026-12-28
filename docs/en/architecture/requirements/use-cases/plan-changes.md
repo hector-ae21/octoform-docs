@@ -22,7 +22,7 @@ description: Specification of the read-only use case that compares resolved poli
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for planChanges" tabindex="0" markdown>
 
-![UML state diagram specifying the planChanges conversation](../../../../assets/diagrams/uc-plan-changes.svg)
+![UML state diagram specifying the planChanges conversation](../../../../assets/diagrams/uc-plan-changes.svg){ width="767" height="1053" }
 
 </div>
 

@@ -12,7 +12,7 @@ integre Octoform.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de componentes en ejecución UML desplazable" tabindex="0" markdown>
 
-![Diagrama de componentes UML con las interfaces de Octoform, los servicios de aplicación, los servicios de dominio, los servicios de configuración, la infraestructura de GitHub y los informes](../../../assets/diagrams/runtime-components.svg)
+![Diagrama de componentes UML: interfaces, servicios de aplicación, de dominio y de configuración, infraestructura de GitHub e informes](../../../assets/diagrams/runtime-components.svg){ width="1279" height="907" }
 
 </div>
 

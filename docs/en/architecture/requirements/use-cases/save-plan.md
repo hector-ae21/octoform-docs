@@ -22,7 +22,7 @@ description: Specification of the use case that turns a reviewed plan into a ver
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for savePlan" tabindex="0" markdown>
 
-![UML state diagram specifying the savePlan conversation](../../../../assets/diagrams/uc-save-plan.svg)
+![UML state diagram specifying the savePlan conversation](../../../../assets/diagrams/uc-save-plan.svg){ width="743" height="902" }
 
 </div>
 

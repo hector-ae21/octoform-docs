@@ -21,7 +21,7 @@ files:
 
 | Campo | Obligatorio | Significado |
 | --- | --- | --- |
-| `path` | Sí | Ruta de destino relativa al repositorio. |
+| `path` | Sí | Ruta de destino relativa al repositorio, sin segmentos `.` ni `..` ([desde 1.3.1](index.md#names-and-paths)). |
 | `from` | Sí | Ruta local de origen, relativa al fichero de configuración que declara esta entrada. |
 | `mode` | Sí | Tiene que ser `create-if-missing`. |
 | `message` | No | Mensaje del commit que crea el fichero. Por defecto `chore: add <path>`. |

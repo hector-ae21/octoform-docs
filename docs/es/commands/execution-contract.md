@@ -121,7 +121,7 @@ personas va a la salida de error estándar, incluidas las preguntas.
 ```json
 {
   "schemaVersion": 2,
-  "octoformVersion": "1.3.0",
+  "octoformVersion": "1.3.1",
   "command": "plan",
   "exitCode": 5,
   "owners": [

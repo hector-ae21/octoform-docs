@@ -22,7 +22,7 @@ description: Especificación del caso de uso de escritura confirmada que invita 
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación de inviteMember, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de estados que especifica la conversación de inviteMember](../../../../assets/diagrams/uc-invite-member.svg)
+![Diagrama UML de estados que especifica la conversación de inviteMember](../../../../assets/diagrams/uc-invite-member.svg){ width="738" height="1023" }
 
 </div>
 

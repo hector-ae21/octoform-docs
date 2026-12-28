@@ -10,7 +10,7 @@ operates field by field after document composition and type discovery.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML policy resolution activity diagram" tabindex="0" markdown>
 
-![UML activity diagram showing root and owner defaults, resolved type, named repository overlay, null cancellation, collection replacement, and manage false](../../../assets/diagrams/policy-resolution.svg)
+![UML activity diagram showing root and owner defaults, resolved type, named repository overlay, null cancellation, collection replacement, and manage false](../../../assets/diagrams/policy-resolution.svg){ width="825" height="1010" }
 
 </div>
 

@@ -22,7 +22,7 @@ description: Specification of the confirmed use case that acts once on one named
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for runOperation" tabindex="0" markdown>
 
-![UML state diagram specifying the runOperation conversation](../../../../assets/diagrams/uc-run-operation.svg)
+![UML state diagram specifying the runOperation conversation](../../../../assets/diagrams/uc-run-operation.svg){ width="686" height="963" }
 
 </div>
 

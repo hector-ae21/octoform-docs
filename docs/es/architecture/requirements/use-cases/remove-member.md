@@ -22,7 +22,7 @@ description: Especificación del caso de uso de escritura confirmada que quita a
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación de removeMember, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de estados que especifica la conversación de removeMember](../../../../assets/diagrams/uc-remove-member.svg)
+![Diagrama UML de estados que especifica la conversación de removeMember](../../../../assets/diagrams/uc-remove-member.svg){ width="759" height="1053" }
 
 </div>
 

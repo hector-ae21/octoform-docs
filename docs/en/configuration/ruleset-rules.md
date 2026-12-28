@@ -135,6 +135,8 @@ rulesets:
       check_response_timeout_minutes: 60
 ```
 
+`merge_method` is `MERGE`, `SQUASH` or `REBASE`, and `grouping_strategy` is `ALLGREEN` or `HEADGREEN`.
+
 `merge_queue` is a repository ruleset rule only. An organization ruleset that
 declares one is blocked, naming the reason: a merge queue rule is not among the
 rules an organization ruleset can carry.

@@ -17,7 +17,7 @@ Los nombres de los módulos son rutas bajo `src/` en la versión `1.0.0`.
 
 <div class="site-diagram" role="region" aria-label="Realización UML desplazable de planChanges" tabindex="0" markdown>
 
-![Diagrama de secuencia UML de los módulos que planifican: la CLI carga la configuración, el comando plan encuentra los repositorios mediante el cliente, el motor de recursos hace pasar cada familia por la lectura y la planificación, y el informe imprime el resultado](../../../assets/diagrams/realization-plan.svg)
+![Diagrama de secuencia UML de la planificación: cargar la configuración, buscar repositorios, leer y planificar cada familia e imprimir el informe](../../../assets/diagrams/realization-plan.svg){ width="1743" height="828" }
 
 </div>
 
@@ -44,7 +44,7 @@ GitHub.
 
 <div class="site-diagram" role="region" aria-label="Realización UML desplazable de applyPlan" tabindex="0" markdown>
 
-![Diagrama de secuencia UML de una ejecución de apply entre la CLI, los comandos apply, plan y execute, el motor de recursos y GitHub, desde la carga de la configuración hasta un resultado por cambio](../../../assets/diagrams/plan-apply-sequence.svg)
+![Diagrama de secuencia UML de apply entre la CLI, los comandos, el motor de recursos y GitHub, de la carga de la configuración a un resultado por cambio](../../../assets/diagrams/plan-apply-sequence.svg){ width="1208" height="970" }
 
 </div>
 
@@ -68,7 +68,7 @@ comparación propia, así que no puede enviar algo que un plan no mostraría.
 
 <div class="site-diagram" role="region" aria-label="Realización UML desplazable de applySavedPlan" tabindex="0" markdown>
 
-![Diagrama de secuencia UML de los módulos que aplican un plan guardado: se lee y verifica el fichero, un plan sin nada que aplicar o una pregunta rechazada terminan la ejecución, la selección registrada se planifica de nuevo y se compara, y solo entonces se ejecutan los cambios registrados](../../../assets/diagrams/realization-apply-saved-plan.svg)
+![Diagrama de secuencia UML al aplicar un plan guardado: leer y verificar el fichero, preguntar, planificar de nuevo, comparar y ejecutar los cambios](../../../assets/diagrams/realization-apply-saved-plan.svg){ width="1235" height="880" }
 
 </div>
 
@@ -92,7 +92,7 @@ y un apply directo envían las mismas peticiones en el mismo orden.
 
 <div class="site-diagram" role="region" aria-label="Realización UML desplazable de classifyRepositories" tabindex="0" markdown>
 
-![Diagrama de secuencia UML de los módulos que clasifican: primero se leen los tipos registrados, después los ficheros que necesita cada regla, las reglas se evalúan sin acceso a la red y los valores solo se escriben con la opción de apply](../../../assets/diagrams/realization-classify.svg)
+![Diagrama de secuencia UML de classify: leer los tipos registrados y los ficheros de cada regla, evaluar sin red y escribir solo con la opción apply](../../../assets/diagrams/realization-classify.svg){ width="1110" height="618" }
 
 </div>
 
@@ -115,7 +115,7 @@ escribirlos, y solo escribe la propiedad personalizada que nombra
 
 <div class="site-diagram" role="region" aria-label="Realización UML desplazable de editConfiguration" tabindex="0" markdown>
 
-![Diagrama de secuencia UML de los módulos que editan la configuración: el editor prepara el texto nuevo, el cargador y el planificador lo comprueban en memoria, y tras la confirmación se sustituye el fichero y solo se ejecutan los cambios de la edición](../../../assets/diagrams/realization-edit.svg)
+![Diagrama de secuencia UML de edit: preparar el texto, comprobarlo en memoria, preguntar, sustituir el fichero y ejecutar solo sus cambios](../../../assets/diagrams/realization-edit.svg){ width="1395" height="630" }
 
 </div>
 

@@ -10,6 +10,26 @@ resumida, consulta [qué aporta cada versión](index.md#what-each-version-brings
 
 Los [cambios de `0.x`](changelog-0.x.md) están en una página aparte.
 
+## 1.3.1 — 2026-12-28 {#131-2026-12-28}
+
+**Se aplica desde:** `1.3.1`  
+**Compatibilidad:** los comandos y la salida de `1.3` siguen funcionando, y también una configuración, salvo que
+contenga un nombre o una ruta que ahora se rechaza.
+
+### Seguridad {#security}
+
+- Un nombre que sea `.` o `..`, como el de una etiqueta o un entorno, se rechaza antes de enviar nada. Antes se
+  resolvía dentro de la ruta de la petición, de modo que esta actuaba sobre otro recurso. El cambio que lo
+  contiene falla, o su lectura se notifica como fallida, indicando qué parte de la ruta es.
+- Una configuración se [rechaza al cargarse](../configuration/index.md#names-and-paths), nombrando la clave, si
+  contiene `.` o `..` como nombre de algo que una petición nombra por su dirección. Lo mismo ocurre con un
+  `files[].path` o un `file_exists` que tenga un segmento `.` o `..`.
+
+La [Release 1.3.1 de la aplicación][release-131] contiene la evidencia del paquete
+y las referencias legibles por máquina.
+
+[release-131]: https://github.com/hector-ae21/octoform/releases/tag/v1.3.1
+
 ## 1.3.0 — 2026-12-25 {#130-2026-12-25}
 
 **Se aplica desde:** `1.3.0`

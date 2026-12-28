@@ -1,0 +1,18 @@
+{
+  "kind": ["library", "cli"],
+  "standard": {
+    "paths": {
+      "guides/troubleshooting": "troubleshooting",
+      "concepts/security": "security",
+      "reference/configuration": "configuration",
+      "reference/commands": "commands",
+      "reference/errors": "reference/codes",
+      "reference/compatibility": "releases/compatibility",
+      "technical": "architecture"
+    },
+    "extraSections": ["automation", "commands", "configuration", "contributing", "examples", "releases", "security", "troubleshooting"],
+    "skip": {
+      "changelog": "The changelog is kept in the repository of the package: https://github.com/hector-ae21/octoform/blob/v1.x/CHANGELOG.md"
+    }
+  }
+}

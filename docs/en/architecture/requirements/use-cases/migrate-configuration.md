@@ -22,7 +22,7 @@ description: Specification of the offline use case that converts a single-owner 
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for migrateConfiguration" tabindex="0" markdown>
 
-![UML state diagram specifying the migrateConfiguration conversation](../../../../assets/diagrams/uc-migrate-configuration.svg)
+![UML state diagram specifying the migrateConfiguration conversation](../../../../assets/diagrams/uc-migrate-configuration.svg){ width="834" height="933" }
 
 </div>
 

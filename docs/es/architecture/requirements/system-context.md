@@ -11,7 +11,7 @@ de gobierno y de la autoridad externa de GitHub.
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de contexto del sistema con desplazamiento" tabindex="0" markdown>
 
-![Contexto del sistema en UML que muestra a operadores y workflows entrando por la CLI, aplicaciones entrando por la API ESM, el motor de gobierno y las API REST y GraphQL de GitHub](../../../assets/diagrams/system-context.svg)
+![Contexto del sistema en UML: operadores y workflows usan la CLI y las aplicaciones la API ESM de un motor que llama a las API REST y GraphQL de GitHub](../../../assets/diagrams/system-context.svg){ width="564" height="565" }
 
 </div>
 

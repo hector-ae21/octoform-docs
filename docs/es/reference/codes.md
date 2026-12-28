@@ -115,7 +115,7 @@ cambio que `apply` no intentó también tiene el código.
 | `read.forbidden` | GitHub no permitió que el token leyera lo que necesita el cambio. |
 | `read.not-found` | GitHub respondió que lo que había que leer no existe o no es visible. |
 | `read.rate-limited` | Un límite de peticiones de GitHub detuvo la lectura que necesita el cambio. |
-| `read.failed` | La lectura falló: GitHub respondió con un error o no se pudo contactar. |
+| `read.failed` | La lectura falló: GitHub respondió con un error o no se pudo contactar. Desde `1.3.1`, también una petición que [no se envió](../configuration/index.md#names-and-paths). |
 | `read.incomplete` | GitHub respondió sin algo que necesita el cambio y no informó de ningún error. |
 | `unsupported.owner-kind` | Una cuenta personal no tiene lo que necesita el cambio. |
 | `unsupported.plan` | El plan de la cuenta no lo ofrece en este repositorio. |

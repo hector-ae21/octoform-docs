@@ -22,7 +22,7 @@ description: Especificación del caso de uso sin conexión que muestra la config
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación de inspectConfiguration, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de estados que especifica la conversación de inspectConfiguration](../../../../assets/diagrams/uc-inspect-configuration.svg)
+![Diagrama UML de estados que especifica la conversación de inspectConfiguration](../../../../assets/diagrams/uc-inspect-configuration.svg){ width="618" height="812" }
 
 </div>
 

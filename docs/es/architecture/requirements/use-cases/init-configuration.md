@@ -24,7 +24,7 @@ description: Especificación del caso de uso que escribe una primera configuraci
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación de initConfiguration, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de estados que especifica la conversación de initConfiguration](../../../../assets/diagrams/uc-init-configuration.svg)
+![Diagrama UML de estados que especifica la conversación de initConfiguration](../../../../assets/diagrams/uc-init-configuration.svg){ width="782" height="782" }
 
 </div>
 

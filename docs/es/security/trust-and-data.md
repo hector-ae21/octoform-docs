@@ -38,6 +38,15 @@ Los comandos `members` y [`ops`](../commands/ops.md) escriben sin un plan. Cada 
 toma un destino, lee su estado actual, dice lo que va a hacer y pregunta. Consulta
 [por qué son comandos y no política](../commands/members.md#why-these-are-commands-and-not-policy).
 
+## Las peticiones llegan a la dirección que nombran {#requests-reach-the-address-they-name}
+
+!!! info "Cambiado en 1.3.1"
+
+Un `.` o `..` en la ruta de una petición se resuelve antes de enviarla, así que un
+nombre como `..` actuaría sobre otro recurso. Octoform rechaza esos nombres [al
+cargar la configuración](../configuration/index.md#names-and-paths) y no envía
+ninguna petición cuya ruta resuelta difiera de la escrita.
+
 ## Dos transportes, un mismo significado del fallo {#two-transports-one-meaning-for-failure}
 
 Cuatro ajustes de repositorio se leen y escriben mediante la API GraphQL de GitHub

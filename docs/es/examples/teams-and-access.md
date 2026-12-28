@@ -22,7 +22,7 @@ los cuatro, y lo importante es dónde se declara cada uno.
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML desplazable de las cuatro formas en que una persona llega a un repositorio" tabindex="0" markdown>
 
-![Diagrama UML que muestra a una persona llegando a un repositorio mediante el permiso base de la organización, un rol de organización, una concesión a un equipo o una concesión directa de colaborador](../../assets/diagrams/access-reach.svg)
+![Diagrama UML de cómo llega una persona a un repositorio: permiso base, rol de organización, concesión a un equipo o como colaborador directo](../../assets/diagrams/access-reach.svg){ width="1211" height="557" }
 
 </div>
 

@@ -22,7 +22,7 @@ description: Especificación del caso de uso de escritura confirmada que vuelve 
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación de applyPlan, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de estados que especifica la conversación de applyPlan](../../../../assets/diagrams/uc-apply-plan.svg)
+![Diagrama UML de estados que especifica la conversación de applyPlan](../../../../assets/diagrams/uc-apply-plan.svg){ width="720" height="1023" }
 
 </div>
 

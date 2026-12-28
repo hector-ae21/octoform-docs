@@ -22,7 +22,7 @@ description: Especificación del caso de uso confirmado que cambia un ajuste en 
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación de editConfiguration, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de estados que especifica la conversación de editConfiguration: la edición se prepara, se planifica, se confirma, se escribe en el fichero y se aplica en GitHub](../../../../assets/diagrams/uc-edit-configuration.svg)
+![Diagrama de estados UML de editConfiguration: la edición se prepara, se planifica, se confirma, se escribe en el fichero y se aplica en GitHub](../../../../assets/diagrams/uc-edit-configuration.svg){ width="667" height="1114" }
 
 </div>
 

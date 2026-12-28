@@ -115,7 +115,7 @@ To limit how many pull requests one person can have open, all the time, use the
 
 ## `ops members`
 
-`invite`, `remove` and `convert` are the [`members`](members.md) commands with another name.
+`invite`, `remove` and `convert` are the [`members`](members.md) commands with another name. `invite` takes `--role` too.
 
 `withdraw` cancels the invitation of one login. An invitation sent to an email address has no
 login: cancel it on GitHub.

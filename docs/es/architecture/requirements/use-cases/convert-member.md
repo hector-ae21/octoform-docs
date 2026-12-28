@@ -22,7 +22,7 @@ description: Especificación del caso de uso de escritura confirmada que convier
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación de convertMember, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de estados que especifica la conversación de convertMember](../../../../assets/diagrams/uc-convert-member.svg)
+![Diagrama UML de estados que especifica la conversación de convertMember](../../../../assets/diagrams/uc-convert-member.svg){ width="731" height="1008" }
 
 </div>
 

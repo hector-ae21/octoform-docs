@@ -15,7 +15,7 @@ describe la revisión.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de secuencia UML desplazable de la publicación de la aplicación" tabindex="0" markdown>
 
-![Diagrama de secuencia UML de la publicación de la aplicación: una fusión revisada en la rama de versión, una versión comprobada y etiquetada, publicación de confianza en npm y una GitHub Release con los ficheros de referencia](../../../assets/diagrams/release-pipelines.svg)
+![Diagrama de secuencia UML de una publicación: fusión revisada, versión comprobada y etiquetada, publicación de confianza en npm y GitHub Release](../../../assets/diagrams/release-pipelines.svg){ width="832" height="552" }
 
 </div>
 
@@ -34,7 +34,7 @@ sumas de comprobación.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de secuencia UML desplazable de la publicación de la documentación" tabindex="0" markdown>
 
-![Diagrama de secuencia UML de la publicación de la documentación: una fusión revisada en la rama por defecto, verificación, una etiqueta de publicación, un despliegue versionado en GitHub Pages y una comprobación de las direcciones publicadas](../../../assets/diagrams/documentation-release-pipeline.svg)
+![Diagrama de secuencia UML de la publicación de la documentación: fusión revisada, verificación, etiqueta, despliegue versionado en Pages y comprobación](../../../assets/diagrams/documentation-release-pipeline.svg){ width="841" height="582" }
 
 </div>
 

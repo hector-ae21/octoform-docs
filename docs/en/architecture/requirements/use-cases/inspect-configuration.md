@@ -22,7 +22,7 @@ description: Specification of the offline use case that shows the fully resolved
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for inspectConfiguration" tabindex="0" markdown>
 
-![UML state diagram specifying the inspectConfiguration conversation](../../../../assets/diagrams/uc-inspect-configuration.svg)
+![UML state diagram specifying the inspectConfiguration conversation](../../../../assets/diagrams/uc-inspect-configuration.svg){ width="618" height="812" }
 
 </div>
 

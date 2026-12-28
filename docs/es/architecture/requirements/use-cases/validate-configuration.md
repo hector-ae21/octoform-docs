@@ -22,7 +22,7 @@ description: Especificación del caso de uso sin conexión que demuestra que una
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación de validateConfiguration, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de estados que especifica la conversación de validateConfiguration](../../../../assets/diagrams/uc-validate-configuration.svg)
+![Diagrama UML de estados que especifica la conversación de validateConfiguration](../../../../assets/diagrams/uc-validate-configuration.svg){ width="627" height="873" }
 
 </div>
 

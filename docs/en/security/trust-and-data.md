@@ -37,6 +37,15 @@ The `members` and [`ops`](../commands/ops.md) commands write without a plan. Eac
 target, reads its current state, says what it is about to do, and asks. See
 [why these are commands and not policy](../commands/members.md#why-these-are-commands-and-not-policy).
 
+## Requests reach the address they name
+
+!!! info "Changed in 1.3.1"
+
+A `.` or `..` in the path of a request is resolved before it is sent, so a name
+such as `..` would act on another resource. Octoform refuses those names [when the
+configuration loads](../configuration/index.md#names-and-paths), and does not send
+a request whose resolved path differs from the written one.
+
 ## Two transports, one meaning for failure
 
 Four repository settings are read and written through GitHub's GraphQL API

@@ -11,7 +11,7 @@ that change rather than mutating the desired or observed models in place.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML domain class diagram" tabindex="0" markdown>
 
-![UML class diagram connecting configuration policy, account and repository observation, capability evidence, planned changes, saved plans, and applied outcomes](../../../assets/diagrams/domain-model.svg)
+![UML class diagram of configuration policy, account and repository observation, capability evidence, changes, saved plans and outcomes](../../../assets/diagrams/domain-model.svg){ width="1018" height="982" }
 
 </div>
 
@@ -37,7 +37,7 @@ The parts of a `PolicySet` that are resources of their own have these fields:
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML class diagram of the Octoform repository policy set" tabindex="0" markdown>
 
-![UML class diagram of a policy set and the resources it can declare: access, rulesets, branch protection, labels, milestones, environments, Actions settings, and files](../../../assets/diagrams/policy-set-model.svg)
+![UML class diagram of a policy set and its resources: access, rulesets, branch protection, labels, milestones, environments, Actions and files](../../../assets/diagrams/policy-set-model.svg){ width="2164" height="488" }
 
 </div>
 
@@ -100,7 +100,7 @@ exist. See [owner reconciliation](../behavior/owner-reconciliation.md).
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML class diagram of the Octoform organization settings model" tabindex="0" markdown>
 
-![UML class diagram of the settings in an organization policy: profile, member policies, property definitions, and organization rulesets with the repositories they reach](../../../assets/diagrams/organization-domain-model.svg)
+![UML class diagram of an organization policy: profile, member policies, property definitions and organization rulesets with their repositories](../../../assets/diagrams/organization-domain-model.svg){ width="1109" height="888" }
 
 </div>
 
@@ -111,7 +111,7 @@ their own:
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML class diagram of Octoform teams, roles, and access" tabindex="0" markdown>
 
-![UML class diagram of teams with a parent and a membership, role holders that grant a role to teams, and the access policy of a repository that grants it to teams](../../../assets/diagrams/organization-people-model.svg)
+![UML class diagram of teams with parent and members, roles granted to teams and the repository access policy that grants to teams](../../../assets/diagrams/organization-people-model.svg){ width="569" height="657" }
 
 </div>
 

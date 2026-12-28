@@ -12,7 +12,7 @@ biblioteca ESM.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de contenedores UML desplazable" tabindex="0" markdown>
 
-![Diagrama de contenedores UML con el proceso de Octoform, sus ficheros de políticas, la credencial del entorno, el plan guardado y la salida, y los transportes Octokit y GraphQL que llegan a las dos API de GitHub](../../../assets/diagrams/container-view.svg)
+![Diagrama de contenedores UML: el proceso de Octoform, sus políticas, credencial, plan guardado y salida, y los dos transportes hacia las API de GitHub](../../../assets/diagrams/container-view.svg){ width="816" height="558" }
 
 </div>
 

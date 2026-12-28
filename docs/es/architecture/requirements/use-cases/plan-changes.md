@@ -22,7 +22,7 @@ description: Especificación del caso de uso de solo lectura que compara la pol�
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación de planChanges, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de estados que especifica la conversación de planChanges](../../../../assets/diagrams/uc-plan-changes.svg)
+![Diagrama UML de estados que especifica la conversación de planChanges](../../../../assets/diagrams/uc-plan-changes.svg){ width="767" height="1053" }
 
 </div>
 

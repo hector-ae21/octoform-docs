@@ -10,7 +10,7 @@ antes de que empiece el descubrimiento de repositorios.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de actividad UML desplazable de la carga de la configuración" tabindex="0" markdown>
 
-![Diagrama de actividad UML con la resolución de la ruta raíz, las importaciones recursivas, las rutas relativas de las semillas, la composición, las comprobaciones de credenciales y propietarios, la validación de tipos, las comprobaciones de los ficheros semilla y la salida normalizada](../../../assets/diagrams/configuration-loading.svg)
+![Diagrama de actividad UML: ruta raíz, importaciones, rutas de semillas, composición, comprobaciones de credenciales, tipos y semillas, y salida normalizada](../../../assets/diagrams/configuration-loading.svg){ width="382" height="1497" }
 
 </div>
 
@@ -34,6 +34,8 @@ antes de que empiece el descubrimiento de repositorios.
 - Cada política con nombre que use una capa debe estar declarada, sin ciclos.
 - Un fichero semilla debe ser un fichero normal que se pueda leer. Su ruta real
   está dentro del directorio del fichero que lo declara y fuera de `.git`.
+- Un nombre que sea `.` o `..`, y una ruta de fichero con un segmento así, se
+  rechazan cuando [una petición los llevaría](../../configuration/index.md#names-and-paths).
 - Un fichero importado debe terminar en `.yml`, `.yaml` o `.json`.
 - Las importaciones circulares fallan mostrando la cadena activa en lugar de
   recorrerse en silencio.

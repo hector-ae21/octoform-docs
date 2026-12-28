@@ -22,7 +22,7 @@ description: Specification of the use case that reports what Octoform resolved a
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for inspectCapabilities" tabindex="0" markdown>
 
-![UML state diagram specifying the inspectCapabilities conversation](../../../../assets/diagrams/uc-inspect-capabilities.svg)
+![UML state diagram specifying the inspectCapabilities conversation](../../../../assets/diagrams/uc-inspect-capabilities.svg){ width="662" height="827" }
 
 </div>
 

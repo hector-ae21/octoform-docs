@@ -22,7 +22,7 @@ description: Specification of the use case that proposes a repository type from 
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for classifyRepositories" tabindex="0" markdown>
 
-![UML state diagram specifying the classifyRepositories conversation](../../../../assets/diagrams/uc-classify-repositories.svg)
+![UML state diagram specifying the classifyRepositories conversation](../../../../assets/diagrams/uc-classify-repositories.svg){ width="1169" height="857" }
 
 </div>
 

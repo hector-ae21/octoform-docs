@@ -1,6 +1,6 @@
 ---
 title: Referencia de la línea de comandos
-description: Elige y usa cada comando que expone Octoform 1.0.
+description: Elige y usa cada comando que expone Octoform 1.x.
 ---
 
 # Referencia de la línea de comandos
