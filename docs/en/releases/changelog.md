@@ -10,6 +10,25 @@ Each entry names the exact version that introduced a change. For a short view, s
 
 [Changes of `0.x`](changelog-0.x.md) are on a page of their own.
 
+## 1.3.2 — 2026-12-28
+
+**Applies from:** `1.3.2`  
+**Compatibility:** configurations, commands and output from `1.3` need no change.
+
+### Fixed
+
+- `plan`, `apply`, `savePlan` and `applySavedPlan` refuse a `concurrency` that is not a positive integer with a
+  `ConfigError`, before anything is asked of GitHub. `NaN` used to examine nothing and report no changes.
+  `Infinity` and fractions are refused too, as `--concurrency` already did.
+- The library exports [`StoppedError` and `RateLimitError`](../reference/api.md#errors), which it could already
+  throw, so that a program can tell them apart.
+- The notes on exit codes, in the help and the reference, speak of the `1.x` line instead of `v0`.
+
+The [1.3.2 application Release][release-132] contains the package evidence and
+machine-readable references.
+
+[release-132]: https://github.com/hector-ae21/octoform/releases/tag/v1.3.2
+
 ## 1.3.1 — 2026-12-28
 
 **Applies from:** `1.3.1`  

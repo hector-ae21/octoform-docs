@@ -96,7 +96,13 @@ configuración, CLI, capacidades, permisos y API con sus sumas de comprobación.
 - Transporte GraphQL: se usa para leer y escribir cuatro ajustes de repositorio y
   para escribir `features.discussions`; solo se pide cuando una política gestiona
   alguno de ellos.
-- Edición de la documentación: `1.x`; comprobada con Octoform `1.3.1`.
+- Edición de la documentación: `1.x`; comprobada con Octoform `1.3.2`.
+
+## Qué cambió en `1.3.2` {#what-changed-in-132}
+
+`plan`, `apply`, `savePlan` y `applySavedPlan` lanzan `ConfigError` si `concurrency` no es un entero positivo,
+antes de pedir nada a GitHub. El paquete exporta ahora [`StoppedError` y
+`RateLimitError`](api.md#errors).
 
 ## Qué cambió en `1.3.1` {#what-changed-in-131}
 
@@ -286,4 +292,4 @@ evidencia auditada de la implementación para la línea `0.3`, que sigue publica
 Consulta el [registro de cambios](../releases/changelog.md) para ver la
 disponibilidad por parche.
 
-[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v1.3.1/api.json
+[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v1.3.2/api.json
