@@ -10,6 +10,26 @@ resumida, consulta [qué aporta cada versión](index.md#what-each-version-brings
 
 Los [cambios de `0.x`](changelog-0.x.md) están en una página aparte.
 
+## 1.3.2 — 2026-12-28 {#132-2026-12-28}
+
+**Se aplica desde:** `1.3.2`  
+**Compatibilidad:** no hace falta cambiar configuraciones, comandos ni salida de `1.3`.
+
+### Corregido {#fixed}
+
+- `plan`, `apply`, `savePlan` y `applySavedPlan` rechazan con un `ConfigError` una `concurrency` que no sea un
+  entero positivo, antes de pedir nada a GitHub. Con `NaN` no se examinaba nada y se informaba de que no había
+  cambios. También se rechazan `Infinity` y las fracciones, como ya hacía `--concurrency`.
+- La biblioteca exporta [`StoppedError` y `RateLimitError`](../reference/api.md#errors), que ya podía lanzar,
+  para que un programa pueda distinguirlos.
+- Las notas sobre los códigos de salida, en la ayuda y en la referencia, hablan de la línea `1.x` en lugar de
+  `v0`.
+
+La [Release 1.3.2 de la aplicación][release-132] contiene la evidencia del paquete
+y las referencias legibles por máquina.
+
+[release-132]: https://github.com/hector-ae21/octoform/releases/tag/v1.3.2
+
 ## 1.3.1 — 2026-12-28 {#131-2026-12-28}
 
 **Se aplica desde:** `1.3.1`  
@@ -104,7 +124,7 @@ añade nada nuevo.
 
 - `0.x` [no recibe más correcciones](compatibility.md#older-versions).
 
-### Corregido {#fixed}
+### Corregido {#fixed_1}
 
 Planes que podían debilitar algo:
 
@@ -169,7 +189,7 @@ Desde esta versión,
 
 - `0.x` [no recibe más correcciones](compatibility.md#older-versions).
 
-### Corregido {#fixed_1}
+### Corregido {#fixed_2}
 
 - **Un token que deja de funcionar durante una ejecución la detiene.** No se envía
   nada más, y el informe dice qué no se intentó. Consulta

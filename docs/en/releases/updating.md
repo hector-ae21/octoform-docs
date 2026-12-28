@@ -24,7 +24,7 @@ before permitting mutation.
 Install an exact version in a reviewed branch or isolated workspace:
 
 ```console
-npm install --save-exact @hector21/octoform@1.3.1
+npm install --save-exact @hector21/octoform@1.3.2
 ```
 
 This is the version that this documentation was checked with.
@@ -58,6 +58,11 @@ If the target version is unsuitable, restore the previous package and lockfile,
 then plan again. Downgrading the executable does not revert GitHub values already
 applied; restore those by declaring their previous values and reviewing another
 plan.
+
+## Updating to `1.3.2`
+
+From `1.3.1`, install it. Configurations, commands and output need no change. If your program calls the library,
+give `concurrency` a positive integer or leave it out.
 
 ## Updating to `1.3.1`
 
@@ -95,7 +100,7 @@ These exports were deprecated in `0.6.0` and are gone, with the types that only 
 | Removed | Use instead |
 | --- | --- |
 | `APPLICABILITY` | `notApplicable`, which answers for one account |
-| `PRECEDENCE`, `collectionSemantics`, `configModel` | [`config-model.json`](https://github.com/hector-ae21/octoform/releases/download/v1.3.1/config-model.json), attached to each release |
+| `PRECEDENCE`, `collectionSemantics`, `configModel` | [`config-model.json`](https://github.com/hector-ae21/octoform/releases/download/v1.3.2/config-model.json), attached to each release |
 | `findCredentialShapedValue` | `loadConfig`, which refuses a configuration that holds a credential |
 | `parseRepoSelector`, `narrowToQualifiedRepo` | `selectOwners` and `PlanSelector` |
 | `detectLimits` | `inspectCapabilities` |

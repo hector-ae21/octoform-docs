@@ -6,7 +6,7 @@ description: Instala un parche verificado de Octoform 1.x y confirma el ejecutab
 # Instalar Octoform
 
 Elige la línea de documentación `MAJOR.MINOR` que corresponde al paquete y fija
-después un parche exacto. Esta página verifica actualmente la `1.3.1`; el
+después un parche exacto. Esta página verifica actualmente la `1.3.2`; el
 [registro de cambios](../releases/changelog.md) indica cuándo empiezan a
 aplicarse las indicaciones específicas de cada parche.
 
@@ -28,7 +28,7 @@ soporte en desarrollo local y en la automatización.
     ocasionales:
 
     ```console
-    npx --yes @hector21/octoform@1.3.1 --help
+    npx --yes @hector21/octoform@1.3.2 --help
     ```
 
 === "Instalar en un proyecto"
@@ -37,7 +37,7 @@ soporte en desarrollo local y en la automatización.
     su fichero de bloqueo:
 
     ```console
-    npm install --save-dev --save-exact @hector21/octoform@1.3.1
+    npm install --save-dev --save-exact @hector21/octoform@1.3.2
     npx octoform --help
     ```
 
@@ -47,7 +47,7 @@ soporte en desarrollo local y en la automatización.
     actualizaciones de paquetes globales son deliberadas:
 
     ```console
-    npm install --global @hector21/octoform@1.3.1
+    npm install --global @hector21/octoform@1.3.2
     octoform --help
     ```
 

@@ -8,12 +8,12 @@ description: Every function, class and constant that the Octoform package export
 The package `@hector21/octoform` is also a library. It does what the command line does from your own program: load a configuration, read GitHub, plan and apply.
 
 ```console
-npm install --save-exact @hector21/octoform@1.3.1
+npm install --save-exact @hector21/octoform@1.3.2
 ```
 
 It needs Node.js 22 or newer and is an ES module: use `import`. `require()` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`. The type declarations are included.
 
-This page lists every function, class and constant that the package exports. It exports many more types than it describes here: the [TypeDoc JSON reference](https://github.com/hector-ae21/octoform/releases/download/v1.3.1/api.json) of the release lists all of them. The [entry point](https://github.com/hector-ae21/octoform/blob/v1.3.1/src/index.ts) is the source of the list.
+This page lists every function, class and constant that the package exports. It exports many more types than it describes here: the [TypeDoc JSON reference](https://github.com/hector-ae21/octoform/releases/download/v1.3.2/api.json) of the release lists all of them. The [entry point](https://github.com/hector-ae21/octoform/blob/v1.3.2/src/index.ts) is the source of the list.
 
 ## Examples
 
@@ -419,7 +419,7 @@ interface Change {
 
 `plan` compares one account with its policy and only reads. It prints the report of the command unless `quiet` is set. A repository that cannot be read is in `errors`. The organization is compared when the run is not narrowed by `repo`, `type` or `repos`, or when `organization` is `true`. A change without `repo` belongs to the account.
 
-`concurrency` is the number of repositories read at once, 4 by default. It is not checked here: give a positive integer.
+`concurrency` is the number of repositories read at once, 4 by default. Since `1.3.2`, `plan` throws [`ConfigError`](#errors) for one that is not a positive integer, before anything is asked of GitHub.
 
 ### planRepo
 
@@ -512,6 +512,8 @@ interface ApplySummary {
 
 What [`apply`](../commands/apply.md) does for one account: it plans, prints the changes, asks and writes. With `yes` it does not ask. [Destructive changes](../commands/apply.md#destructive-changes) then need `allowDestructive`, or nothing is applied and `refused` says why. `summarizeApply` counts the outcomes.
 
+Since `1.3.2`, `apply` throws [`ConfigError`](#errors) for a `concurrency` that is not a positive integer, before anything is asked of GitHub.
+
 ### applyRepoChanges
 
 ```ts
@@ -593,7 +595,7 @@ interface SavedPlan {
 }
 ```
 
-Since `1.3.0`, what [`plan --out`](../commands/plan.md#saving-a-plan) does. It prints nothing and changes nothing on GitHub. The plan lasts 60 minutes unless `expiryMinutes` says otherwise. It throws `ConfigError` for a configuration, selection or path that is refused, `AuthError` for a missing scope, and writes no file when an account cannot be planned.
+Since `1.3.0`, what [`plan --out`](../commands/plan.md#saving-a-plan) does. It prints nothing and changes nothing on GitHub. The plan lasts 60 minutes unless `expiryMinutes` says otherwise. It throws `ConfigError` for a configuration, selection or path that is refused, `AuthError` for a missing scope, and writes no file when an account cannot be planned. Since `1.3.2` it also throws `ConfigError` for a `concurrency` that is not a positive integer, before anything is asked of GitHub.
 
 ### applySavedPlan
 
@@ -622,7 +624,7 @@ interface Io {
 
 Since `1.3.0`, what [`apply --plan`](../commands/apply.md) does, with the same checks. It prints only through `io`, and without `yes` or `io` it applies nothing. `configPath` refuses a plan made with another configuration file.
 
-A refused plan is in `error`, or in the `error` of an account. It throws `ConfigError` when the file is not a saved plan and `AuthError` for a missing scope.
+A refused plan is in `error`, or in the `error` of an account. It throws `ConfigError` when the file is not a saved plan and `AuthError` for a missing scope. Since `1.3.2` it also throws `ConfigError` for a `concurrency` that is not a positive integer, before anything is asked of GitHub.
 
 ### buildPlanArtifact
 
@@ -770,6 +772,17 @@ class AuthError extends Error {
 class GeneratedPlanError extends Error {
   readonly code: 'config.not-written';
 }
+
+abstract class StoppedError extends Error {
+  constructor(message: string, status: number);
+  readonly status: number;
+  abstract readonly code: 'github.rate-limit' | 'auth.rejected';
+}
+
+class RateLimitError extends StoppedError {
+  constructor(status: number, resetsAt: number);
+  readonly code: 'github.rate-limit';
+}
 ```
 
 | Name | What it does |
@@ -777,8 +790,12 @@ class GeneratedPlanError extends Error {
 | `ConfigError` | A configuration, a selection, a request or a file that is refused. `marked` is the message as the command line prints it. |
 | `AuthError` | A missing, refused or insufficient token. |
 | `GeneratedPlanError` | The plan of what `initConfig` would write is not empty, so no file was written. |
+| `StoppedError` | A request after which GitHub is not asked for anything more in that work. `code` says why: `github.rate-limit`, or `auth.rejected` when GitHub stops accepting a token that it had accepted. `status` is the HTTP status. Exported since `1.3.2`. |
+| `RateLimitError` | A `StoppedError` for a rate limit that the client does not wait for. The message of one made by the client says when the limit resets. Exported since `1.3.2`. |
 
-A request that GitHub does not answer as asked throws the error of Octokit, which has a `status`.
+A client from [`createClient`](#createclient) throws these two from its requests. `plan` does not throw one that stops the reading of a repository: it reports that repository in `errors`. `apply` throws after planning when the client sends nothing more.
+
+Any other request that GitHub does not answer as asked throws the error of Octokit, which has a `status`.
 
 ## Codes
 

@@ -92,7 +92,13 @@ permission, and API manifests.
 - GraphQL transport: used to read and write four repository settings, and to
   write `features.discussions`; requested only when a policy manages one of
   them.
-- Documentation edition: `1.x`; checked with Octoform `1.3.1`.
+- Documentation edition: `1.x`; checked with Octoform `1.3.2`.
+
+## What changed in `1.3.2`
+
+`plan`, `apply`, `savePlan` and `applySavedPlan` throw `ConfigError` for a `concurrency` that is not a positive
+integer, before anything is asked of GitHub. The package now exports [`StoppedError` and
+`RateLimitError`](api.md#errors).
 
 ## What changed in `1.3.1`
 
@@ -262,4 +268,4 @@ The [0.3.1 behavior baseline](v0.3.1-baseline.md) remains the audited
 implementation evidence for the `0.3` line, which stays published. Consult the
 [changelog](../releases/changelog.md) for patch-level availability.
 
-[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v1.3.1/api.json
+[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v1.3.2/api.json
