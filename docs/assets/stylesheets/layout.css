@@ -590,10 +590,8 @@
   background: var(--site-bg);
   box-shadow: none !important;
   color: var(--site-ink);
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .md-sidebar--primary .md-nav__title::after,
@@ -602,7 +600,7 @@
 }
 
 .md-sidebar .md-nav__link {
-  border-radius: 0.45rem;
+  border-radius: 999px;
   color: var(--site-muted);
   margin-top: 0.1rem;
   min-height: 1.6rem;
@@ -621,7 +619,7 @@
 
 .md-sidebar .md-nav__link--active {
   background: var(--site-accent-soft);
-  box-shadow: inset 2px 0 0 var(--site-accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--site-accent) 22%, transparent);
   color: var(--site-accent);
 }
 
@@ -716,9 +714,7 @@
   }
 
   .md-sidebar--primary .md-nav__item--nested > .md-nav > .md-nav__list {
-    border-left: 1px solid var(--site-line);
-    margin-left: 0.6rem;
-    padding-left: 0.15rem;
+    margin-left: 0.8rem;
   }
 
   .md-sidebar--primary .md-nav__item .md-nav__item {
@@ -727,21 +723,19 @@
   }
 }
 
-/* Footer */
+/* Previous and next page, at the end of the article */
 
-.md-footer {
-  background: transparent;
-  color: var(--site-muted);
-}
-
-.md-footer__inner.site-pager {
+.md-typeset .site-pager {
   display: grid;
   gap: 0.8rem;
-  grid-template-columns: 1fr 1fr;
-  padding: 1rem 0.8rem 2rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 2.5rem 0 0;
+  overflow: visible;
+  padding: 0;
 }
 
-.site-pager__card {
+.md-typeset .site-pager .site-pager__card {
+  align-content: start;
   background: var(--site-surface);
   border: 1px solid var(--site-line);
   border-radius: 0.8rem;
@@ -752,15 +746,15 @@
   max-width: none;
   opacity: 1;
   padding: 0.8rem 1rem;
+  text-decoration: none;
 }
 
-.site-pager__card:hover,
-.site-pager__card:focus-visible {
+.md-typeset .site-pager .site-pager__card:hover,
+.md-typeset .site-pager .site-pager__card:focus-visible {
   border-color: var(--site-accent);
-  opacity: 1;
 }
 
-.site-pager__card--next {
+.md-typeset .site-pager .site-pager__card--next {
   grid-column: 2;
   text-align: right;
 }
@@ -773,6 +767,29 @@
 
 .site-pager__title {
   font: 700 0.85rem var(--site-display);
+}
+
+@media screen and (max-width: 30em) {
+  .md-typeset .site-pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .md-typeset .site-pager .site-pager__card--next {
+    grid-column: 1;
+  }
+}
+
+@media print {
+  .md-typeset .site-pager {
+    display: none;
+  }
+}
+
+/* Footer */
+
+.md-footer {
+  background: transparent;
+  color: var(--site-muted);
 }
 
 .site-foot {
@@ -874,18 +891,6 @@
 
   .site-foot__about {
     grid-column: 1 / -1;
-  }
-}
-
-@media screen and (max-width: 30em) {
-  .md-footer__inner.site-pager {
-    grid-template-columns: 1fr;
-  }
-
-  .md-footer__inner .site-pager__card {
-    grid-column: 1;
-    margin: 0;
-    max-width: none;
   }
 }
 
