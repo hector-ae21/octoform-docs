@@ -11,7 +11,7 @@ confirmation and execution. Several accounts repeat it, one at a time.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML plan and apply sequence diagram" tabindex="0" markdown>
 
-![UML sequence diagram of an apply run across the CLI, the apply, plan and execute commands, the resource engine, and GitHub, from configuration loading to one outcome per change](../../../assets/diagrams/plan-apply-sequence.svg)
+![UML sequence diagram of apply across the CLI, the commands, the resource engine and GitHub, from loading the configuration to one outcome per change](../../../assets/diagrams/plan-apply-sequence.svg){ width="1208" height="970" }
 
 </div>
 
@@ -37,7 +37,7 @@ re-plan or investigate.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML activity diagram of saved plan verification" tabindex="0" markdown>
 
-![UML activity diagram checking a saved plan file, its version and expiry, the authenticated actor and accounts, and the configuration digests, then reading GitHub again before applying its operations](../../../assets/diagrams/saved-plan-verification.svg)
+![UML activity diagram that checks a saved plan, its version, expiry, actor, accounts and digests, and reads GitHub again before applying it](../../../assets/diagrams/saved-plan-verification.svg){ width="451" height="1346" }
 
 </div>
 

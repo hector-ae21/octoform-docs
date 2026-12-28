@@ -135,6 +135,8 @@ rulesets:
       check_response_timeout_minutes: 60
 ```
 
+`merge_method` es `MERGE`, `SQUASH` o `REBASE`, y `grouping_strategy` es `ALLGREEN` o `HEADGREEN`.
+
 `merge_queue` es una regla exclusiva de los conjuntos de reglas de repositorio. Un conjunto de organización que
 declare una se bloquea indicando el motivo: la regla de cola de fusión no está entre las
 reglas que puede llevar un conjunto de organización.

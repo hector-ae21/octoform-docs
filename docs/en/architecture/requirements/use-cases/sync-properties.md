@@ -22,7 +22,7 @@ description: Specification of the write use case that converges an organization 
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for syncProperties" tabindex="0" markdown>
 
-![UML state diagram specifying the syncProperties conversation](../../../../assets/diagrams/uc-sync-properties.svg)
+![UML state diagram specifying the syncProperties conversation](../../../../assets/diagrams/uc-sync-properties.svg){ width="1082" height="978" }
 
 </div>
 

@@ -22,7 +22,7 @@ description: Especificación del caso de uso que verifica un plan guardado, vuel
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación de applySavedPlan, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de estados que especifica la conversación de applySavedPlan](../../../../assets/diagrams/uc-apply-saved-plan.svg)
+![Diagrama UML de estados que especifica la conversación de applySavedPlan](../../../../assets/diagrams/uc-apply-saved-plan.svg){ width="768" height="1174" }
 
 </div>
 

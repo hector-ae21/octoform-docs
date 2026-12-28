@@ -120,7 +120,7 @@ usa el [límite de pull requests](../configuration/interactions.md) de la config
 
 ## `ops members` {#ops-members}
 
-`invite`, `remove` y `convert` son los comandos [`members`](members.md) con otro nombre.
+`invite`, `remove` y `convert` son los comandos [`members`](members.md) con otro nombre. `invite` admite también `--role`.
 
 `withdraw` cancela la invitación de un login. Una invitación enviada a una dirección de
 correo no tiene login: cancélala en GitHub.

@@ -78,6 +78,7 @@ nuevo y comunica las sospechas de vulnerabilidad por un canal privado.
 | Estado ilegible | Se bloquea en lugar de tratarse como ausente o desactivado, sea cual sea el transporte que no pudo leerlo |
 | Capacidad no admitida | Se informa a partir de la evidencia del propietario, del repositorio, del token y de la API cuando está disponible |
 | Ficheros | Solo se crean los que faltan; no se sobrescriben ni se borran |
+| Dirección de las peticiones | Se rechaza un nombre o una ruta que llegaría a otra dirección, desde `1.3.1` |
 | Eliminación | Nunca la implica una omisión. Cada recurso que se puede quitar tiene una palabra que hay que escribir. |
 | Bloqueo del propio acceso | Rechazado: quitar al único propietario de la organización, quitar la cuenta con la que está autenticada la ejecución, rebajar el acceso `admin` de esa propia cuenta o sacarla de un [equipo](../configuration/teams.md#authoritative-and-its-two-guards) o un [rol](../configuration/roles.md#authoritative-and-its-two-guards) autoritativo. Cuando esa cuenta es desconocida, no se quita a nadie. La `0.5.1` no cubría un rol que solo enumera equipos |
 | Lista autoritativa vacía | Rechazada: un equipo o un rol nunca se vacía porque sus listas no nombren a nadie. Se informa como bloqueado desde la `0.5.2` |

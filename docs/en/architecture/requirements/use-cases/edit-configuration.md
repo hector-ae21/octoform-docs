@@ -22,7 +22,7 @@ description: Specification of the confirmed use case that changes one setting in
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for editConfiguration" tabindex="0" markdown>
 
-![UML state diagram specifying the editConfiguration conversation: the edit is prepared, planned, confirmed, written to the file and applied to GitHub](../../../../assets/diagrams/uc-edit-configuration.svg)
+![UML state diagram specifying the editConfiguration conversation: the edit is prepared, planned, confirmed, written to the file and applied to GitHub](../../../../assets/diagrams/uc-edit-configuration.svg){ width="667" height="1114" }
 
 </div>
 

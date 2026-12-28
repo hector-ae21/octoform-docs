@@ -7,6 +7,8 @@ repo_url: https://github.com/hector-ae21/octoform-docs
 edit_uri: edit/v1.x/docs/
 copyright: Copyright &copy; 2026 Hector Arrechea
 strict: true
+exclude_docs: |
+  /docs.json
 
 theme:
   name: material
@@ -129,6 +131,7 @@ plugins:
             "Pull request cap": "Límite de pull requests"
             "Files": "Ficheros"
             "Command line": "Línea de comandos"
+            "Library API": "API de la biblioteca"
             "Command overview": "Introducción a los comandos"
             "Init": "Init"
             "Audit": "Audit"
@@ -369,6 +372,7 @@ nav:
           - Members: commands/members.md
           - Operations: commands/ops.md
           - Authentication and exit codes: commands/execution-contract.md
+      - Library API: reference/api.md
       - Audited evidence:
           - 0.3.1 behavior baseline: reference/v0.3.1-baseline.md
           - Codes: reference/codes.md

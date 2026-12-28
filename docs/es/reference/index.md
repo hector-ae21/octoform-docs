@@ -1,6 +1,6 @@
 ---
 title: Referencia
-description: Comportamiento auditado, exportaciones programáticas públicas y cobertura de la API de GitHub de Octoform 1.0.
+description: Comportamiento auditado, exportaciones programáticas públicas y cobertura de la API de GitHub de Octoform 1.x.
 ---
 
 # Referencia
@@ -73,14 +73,15 @@ La raíz del paquete exporta los mismos bloques que usa la CLI:
 | Informes | `formatChange`, `groupByRepo`, `printable`, `audit` |
 | Tipos | Tipos de configuración, organización, repositorio, cambio y clase de propietario |
 
-Esa tabla nombra el punto de entrada de cada área y no todas las exportaciones. La
-[referencia TypeDoc en JSON][typedoc] publicada con cada versión es la lista
-completa.
+Esa tabla nombra el punto de entrada de cada área, no todas las exportaciones.
+[API de la biblioteca](api.md) describe todas las funciones, clases y constantes,
+y la [referencia TypeDoc en JSON][typedoc] publicada con cada versión incluye
+todos los tipos.
 
-Prefiere la CLI salvo que una integración ya se haga cargo de la autenticación, la
-observación completa de los repositorios, la salida y el manejo de errores. La
-última versión `1.x` verificada publica esa referencia y los manifiestos con
-sumas de comprobación de configuración, CLI, capacidades, permisos y API.
+Usa la CLI salvo que tu integración ya se encargue de la autenticación, de la
+observación completa de los repositorios, de la salida y de los errores. La
+última versión `1.x` verificada publica esa referencia y los manifiestos de
+configuración, CLI, capacidades, permisos y API con sus sumas de comprobación.
 
 ## Notas de compatibilidad {#compatibility-notes}
 
@@ -95,7 +96,12 @@ sumas de comprobación de configuración, CLI, capacidades, permisos y API.
 - Transporte GraphQL: se usa para leer y escribir cuatro ajustes de repositorio y
   para escribir `features.discussions`; solo se pide cuando una política gestiona
   alguno de ellos.
-- Edición de la documentación: `1.x`; comprobada con Octoform `1.3.0`.
+- Edición de la documentación: `1.x`; comprobada con Octoform `1.3.1`.
+
+## Qué cambió en `1.3.1` {#what-changed-in-131}
+
+Un cliente de `createClient` rechaza, sin enviarla, una petición cuya ruta resuelta difiere de la escrita, como
+ocurre con un nombre que sea `..`. Consulta [nombres y rutas](../configuration/index.md#names-and-paths).
 
 ## Qué cambió en `1.3.0` {#what-changed-in-130}
 
@@ -280,4 +286,4 @@ evidencia auditada de la implementación para la línea `0.3`, que sigue publica
 Consulta el [registro de cambios](../releases/changelog.md) para ver la
 disponibilidad por parche.
 
-[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v1.3.0/api.json
+[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v1.3.1/api.json

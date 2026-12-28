@@ -29,7 +29,7 @@ Así que cada cambio lleva sus requisitos previos, y el aplicador los lee.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de actividad UML desplazable del grafo de dependencias de Octoform a nivel de propietario" tabindex="0" markdown>
 
-![Diagrama de actividad UML en el que los requisitos previos se recogen de los cambios planificados y se intentan en orden de dependencia, los dependientes de un requisito previo fallido quedan bloqueados y se informa de un resultado por cambio](../../../assets/diagrams/owner-dependency-graph.svg)
+![Diagrama de actividad UML: requisitos previos de los cambios, intentos en orden de dependencia, bloqueo de dependientes y un resultado por cambio](../../../assets/diagrams/owner-dependency-graph.svg){ width="794" height="632" }
 
 </div>
 
@@ -51,7 +51,7 @@ bloqueado dice a qué estaba esperando.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de secuencia UML desplazable del orden en que Octoform aplica los cambios a nivel de propietario" tabindex="0" markdown>
 
-![Diagrama de secuencia UML del orden de apply: ajustes de la organización, definiciones de propiedades, ajustes de Actions, equipos, pertenencia y roles ordenados por dependencia, conjuntos de reglas de la organización, valores de propiedades compartidos y repositorios](../../../assets/diagrams/owner-apply-order.svg)
+![Secuencia UML del orden de apply: ajustes, propiedades, Actions, equipos y roles, rulesets de organización, valores de propiedades y repositorios](../../../assets/diagrams/owner-apply-order.svg){ width="1562" height="562" }
 
 </div>
 

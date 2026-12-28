@@ -30,7 +30,7 @@ deterministic plan, and applies only the changes you approve.</p>
 
 <div class="site-logo-row" markdown>
 
-![Octoform octopus coordinating GitHub repositories as declared policy](../assets/brand/octoform-logo.png){ loading=eager }
+![Octoform octopus coordinating GitHub repositories as declared policy](../assets/brand/octoform-logo.png){ loading=eager width="1080" height="1078" }
 
 <p>octoform plan</p>
 

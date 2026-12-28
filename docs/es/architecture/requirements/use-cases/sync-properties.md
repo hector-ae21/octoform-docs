@@ -22,7 +22,7 @@ description: Especificación del caso de uso de escritura que hace converger el 
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación de syncProperties, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de estados que especifica la conversación de syncProperties](../../../../assets/diagrams/uc-sync-properties.svg)
+![Diagrama UML de estados que especifica la conversación de syncProperties](../../../../assets/diagrams/uc-sync-properties.svg){ width="1082" height="978" }
 
 </div>
 

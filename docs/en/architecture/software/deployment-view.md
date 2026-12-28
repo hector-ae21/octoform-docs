@@ -11,7 +11,7 @@ server.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML deployment diagram" tabindex="0" markdown>
 
-![UML deployment diagram with an operator workstation and a CI runner, each running the Octoform command with local files and a token, the npm registry they install from, and the GitHub REST and GraphQL APIs they call over HTTPS](../../../assets/diagrams/deployment-view.svg)
+![UML deployment diagram of a workstation and a CI runner that install Octoform from npm and call the GitHub APIs over HTTPS with a token](../../../assets/diagrams/deployment-view.svg){ width="946" height="583" }
 
 </div>
 

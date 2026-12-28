@@ -11,7 +11,7 @@ engine and GitHub's external authority.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML system context diagram" tabindex="0" markdown>
 
-![UML system context showing operators and workflows entering through the CLI, applications entering through the ESM API, the governance engine, and the GitHub REST and GraphQL APIs](../../../assets/diagrams/system-context.svg)
+![UML system context: operators and workflows use the CLI and applications the ESM API of an engine that calls the GitHub REST and GraphQL APIs](../../../assets/diagrams/system-context.svg){ width="564" height="565" }
 
 </div>
 

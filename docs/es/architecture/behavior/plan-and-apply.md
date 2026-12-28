@@ -12,7 +12,7 @@ cada vez.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de secuencia UML desplazable de plan y apply" tabindex="0" markdown>
 
-![Diagrama de secuencia UML de una ejecución de apply entre la CLI, los comandos apply, plan y execute, el motor de recursos y GitHub, desde la carga de la configuración hasta un resultado por cambio](../../../assets/diagrams/plan-apply-sequence.svg)
+![Diagrama de secuencia UML de apply entre la CLI, los comandos, el motor de recursos y GitHub, de la carga de la configuración a un resultado por cambio](../../../assets/diagrams/plan-apply-sequence.svg){ width="1208" height="970" }
 
 </div>
 
@@ -38,7 +38,7 @@ fallado para decidir si vuelve a planificar o investiga.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de actividad UML desplazable de la verificación del plan guardado" tabindex="0" markdown>
 
-![Diagrama de actividad UML que comprueba el fichero de un plan guardado, su versión y caducidad, el actor autenticado y las cuentas y los resúmenes de la configuración, y después vuelve a leer GitHub antes de aplicar sus operaciones](../../../assets/diagrams/saved-plan-verification.svg)
+![Diagrama de actividad UML que comprueba un plan guardado, su versión, caducidad, actor, cuentas y resúmenes, y vuelve a leer GitHub antes de aplicarlo](../../../assets/diagrams/saved-plan-verification.svg){ width="451" height="1346" }
 
 </div>
 

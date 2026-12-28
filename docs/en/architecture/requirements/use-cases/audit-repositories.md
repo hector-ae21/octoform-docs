@@ -22,7 +22,7 @@ description: Specification of the read-only use case that reports which reposito
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for auditRepositories" tabindex="0" markdown>
 
-![UML state diagram specifying the auditRepositories conversation](../../../../assets/diagrams/uc-audit-repositories.svg)
+![UML state diagram specifying the auditRepositories conversation](../../../../assets/diagrams/uc-audit-repositories.svg){ width="776" height="842" }
 
 </div>
 

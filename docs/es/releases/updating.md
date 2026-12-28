@@ -25,7 +25,7 @@ paquete exacto y observa un alcance acotado antes de permitir modificaciones.
 Instala una versión exacta en una rama revisada o en un espacio de trabajo aislado:
 
 ```console
-npm install --save-exact @hector21/octoform@1.3.0
+npm install --save-exact @hector21/octoform@1.3.1
 ```
 
 Es la versión con la que se comprobó esta documentación.
@@ -65,6 +65,13 @@ anteriores y vuelve a planificar. Bajar de versión el ejecutable no revierte lo
 valores de GitHub ya aplicados; restáuralos declarando sus valores anteriores y
 revisando otro plan.
 
+## Actualizar a `1.3.1` {#updating-to-131}
+
+Desde la `1.3.0`, instálala y ejecuta `config validate`. Ahora se rechaza una
+configuración que contenga `.` o `..` como
+[nombre o segmento de una ruta](../configuration/index.md#names-and-paths). Cambia
+el nombre de la entrada o escribe la ruta sin él.
+
 ## Actualizar a `1.0.1` {#updating-to-101}
 
 Desde la `1.0.0`, instálala y ejecuta `plan`. Dos cosas pueden verse distintas:
@@ -99,7 +106,7 @@ junto con los tipos que solo usaban ellas:
 | Eliminada | Usa en su lugar |
 | --- | --- |
 | `APPLICABILITY` | `notApplicable`, que responde para una cuenta |
-| `PRECEDENCE`, `collectionSemantics`, `configModel` | [`config-model.json`](https://github.com/hector-ae21/octoform/releases/download/v1.3.0/config-model.json), adjunto a cada release |
+| `PRECEDENCE`, `collectionSemantics`, `configModel` | [`config-model.json`](https://github.com/hector-ae21/octoform/releases/download/v1.3.1/config-model.json), adjunto a cada release |
 | `findCredentialShapedValue` | `loadConfig`, que rechaza una configuración que contenga una credencial |
 | `parseRepoSelector`, `narrowToQualifiedRepo` | `selectOwners` y `PlanSelector` |
 | `detectLimits` | `inspectCapabilities` |

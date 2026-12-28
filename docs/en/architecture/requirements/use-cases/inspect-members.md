@@ -22,7 +22,7 @@ description: Specification of the read-only use case that reports who is in an o
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for inspectMembers" tabindex="0" markdown>
 
-![UML state diagram specifying the inspectMembers conversation](../../../../assets/diagrams/uc-inspect-members.svg)
+![UML state diagram specifying the inspectMembers conversation](../../../../assets/diagrams/uc-inspect-members.svg){ width="736" height="902" }
 
 </div>
 

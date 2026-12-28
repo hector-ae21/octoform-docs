@@ -48,6 +48,15 @@ owners:
 | `require_lockfile` | boolean | Whether a covered workflow needs its entries in [`actions.lock`][lockfile]. `false` removes the rule |
 | `repositories` | object | Only under `organization`, and required there. [The same as in an organization ruleset](organization-rulesets.md#repositories) |
 
+### `allowed_events`
+
+The values of `allowed_events` are the names of these GitHub events: `branch_protection_rule`, `check_run`,
+`check_suite`, `create`, `delete`, `deployment`, `deployment_status`, `discussion`, `discussion_comment`,
+`fork`, `gollum`, `image_version`, `issue_comment`, `issues`, `label`, `merge_group`, `milestone`,
+`page_build`, `project`, `project_card`, `project_column`, `public`, `pull_request`, `pull_request_review`,
+`pull_request_review_comment`, `pull_request_target`, `push`, `registry_package`, `release`,
+`repository_dispatch`, `schedule`, `status`, `watch`, `workflow_call`, `workflow_dispatch` and `workflow_run`.
+
 ### `allowed_actors`
 
 | Field | Holds |

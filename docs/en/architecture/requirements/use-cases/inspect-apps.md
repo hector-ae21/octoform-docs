@@ -22,7 +22,7 @@ description: Specification of the read-only use case that lists the GitHub Apps 
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for inspectApps" tabindex="0" markdown>
 
-![UML state diagram specifying the inspectApps conversation](../../../../assets/diagrams/uc-inspect-apps.svg)
+![UML state diagram specifying the inspectApps conversation](../../../../assets/diagrams/uc-inspect-apps.svg){ width="684" height="631" }
 
 </div>
 

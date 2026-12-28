@@ -15,6 +15,8 @@ octoform apply --config octoform.yml --repo example-org/octoform
 octoform apply --plan plan.json
 ```
 
+`--repo` and `--type` narrow the run as they do for [`plan`](plan.md), and neither goes with `--plan`.
+
 ## Confirmation
 
 Interactive execution asks before mutation and defaults to refusal. Declining

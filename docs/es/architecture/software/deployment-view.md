@@ -11,7 +11,7 @@ despliega nada en un servidor.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de despliegue UML desplazable" tabindex="0" markdown>
 
-![Diagrama de despliegue UML con la estación de trabajo de un operador y un runner de CI, cada uno ejecutando el comando octoform con ficheros locales y un token, el registro de npm desde el que instalan y las API REST y GraphQL de GitHub a las que llaman por HTTPS](../../../assets/diagrams/deployment-view.svg)
+![Diagrama de despliegue UML de una estación de trabajo y un runner de CI que instalan Octoform desde npm y llaman a las API de GitHub por HTTPS](../../../assets/diagrams/deployment-view.svg){ width="946" height="583" }
 
 </div>
 

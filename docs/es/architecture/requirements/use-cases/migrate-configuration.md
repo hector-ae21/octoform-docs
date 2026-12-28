@@ -22,7 +22,7 @@ description: Especificación del caso de uso sin conexión que convierte un docu
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación de migrateConfiguration, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de estados que especifica la conversación de migrateConfiguration](../../../../assets/diagrams/uc-migrate-configuration.svg)
+![Diagrama UML de estados que especifica la conversación de migrateConfiguration](../../../../assets/diagrams/uc-migrate-configuration.svg){ width="834" height="933" }
 
 </div>
 

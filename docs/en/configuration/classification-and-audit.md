@@ -39,7 +39,7 @@ classify:
 
 | Condition | Accepted value | Evidence |
 | --- | --- | --- |
-| `file_exists` | Repository-relative path | GitHub file lookup |
+| `file_exists` | Repository-relative path, without `.` or `..` segments ([since 1.3.1](index.md#names-and-paths)) | GitHub file lookup |
 | `json` | Shallow key/value object | Parsed file named by `file_exists` |
 | `visibility` | `public` or `private` | Repository metadata |
 

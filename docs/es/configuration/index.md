@@ -126,6 +126,25 @@ Borrar una línea del fichero nunca elimina nada.
 Consulta los [conceptos fundamentales](../concepts/index.md) para ver ejemplos resueltos de precedencia y
 el [comando plan](../commands/plan.md) para interpretar la diferencia resultante.
 
+## Nombres y rutas {#names-and-paths}
+
+!!! info "Cambiado en 1.3.1"
+
+Una petición nombra un recurso por su dirección, así que `.` y `..` la enviarían a
+otro. Una configuración que contenga cualquiera de los dos se rechaza al cargarse,
+y el mensaje nombra la clave:
+
+- como nombre de un repositorio, una rama, un entorno, una etiqueta, un usuario, un
+  equipo, una app o una propiedad personalizada, incluido `rename_from`;
+- como segmento de un `files[].path` o de un `file_exists`, como `./a` o `a/../b`.
+  Escribe la ruta sin él.
+
+Un nombre de otro origen, como un argumento de un comando o lo que devuelve GitHub,
+se comprueba al hacer la petición. Una petición cuya ruta resuelta difiere de la
+escrita no se envía, y el mensaje empieza por `Not sent:`. El cambio que la
+contiene falla, o su lectura se notifica como
+[`read.failed`](../reference/codes.md#blocked-changes).
+
 ## Límites globales {#global-boundaries}
 
 - Los repositorios archivados se notifican como omitidos y no reciben ninguna

@@ -22,7 +22,7 @@ uses all four, and the point of it is where each one is declared.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML diagram of the four ways a person reaches a repository" tabindex="0" markdown>
 
-![UML diagram showing a person reaching a repository through the organization base permission, an organization role, a team grant, or a direct collaborator grant](../../assets/diagrams/access-reach.svg)
+![UML diagram of how a person reaches a repository: base permission, organization role, team grant or direct collaborator grant](../../assets/diagrams/access-reach.svg){ width="1211" height="557" }
 
 </div>
 

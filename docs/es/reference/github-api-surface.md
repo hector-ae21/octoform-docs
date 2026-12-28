@@ -5,7 +5,7 @@ description: Disposición revisada completa de las operaciones REST y mutaciones
 
 # Registro de disposición de la superficie de la API de GitHub {#github-api-surface-disposition-register}
 
-Esta página resume el registro publicado con Octoform `1.3.0`. Los datos
+Esta página resume el registro publicado con Octoform `1.3.1`. Los datos
 completos a nivel de operación están en
 [`github-api-surface.json`](github-api-surface.json), una copia del fichero que
 genera `scripts/generate-api-surface.mjs` en el

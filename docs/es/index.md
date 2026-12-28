@@ -30,7 +30,7 @@ determinista y aplica solo los cambios que apruebas.</p>
 
 <div class="site-logo-row" markdown>
 
-![Un pulpo, el logotipo de Octoform, que coordina repositorios de GitHub como política declarada](../assets/brand/octoform-logo.png){ loading=eager }
+![Un pulpo, el logotipo de Octoform, que coordina repositorios de GitHub como política declarada](../assets/brand/octoform-logo.png){ loading=eager width="1080" height="1078" }
 
 <p>octoform plan</p>
 

@@ -22,7 +22,7 @@ description: Especificación del caso de uso de solo lectura que informa de qui�
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación de inspectMembers, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de estados que especifica la conversación de inspectMembers](../../../../assets/diagrams/uc-inspect-members.svg)
+![Diagrama UML de estados que especifica la conversación de inspectMembers](../../../../assets/diagrams/uc-inspect-members.svg){ width="736" height="902" }
 
 </div>
 

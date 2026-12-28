@@ -22,7 +22,7 @@ description: Specification of the confirmed-write use case that plans again, ask
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for applyPlan" tabindex="0" markdown>
 
-![UML state diagram specifying the applyPlan conversation](../../../../assets/diagrams/uc-apply-plan.svg)
+![UML state diagram specifying the applyPlan conversation](../../../../assets/diagrams/uc-apply-plan.svg){ width="720" height="1023" }
 
 </div>
 

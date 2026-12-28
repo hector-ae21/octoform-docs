@@ -11,7 +11,7 @@ de tipos.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de actividad UML desplazable de la resolución de políticas" tabindex="0" markdown>
 
-![Diagrama de actividad UML con los valores por defecto de la raíz y del propietario, el tipo resuelto, la superposición del repositorio con nombre, la cancelación con null, la sustitución de colecciones y manage false](../../../assets/diagrams/policy-resolution.svg)
+![Diagrama de actividad UML: valores por defecto, tipo resuelto, repositorio con nombre, cancelación con null, sustitución de colecciones y manage false](../../../assets/diagrams/policy-resolution.svg){ width="825" height="1010" }
 
 </div>
 

@@ -10,7 +10,7 @@ controladas por el operador, la red y GitHub.
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML desplazable de confianza y flujo de datos" tabindex="0" markdown>
 
-![Diagrama de flujo de datos UML con la configuración revisada, los ficheros semilla, los secretos del entorno, el proceso de Octoform, los planes guardados, los registros, el transporte HTTPS, la API de GitHub y el estado de los repositorios](../../../assets/diagrams/trust-and-data-flow.svg)
+![Diagrama de flujo de datos UML: configuración, semillas, secretos, proceso de Octoform, planes guardados, registros, API de GitHub y repositorios](../../../assets/diagrams/trust-and-data-flow.svg){ width="750" height="624" }
 
 </div>
 
@@ -25,7 +25,7 @@ controladas por el operador, la red y GitHub.
 | Configuración → proceso | Exige que se revise el repositorio, porque selecciona propietarios, repositorios, valores deseados y contenido local. |
 | Ficheros semilla → proceso | Octoform rechaza una ruta de semilla fuera del directorio del fichero que la declara. Revisa el contenido antes de permitir que se cree. |
 | Proceso ↔ plan guardado | Guarda el fichero donde solo puedan leerlo o sustituirlo las personas y los jobs que lo aplican. Sus comprobaciones muestran que la configuración, el token, una cuenta o GitHub han cambiado; no demuestran quién lo escribió. |
-| Proceso ↔ GitHub | Usa HTTPS autenticado; trata los campos de respuesta y los códigos de estado como evidencia de estado y de capacidad. |
+| Proceso ↔ GitHub | Usa HTTPS autenticado; trata los campos de respuesta y los códigos de estado como evidencia de estado y de capacidad. Una petición cuya ruta resuelta difiere de la escrita no se envía. |
 | Valores secretos → GitHub | Cada uno se cifra con la clave pública de su repositorio, entorno u organización antes de enviarse. GitHub toma el secreto de un webhook como texto, bajo HTTPS. |
 | Proceso → terminal | Los nombres, valores y el mensaje de cada cambio se escapan en hallazgos, planes y resultados, así que no pueden llevar secuencias de control de terminal. La clave de un cambio se imprime como la escribe la configuración. El error que termina una ejecución o una cuenta, y los errores de `properties sync`, se imprimen tal como se reciben. |
 | Proceso → registros | Restringe la retención y la audiencia, porque los nombres, la topología privada, los ajustes actuales y los errores de la API pueden ser sensibles. |

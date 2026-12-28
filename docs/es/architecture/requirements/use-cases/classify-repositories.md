@@ -22,7 +22,7 @@ description: Especificación del caso de uso que propone un tipo de repositorio 
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación de classifyRepositories, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de estados que especifica la conversación de classifyRepositories](../../../../assets/diagrams/uc-classify-repositories.svg)
+![Diagrama UML de estados que especifica la conversación de classifyRepositories](../../../../assets/diagrams/uc-classify-repositories.svg){ width="1169" height="857" }
 
 </div>
 

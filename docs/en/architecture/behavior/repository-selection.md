@@ -10,7 +10,7 @@ to desired-state observation. It is separate from policy comparison.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML repository selection activity diagram" tabindex="0" markdown>
 
-![UML activity diagram showing owner detection, authenticated personal discovery, exclusions, repository and type filters, unreadable types, archives, manage false, and observation](../../../assets/diagrams/repository-selection.svg)
+![UML activity diagram of owner detection, personal discovery, exclusions, repository and type filters, archives, manage false and observation](../../../assets/diagrams/repository-selection.svg){ width="598" height="1123" }
 
 </div>
 

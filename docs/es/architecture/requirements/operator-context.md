@@ -11,7 +11,7 @@ operador tiene; cada transición es un caso de uso con su propia
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de estados del contexto del operador de Octoform, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de estados cuyos estados son lo que tiene un operador de Octoform y cuyas transiciones son casos de uso con nombre, con un final para cada grupo de estados](../../../assets/diagrams/operator-context.svg)
+![Diagrama de estados UML de lo que tiene un operador de Octoform, con casos de uso como transiciones y un final para cada grupo de estados](../../../assets/diagrams/operator-context.svg){ width="1165" height="1107" }
 
 </div>
 

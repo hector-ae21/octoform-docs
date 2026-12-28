@@ -22,7 +22,7 @@ description: Especificación del caso de uso que informa de lo que Octoform ha r
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación de inspectCapabilities, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de estados que especifica la conversación de inspectCapabilities](../../../../assets/diagrams/uc-inspect-capabilities.svg)
+![Diagrama UML de estados que especifica la conversación de inspectCapabilities](../../../../assets/diagrams/uc-inspect-capabilities.svg){ width="662" height="827" }
 
 </div>
 

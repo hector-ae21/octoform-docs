@@ -11,7 +11,7 @@ ligado a ese cambio en lugar de mutar en el sitio los modelos deseado u observad
 
 <div class="site-diagram" role="region" aria-label="Diagrama de clases UML desplazable del dominio" tabindex="0" markdown>
 
-![Diagrama de clases UML que conecta la política de configuración, la observación de cuentas y repositorios, la evidencia de capacidad, los cambios planificados, los planes guardados y los resultados aplicados](../../../assets/diagrams/domain-model.svg)
+![Diagrama de clases UML: política, observación de cuentas y repositorios, evidencia de capacidad, cambios, planes guardados y resultados](../../../assets/diagrams/domain-model.svg){ width="1018" height="982" }
 
 </div>
 
@@ -37,7 +37,7 @@ Las partes de un `PolicySet` que son recursos por sí mismas tienen estos campos
 
 <div class="site-diagram" role="region" aria-label="Diagrama de clases UML desplazable del conjunto de políticas de repositorio de Octoform" tabindex="0" markdown>
 
-![Diagrama de clases UML de un conjunto de políticas y los recursos que puede declarar: acceso, conjuntos de reglas, protección de ramas, etiquetas, milestones, entornos, ajustes de Actions y ficheros](../../../assets/diagrams/policy-set-model.svg)
+![Diagrama de clases UML de un conjunto de políticas: acceso, rulesets, protección de ramas, labels, milestones, entornos, Actions y ficheros](../../../assets/diagrams/policy-set-model.svg){ width="2164" height="488" }
 
 </div>
 
@@ -103,7 +103,7 @@ existe. Consulta la
 
 <div class="site-diagram" role="region" aria-label="Diagrama de clases UML desplazable del modelo de ajustes de organización de Octoform" tabindex="0" markdown>
 
-![Diagrama de clases UML de los ajustes de una política de organización: perfil, políticas de miembros, definiciones de propiedades y conjuntos de reglas de la organización con los repositorios a los que llegan](../../../assets/diagrams/organization-domain-model.svg)
+![Diagrama de clases UML de una política de organización: perfil, políticas de miembros, propiedades y rulesets con sus repositorios](../../../assets/diagrams/organization-domain-model.svg){ width="1109" height="888" }
 
 </div>
 
@@ -114,7 +114,7 @@ que tienen su propio diagrama:
 
 <div class="site-diagram" role="region" aria-label="Diagrama de clases UML desplazable de equipos, roles y acceso de Octoform" tabindex="0" markdown>
 
-![Diagrama de clases UML de equipos con un padre y una pertenencia, titulares de roles que conceden un rol a equipos y la política de acceso de un repositorio que se lo concede a equipos](../../../assets/diagrams/organization-people-model.svg)
+![Diagrama de clases UML de equipos con padre y miembros, roles concedidos a equipos y la política de acceso de un repositorio que concede a equipos](../../../assets/diagrams/organization-people-model.svg){ width="569" height="657" }
 
 </div>
 

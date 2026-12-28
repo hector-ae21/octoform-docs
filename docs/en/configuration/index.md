@@ -126,6 +126,24 @@ Deleting a line from the file never removes anything.
 See [core concepts](../concepts/index.md) for worked precedence examples and
 the [plan command](../commands/plan.md) for interpreting the resulting diff.
 
+## Names and paths
+
+!!! info "Changed in 1.3.1"
+
+A request names a resource by its address, so `.` and `..` would send it to
+another one. A configuration that holds either is refused when it loads, and the
+message names the key:
+
+- as the name of a repository, a branch, an environment, a label, a user, a team,
+  an app or a custom property, including `rename_from`;
+- as a segment of a `files[].path` or of a `file_exists`, such as `./a` or
+  `a/../b`. Write the path without it.
+
+A name from another source, such as a command argument or what GitHub returns, is
+checked when the request is made. A request whose resolved path differs from the
+written one is not sent, and the message starts with `Not sent:`. The change that
+holds it fails, or its read is reported as [`read.failed`](../reference/codes.md#blocked-changes).
+
 ## Global boundaries
 
 - Archived repositories are reported as skipped and receive no planned

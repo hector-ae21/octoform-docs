@@ -15,6 +15,8 @@ octoform apply --config octoform.yml --repo example-org/octoform
 octoform apply --plan plan.json
 ```
 
+`--repo` y `--type` acotan la ejecución igual que en [`plan`](plan.md), y ninguna acompaña a `--plan`.
+
 ## Confirmación {#confirmation}
 
 La ejecución interactiva pregunta antes de modificar y por defecto rechaza. Rechazar

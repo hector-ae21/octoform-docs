@@ -13,7 +13,7 @@ organización y sale de ella.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de estados UML desplazable del ciclo de vida de la configuración" tabindex="0" markdown>
 
-![Diagrama de estados UML con los estados de la configuración: sin cargar, cargando, no válida, normalizada, resolviendo, solo inventario, omitida, sin resolver, efectiva, observando, planificada y sin examinar](../../../assets/diagrams/configuration-lifecycle.svg)
+![Diagrama de estados UML de una configuración, desde sin cargar, pasando por la carga, resolución y observación, hasta planificada, omitida o sin examinar](../../../assets/diagrams/configuration-lifecycle.svg){ width="864" height="1056" }
 
 </div>
 
@@ -31,7 +31,7 @@ informa como no examinado, y el resto de la ejecución continúa.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de estados UML desplazable del ciclo de vida de un cambio" tabindex="0" markdown>
 
-![Diagrama de estados UML con los estados candidato, sin desviación, bloqueado, planificado, rechazado, caducado, aceptado y los resultados aplicado, fallido y bloqueado de un cambio](../../../assets/diagrams/change-lifecycle.svg)
+![Diagrama de estados UML de un cambio: candidato, sin desviación, bloqueado, planificado, rechazado, caducado, aceptado, aplicado y fallido](../../../assets/diagrams/change-lifecycle.svg){ width="1292" height="705" }
 
 </div>
 
@@ -57,7 +57,7 @@ cambiar, y una nueva invocación tiene que observar y planificar de nuevo.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de estados UML desplazable del ciclo de vida de la pertenencia a una organización" tabindex="0" markdown>
 
-![Diagrama de estados UML que muestra cómo una persona pasa por los estados no conocida, invitada, invitación fallida, miembro, propietario y colaborador externo, y qué comando de miembros provoca cada paso](../../../assets/diagrams/membership-lifecycle.svg)
+![Diagrama de estados UML de cómo una persona pasa de desconocida a invitada, miembro, propietaria o colaboradora externa, y qué comando provoca cada paso](../../../assets/diagrams/membership-lifecycle.svg){ width="1244" height="619" }
 
 </div>
 

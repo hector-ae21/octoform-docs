@@ -2,7 +2,7 @@
 title: Versiones
 description: Qué aporta cada versión de Octoform, cuáles tienen soporte y dónde está la documentación de las antiguas.
 application_line: "1.x"
-validated_application_version: "1.3.0"
+validated_application_version: "1.3.1"
 ---
 
 # Versiones
@@ -15,6 +15,7 @@ Lo que no lleva ese aviso funciona en toda la `1.x`.
 
 | Versión | En una frase | Novedades |
 | --- | --- | --- |
+| [`1.3.1`](changelog.md#131-2026-12-28) | Peticiones más seguras | Corrección de seguridad. Se rechaza una petición que llegaría a [otra dirección](../configuration/index.md#names-and-paths) |
 | [`1.3.0`](changelog.md#130-2026-12-25) | Automatizar | La [Octoform Action](../automation/octoform-action.md) y los [planes guardados](../reference/index.md#what-changed-in-130) desde la librería |
 | [`1.2.0`](changelog.md#120-2026-12-25) | Quién puede ejecutar workflows | [Políticas de Actions](../configuration/actions-policies.md) para repositorios y organizaciones |
 | [`1.1.0`](changelog.md#110-2026-12-25) | Empezar y entender | [`init`](../commands/init.md) escribe una configuración a partir de una cuenta. [`inspect config --repo`](../commands/inspect.md#where-each-value-comes-from) indica de dónde sale cada valor |
@@ -111,7 +112,7 @@ dirección, para quien todavía la use:
   recoge los cambios de comportamiento de Octoform y las notas de actualización.
 - Las [versiones del paquete npm](https://www.npmjs.com/package/@hector21/octoform?activeTab=versions)
   identifican los artefactos inmutables publicados de la aplicación.
-- El [manifiesto SHA-256 de la 1.3.0][checksums] verifica las referencias generadas
+- El [manifiesto SHA-256 de la 1.3.1][checksums] verifica las referencias generadas
   que se adjuntan a la última Release de la aplicación.
 
-[checksums]: https://github.com/hector-ae21/octoform/releases/download/v1.3.0/SHA256SUMS
+[checksums]: https://github.com/hector-ae21/octoform/releases/download/v1.3.1/SHA256SUMS

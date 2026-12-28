@@ -1,6 +1,6 @@
 ---
 title: Reference
-description: Audited behavior, public programmatic exports, and GitHub API coverage for Octoform 1.0.
+description: Audited behavior, public programmatic exports, and GitHub API coverage for Octoform 1.x.
 ---
 
 # Reference
@@ -71,9 +71,9 @@ The package root exports the same building blocks used by the CLI:
 | Reporting | `formatChange`, `groupByRepo`, `printable`, `audit` |
 | Types | Configuration, organization, repository, change and owner-kind types |
 
-That table names the entry point of each area rather than every export. The
-[TypeDoc JSON reference][typedoc] published with each release is the complete
-list.
+That table names the entry point of each area rather than every export.
+[Library API](api.md) describes every function, class and constant, and the
+[TypeDoc JSON reference][typedoc] published with each release lists every type.
 
 Prefer the CLI unless an integration already owns authentication, complete
 repository observation, output, and error handling. The latest verified `1.x`
@@ -92,7 +92,12 @@ permission, and API manifests.
 - GraphQL transport: used to read and write four repository settings, and to
   write `features.discussions`; requested only when a policy manages one of
   them.
-- Documentation edition: `1.x`; checked with Octoform `1.3.0`.
+- Documentation edition: `1.x`; checked with Octoform `1.3.1`.
+
+## What changed in `1.3.1`
+
+A client from `createClient` refuses, without sending it, a request whose resolved path differs from the written
+one, as with a name that is `..`. See [names and paths](../configuration/index.md#names-and-paths).
 
 ## What changed in `1.3.0`
 
@@ -257,4 +262,4 @@ The [0.3.1 behavior baseline](v0.3.1-baseline.md) remains the audited
 implementation evidence for the `0.3` line, which stays published. Consult the
 [changelog](../releases/changelog.md) for patch-level availability.
 
-[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v1.3.0/api.json
+[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v1.3.1/api.json

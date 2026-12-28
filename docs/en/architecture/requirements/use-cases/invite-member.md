@@ -22,7 +22,7 @@ description: Specification of the confirmed write use case that invites exactly 
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for inviteMember" tabindex="0" markdown>
 
-![UML state diagram specifying the inviteMember conversation](../../../../assets/diagrams/uc-invite-member.svg)
+![UML state diagram specifying the inviteMember conversation](../../../../assets/diagrams/uc-invite-member.svg){ width="738" height="1023" }
 
 </div>
 

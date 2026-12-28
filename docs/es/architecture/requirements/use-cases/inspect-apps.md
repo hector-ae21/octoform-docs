@@ -22,7 +22,7 @@ description: Especificación del caso de uso de solo lectura que enumera las Git
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación de inspectApps, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de estados que especifica la conversación de inspectApps](../../../../assets/diagrams/uc-inspect-apps.svg)
+![Diagrama UML de estados que especifica la conversación de inspectApps](../../../../assets/diagrams/uc-inspect-apps.svg){ width="684" height="631" }
 
 </div>
 

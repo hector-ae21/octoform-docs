@@ -48,6 +48,16 @@ owners:
 | `require_lockfile` | booleano | Si un workflow abarcado necesita sus entradas en [`actions.lock`][lockfile]. `false` elimina la regla |
 | `repositories` | objeto | Solo bajo `organization`, y allí obligatorio. [Igual que en un conjunto de reglas de organización](organization-rulesets.md#repositories) |
 
+### `allowed_events` {#allowed_events}
+
+Los valores de `allowed_events` son los nombres de estos eventos de GitHub: `branch_protection_rule`,
+`check_run`, `check_suite`, `create`, `delete`, `deployment`, `deployment_status`, `discussion`,
+`discussion_comment`, `fork`, `gollum`, `image_version`, `issue_comment`, `issues`, `label`, `merge_group`,
+`milestone`, `page_build`, `project`, `project_card`, `project_column`, `public`, `pull_request`,
+`pull_request_review`, `pull_request_review_comment`, `pull_request_target`, `push`, `registry_package`,
+`release`, `repository_dispatch`, `schedule`, `status`, `watch`, `workflow_call`, `workflow_dispatch` y
+`workflow_run`.
+
 ### `allowed_actors` {#allowed_actors}
 
 | Campo | Contiene |

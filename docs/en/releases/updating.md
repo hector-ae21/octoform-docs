@@ -24,7 +24,7 @@ before permitting mutation.
 Install an exact version in a reviewed branch or isolated workspace:
 
 ```console
-npm install --save-exact @hector21/octoform@1.3.0
+npm install --save-exact @hector21/octoform@1.3.1
 ```
 
 This is the version that this documentation was checked with.
@@ -59,6 +59,12 @@ then plan again. Downgrading the executable does not revert GitHub values alread
 applied; restore those by declaring their previous values and reviewing another
 plan.
 
+## Updating to `1.3.1`
+
+From `1.3.0`, install it and run `config validate`. A configuration that holds `.`
+or `..` as a [name or a path segment](../configuration/index.md#names-and-paths)
+is refused now. Rename the entry, or write the path without it.
+
 ## Updating to `1.0.1`
 
 From `1.0.0`, install it and run `plan`. Two things can look different:
@@ -89,7 +95,7 @@ These exports were deprecated in `0.6.0` and are gone, with the types that only 
 | Removed | Use instead |
 | --- | --- |
 | `APPLICABILITY` | `notApplicable`, which answers for one account |
-| `PRECEDENCE`, `collectionSemantics`, `configModel` | [`config-model.json`](https://github.com/hector-ae21/octoform/releases/download/v1.3.0/config-model.json), attached to each release |
+| `PRECEDENCE`, `collectionSemantics`, `configModel` | [`config-model.json`](https://github.com/hector-ae21/octoform/releases/download/v1.3.1/config-model.json), attached to each release |
 | `findCredentialShapedValue` | `loadConfig`, which refuses a configuration that holds a credential |
 | `parseRepoSelector`, `narrowToQualifiedRepo` | `selectOwners` and `PlanSelector` |
 | `detectLimits` | `inspectCapabilities` |

@@ -153,7 +153,7 @@ Una cuenta personal no tiene secretos de organización. En ella los cambios se b
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de secuencia, desplazable, del ciclo de vida de un secreto" tabindex="0" markdown>
 
-![Diagrama UML de secuencia de un secreto: el plan compara solo nombres y fechas, y apply lee el valor de una variable, bloquea el cambio cuando falta, lo cifra con la clave pública de GitHub, lo envía una sola vez y lo oculta en todo lo que imprime](../../assets/diagrams/secret-lifecycle.svg)
+![Diagrama de secuencia UML de un secreto: plan compara nombres y fechas; apply lee la variable, cifra el valor, lo envía una vez y lo oculta](../../assets/diagrams/secret-lifecycle.svg){ width="691" height="674" }
 
 </div>
 

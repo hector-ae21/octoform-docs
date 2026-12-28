@@ -11,7 +11,7 @@ invoked through its CLI or imported as an ESM library.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML container diagram" tabindex="0" markdown>
 
-![UML container diagram showing the Octoform process with its policy files, environment credential, saved plan and output, and the Octokit and GraphQL transports that reach the two GitHub APIs](../../../assets/diagrams/container-view.svg)
+![UML container diagram of the Octoform process, its policy files, credential, saved plan and output, and the two transports to the GitHub APIs](../../../assets/diagrams/container-view.svg){ width="816" height="558" }
 
 </div>
 

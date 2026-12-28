@@ -10,7 +10,7 @@ frontera de aprobación y lo que significa el éxito.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de actividad UML desplazable de la automatización" tabindex="0" markdown>
 
-![Diagrama de actividad UML que compara los workflows de planificación en pull requests, auditoría programada y aplicación protegida](../../../assets/diagrams/automation-pipelines.svg)
+![Diagrama de actividad UML que compara los workflows de planificación en pull requests, auditoría programada y aplicación protegida](../../../assets/diagrams/automation-pipelines.svg){ width="1508" height="699" }
 
 </div>
 

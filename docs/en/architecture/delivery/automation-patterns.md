@@ -10,7 +10,7 @@ meaning of success.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML automation activity diagram" tabindex="0" markdown>
 
-![UML activity diagram comparing pull-request planning, scheduled auditing, and protected application workflows](../../../assets/diagrams/automation-pipelines.svg)
+![UML activity diagram comparing pull-request planning, scheduled auditing, and protected application workflows](../../../assets/diagrams/automation-pipelines.svg){ width="1508" height="699" }
 
 </div>
 

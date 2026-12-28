@@ -10,7 +10,7 @@ repository discovery begins.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML configuration loading activity diagram" tabindex="0" markdown>
 
-![UML activity diagram of root path resolution, recursive imports, relative seed paths, composition, credential and owner checks, type validation, seed-file checks, and normalized output](../../../assets/diagrams/configuration-loading.svg)
+![UML activity diagram of path resolution, recursive imports, seed paths, composition, credential, owner, type and seed checks, and normalized output](../../../assets/diagrams/configuration-loading.svg){ width="382" height="1497" }
 
 </div>
 
@@ -32,6 +32,8 @@ repository discovery begins.
 - Every named policy that a layer uses must be declared, without cycles.
 - A seed file must be a readable regular file. Its real path lies inside the directory of the
   file that declares it, and outside `.git`.
+- A name that is `.` or `..`, and a file path with such a segment, is refused
+  where a request would [carry it](../../configuration/index.md#names-and-paths).
 - An imported file must end in `.yml`, `.yaml` or `.json`.
 - Circular imports fail with the active chain rather than recursing silently.
 - Explicit repository types must name entries present under `types`.

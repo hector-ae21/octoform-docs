@@ -22,7 +22,7 @@ description: Especificación del caso de uso confirmado que actúa una vez sobre
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación de runOperation, con desplazamiento" tabindex="0" markdown>
 
-![Diagrama UML de estados que especifica la conversación de runOperation](../../../../assets/diagrams/uc-run-operation.svg)
+![Diagrama UML de estados que especifica la conversación de runOperation](../../../../assets/diagrams/uc-run-operation.svg){ width="686" height="963" }
 
 </div>
 

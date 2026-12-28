@@ -153,7 +153,7 @@ A personal account has no organization secrets. There the changes are blocked.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML secret lifecycle sequence diagram" tabindex="0" markdown>
 
-![UML sequence diagram of a secret: the plan compares only names and dates, and apply reads the value from a variable, blocks the change when it is missing, encrypts it with the public key of GitHub, sends it once and hides it in everything it prints](../../assets/diagrams/secret-lifecycle.svg)
+![UML sequence diagram of a secret: plan compares names and dates; apply reads the variable, encrypts the value, sends it once and hides it](../../assets/diagrams/secret-lifecycle.svg){ width="691" height="674" }
 
 </div>
 

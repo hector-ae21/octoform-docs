@@ -114,7 +114,7 @@ A blocked change has `blocked`, the reason in words, and `blockedCode`. A change
 | `read.forbidden` | GitHub refused to let the token read what the change needs. |
 | `read.not-found` | GitHub answered that what had to be read does not exist, or is not visible. |
 | `read.rate-limited` | A GitHub rate limit stopped the read the change needs. |
-| `read.failed` | The read failed: GitHub answered with an error or could not be reached. |
+| `read.failed` | The read failed: GitHub answered with an error or could not be reached. Since `1.3.1`, also a request that was [not sent](../configuration/index.md#names-and-paths). |
 | `read.incomplete` | GitHub answered without something the change needs, and reported no error. |
 | `unsupported.owner-kind` | A personal account does not have what the change needs. |
 | `unsupported.plan` | The plan of the account does not offer it on this repository. |
