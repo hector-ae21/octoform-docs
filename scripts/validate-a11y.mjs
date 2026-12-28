@@ -71,7 +71,7 @@ try {
     const translated = scenarioPaths.flatMap((path) => [path, `/es${path}`]);
     for (const colorScheme of ['light', 'dark']) {
       const found = await inParallel(translated, async () => {
-        const context = await browser.newContext({ viewport, colorScheme, reducedMotion: 'reduce' });
+        const context = await browser.newContext({ viewport, colorScheme, locale: 'en-US', reducedMotion: 'reduce' });
         const page = await context.newPage();
         return {
           visit: async (path) => {

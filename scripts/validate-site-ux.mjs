@@ -4,6 +4,7 @@ import { dirname, extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { inParallel, sitePages } from './site.mjs';
+import { languageFailures } from './validate-language.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const site = resolve(root, 'site');
@@ -67,6 +68,7 @@ try {
   const context = await browser.newContext({
     acceptDownloads: true,
     colorScheme: 'dark',
+    locale: 'en-US',
     reducedMotion: 'reduce',
     viewport: { width: 1440, height: 900 },
   });
@@ -634,13 +636,15 @@ try {
   await auditLayout(context);
 
   await context.close();
+  const languages = await languageFailures(browser, site, `${origin}/${VERSION}/`);
+  if (languages.length) throw new Error(`Language failures:\n${languages.join('\n')}`);
 } finally {
   await browser.close();
   await new Promise((resolveClose, reject) => server.close((error) => (error ? reject(error) : resolveClose())));
 }
 
 console.log(
-  'Validated the navigation tree and docs menu, uniform card grids, Security navigation, sidebar hierarchy, code actions, diagrams, header controls, both editions, and responsive layouts.',
+  'Validated the navigation tree and docs menu, uniform card grids, Security navigation, sidebar hierarchy, code actions, diagrams, header controls, both editions, language detection, and responsive layouts.',
 );
 
 /**

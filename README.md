@@ -55,6 +55,10 @@ The English pages are under `docs/en/` and publish at the root of the edition.
 The Spanish pages are under `docs/es/`, with the same file names, and publish
 under `es/`. A page without a translation is shown in English with a notice.
 
+An English address opens the Spanish page for a browser that prefers Spanish; a
+choice made in the language menu wins and holds for every site under
+`hector-ae21.github.io`.
+
 ## Privacy
 
 The site has no analytics, advertising, cookie banner, remote font request, or
