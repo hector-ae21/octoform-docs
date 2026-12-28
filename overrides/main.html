@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block site_meta %}
-  {% if page and nav.homepage and page.url == nav.homepage.url %}
+  {% if not page or (nav.homepage and page.url == nav.homepage.url) %}
     {% for alt in config.extra.alternate %}
       {% set _ = alt.update({"link": "./" if alt.lang == "en" else alt.lang ~ "/"}) %}
     {% endfor %}

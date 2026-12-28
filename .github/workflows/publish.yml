@@ -146,6 +146,7 @@ jobs:
           git fetch origin gh-pages
           mkdir --parents "$RUNNER_TEMP/octoform-pages"
           git archive origin/gh-pages | tar --extract --directory "$RUNNER_TEMP/octoform-pages"
+          node scripts/error-page.mjs "$RUNNER_TEMP/octoform-pages"
 
       - name: Validate the pushed Pages tree
         if: steps.release.outputs.publish_documentation_line == 'true'

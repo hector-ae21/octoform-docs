@@ -6,8 +6,10 @@ import { sitePages } from './site.mjs';
  * Checks in a browser how a built site follows the language of its reader: an
  * English address opens the Spanish page for a Spanish browser, also through the
  * redirect of a version alias; other browsers, Spanish addresses and the error
- * page stay; a choice made in the language menu wins over the browser; and a
- * browser without storage still works.
+ * page stay; the error page is the English one, says it also in Spanish, and its
+ * links lead from any depth to the home page of each language; a choice made in
+ * the language menu wins over the browser; and a browser without storage still
+ * works.
  *
  * @param {import('playwright').Browser} browser
  * @param {string} site Built site directory.
@@ -71,6 +73,33 @@ export async function languageFailures(browser, site, base) {
       body: await readFile(join(site, 'assets/javascripts/language.js'), 'utf8'),
     }));
     await open(page, `${base}404.html`, `${base}404.html`, 'a Spanish browser on the error page');
+  });
+
+  await reader('en-US', async (page) => {
+    await page.goto(base);
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+    const root = new URL(new URL(canonical).pathname, base).href;
+    const address = `${root}missing/deep/page/`;
+    const body = await readFile(join(site, '404.html'), 'utf8');
+    await page.route(address, (route) => route.fulfill({ status: 404, contentType: 'text/html', body }));
+    await page.goto(address);
+    const shown = await page.evaluate(() => [
+      document.documentElement.lang,
+      document.querySelector('.site-lang a[aria-current="true"]')?.hreflang,
+    ].join());
+    if (shown !== 'en,en') failures.push(`language: the error page and its menu are in ${shown} instead of en,en`);
+    const spanishHome = `${root}es/`;
+    for (const [selector, home] of [
+      ['link[rel~="alternate"][hreflang="en"]', root],
+      ['link[rel~="alternate"][hreflang="es"]', spanishHome],
+      ['.site-lang a[hreflang="en"]', root],
+      ['.site-lang a[hreflang="es"]', spanishHome],
+      ['article p:not([lang]) a', root],
+      ['article [lang="es"] a', spanishHome],
+    ]) {
+      const targets = await page.locator(selector).evaluateAll((links) => links.map((link) => link.href));
+      if (targets.join() !== home) failures.push(`language: ${selector} of the error page leads to ${targets} instead of ${home}`);
+    }
   });
 
   for (const locale of ['en-US', 'fr-FR']) {

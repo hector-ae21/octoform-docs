@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { lstat, readFile, readdir } from 'node:fs/promises';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { validateErrorPage } from './error-page.mjs';
 import { planVersionPresentation } from './release-version.mjs';
 
 const documentationRoot = new URL('https://hector-ae21.github.io/octoform-docs/');
@@ -79,6 +80,7 @@ export async function validateDeployment({
     throw new Error('Alias latest must be a real redirect directory');
   }
   await validateSupersededExits(publishedDirectory, versions);
+  await validateErrorPage(publishedDirectory);
   const publishedFiles = await listFiles(publishedDirectory, { rejectLinks: true });
   if (publishedFiles.length === 0) throw new Error('Published tree is empty');
 }

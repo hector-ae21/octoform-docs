@@ -1,0 +1,10 @@
+{# Only the English build writes the error page: the other builds render nothing, which MkDocs does not write. #}
+{% if config.theme.language == "en" %}{% extends "main.html" %}{% endif %}
+
+{% block content %}
+  {% if config.theme.language == "en" %}
+    <h1>404 - Not found</h1>
+    <p>This page does not exist. <a href="{{ nav.homepage.url | url }}">Go to the home page</a>.</p>
+    <p lang="es">Esta página no existe. <a href="{{ "es/" | url }}" hreflang="es">Ir a la página de inicio</a>.</p>
+  {% endif %}
+{% endblock %}
