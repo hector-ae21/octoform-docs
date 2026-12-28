@@ -30,7 +30,7 @@ test('accepts a lower line published with its patch redirects only', async (cont
       },
     ]),
   );
-  await mkdir(resolve(fixture.publishedDirectory, '1.0'));
+  await mkdir(resolve(fixture.publishedDirectory, '1.0'), { recursive: true });
   await writeFile(resolve(fixture.publishedDirectory, '1.0', 'index.html'), 'Octoform');
   await assert.doesNotReject(() => validateDeployment(fixture));
 });
@@ -104,6 +104,8 @@ test('rejects a selector that shows a replaced line', async (context) => {
 });
 
 async function supersede({ publishedDirectory, version }) {
+  await mkdir(resolve(publishedDirectory, '1.0'), { recursive: true });
+  await writeFile(resolve(publishedDirectory, '1.0', '404.html'), 'error page');
   await mkdir(resolve(publishedDirectory, 'latest'), { recursive: true });
   await writeFile(resolve(publishedDirectory, 'latest', 'index.html'), '../1.0/');
   await writeFile(
@@ -147,6 +149,9 @@ async function createFixture(
     await writeFile(resolve(publishedDirectory, alias, 'index.html'), `../${version}/`);
   }
   await writeFile(resolve(publishedDirectory, 'index.html'), 'latest/');
+  for (const directory of [builtDirectory, resolve(publishedDirectory, version), publishedDirectory]) {
+    await writeFile(resolve(directory, '404.html'), 'error page');
+  }
   await writeVersions(publishedDirectory, version, aliases);
   return { builtDirectory, publishedDirectory, version, aliases };
 }

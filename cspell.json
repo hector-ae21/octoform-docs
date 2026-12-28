@@ -10,6 +10,7 @@
         "docs/es/**",
         "mkdocs.yml",
         "overrides/partials/strings.html",
+        "overrides/404.html",
         "cspell.json",
         "scripts/validate-site-ux.mjs"
       ],
