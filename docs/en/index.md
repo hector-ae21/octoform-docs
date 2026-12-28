@@ -41,7 +41,7 @@ deterministic plan, and applies only the changes you approve.</p>
 
   (example-org: the organization itself)
     organization.members.base_permission: write -> read
-    organization.teams.platform-oncall: (unset) -> platform-oncall (Platform on-call); closed; under platform
+    organization.teams.platform-on-call: (unset) -> platform-on-call (Platform on-call); closed; under platform
 
   example-service
     access.teams.platform: (unset) -> maintain

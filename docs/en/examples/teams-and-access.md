@@ -54,7 +54,7 @@ teams that mention it.
 
 ## Nesting, and the order it forces
 
-`platform-oncall` names `platform` as its parent. Three things follow, and none
+`platform-on-call` names `platform` as its parent. Three things follow, and none
 of them depends on the order the file is written in:
 
 - If this run creates both, the parent is attempted first.
@@ -75,7 +75,7 @@ actually has:
 
 ```text
   named by the configuration but not in the organization:
-    example-dev-b: organization.teams.platform-oncall.membership.members
+    example-dev-b: organization.teams.platform-on-call.membership.members
     example-contractor: repos.example-service.access.users
 ```
 

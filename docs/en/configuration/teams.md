@@ -14,7 +14,7 @@ organization:
       name: Platform
       description: Owns the shared build and release tooling
       privacy: closed
-    platform-oncall:
+    platform-on-call:
       name: Platform on-call
       parent: platform
       privacy: closed
@@ -146,7 +146,7 @@ invitation again.
 The plan shows the difference:
 
 ```text
-    organization.membership.platform-oncall.example-dev-b: member (invited) -> maintainer
+    organization.membership.platform-on-call.example-dev-b: member (invited) -> maintainer
 ```
 
 ### `authoritative`, and its two guards
@@ -173,7 +173,7 @@ exits `4`:
 1 not applied:
 
   (example-org: the organization itself)
-    organization.membership.platform-oncall: (unset) -> nobody  [skipped: an authoritative membership that names nobody would empty the team, which is not something a blank section should say]
+    organization.membership.platform-on-call: (unset) -> nobody  [skipped: an authoritative membership that names nobody would empty the team, which is not something a blank section should say]
 ```
 
 !!! info "Changed in 0.5.2"

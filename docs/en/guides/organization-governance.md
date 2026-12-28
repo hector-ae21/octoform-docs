@@ -80,7 +80,7 @@ organization:
     platform:
       name: Platform
       privacy: closed
-    platform-oncall:
+    platform-on-call:
       parent: platform
       privacy: closed
       membership:

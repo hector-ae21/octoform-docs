@@ -54,7 +54,7 @@ lo mencionan.
 
 ## El anidamiento y el orden que impone {#nesting-and-the-order-it-forces}
 
-`platform-oncall` nombra a `platform` como su padre. De ello se derivan tres cosas,
+`platform-on-call` nombra a `platform` como su padre. De ello se derivan tres cosas,
 y ninguna depende del orden en que esté escrito el fichero:
 
 - Si esta ejecución crea los dos, se intenta primero el padre.
@@ -75,7 +75,7 @@ organización tiene realmente:
 
 ```text
   named by the configuration but not in the organization:
-    example-dev-b: organization.teams.platform-oncall.membership.members
+    example-dev-b: organization.teams.platform-on-call.membership.members
     example-contractor: repos.example-service.access.users
 ```
 

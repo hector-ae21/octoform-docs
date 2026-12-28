@@ -14,7 +14,7 @@ organization:
       name: Platform
       description: Owns the shared build and release tooling
       privacy: closed
-    platform-oncall:
+    platform-on-call:
       name: Platform on-call
       parent: platform
       privacy: closed
@@ -146,7 +146,7 @@ invitación.
 El plan muestra la diferencia:
 
 ```text
-    organization.membership.platform-oncall.example-dev-b: member (invited) -> maintainer
+    organization.membership.platform-on-call.example-dev-b: member (invited) -> maintainer
 ```
 
 ### `authoritative` y sus dos salvaguardas {#authoritative-and-its-two-guards}
@@ -173,7 +173,7 @@ termina con `4`:
 1 not applied:
 
   (example-org: the organization itself)
-    organization.membership.platform-oncall: (unset) -> nobody  [skipped: an authoritative membership that names nobody would empty the team, which is not something a blank section should say]
+    organization.membership.platform-on-call: (unset) -> nobody  [skipped: an authoritative membership that names nobody would empty the team, which is not something a blank section should say]
 ```
 
 !!! info "Cambiado en 0.5.2"

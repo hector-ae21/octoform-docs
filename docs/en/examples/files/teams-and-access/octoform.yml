@@ -39,7 +39,7 @@ organization:
     # A child. It names its parent by slug. If this run is creating `platform`
     # too, this team waits for it — and is blocked, not attempted, if that
     # creation fails.
-    platform-oncall:
+    platform-on-call:
       name: Platform on-call
       parent: platform
       privacy: closed
@@ -80,7 +80,7 @@ repos:
     access:
       teams:
         # Narrower than the default above, for this repository only.
-        platform-oncall: admin
+        platform-on-call: admin
       users:
         # A direct collaborator. If they are not one yet, this becomes an
         # invitation, and octoform reads pending invitations so it is not sent
