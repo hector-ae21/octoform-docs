@@ -51,7 +51,7 @@ organization:
       description: Parent team, created before its child
       privacy: closed
 
-    sandbox-oncall:
+    sandbox-on-call:
       name: Sandbox on-call
       parent: sandbox-platform
       privacy: closed
@@ -93,7 +93,7 @@ repos:
       tier: gold
     access:
       teams:
-        sandbox-oncall: admin
+        sandbox-on-call: admin
 
   example-sandbox-tool:
     properties:

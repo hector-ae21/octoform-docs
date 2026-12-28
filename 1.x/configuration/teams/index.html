@@ -6786,7 +6786,7 @@
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Platform</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Owns the shared build and release tooling</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">      </span><span class="nt">privacy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">closed</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="nt">platform-oncall</span><span class="p">:</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="nt">platform-on-call</span><span class="p">:</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Platform on-call</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">      </span><span class="nt">parent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">platform</span>
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">      </span><span class="nt">privacy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">closed</span>
@@ -6950,7 +6950,7 @@ it lists the people the file names who are in no part of the organization.</p>
 Without that, every run would see the same person missing and send the same
 invitation again.</p>
 <p>The plan shows the difference:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>    organization.membership.platform-oncall.example-dev-b: member (invited) -&gt; maintainer
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>    organization.membership.platform-on-call.example-dev-b: member (invited) -&gt; maintainer
 </span></code></pre></div>
 <h3 id="authoritative-and-its-two-guards"><code>authoritative</code>, and its two guards<a class="headerlink" href="#authoritative-and-its-two-guards" title="Permanent link">&para;</a></h3>
 <p>By default, membership is additive: nobody is removed for not appearing in a
@@ -6972,7 +6972,7 @@ exits <code>4</code>:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>1 not applied:
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  (example-org: the organization itself)
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    organization.membership.platform-oncall: (unset) -&gt; nobody  [skipped: an authoritative membership that names nobody would empty the team, which is not something a blank section should say]
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    organization.membership.platform-on-call: (unset) -&gt; nobody  [skipped: an authoritative membership that names nobody would empty the team, which is not something a blank section should say]
 </span></code></pre></div>
 <div class="admonition info">
 <p class="admonition-title">Changed in 0.5.2</p>
@@ -7041,6 +7041,23 @@ takes them out of the organization.</p>
 
                 
   
+  
+
+  <nav class="md-footer__inner site-pager" aria-label="Previous and next page">
+    
+      <a href="../organization-security/" class="md-footer__link md-footer__link--prev site-pager__card">
+        <span class="site-pager__direction">Previous</span>
+        <span class="site-pager__title">Organization security settings</span>
+      </a>
+    
+    
+      <a href="../roles/" class="md-footer__link md-footer__link--next site-pager__card site-pager__card--next">
+        <span class="site-pager__direction">Next</span>
+        <span class="site-pager__title">Organization roles</span>
+      </a>
+    
+  </nav>
+
 
               </article>
             </div>
@@ -7063,22 +7080,6 @@ takes them out of the organization.</p>
 
 
 <footer class="md-footer">
-  
-    <nav class="md-footer__inner md-grid site-pager" aria-label="Footer">
-      
-        <a href="../organization-security/" class="md-footer__link md-footer__link--prev site-pager__card">
-          <span class="site-pager__direction">Previous</span>
-          <span class="site-pager__title">Organization security settings</span>
-        </a>
-      
-      
-        <a href="../roles/" class="md-footer__link md-footer__link--next site-pager__card site-pager__card--next">
-          <span class="site-pager__direction">Next</span>
-          <span class="site-pager__title">Organization roles</span>
-        </a>
-      
-    </nav>
-  
   <div class="site-foot">
     <div class="md-grid site-foot__in">
       <div class="site-foot__about">
