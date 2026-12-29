@@ -37,6 +37,21 @@ Los que necesitan credencial usan la misma GitHub App.
 La página de [patrones de automatización](../architecture/delivery/automation-patterns.md)
 explica el razonamiento de esta separación.
 
+## Ejecuta la imagen de contenedor en un paso {#run-the-container-image-in-a-step}
+
+*Disponible desde 1.5.0.* En GitHub Actions, ejecuta la imagen desde un paso, después
+de hacer checkout del repositorio:
+
+```yaml
+- name: Plan
+  env:
+    GITHUB_TOKEN: ${{ secrets.OCTOFORM_TOKEN }}
+  run: docker run --rm -v "$PWD:/work:ro" -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.5.1 plan
+```
+
+Como con cualquier otra forma de ejecutarlo, el paso falla con el estado de salida `1`
+cuando el plan encuentra cambios.
+
 ## Reacciona al estado de salida {#react-to-the-exit-status}
 
 Todos los comandos terminan con un estado que un trabajo puede comprobar:

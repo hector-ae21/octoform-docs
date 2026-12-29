@@ -54,7 +54,7 @@ determinista y aplica solo los cambios que apruebas.</p>
 <div class="site-facts" markdown>
 
 <div markdown>**MIT**<span markdown>Licencia de código abierto</span></div>
-<div markdown>**Node.js 22+**<span markdown>Requisito de Octoform `1.x`</span></div>
+<div markdown>**Node.js 22+**<span markdown>Requisito del paquete npm</span></div>
 <div markdown>**npm**<span markdown>Publicado como [`@hector21/octoform`](https://www.npmjs.com/package/@hector21/octoform)</span></div>
 <div markdown>**1.x**<span markdown>Línea documentada, con su [contrato estable](releases/compatibility.md)</span></div>
 

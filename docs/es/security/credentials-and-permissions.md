@@ -125,7 +125,7 @@ bypass y los revisores de entornos que son equipos siguen requiriendo Members
 ### El modelo de permisos generado {#the-generated-permission-model}
 
 `permissions.json` se adjunta a cada
-[Release de la aplicación](https://github.com/hector-ae21/octoform/releases/tag/v1.4.0)
+[Release de la aplicación](https://github.com/hector-ae21/octoform/releases/tag/v1.5.1)
 e indica, por ruta y por capacidad, qué scope clásico o perfil de grano fino
 necesita, y si la ruta es una lectura o una escritura. No forma parte del paquete
 npm.

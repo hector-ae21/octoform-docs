@@ -73,7 +73,8 @@ settings it can manage are listed in the
 
 ## Constraints
 
-- Node.js 22 or later. Versions 22, 24 and 26 are tested.
+- Node.js 22 or later for the npm package. Versions 22, 24 and 26 are tested. The
+  executables and the container image include Node.js.
 - GitHub.com only: no setting selects another API address.
 - What a run can read and change is limited by its token and by GitHub's
   permissions.

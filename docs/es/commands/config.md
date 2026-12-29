@@ -70,6 +70,13 @@ los ya escritos se restauran.
 Un fichero que ya declara `owners` no necesita migración y se notifica así, con
 código de salida `2`.
 
+!!! warning "En la imagen de contenedor"
+
+    La [imagen](../getting-started/installation.md) no tiene `git`, así que ahí
+    `--write` no puede comprobar si hay cambios sin confirmar. Escribe sobre ellos e
+    imprime `(Not inside a git working tree — nothing checked before writing.)`.
+    Confirma los ficheros antes.
+
 ### Importaciones que asocian nombres de repositorio sin cualificar {#imports-that-bind-bare-repository-names}
 
 Un bloque `repos` en la raíz de un fichero importado se acepta junto a `owner`, pero

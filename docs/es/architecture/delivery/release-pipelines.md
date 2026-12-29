@@ -15,7 +15,7 @@ describe la revisión.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de secuencia UML desplazable de la publicación de la aplicación" tabindex="0" markdown>
 
-![Diagrama de secuencia UML de una publicación: fusión revisada, versión comprobada y etiquetada, publicación de confianza en npm y GitHub Release](../../../assets/diagrams/release-pipelines.svg){ width="832" height="552" }
+![Diagrama de secuencia UML de una publicación: fusión revisada, versión comprobada y etiquetada, ejecutables compilados para cada plataforma, publicación de confianza en npm, GitHub Release e imagen de contenedor](../../../assets/diagrams/release-pipelines.svg){ width="924" height="654" }
 
 </div>
 
@@ -26,9 +26,12 @@ Después, una fusión revisada en la rama de versión comprueba los metadatos de
 versión y crea una etiqueta de Git anotada. El workflow de publicación arranca con
 esa etiqueta: comprueba que coincide con la versión del paquete, que la versión no
 se publicó desde otro commit y que los ficheros de referencia generados están al
-día. Publica en npm mediante la publicación de confianza con OIDC y con
-procedencia, crea la GitHub Release y adjunta los ficheros de referencia con sus
-sumas de comprobación.
+día. Después compila y prueba el ejecutable de cada sistema y procesador en un
+runner propio; todos tienen que salir bien antes de publicar nada. Publica en npm
+mediante la publicación de confianza con OIDC y con procedencia, crea la GitHub
+Release y adjunta los ejecutables y los ficheros de referencia con sus sumas de
+comprobación. Después de npm, compila la imagen para `linux/amd64` y
+`linux/arm64` y la sube a GitHub Container Registry y después a Docker Hub.
 
 ## Publicación de la documentación {#documentation-release}
 

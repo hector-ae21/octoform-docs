@@ -11,11 +11,13 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
  * Prose about an earlier patch is legitimate and stays out of this: a page
  * saying what `0.4.0` introduced is history, not a stale pin. What is checked
  * is only what would send a reader to the wrong artefact — an install command,
- * a release download, and the frontmatter the publication workflow reads.
+ * a release download, an image tag, an archive name, and the frontmatter the publication workflow reads.
  */
 const PINS = [
   { name: 'install command', pattern: /@hector21\/octoform@(\d+\.\d+\.\d+)/g },
   { name: 'release download', pattern: /releases\/download\/v(\d+\.\d+\.\d+)\//g },
+  { name: 'image tag', pattern: /(?:ghcr\.io\/hector-ae21|hectorarrechea)\/octoform:(\d+\.\d+\.\d+)/g },
+  { name: 'archive name', pattern: /octoform-(\d+\.\d+\.\d+)-(?:linux|macos|windows)-/g },
   {
     name: 'validated patch declaration',
     pattern: /validated_application_version: "(\d+\.\d+\.\d+)"/g,

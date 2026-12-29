@@ -10,6 +10,39 @@ resumida, consulta [qué aporta cada versión](index.md#what-each-version-brings
 
 Los [cambios de `0.x`](changelog-0.x.md) están en una página aparte.
 
+## 1.5.1 — 2026-12-29 {#151-2026-12-29}
+
+**Se aplica desde:** `1.5.1`  
+**Compatibilidad:** no hace falta cambiar configuraciones, comandos ni salida de `1.5`.
+
+### Corregido {#fixed-151}
+
+- Los [ejecutables](../getting-started/installation.md#linux-executables) de Linux de `1.5.0` necesitaban `libatomic`,
+  que muchos sistemas no tienen, y allí no arrancaban. Todos los ejecutables se compilan ahora con Node.js 24.24.0.
+
+La [Release 1.5.1 de la aplicación][release-151] contiene la evidencia del paquete
+y las referencias legibles por máquina.
+
+[release-151]: https://github.com/hector-ae21/octoform/releases/tag/v1.5.1
+
+## 1.5.0 — 2026-12-29 {#150-2026-12-29}
+
+**Se aplica desde:** `1.5.0`  
+**Compatibilidad:** no hace falta cambiar configuraciones, comandos ni salida de `1.4`.
+
+### Añadido {#added-150}
+
+- [Ejecutables](../getting-started/installation.md) únicos para Linux, macOS y Windows, en x64 y arm64, adjuntos a cada
+  release de GitHub y recogidos en su `SHA256SUMS`. Funcionan sin Node.js. Ignoran `NODE_OPTIONS`, y los de Windows y
+  macOS no están firmados con un certificado de pago.
+- Una imagen de contenedor para `linux/amd64` y `linux/arm64`, publicada como `ghcr.io/hector-ae21/octoform` y
+  `hectorarrechea/octoform` en Docker Hub. Se ejecuta como un usuario que no es root.
+
+La [Release 1.5.0 de la aplicación][release-150] contiene la evidencia del paquete
+y las referencias legibles por máquina.
+
+[release-150]: https://github.com/hector-ae21/octoform/releases/tag/v1.5.0
+
 ## 1.4.0 — 2026-12-29 {#140-2026-12-29}
 
 **Se aplica desde:** `1.4.0`  

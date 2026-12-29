@@ -31,6 +31,17 @@ test('rejects a stale validated-patch declaration', () => {
   );
 });
 
+test('rejects an image tag or an archive name left on an older patch', () => {
+  for (const reference of [
+    'ghcr.io/hector-ae21/octoform:0.4.0',
+    'hectorarrechea/octoform:0.4.0',
+    'octoform-0.4.0-linux-x64.tar.gz',
+  ]) {
+    const pages = new Map([['docs/x.md', reference]]);
+    assert.throws(() => validatePins({ pinned: '0.4.1', pages }), /names 0\.4\.0/u);
+  }
+});
+
 test('a page named for a version is checked against that version, not the pin', () => {
   const pages = new Map([
     ['docs/reference/v0.3.1-baseline.md', 'npx @hector21/octoform@0.3.1 audit'],

@@ -2,7 +2,7 @@
 title: Versiones
 description: Qué aporta cada versión de Octoform, cuáles tienen soporte y dónde está la documentación de las antiguas.
 application_line: "1.x"
-validated_application_version: "1.4.0"
+validated_application_version: "1.5.1"
 ---
 
 # Versiones
@@ -15,6 +15,8 @@ Lo que no lleva ese aviso funciona en toda la `1.x`.
 
 | Versión | En una frase | Novedades |
 | --- | --- | --- |
+| [`1.5.1`](changelog.md#151-2026-12-29) | Ejecutables de Linux | Corrección. Los de la `1.5.0` necesitaban `libatomic`, que muchos sistemas no tienen, y [allí no arrancaban](../getting-started/installation.md#linux-executables) |
+| [`1.5.0`](changelog.md#150-2026-12-29) | Sin Node.js | [Ejecutables e imagen de contenedor](../getting-started/installation.md). Los ejecutables de Linux necesitaban `libatomic` |
 | [`1.4.0`](changelog.md#140-2026-12-29) | Análisis con IA y runners de Dependabot | Los [análisis con IA](../configuration/security-settings.md#ai-scans) de repositorios y organizaciones, y el [runner de Dependabot](../configuration/security-settings.md#dependabot-runner) |
 | [`1.3.2`](changelog.md#132-2026-12-28) | Llamadas a la biblioteca más seguras | Corrección. La biblioteca rechaza una [`concurrency`](../reference/index.md#what-changed-in-132) que no sea un entero positivo y exporta `StoppedError` y `RateLimitError` |
 | [`1.3.1`](changelog.md#131-2026-12-28) | Peticiones más seguras | Corrección de seguridad. Se rechaza una petición que llegaría a [otra dirección](../configuration/index.md#names-and-paths) |
@@ -114,7 +116,7 @@ dirección, para quien todavía la use:
   recoge los cambios de comportamiento de Octoform y las notas de actualización.
 - Las [versiones del paquete npm](https://www.npmjs.com/package/@hector21/octoform?activeTab=versions)
   identifican los artefactos inmutables publicados de la aplicación.
-- El [manifiesto SHA-256 de la 1.4.0][checksums] verifica las referencias generadas
+- El [manifiesto SHA-256 de la 1.5.1][checksums] verifica las referencias generadas
   que se adjuntan a la última Release de la aplicación.
 
-[checksums]: https://github.com/hector-ae21/octoform/releases/download/v1.4.0/SHA256SUMS
+[checksums]: https://github.com/hector-ae21/octoform/releases/download/v1.5.1/SHA256SUMS

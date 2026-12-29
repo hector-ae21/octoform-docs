@@ -14,7 +14,7 @@ the edition of the major version that the revision describes.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML application release sequence diagram" tabindex="0" markdown>
 
-![UML sequence diagram of an application release: reviewed merge, checked and tagged version, trusted publishing to npm and a GitHub Release](../../../assets/diagrams/release-pipelines.svg){ width="832" height="552" }
+![UML sequence diagram of an application release: reviewed merge, checked and tagged version, executables built for each platform, trusted publishing to npm, a GitHub Release and the container image](../../../assets/diagrams/release-pipelines.svg){ width="924" height="654" }
 
 </div>
 
@@ -24,9 +24,13 @@ The full verification runs on every pull request, on Node.js 22, 24 and 26. A
 reviewed merge to the version branch then checks the release metadata and creates
 an annotated tag. The release workflow starts on that tag: it checks that the tag
 matches the package version, that the version was not published from another
-commit, and that the generated reference files are current. It publishes to npm
-through OIDC trusted publishing with provenance, creates the GitHub Release, and
-attaches the reference files with their checksums.
+commit, and that the generated reference files are current. It then builds and
+tries the executable of each system and processor on a runner of its own; all of
+them have to succeed before anything is published. It publishes to npm through
+OIDC trusted publishing with provenance, creates the GitHub Release, and attaches
+the executables and the reference files with their checksums. After npm, it
+builds the image for `linux/amd64` and `linux/arm64` and pushes it to GitHub
+Container Registry and then to Docker Hub.
 
 ## Documentation release
 
