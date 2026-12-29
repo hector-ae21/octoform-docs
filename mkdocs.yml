@@ -47,6 +47,9 @@ theme:
         icon: material/weather-sunny
         name: Use light mode
 
+hooks:
+  - hooks/diagram_switch.py
+
 plugins:
   - privacy
   - search

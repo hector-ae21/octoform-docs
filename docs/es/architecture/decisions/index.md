@@ -1,6 +1,6 @@
 ---
 title: Decisiones de arquitectura
-description: Las decisiones que dan forma a Octoform 1.x, recuperadas de su código y sus documentos públicos, con sus consecuencias y su evidencia.
+description: Las decisiones que dan forma a Octoform 1.x, con sus consecuencias y su evidencia.
 ---
 
 # Decisiones de arquitectura
