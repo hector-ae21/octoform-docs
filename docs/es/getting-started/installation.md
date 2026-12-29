@@ -6,7 +6,7 @@ description: Instala un parche verificado de Octoform 1.x desde npm, con Homebre
 # Instalar Octoform
 
 Elige la línea de documentación `MAJOR.MINOR` que corresponde al paquete y fija
-después un parche exacto. Esta página verifica actualmente la `1.5.1`; el
+después un parche exacto. Esta página verifica actualmente la `1.5.2`; el
 [registro de cambios](../releases/changelog.md) indica cuándo empiezan a
 aplicarse las indicaciones específicas de cada parche.
 
@@ -28,7 +28,7 @@ aplicarse las indicaciones específicas de cada parche.
         ocasionales:
 
         ```console
-        npx --yes @hector21/octoform@1.5.1 --help
+        npx --yes @hector21/octoform@1.5.2 --help
         ```
 
     === "Instalar en un proyecto"
@@ -37,7 +37,7 @@ aplicarse las indicaciones específicas de cada parche.
         su fichero de bloqueo:
 
         ```console
-        npm install --save-dev --save-exact @hector21/octoform@1.5.1
+        npm install --save-dev --save-exact @hector21/octoform@1.5.2
         npx octoform --help
         ```
 
@@ -47,7 +47,7 @@ aplicarse las indicaciones específicas de cada parche.
         actualizaciones de paquetes globales son deliberadas:
 
         ```console
-        npm install --global @hector21/octoform@1.5.1
+        npm install --global @hector21/octoform@1.5.2
         octoform --help
         ```
 
@@ -100,7 +100,7 @@ aplicarse las indicaciones específicas de cada parche.
 
         ```console
         sha256sum --check --ignore-missing SHA256SUMS
-        tar -xzf octoform-1.5.1-linux-x64.tar.gz
+        tar -xzf octoform-1.5.2-linux-x64.tar.gz
         ./octoform --version
         ```
 
@@ -108,14 +108,14 @@ aplicarse las indicaciones específicas de cada parche.
 
         ```console
         shasum -a 256 --check --ignore-missing SHA256SUMS
-        tar -xzf octoform-1.5.1-macos-arm64.tar.gz
+        tar -xzf octoform-1.5.2-macos-arm64.tar.gz
         ./octoform --version
         ```
 
     === "Windows"
 
         ```powershell
-        $file = 'octoform-1.5.1-windows-x64.zip'
+        $file = 'octoform-1.5.2-windows-x64.zip'
         $expected = (Select-String -Path SHA256SUMS -SimpleMatch $file).Line.Split(' ')[0]
         (Get-FileHash $file -Algorithm SHA256).Hash -eq $expected
         Expand-Archive $file -DestinationPath octoform
@@ -139,21 +139,21 @@ aplicarse las indicaciones específicas de cada parche.
     Ejecútala en la carpeta de tu configuración:
 
     ```console
-    docker run --rm -v "$PWD:/work" -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.5.1 plan
+    docker run --rm -v "$PWD:/work" -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.5.2 plan
     ```
 
     La imagen se ejecuta como el usuario 1000. Para que `init`, `plan --out` o `edit`
     puedan escribir un fichero en tu carpeta en Linux, añade `--user`:
 
     ```console
-    docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.5.1 plan --out plan.json
+    docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.5.2 plan --out plan.json
     ```
 
     Pasa cada variable `OCTOFORM_SECRET_` que nombre una política con su propio `-e`.
 
     La imagen no tiene `git`, así que ahí
     [`config migrate`](../commands/config.md#config-migrate) no puede comprobar si los
-    ficheros tienen cambios sin confirmar.
+    ficheros tienen cambios sin confirmar, y `--write` se niega.
 
     Para ejecutarla desde un workflow, consulta
     [la imagen de contenedor en un paso](../automation/index.md#run-the-container-image-in-a-step).

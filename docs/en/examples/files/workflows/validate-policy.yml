@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  OCTOFORM: '@hector21/octoform@1.5.1'
+  OCTOFORM: '@hector21/octoform@1.5.2'
 
 jobs:
   validate:

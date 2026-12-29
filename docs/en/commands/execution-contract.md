@@ -117,7 +117,7 @@ included.
 ```json
 {
   "schemaVersion": 2,
-  "octoformVersion": "1.5.1",
+  "octoformVersion": "1.5.2",
   "command": "plan",
   "exitCode": 5,
   "owners": [

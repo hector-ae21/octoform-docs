@@ -6,7 +6,7 @@ description: Install a verified Octoform 1.x patch from npm, with Homebrew or Sc
 # Install Octoform
 
 Choose the `MAJOR.MINOR` documentation line that matches the package, then pin
-an exact patch. This page currently verifies `1.5.1`; the
+an exact patch. This page currently verifies `1.5.2`; the
 [changelog](../releases/changelog.md) identifies when patch-specific guidance
 begins to apply.
 
@@ -27,7 +27,7 @@ begins to apply.
         Use this for evaluation, CI jobs, and occasional administration:
 
         ```console
-        npx --yes @hector21/octoform@1.5.1 --help
+        npx --yes @hector21/octoform@1.5.2 --help
         ```
 
     === "Install in a project"
@@ -35,7 +35,7 @@ begins to apply.
         Use this when a repository owns its governance automation and lockfile:
 
         ```console
-        npm install --save-dev --save-exact @hector21/octoform@1.5.1
+        npm install --save-dev --save-exact @hector21/octoform@1.5.2
         npx octoform --help
         ```
 
@@ -45,7 +45,7 @@ begins to apply.
         updates are deliberate:
 
         ```console
-        npm install --global @hector21/octoform@1.5.1
+        npm install --global @hector21/octoform@1.5.2
         octoform --help
         ```
 
@@ -98,7 +98,7 @@ begins to apply.
 
         ```console
         sha256sum --check --ignore-missing SHA256SUMS
-        tar -xzf octoform-1.5.1-linux-x64.tar.gz
+        tar -xzf octoform-1.5.2-linux-x64.tar.gz
         ./octoform --version
         ```
 
@@ -106,14 +106,14 @@ begins to apply.
 
         ```console
         shasum -a 256 --check --ignore-missing SHA256SUMS
-        tar -xzf octoform-1.5.1-macos-arm64.tar.gz
+        tar -xzf octoform-1.5.2-macos-arm64.tar.gz
         ./octoform --version
         ```
 
     === "Windows"
 
         ```powershell
-        $file = 'octoform-1.5.1-windows-x64.zip'
+        $file = 'octoform-1.5.2-windows-x64.zip'
         $expected = (Select-String -Path SHA256SUMS -SimpleMatch $file).Line.Split(' ')[0]
         (Get-FileHash $file -Algorithm SHA256).Hash -eq $expected
         Expand-Archive $file -DestinationPath octoform
@@ -137,20 +137,20 @@ begins to apply.
     Docker Hub. Run it in the folder of your configuration:
 
     ```console
-    docker run --rm -v "$PWD:/work" -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.5.1 plan
+    docker run --rm -v "$PWD:/work" -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.5.2 plan
     ```
 
     The image runs as user 1000. To let `init`, `plan --out` or `edit` write a file in
     your folder on Linux, add `--user`:
 
     ```console
-    docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.5.1 plan --out plan.json
+    docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.5.2 plan --out plan.json
     ```
 
     Pass each `OCTOFORM_SECRET_` variable that a policy names with its own `-e`.
 
     The image has no `git`, so [`config migrate`](../commands/config.md#config-migrate)
-    cannot check the files for uncommitted changes there.
+    cannot check the files for uncommitted changes there, and `--write` refuses.
 
     To run it from a workflow, see
     [the container image in a step](../automation/index.md#run-the-container-image-in-a-step).

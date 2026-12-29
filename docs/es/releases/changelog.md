@@ -10,6 +10,23 @@ resumida, consulta [qué aporta cada versión](index.md#what-each-version-brings
 
 Los [cambios de `0.x`](changelog-0.x.md) están en una página aparte.
 
+## 1.5.2 — 2026-12-29 {#152-2026-12-29}
+
+**Se aplica desde:** `1.5.2`  
+**Compatibilidad:** no hace falta cambiar configuraciones ni salida de `1.5`. `config migrate --write` ahora se niega
+donde no puede comprobar los ficheros con `git`.
+
+### Corregido {#fixed-152}
+
+- [`config migrate --write`](../commands/config.md#config-migrate) sobrescribía los ficheros sin comprobarlos cuando
+  `git` no se podía ejecutar, como en la imagen de contenedor, o fallaba. Ahora se niega, no escribe nada y sale con
+  estado `2`. Un fichero que `git` indica que está fuera de un árbol de trabajo se escribe como antes.
+
+La [Release 1.5.2 de la aplicación][release-152] contiene la evidencia del paquete
+y las referencias legibles por máquina.
+
+[release-152]: https://github.com/hector-ae21/octoform/releases/tag/v1.5.2
+
 ## 1.5.1 — 2026-12-29 {#151-2026-12-29}
 
 **Se aplica desde:** `1.5.1`  

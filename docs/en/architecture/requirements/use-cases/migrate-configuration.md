@@ -64,7 +64,8 @@ The conversion rewrites a file the author is expected to keep under version
 control. Defaulting to a preview means the destructive form has to be asked
 for, and the tool refuses `--write` when any of the files has uncommitted changes in a
 git working tree. All of them are checked before the first one is written.
-Outside a working tree there is nothing to check, and the run says so.
+Outside a working tree there is nothing to check, and the run says so. When `git`
+cannot be run or fails, the files cannot be checked, and nothing is written.
 
 ## Why migration is optional
 
