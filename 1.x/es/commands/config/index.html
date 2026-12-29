@@ -6615,6 +6615,13 @@ salvo que se puedan escribir todos los ficheros y, si falla una escritura poster
 los ya escritos se restauran.</p>
 <p>Un fichero que ya declara <code>owners</code> no necesita migración y se notifica así, con
 código de salida <code>2</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">En la imagen de contenedor</p>
+<p>La <a href="../../getting-started/installation/">imagen</a> no tiene <code>git</code>, así que ahí
+<code>--write</code> no puede comprobar si hay cambios sin confirmar. Escribe sobre ellos e
+imprime <code>(Not inside a git working tree — nothing checked before writing.)</code>.
+Confirma los ficheros antes.</p>
+</div>
 <h3 id="imports-that-bind-bare-repository-names">Importaciones que asocian nombres de repositorio sin cualificar<a class="headerlink" href="#imports-that-bind-bare-repository-names" title="Permanent link">&para;</a></h3>
 <p>Un bloque <code>repos</code> en la raíz de un fichero importado se acepta junto a <code>owner</code>, pero
 se rechaza junto a <code>owners</code>: un nombre de repositorio sin cualificar no identifica

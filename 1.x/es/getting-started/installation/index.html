@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Instala un parche verificado de Octoform 1.x y confirma el ejecutable antes de conectarte a GitHub.">
+        <meta name="description" content="Instala un parche verificado de Octoform 1.x desde npm, con Homebrew o Scoop, como ejecutable o como imagen de contenedor.">
       
       
         <meta name="author" content="Hector Arrechea">
@@ -607,10 +607,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#check-the-runtime" class="md-nav__link">
+  <a href="#choose-an-invocation-model" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Comprueba el entorno de ejecución
+        Elige una forma de invocarlo
       
     </span>
   </a>
@@ -618,10 +618,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#choose-an-invocation-model" class="md-nav__link">
+  <a href="#linux-executables" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Elige una forma de invocarlo
+        Ejecutables de Linux
       
     </span>
   </a>
@@ -6509,10 +6509,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#check-the-runtime" class="md-nav__link">
+  <a href="#choose-an-invocation-model" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Comprueba el entorno de ejecución
+        Elige una forma de invocarlo
       
     </span>
   </a>
@@ -6520,10 +6520,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#choose-an-invocation-model" class="md-nav__link">
+  <a href="#linux-executables" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Elige una forma de invocarlo
+        Ejecutables de Linux
       
     </span>
   </a>
@@ -6577,44 +6577,135 @@
 
 <h1 id="instalar-octoform">Instalar Octoform<a class="headerlink" href="#instalar-octoform" title="Permanent link">&para;</a></h1>
 <p>Elige la línea de documentación <code>MAJOR.MINOR</code> que corresponde al paquete y fija
-después un parche exacto. Esta página verifica actualmente la <code>1.4.0</code>; el
+después un parche exacto. Esta página verifica actualmente la <code>1.5.1</code>; el
 <a href="../../releases/changelog/">registro de cambios</a> indica cuándo empiezan a
 aplicarse las indicaciones específicas de cada parche.</p>
-<h2 id="check-the-runtime">Comprueba el entorno de ejecución<a class="headerlink" href="#check-the-runtime" title="Permanent link">&para;</a></h2>
+<h2 id="choose-an-invocation-model">Elige una forma de invocarlo<a class="headerlink" href="#choose-an-invocation-model" title="Permanent link">&para;</a></h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">npm</label><label for="__tabbed_1_2">Homebrew</label><label for="__tabbed_1_3">Scoop</label><label for="__tabbed_1_4">Ejecutable</label><label for="__tabbed_1_5">Imagen de contenedor</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Octoform <code>1.x</code> requiere Node.js 22 o posterior. Usa una versión de Node.js con
+soporte en desarrollo local y en la automatización.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">node --version</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">npm --version</span>
 </span></code></pre></div>
-<p>Octoform <code>1.x</code> requiere Node.js 22 o posterior. Usa una versión de Node.js con
-soporte en desarrollo local y en la automatización.</p>
-<h2 id="choose-an-invocation-model">Elige una forma de invocarlo<a class="headerlink" href="#choose-an-invocation-model" title="Permanent link">&para;</a></h2>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Ejecutar sin instalar globalmente</label><label for="__tabbed_1_2">Instalar en un proyecto</label><label for="__tabbed_1_3">Instalar globalmente</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Ejecutar sin instalar globalmente</label><label for="__tabbed_2_2">Instalar en un proyecto</label><label for="__tabbed_2_3">Instalar globalmente</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Úsalo para evaluarlo, en trabajos de CI y para tareas de administración
 ocasionales:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">npx --yes @hector21/octoform@1.4.0 --help</span>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">npx --yes @hector21/octoform@1.5.1 --help</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <p>Úsalo cuando un repositorio es dueño de su automatización de gobernanza y de
 su fichero de bloqueo:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="go">npm install --save-dev --save-exact @hector21/octoform@1.4.0</span>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="go">npm install --save-dev --save-exact @hector21/octoform@1.5.1</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="go">npx octoform --help</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <p>Úsalo en una estación de trabajo controlada por un administrador donde las
 actualizaciones de paquetes globales son deliberadas:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="go">npm install --global @hector21/octoform@1.4.0</span>
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="go">npm install --global @hector21/octoform@1.5.1</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="go">octoform --help</span>
 </span></code></pre></div>
 </div>
 </div>
 </div>
+<p>Para actualizar, usa el mismo comando con la versión nueva.</p>
+</div>
+<div class="tabbed-block">
+<p><em>Disponible desde 1.5.0.</em> Para macOS y Linux. No necesita Node.js. En Linux instala
+el ejecutable, con los <a href="#linux-executables">requisitos</a> de más abajo.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="go">brew install hector-ae21/tap/octoform</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="go">octoform --version</span>
+</span></code></pre></div>
+<p>Para actualizar:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="go">brew update</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="go">brew upgrade hector-ae21/tap/octoform</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Disponible desde 1.5.0.</em> Para Windows. No necesita Node.js.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="go">scoop bucket add hector-ae21 https://github.com/hector-ae21/scoop-bucket</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="go">scoop install hector-ae21/octoform</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="go">octoform --version</span>
+</span></code></pre></div>
+<p>Para actualizar:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="go">scoop update</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="go">scoop update octoform</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Disponible desde 1.5.0.</em> No necesita Node.js. Cada
+<a href="https://github.com/hector-ae21/octoform/releases">release</a> tiene un archivo para
+cada sistema (<code>linux</code>, <code>macos</code>, <code>windows</code>) y procesador (<code>x64</code>, <code>arm64</code>), y un
+fichero <code>SHA256SUMS</code>. Descarga el archivo de tu máquina y <code>SHA256SUMS</code> en la misma
+carpeta, comprueba el archivo y descomprímelo. Cambia el nombre del archivo por el
+del sistema y el procesador que hayas descargado.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Linux</label><label for="__tabbed_3_2">macOS</label><label for="__tabbed_3_3">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="go">sha256sum --check --ignore-missing SHA256SUMS</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="go">tar -xzf octoform-1.5.1-linux-x64.tar.gz</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="go">./octoform --version</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="go">shasum -a 256 --check --ignore-missing SHA256SUMS</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="go">tar -xzf octoform-1.5.1-macos-arm64.tar.gz</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="go">./octoform --version</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nv">$file</span> <span class="p">=</span> <span class="s1">&#39;octoform-1.5.1-windows-x64.zip&#39;</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nv">$expected</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">SHA256SUMS</span> <span class="n">-SimpleMatch</span> <span class="nv">$file</span><span class="p">).</span><span class="n">Line</span><span class="p">.</span><span class="n">Split</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)[</span><span class="n">0</span><span class="p">]</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">(</span><span class="nb">Get-FileHash</span> <span class="nv">$file</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span><span class="p">).</span><span class="n">Hash</span> <span class="o">-eq</span> <span class="nv">$expected</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="nb">Expand-Archive</span> <span class="nv">$file</span> <span class="n">-DestinationPath</span> <span class="n">octoform</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="p">.\</span><span class="n">octoform</span><span class="p">\</span><span class="n">octoform</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-version</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>En Linux y macOS la comprobación muestra <code>OK</code> para el archivo; en Windows muestra
+<code>True</code>. No uses un archivo que no la supere. Después pon <code>octoform</code> en una carpeta
+de tu <code>PATH</code>.</p>
+<p>Los ejecutables de Windows y macOS no tienen firma de pago, así que el sistema puede
+mostrar un aviso. Ignoran <code>NODE_OPTIONS</code>; <code>NODE_EXTRA_CA_CERTS</code> funciona como con el
+paquete de npm.</p>
+<p>Para actualizar, descarga y comprueba el archivo nuevo y sustituye el fichero.</p>
+</div>
+<div class="tabbed-block">
+<p><em>Disponible desde 1.5.0.</em> La imagen es para <code>linux/amd64</code> y <code>linux/arm64</code>. Se publica
+como <code>ghcr.io/hector-ae21/octoform</code>, y como <code>hectorarrechea/octoform</code> en Docker Hub.
+Ejecútala en la carpeta de tu configuración:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="go">docker run --rm -v &quot;$PWD:/work&quot; -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.5.1 plan</span>
+</span></code></pre></div>
+<p>La imagen se ejecuta como el usuario 1000. Para que <code>init</code>, <code>plan --out</code> o <code>edit</code>
+puedan escribir un fichero en tu carpeta en Linux, añade <code>--user</code>:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="go">docker run --rm --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD:/work&quot; -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.5.1 plan --out plan.json</span>
+</span></code></pre></div>
+<p>Pasa cada variable <code>OCTOFORM_SECRET_</code> que nombre una política con su propio <code>-e</code>.</p>
+<p>La imagen no tiene <code>git</code>, así que ahí
+<a href="../../commands/config/#config-migrate"><code>config migrate</code></a> no puede comprobar si los
+ficheros tienen cambios sin confirmar.</p>
+<p>Para ejecutarla desde un workflow, consulta
+<a href="../../automation/#run-the-container-image-in-a-step">la imagen de contenedor en un paso</a>.</p>
+<p>Para actualizar, cambia la etiqueta por la versión nueva.</p>
+</div>
+</div>
+</div>
+<h2 id="linux-executables">Ejecutables de Linux<a class="headerlink" href="#linux-executables" title="Permanent link">&para;</a></h2>
+<p>Los ejecutables de Linux, también el que instala Homebrew, necesitan glibc 2.28 o
+posterior y <code>libstdc++</code> (GCC 5.1 o posterior), como los tienen Debian 10, Ubuntu
+20.04 y posteriores. En Alpine, usa la imagen de contenedor. Los ejecutables de
+1.5.0 necesitaban además <code>libatomic</code>, que muchos sistemas no tienen: actualiza a
+1.5.1.</p>
 <h2 id="verify-what-will-run">Verifica qué se va a ejecutar<a class="headerlink" href="#verify-what-will-run" title="Permanent link">&para;</a></h2>
 <p>La salida de la ayuda debe mostrar <code>audit</code>, <code>plan</code>, <code>apply</code>, <code>classify</code>,
-<code>properties sync</code>, <code>config</code>, <code>inspect</code> y <code>members</code>. No imprime la versión, así
-que comprueba cuál está instalada con tu gestor de paquetes. Si el shell
+<code>properties sync</code>, <code>config</code>, <code>inspect</code> y <code>members</code>. No imprime la versión:
+<code>octoform --version</code> sí. Si el shell
 resuelve una instalación distinta, revisa la ruta del ejecutable o usa la forma
 <code>npx</code> con la versión totalmente fijada.</p>
 <div class="admonition note">

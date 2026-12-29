@@ -6430,6 +6430,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#run-the-container-image-in-a-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run the container image in a step
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#react-to-the-exit-status" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6528,6 +6539,16 @@ drift report shows only what you expect.</p>
 </ul>
 <p>The <a href="../architecture/delivery/automation-patterns/">automation patterns</a> page
 explains the reasoning behind this separation.</p>
+<h2 id="run-the-container-image-in-a-step">Run the container image in a step<a class="headerlink" href="#run-the-container-image-in-a-step" title="Permanent link">&para;</a></h2>
+<p><em>Available since 1.5.0.</em> In GitHub Actions, run the image from a step, after
+checking out the repository:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Plan</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">env</span><span class="p">:</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">GITHUB_TOKEN</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.OCTOFORM_TOKEN }}</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker run --rm -v &quot;$PWD:/work:ro&quot; -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.5.1 plan</span>
+</span></code></pre></div>
+<p>As with any other way of running it, the step fails with exit status <code>1</code> when the
+plan finds changes.</p>
 <h2 id="react-to-the-exit-status">React to the exit status<a class="headerlink" href="#react-to-the-exit-status" title="Permanent link">&para;</a></h2>
 <p>Every command ends with a status that a job can test:</p>
 <table>

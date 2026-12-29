@@ -6546,7 +6546,7 @@ the edition of the major version that the revision describes.</p>
 </div>
 <div class="site-switch__views">
 <div aria-label="Scrollable UML application release sequence diagram" class="site-diagram" role="region" tabindex="0">
-<p><img alt="UML sequence diagram of an application release: reviewed merge, checked and tagged version, trusted publishing to npm and a GitHub Release" height="552" src="../../../assets/diagrams/release-pipelines.svg" width="832" /></p>
+<p><img alt="UML sequence diagram of an application release: reviewed merge, checked and tagged version, executables built for each platform, trusted publishing to npm, a GitHub Release and the container image" height="654" src="../../../assets/diagrams/release-pipelines.svg" width="924" /></p>
 </div>
 <div class="site-switch__source">
 <div aria-label="UML code" class="site-switch__scroll" role="group" tabindex="0">
@@ -6559,19 +6559,22 @@ the edition of the major version that the revision describes.</p>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>participant &quot;Application CI&quot; as AppCI
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>participant &quot;npm registry&quot; as NPM
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>participant &quot;GitHub Releases&quot; as Releases
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>Maintainer -&gt; AppRepo : open pull request
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>AppRepo -&gt; AppCI : verify on Node.js\n22, 24 and 26
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>Maintainer -&gt; AppRepo : merge reviewed pull\nrequest to vMAJOR.x
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>AppRepo -&gt; AppCI : protected branch push
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>AppCI -&gt; AppCI : check release metadata
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>AppCI -&gt; AppRepo : create annotated\nvX.Y.Z tag
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>AppCI -&gt; AppCI : dispatch release workflow on the tag
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>AppCI -&gt; AppCI : check tag, package version\nand generated reference
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>AppCI -&gt; NPM : OIDC trusted publish\nwith provenance
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>NPM --&gt; AppCI : immutable package version
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>AppCI -&gt; Releases : create release, attach reference\nartifacts and checksums
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>@enduml
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>participant &quot;Container\nregistries&quot; as Images
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>Maintainer -&gt; AppRepo : open pull request
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>AppRepo -&gt; AppCI : verify on Node.js\n22, 24 and 26
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>Maintainer -&gt; AppRepo : merge reviewed pull\nrequest to vMAJOR.x
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>AppRepo -&gt; AppCI : protected branch push
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>AppCI -&gt; AppCI : check release metadata
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>AppCI -&gt; AppRepo : create annotated\nvX.Y.Z tag
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>AppCI -&gt; AppCI : dispatch release workflow on the tag
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>AppCI -&gt; AppCI : check tag, package version\nand generated reference
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>AppCI -&gt; AppCI : build and try the\nexecutables of each platform
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>AppCI -&gt; NPM : OIDC trusted publish\nwith provenance
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>NPM --&gt; AppCI : immutable package version
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>AppCI -&gt; Releases : create release, attach executables,\nreference artifacts and checksums
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>AppCI -&gt; Images : push the image for\namd64 and arm64
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>@enduml
 </span></code></pre></div>
 </div>
 <p><a href="../../../assets/diagrams/sources/release-pipelines.puml">Open the PlantUML source</a></p>
@@ -6582,9 +6585,13 @@ the edition of the major version that the revision describes.</p>
 reviewed merge to the version branch then checks the release metadata and creates
 an annotated tag. The release workflow starts on that tag: it checks that the tag
 matches the package version, that the version was not published from another
-commit, and that the generated reference files are current. It publishes to npm
-through OIDC trusted publishing with provenance, creates the GitHub Release, and
-attaches the reference files with their checksums.</p>
+commit, and that the generated reference files are current. It then builds and
+tries the executable of each system and processor on a runner of its own; all of
+them have to succeed before anything is published. It publishes to npm through
+OIDC trusted publishing with provenance, creates the GitHub Release, and attaches
+the executables and the reference files with their checksums. After npm, it
+builds the image for <code>linux/amd64</code> and <code>linux/arm64</code> and pushes it to GitHub
+Container Registry and then to Docker Hub.</p>
 <h2 id="documentation-release">Documentation release<a class="headerlink" href="#documentation-release" title="Permanent link">&para;</a></h2>
 <div class="site-switch">
 <div aria-label="Diagram view" class="site-switch__bar" role="radiogroup">

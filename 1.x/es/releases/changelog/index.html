@@ -6148,6 +6148,62 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#151-2026-12-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5.1 — 2026-12-29
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.5.1 — 2026-12-29">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed-151" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Corregido
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#150-2026-12-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5.0 — 2026-12-29
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.5.0 — 2026-12-29">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added-150" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Añadido
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#140-2026-12-29" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6755,6 +6811,62 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#151-2026-12-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5.1 — 2026-12-29
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.5.1 — 2026-12-29">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed-151" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Corregido
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#150-2026-12-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5.0 — 2026-12-29
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.5.0 — 2026-12-29">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added-150" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Añadido
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#140-2026-12-29" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7071,6 +7183,29 @@
 <p>Cada entrada nombra la versión exacta que introdujo un cambio. Para una vista
 resumida, consulta <a href="../#what-each-version-brings">qué aporta cada versión</a>.</p>
 <p>Los <a href="../changelog-0.x/">cambios de <code>0.x</code></a> están en una página aparte.</p>
+<h2 id="151-2026-12-29">1.5.1 — 2026-12-29<a class="headerlink" href="#151-2026-12-29" title="Permanent link">&para;</a></h2>
+<p><strong>Se aplica desde:</strong> <code>1.5.1</code><br />
+<strong>Compatibilidad:</strong> no hace falta cambiar configuraciones, comandos ni salida de <code>1.5</code>.</p>
+<h3 id="fixed-151">Corregido<a class="headerlink" href="#fixed-151" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Los <a href="../../getting-started/installation/#linux-executables">ejecutables</a> de Linux de <code>1.5.0</code> necesitaban <code>libatomic</code>,
+  que muchos sistemas no tienen, y allí no arrancaban. Todos los ejecutables se compilan ahora con Node.js 24.24.0.</li>
+</ul>
+<p>La <a href="https://github.com/hector-ae21/octoform/releases/tag/v1.5.1">Release 1.5.1 de la aplicación</a> contiene la evidencia del paquete
+y las referencias legibles por máquina.</p>
+<h2 id="150-2026-12-29">1.5.0 — 2026-12-29<a class="headerlink" href="#150-2026-12-29" title="Permanent link">&para;</a></h2>
+<p><strong>Se aplica desde:</strong> <code>1.5.0</code><br />
+<strong>Compatibilidad:</strong> no hace falta cambiar configuraciones, comandos ni salida de <code>1.4</code>.</p>
+<h3 id="added-150">Añadido<a class="headerlink" href="#added-150" title="Permanent link">&para;</a></h3>
+<ul>
+<li><a href="../../getting-started/installation/">Ejecutables</a> únicos para Linux, macOS y Windows, en x64 y arm64, adjuntos a cada
+  release de GitHub y recogidos en su <code>SHA256SUMS</code>. Funcionan sin Node.js. Ignoran <code>NODE_OPTIONS</code>, y los de Windows y
+  macOS no están firmados con un certificado de pago.</li>
+<li>Una imagen de contenedor para <code>linux/amd64</code> y <code>linux/arm64</code>, publicada como <code>ghcr.io/hector-ae21/octoform</code> y
+  <code>hectorarrechea/octoform</code> en Docker Hub. Se ejecuta como un usuario que no es root.</li>
+</ul>
+<p>La <a href="https://github.com/hector-ae21/octoform/releases/tag/v1.5.0">Release 1.5.0 de la aplicación</a> contiene la evidencia del paquete
+y las referencias legibles por máquina.</p>
 <h2 id="140-2026-12-29">1.4.0 — 2026-12-29<a class="headerlink" href="#140-2026-12-29" title="Permanent link">&para;</a></h2>
 <p><strong>Se aplica desde:</strong> <code>1.4.0</code><br />
 <strong>Compatibilidad:</strong> no hace falta cambiar configuraciones, comandos ni salida de <code>1.3</code>.</p>

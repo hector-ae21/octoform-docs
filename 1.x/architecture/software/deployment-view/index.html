@@ -6600,9 +6600,9 @@
 
 
 <h1 id="deployment-view">Deployment view<a class="headerlink" href="#deployment-view" title="Permanent link">&para;</a></h1>
-<p>Octoform is a Node.js package. It is installed where it runs, on a workstation
-or a CI runner, and it runs only while a command does. Nothing is deployed on a
-server.</p>
+<p>Octoform is a Node.js package, also built as single executables and as a
+container image. It is installed where it runs, on a workstation or a CI runner,
+and it runs only while a command does. Nothing is deployed on a server.</p>
 <div class="site-switch">
 <div aria-label="Diagram view" class="site-switch__bar" role="radiogroup">
 <label><input type="radio" name="site-switch-1" value="drawing" checked><span>Diagram</span></label>
@@ -6610,7 +6610,7 @@ server.</p>
 </div>
 <div class="site-switch__views">
 <div aria-label="Scrollable UML deployment diagram" class="site-diagram" role="region" tabindex="0">
-<p><img alt="UML deployment diagram of a workstation and a CI runner that install Octoform from npm and call the GitHub APIs over HTTPS with a token" height="583" src="../../../assets/diagrams/deployment-view.svg" width="946" /></p>
+<p><img alt="UML deployment diagram of a workstation and a CI runner that get Octoform from npm, the GitHub releases or a container registry and call the GitHub APIs over HTTPS with a token" height="584" src="../../../assets/diagrams/deployment-view.svg" width="909" /></p>
 </div>
 <div class="site-switch__source">
 <div aria-label="UML code" class="site-switch__scroll" role="group" tabindex="0">
@@ -6624,32 +6624,37 @@ server.</p>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>}
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>cloud &quot;npm registry\n@hector21/octoform&quot; as Registry
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>node &quot;Operator workstation\nNode.js 22 or later&quot; as Workstation {
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>  file &quot;Policy, imports, seed\nfiles and saved plans&quot; as LocalFiles
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>  rectangle &quot;Token in the\nenvironment&quot; as LocalToken
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>  component &quot;octoform CLI\nNode.js process&quot; as LocalCLI
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>}
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>node &quot;CI runner\nNode.js 22 or later&quot; as Runner {
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>  file &quot;Checked-out policy\nand handed-over plan&quot; as RunnerFiles
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>  rectangle &quot;Token from a\nprotected secret&quot; as RunnerToken
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>  component &quot;octoform CLI\nNode.js process&quot; as RunnerCLI
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>}
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
-</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>node &quot;GitHub.com                                        &quot; as GitHubCloud {
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>  component &quot;REST API  api.github.com\nGraphQL API  api.github.com/graphql&quot; as APIs
-</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>}
-</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>
-</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>Registry ..&gt; Workstation : install over HTTPS
-</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>Registry ..&gt; Runner : install over HTTPS
-</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>LocalFiles --&gt; LocalCLI
-</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>LocalToken --&gt; LocalCLI
-</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>RunnerFiles --&gt; RunnerCLI
-</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>RunnerToken --&gt; RunnerCLI
-</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>LocalCLI --&gt; APIs : HTTPS, bearer token
-</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>RunnerCLI --&gt; APIs : HTTPS, bearer token
-</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>@enduml
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>cloud &quot;GitHub releases\nexecutables&quot; as Releases
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>cloud &quot;Container registries\nimage&quot; as Images
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>node &quot;Operator workstation\nnpm package, executable or image&quot; as Workstation {
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>  file &quot;Policy, imports, seed\nfiles and saved plans&quot; as LocalFiles
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>  rectangle &quot;Token in the\nenvironment&quot; as LocalToken
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>  component &quot;octoform CLI\nNode.js process&quot; as LocalCLI
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>}
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>node &quot;CI runner\nnpm package, executable or image&quot; as Runner {
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>  file &quot;Checked-out policy\nand handed-over plan&quot; as RunnerFiles
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>  rectangle &quot;Token from a\nprotected secret&quot; as RunnerToken
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>  component &quot;octoform CLI\nNode.js process&quot; as RunnerCLI
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>}
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>node &quot;GitHub.com                                        &quot; as GitHubCloud {
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>  component &quot;REST API  api.github.com\nGraphQL API  api.github.com/graphql&quot; as APIs
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>}
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>Registry ..&gt; Workstation : install over HTTPS
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>Registry ..&gt; Runner : install over HTTPS
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>Releases ..&gt; Workstation : download
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>Images ..&gt; Workstation : pull
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>Images ..&gt; Runner : pull
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>LocalFiles --&gt; LocalCLI
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>LocalToken --&gt; LocalCLI
+</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>RunnerFiles --&gt; RunnerCLI
+</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>RunnerToken --&gt; RunnerCLI
+</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>LocalCLI --&gt; APIs : HTTPS, bearer token
+</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>RunnerCLI --&gt; APIs : HTTPS, bearer token
+</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>@enduml
 </span></code></pre></div>
 </div>
 <p><a href="../../../assets/diagrams/sources/deployment-view.puml">Open the PlantUML source</a></p>
@@ -6668,7 +6673,7 @@ server.</p>
 <tbody>
 <tr>
 <td>Operator workstation</td>
-<td>One Octoform process per command, on Node.js 22 or later</td>
+<td>One Octoform process per command: the npm package on Node.js 22 or later, an executable or the container image</td>
 <td>The operator</td>
 </tr>
 <tr>
@@ -6680,6 +6685,16 @@ server.</p>
 <td>npm registry</td>
 <td>The published <code>@hector21/octoform</code> package, with provenance</td>
 <td>npm</td>
+</tr>
+<tr>
+<td>GitHub releases</td>
+<td>The executables and their checksums</td>
+<td>GitHub</td>
+</tr>
+<tr>
+<td>Container registries</td>
+<td>The container image</td>
+<td>GitHub Container Registry and Docker Hub</td>
 </tr>
 <tr>
 <td>GitHub.com</td>
@@ -6706,6 +6721,18 @@ server.</p>
 <td>The package and its dependencies</td>
 </tr>
 <tr>
+<td>Workstation or runner</td>
+<td>GitHub releases</td>
+<td>HTTPS, during installation only</td>
+<td>An executable and <code>SHA256SUMS</code></td>
+</tr>
+<tr>
+<td>Workstation or runner</td>
+<td>Container registry</td>
+<td>HTTPS, when the image is pulled</td>
+<td>The image</td>
+</tr>
+<tr>
 <td>Octoform</td>
 <td><code>api.github.com</code></td>
 <td>HTTPS, REST, API version <code>2026-03-10</code></td>
@@ -6727,7 +6754,8 @@ server.</p>
 </table>
 <p>Octoform opens no port and accepts no connection. It contacts no other service,
 and sends no usage data. When <code>config migrate --write</code> runs, it also starts the
-local <code>git</code> command to look for uncommitted changes.</p>
+local <code>git</code> command, where there is one, to look for uncommitted changes. The
+container image has none.</p>
 <h2 id="files-and-credentials">Files and credentials<a class="headerlink" href="#files-and-credentials" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
