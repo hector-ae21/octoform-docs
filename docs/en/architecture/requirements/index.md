@@ -56,11 +56,8 @@ names are not commands or functions: each specification gives the command.
 Keep the [glossary](glossary.md) at hand: the other pages use its terms without
 defining them again.
 
-## Where the requirements come from
+## Version and evidence
 
-These requirements were recovered from the released `1.0.0` package: its source,
-its tests, its public documents and its changelog. They describe what the product
-does. Where a reason or a date is not public, the page says that it is not
-recorded. The
+These requirements describe Octoform `1.0.0`. The
 [traceability matrix](../verification/traceability-matrix.md) links each one to
 its evidence and shows the ones that have none.

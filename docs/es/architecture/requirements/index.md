@@ -57,11 +57,8 @@ no son comandos ni funciones: cada especificación da el comando.
 Ten a mano el [glosario](glossary.md): las demás páginas usan sus términos sin
 volver a definirlos.
 
-## De dónde salen los requisitos {#where-the-requirements-come-from}
+## Versión y evidencia {#version-and-evidence}
 
-Estos requisitos se recuperaron del paquete publicado `1.0.0`: su código fuente,
-sus pruebas, sus documentos públicos y su changelog. Describen lo que hace el
-producto. Cuando un motivo o una fecha no son públicos, la página dice que no
-consta. La
+Estos requisitos describen Octoform `1.0.0`. La
 [matriz de trazabilidad](../verification/traceability-matrix.md) enlaza cada uno
 con su evidencia y muestra los que no tienen ninguna.
