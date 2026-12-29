@@ -20,6 +20,9 @@ break it waits for `2.0`.
 A test compares every change with the contracts recorded for `1.0.0`.
 [ADR-015](../architecture/decisions/adr-015-compare-the-contract.md) explains how.
 
+Since `1.6.0`, running with no arguments shows the help with exit status `0`; before,
+it was a usage error with exit status `2`.
+
 ## What can be added
 
 A minor version can add keys, commands, options, output fields, codes, exports and members of a type

@@ -2,7 +2,7 @@
 title: Releases
 description: What each Octoform version brings, which versions are supported, and where the documentation of older versions is.
 application_line: "1.x"
-validated_application_version: "1.5.2"
+validated_application_version: "1.6.0"
 ---
 
 # Releases
@@ -14,6 +14,7 @@ This documentation covers every Octoform `1.x`. A setting or a command that arri
 
 | Version | In one sentence | What is new |
 | --- | --- | --- |
+| [`1.6.0`](changelog.md#160-2026-12-29) | Help by default | Without arguments, `octoform` [prints its help](../commands/execution-contract.md#exit-codes) and exits `0` |
 | [`1.5.2`](changelog.md#152-2026-12-29) | Safer migration | Fix. [`config migrate --write`](../commands/config.md#config-migrate) writes nothing when it cannot check the files with `git` |
 | [`1.5.1`](changelog.md#151-2026-12-29) | Linux executables | Fix. Those of `1.5.0` needed `libatomic`, which many systems do not have, and [did not start there](../getting-started/installation.md#linux-executables) |
 | [`1.5.0`](changelog.md#150-2026-12-29) | Without Node.js | [Executables and a container image](../getting-started/installation.md). The Linux executables needed `libatomic` |
@@ -114,7 +115,7 @@ at their address, for whoever still runs it:
   records Octoform behavior changes and upgrade notes.
 - [npm package versions](https://www.npmjs.com/package/@hector21/octoform?activeTab=versions)
   identify immutable published application artifacts.
-- The [1.5.2 SHA-256 manifest][checksums] verifies the generated references
+- The [1.6.0 SHA-256 manifest][checksums] verifies the generated references
   attached to the latest application Release.
 
-[checksums]: https://github.com/hector-ae21/octoform/releases/download/v1.5.2/SHA256SUMS
+[checksums]: https://github.com/hector-ae21/octoform/releases/download/v1.6.0/SHA256SUMS
