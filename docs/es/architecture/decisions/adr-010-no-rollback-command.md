@@ -10,7 +10,7 @@ description: Por qué Octoform no tiene un comando que deshaga un apply y qué h
 | Estado | En vigor en `1.0.0` |
 | Primera evidencia pública | [`README.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/README.md), por primera vez en `0.5.0`, 2026-08-16 |
 | Fecha de la decisión | No registrada |
-| Motivo | Expresado en el README |
+| Documentado en | README |
 
 ## Contexto {#context}
 

@@ -10,7 +10,7 @@ description: Por qué los cambios de Octoform llevan aquello a lo que esperan y 
 | Estado | En vigor en `1.0.0` |
 | Primera evidencia pública | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.5.0`, 2026-08-16 |
 | Fecha de la decisión | No registrada |
-| Motivo | Expresado en el registro de cambios y en los comentarios del código |
+| Documentado en | Registro de cambios y comentarios del código |
 
 ## Contexto {#context}
 

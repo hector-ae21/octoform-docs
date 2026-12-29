@@ -10,7 +10,7 @@ description: Por qué todo lo relativo a un recurso que gestiona Octoform vive e
 | Estado | En vigor en `1.0.0` |
 | Primera evidencia pública | [`src/resources/registry.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/resources/registry.ts), `0.6.0`, 2026-12-24 |
 | Fecha de la decisión | 2026-12 |
-| Motivo | Expresado en los comentarios del código |
+| Documentado en | Comentarios del código |
 
 ## Contexto {#context}
 

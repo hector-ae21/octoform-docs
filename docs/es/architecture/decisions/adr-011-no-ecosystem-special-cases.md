@@ -10,7 +10,7 @@ description: Por qué Octoform no tiene ninguna idea incorporada de qué es una 
 | Estado | En vigor en `1.0.0` |
 | Primera evidencia pública | [`CONTRIBUTING.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CONTRIBUTING.md), por primera vez en `0.1.0`, 2026-08-09 |
 | Fecha de la decisión | No registrada |
-| Motivo | Expresado en la guía de contribución |
+| Documentado en | Guía de contribución |
 
 ## Contexto {#context}
 

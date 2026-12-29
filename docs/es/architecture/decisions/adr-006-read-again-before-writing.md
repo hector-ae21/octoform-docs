@@ -10,7 +10,7 @@ description: Por qué aplicar un plan guardado de Octoform vuelve a planificar l
 | Estado | En vigor en `1.0.0` |
 | Primera evidencia pública | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.5.1`, 2026-12-24 |
 | Fecha de la decisión | No registrada |
-| Motivo | El comportamiento se expresa en el registro de cambios; el razonamiento no está registrado |
+| Documentado en | Registro de cambios, que da el comportamiento y no el motivo |
 
 ## Contexto {#context}
 

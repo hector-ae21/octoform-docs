@@ -12,7 +12,7 @@ description: Why a setting that an Octoform policy does not mention is left alon
 | Status | In force in `1.0.0` |
 | First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.1.0`, 2026-08-09 |
 | Decision date | Not recorded |
-| Reason | Stated in the README and the source comments |
+| Documented in | README and source comments |
 
 ## Context
 

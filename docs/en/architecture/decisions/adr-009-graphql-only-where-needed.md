@@ -10,7 +10,7 @@ description: Why Octoform has a second transport to GitHub, what it is limited t
 | Status | In force in `1.0.0` |
 | First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.5.0`, 2026-08-16 |
 | Decision date | Not recorded |
-| Reason | How failures are treated is stated in the source comments. Why REST stays the default is not recorded. |
+| Documented in | Source comments, except why REST stays the default |
 
 ## Context
 

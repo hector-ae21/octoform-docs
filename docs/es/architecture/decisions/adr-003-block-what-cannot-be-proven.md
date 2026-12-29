@@ -10,7 +10,7 @@ description: Por qué Octoform informa de un cambio como bloqueado en lugar de i
 | Estado | En vigor en `1.0.0` |
 | Primera evidencia pública | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.1.0`, 2026-08-09 |
 | Fecha de la decisión | No registrada |
-| Motivo | Expresado en el registro de cambios y en el README |
+| Documentado en | Registro de cambios y README |
 
 ## Contexto {#context}
 

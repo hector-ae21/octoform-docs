@@ -10,7 +10,7 @@ description: Por qué Octoform lee GitHub en cada ejecución en lugar de guardar
 | Estado | En vigor en `1.0.0` |
 | Primera evidencia pública | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.1.0`, 2026-08-09: `plan` compara la configuración con los ajustes reales |
 | Fecha de la decisión | No registrada |
-| Motivo | No registrado en una fuente pública |
+| Documentado en | Solo aquí |
 
 ## Contexto {#context}
 

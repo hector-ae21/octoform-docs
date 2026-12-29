@@ -10,7 +10,7 @@ description: Why Octoform has no command that undoes an apply, and what to do in
 | Status | In force in `1.0.0` |
 | First public evidence | [`README.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/README.md), first in `0.5.0`, 2026-08-16 |
 | Decision date | Not recorded |
-| Reason | Stated in the README |
+| Documented in | README |
 
 ## Context
 

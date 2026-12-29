@@ -10,7 +10,7 @@ description: Por qué invitar, eliminar y convertir miembros de una organizació
 | Estado | En vigor en `1.0.0` |
 | Primera evidencia pública | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.5.0`, 2026-08-16 |
 | Fecha de la decisión | No registrada |
-| Motivo | Expresado en el README, el registro de cambios y los comentarios del código |
+| Documentado en | README, registro de cambios y comentarios del código |
 
 ## Contexto {#context}
 

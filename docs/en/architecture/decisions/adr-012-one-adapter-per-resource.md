@@ -10,7 +10,7 @@ description: Why everything about a resource that Octoform manages lives in one 
 | Status | In force in `1.0.0` |
 | First public evidence | [`src/resources/registry.ts`](https://github.com/hector-ae21/octoform/blob/v1.0.0/src/resources/registry.ts), `0.6.0`, 2026-12-24 |
 | Decision date | 2026-12 |
-| Reason | Stated in the source comments |
+| Documented in | Source comments |
 
 ## Context
 

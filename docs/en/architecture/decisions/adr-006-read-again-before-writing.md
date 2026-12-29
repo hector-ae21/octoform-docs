@@ -10,7 +10,7 @@ description: Why applying a saved Octoform plan plans the same selection again a
 | Status | In force in `1.0.0` |
 | First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.5.1`, 2026-12-24 |
 | Decision date | Not recorded |
-| Reason | The behavior is stated in the changelog; the reasoning is not recorded |
+| Documented in | Changelog, which gives the behavior and not the reason |
 
 ## Context
 

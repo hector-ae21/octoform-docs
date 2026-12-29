@@ -10,7 +10,7 @@ description: Why inviting, removing and converting organization members are Octo
 | Status | In force in `1.0.0` |
 | First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.5.0`, 2026-08-16 |
 | Decision date | Not recorded |
-| Reason | Stated in the README, the changelog and the source comments |
+| Documented in | README, changelog and source comments |
 
 ## Context
 
