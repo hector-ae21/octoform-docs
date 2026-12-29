@@ -607,8 +607,11 @@
   padding: 0.32rem 0.55rem;
 }
 
-/* The container holds a link of its own, which already carries the padding. */
+/* A section with its own page is one row that holds its link and its toggle: the
+   row is the pill and the two targets inside it have none. The margin of the row
+   includes the one the targets would add. */
 .md-sidebar .md-nav__container {
+  margin-top: 0.2rem;
   padding: 0;
 }
 
@@ -617,9 +620,21 @@
   color: var(--site-ink);
 }
 
-.md-sidebar .md-nav__link--active {
+.md-sidebar .md-nav__link--active,
+.md-sidebar .md-nav__container:has(> a.md-nav__link--active) {
   background: var(--site-accent-soft);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--site-accent) 22%, transparent);
+  color: var(--site-accent);
+}
+
+.md-sidebar .md-nav__container > .md-nav__link {
+  background: transparent;
+  box-shadow: none;
+  margin-top: 0;
+  outline-offset: -2px;
+}
+
+.md-sidebar .md-nav__container > .md-nav__link--active:hover {
   color: var(--site-accent);
 }
 
@@ -672,23 +687,16 @@
   }
 
   .md-sidebar--primary .md-nav__container {
-    background: transparent;
     gap: 0.15rem;
     padding: 0;
   }
 
   .md-sidebar--primary .md-nav__container > label.md-nav__link {
-    background: transparent;
-    box-shadow: none;
     flex: none;
     height: 1.6rem;
     justify-content: center;
     padding: 0;
     width: 1.6rem;
-  }
-
-  .md-sidebar--primary .md-nav__container > label.md-nav__link:hover {
-    background: var(--site-surface-2);
   }
 
   .md-sidebar--primary .md-nav__link .md-nav__icon.md-icon:last-child {
