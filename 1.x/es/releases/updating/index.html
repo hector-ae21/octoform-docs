@@ -6282,6 +6282,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#updating-to-160" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actualizar a 1.6.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#updating-to-152" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6652,6 +6663,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#updating-to-160" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actualizar a 1.6.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#updating-to-152" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6790,7 +6812,7 @@ paquete exacto y observa un alcance acotado antes de permitir modificaciones.</p
 </ol>
 <h2 id="validate-the-target">Valida el destino<a class="headerlink" href="#validate-the-target" title="Permanent link">&para;</a></h2>
 <p>Instala una versión exacta en una rama revisada o en un espacio de trabajo aislado:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">npm install --save-exact @hector21/octoform@1.5.2</span>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">npm install --save-exact @hector21/octoform@1.6.0</span>
 </span></code></pre></div>
 <p>Es la versión con la que se comprobó esta documentación.</p>
 <p>Ejecuta las pruebas del proyecto y carga todas las configuraciones raíz que usas en
@@ -6823,6 +6845,10 @@ automáticamente.</p>
 anteriores y vuelve a planificar. Bajar de versión el ejecutable no revierte los
 valores de GitHub ya aplicados; restáuralos declarando sus valores anteriores y
 revisando otro plan.</p>
+<h2 id="updating-to-160">Actualizar a <code>1.6.0</code><a class="headerlink" href="#updating-to-160" title="Permanent link">&para;</a></h2>
+<p>Desde <code>1.5.x</code>, instálala. No hace falta cambiar configuraciones ni salida. Sin argumentos, <code>octoform</code> muestra ahora su
+ayuda y sale con estado <code>0</code>; antes salía con <code>2</code>, así que un script que dependiera de ese fallo debe comprobar sus
+argumentos.</p>
 <h2 id="updating-to-152">Actualizar a <code>1.5.2</code><a class="headerlink" href="#updating-to-152" title="Permanent link">&para;</a></h2>
 <p>Desde <code>1.5.1</code>, instálala. No hace falta cambiar configuraciones ni salida. <code>config migrate --write</code> ahora se niega,
 con estado de salida <code>2</code>, cuando <code>git</code> no está, como en la imagen de contenedor, o falla.</p>
@@ -6907,7 +6933,7 @@ junto con los tipos que solo usaban ellas:</p>
 </tr>
 <tr>
 <td><code>PRECEDENCE</code>, <code>collectionSemantics</code>, <code>configModel</code></td>
-<td><a href="https://github.com/hector-ae21/octoform/releases/download/v1.5.2/config-model.json"><code>config-model.json</code></a>, adjunto a cada release</td>
+<td><a href="https://github.com/hector-ae21/octoform/releases/download/v1.6.0/config-model.json"><code>config-model.json</code></a>, adjunto a cada release</td>
 </tr>
 <tr>
 <td><code>findCredentialShapedValue</code></td>

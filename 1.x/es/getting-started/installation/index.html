@@ -6577,7 +6577,7 @@
 
 <h1 id="instalar-octoform">Instalar Octoform<a class="headerlink" href="#instalar-octoform" title="Permanent link">&para;</a></h1>
 <p>Elige la línea de documentación <code>MAJOR.MINOR</code> que corresponde al paquete y fija
-después un parche exacto. Esta página verifica actualmente la <code>1.5.2</code>; el
+después un parche exacto. Esta página verifica actualmente la <code>1.6.0</code>; el
 <a href="../../releases/changelog/">registro de cambios</a> indica cuándo empiezan a
 aplicarse las indicaciones específicas de cada parche.</p>
 <h2 id="choose-an-invocation-model">Elige una forma de invocarlo<a class="headerlink" href="#choose-an-invocation-model" title="Permanent link">&para;</a></h2>
@@ -6594,20 +6594,20 @@ soporte en desarrollo local y en la automatización.</p>
 <div class="tabbed-block">
 <p>Úsalo para evaluarlo, en trabajos de CI y para tareas de administración
 ocasionales:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">npx --yes @hector21/octoform@1.5.2 --help</span>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">npx --yes @hector21/octoform@1.6.0 --help</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <p>Úsalo cuando un repositorio es dueño de su automatización de gobernanza y de
 su fichero de bloqueo:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="go">npm install --save-dev --save-exact @hector21/octoform@1.5.2</span>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="go">npm install --save-dev --save-exact @hector21/octoform@1.6.0</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="go">npx octoform --help</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <p>Úsalo en una estación de trabajo controlada por un administrador donde las
 actualizaciones de paquetes globales son deliberadas:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="go">npm install --global @hector21/octoform@1.5.2</span>
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="go">npm install --global @hector21/octoform@1.6.0</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="go">octoform --help</span>
 </span></code></pre></div>
 </div>
@@ -6648,18 +6648,18 @@ del sistema y el procesador que hayas descargado.</p>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="go">sha256sum --check --ignore-missing SHA256SUMS</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="go">tar -xzf octoform-1.5.2-linux-x64.tar.gz</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="go">tar -xzf octoform-1.6.0-linux-x64.tar.gz</span>
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="go">./octoform --version</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="go">shasum -a 256 --check --ignore-missing SHA256SUMS</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="go">tar -xzf octoform-1.5.2-macos-arm64.tar.gz</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="go">tar -xzf octoform-1.6.0-macos-arm64.tar.gz</span>
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="go">./octoform --version</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nv">$file</span> <span class="p">=</span> <span class="s1">&#39;octoform-1.5.2-windows-x64.zip&#39;</span>
+<div class="highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nv">$file</span> <span class="p">=</span> <span class="s1">&#39;octoform-1.6.0-windows-x64.zip&#39;</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nv">$expected</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">SHA256SUMS</span> <span class="n">-SimpleMatch</span> <span class="nv">$file</span><span class="p">).</span><span class="n">Line</span><span class="p">.</span><span class="n">Split</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)[</span><span class="n">0</span><span class="p">]</span>
 </span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">(</span><span class="nb">Get-FileHash</span> <span class="nv">$file</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span><span class="p">).</span><span class="n">Hash</span> <span class="o">-eq</span> <span class="nv">$expected</span>
 </span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="nb">Expand-Archive</span> <span class="nv">$file</span> <span class="n">-DestinationPath</span> <span class="n">octoform</span>
@@ -6680,11 +6680,11 @@ paquete de npm.</p>
 <p><em>Disponible desde 1.5.0.</em> La imagen es para <code>linux/amd64</code> y <code>linux/arm64</code>. Se publica
 como <code>ghcr.io/hector-ae21/octoform</code>, y como <code>hectorarrechea/octoform</code> en Docker Hub.
 Ejecútala en la carpeta de tu configuración:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="go">docker run --rm -v &quot;$PWD:/work&quot; -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.5.2 plan</span>
+<div class="highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="go">docker run --rm -v &quot;$PWD:/work&quot; -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.6.0 plan</span>
 </span></code></pre></div>
 <p>La imagen se ejecuta como el usuario 1000. Para que <code>init</code>, <code>plan --out</code> o <code>edit</code>
 puedan escribir un fichero en tu carpeta en Linux, añade <code>--user</code>:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="go">docker run --rm --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD:/work&quot; -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.5.2 plan --out plan.json</span>
+<div class="highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="go">docker run --rm --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD:/work&quot; -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.6.0 plan --out plan.json</span>
 </span></code></pre></div>
 <p>Pasa cada variable <code>OCTOFORM_SECRET_</code> que nombre una política con su propio <code>-e</code>.</p>
 <p>La imagen no tiene <code>git</code>, así que ahí

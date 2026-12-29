@@ -6636,6 +6636,8 @@ break it waits for <code>2.0</code>.</p>
 </table>
 <p>A test compares every change with the contracts recorded for <code>1.0.0</code>.
 <a href="../../architecture/decisions/adr-015-compare-the-contract/">ADR-015</a> explains how.</p>
+<p>Since <code>1.6.0</code>, running with no arguments shows the help with exit status <code>0</code>; before,
+it was a usage error with exit status <code>2</code>.</p>
 <h2 id="what-can-be-added">What can be added<a class="headerlink" href="#what-can-be-added" title="Permanent link">&para;</a></h2>
 <p>A minor version can add keys, commands, options, output fields, codes, exports and members of a type
 that Octoform returns.</p>

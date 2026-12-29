@@ -6802,8 +6802,9 @@ support, with the evidence behind each answer.</p>
 </tr>
 </tbody>
 </table>
-<p><code>--help</code> exits <code>0</code>; invoking the CLI without a command prints usage and exits
-<code>2</code>.</p>
+<p><code>--help</code> exits <code>0</code>. Since <code>1.6.0</code>, invoking the CLI without any argument prints the
+same help and exits <code>0</code>; before, it exited <code>2</code>. Options without a command are still
+a usage error, exit <code>2</code>.</p>
 <h3 id="when-accounts-end-differently">When accounts end differently<a class="headerlink" href="#when-accounts-end-differently" title="Permanent link">&para;</a></h3>
 <p>A run that reaches several accounts exits with the most severe status any of
 them produced. From most to least severe:</p>
@@ -6826,7 +6827,7 @@ output, also when it fails. Everything meant for people goes to standard error, 
 included.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">&quot;schemaVersion&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">&quot;octoformVersion&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.5.2&quot;</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">&quot;octoformVersion&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.6.0&quot;</span><span class="p">,</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;plan&quot;</span><span class="p">,</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nt">&quot;exitCode&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="nt">&quot;owners&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
