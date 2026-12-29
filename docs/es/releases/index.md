@@ -2,7 +2,7 @@
 title: Versiones
 description: Qué aporta cada versión de Octoform, cuáles tienen soporte y dónde está la documentación de las antiguas.
 application_line: "1.x"
-validated_application_version: "1.3.2"
+validated_application_version: "1.4.0"
 ---
 
 # Versiones
@@ -15,6 +15,7 @@ Lo que no lleva ese aviso funciona en toda la `1.x`.
 
 | Versión | En una frase | Novedades |
 | --- | --- | --- |
+| [`1.4.0`](changelog.md#140-2026-12-29) | Análisis con IA y runners de Dependabot | Los [análisis con IA](../configuration/security-settings.md#ai-scans) de repositorios y organizaciones, y el [runner de Dependabot](../configuration/security-settings.md#dependabot-runner) |
 | [`1.3.2`](changelog.md#132-2026-12-28) | Llamadas a la biblioteca más seguras | Corrección. La biblioteca rechaza una [`concurrency`](../reference/index.md#what-changed-in-132) que no sea un entero positivo y exporta `StoppedError` y `RateLimitError` |
 | [`1.3.1`](changelog.md#131-2026-12-28) | Peticiones más seguras | Corrección de seguridad. Se rechaza una petición que llegaría a [otra dirección](../configuration/index.md#names-and-paths) |
 | [`1.3.0`](changelog.md#130-2026-12-25) | Automatizar | La [Octoform Action](../automation/octoform-action.md) y los [planes guardados](../reference/index.md#what-changed-in-130) desde la librería |
@@ -113,7 +114,7 @@ dirección, para quien todavía la use:
   recoge los cambios de comportamiento de Octoform y las notas de actualización.
 - Las [versiones del paquete npm](https://www.npmjs.com/package/@hector21/octoform?activeTab=versions)
   identifican los artefactos inmutables publicados de la aplicación.
-- El [manifiesto SHA-256 de la 1.3.2][checksums] verifica las referencias generadas
+- El [manifiesto SHA-256 de la 1.4.0][checksums] verifica las referencias generadas
   que se adjuntan a la última Release de la aplicación.
 
-[checksums]: https://github.com/hector-ae21/octoform/releases/download/v1.3.2/SHA256SUMS
+[checksums]: https://github.com/hector-ae21/octoform/releases/download/v1.4.0/SHA256SUMS

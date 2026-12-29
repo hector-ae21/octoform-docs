@@ -57,6 +57,8 @@ owners:
 - Archived repositories are left out.
 - [Actions policies](../configuration/actions-policies.md) are written since `1.2.0`. GitHub gives the people and apps of
   a policy as numbers, so a policy that names them is written without its `allowed_actors`, and a comment says so.
+- A labeled Dependabot runner and the AI scans that are on, of repositories and of the organization, are written since
+  `1.4.0`.
 
 Before it writes the file, `init` plans with it. Whatever would propose a change is taken out and named in a
 comment.

@@ -63,6 +63,8 @@ owners:
   la `1.2.0`. GitHub da las personas y apps de una política como números, así que
   una política que las nombra se escribe sin sus `allowed_actors`, y un comentario lo
   indica.
+- Desde la `1.4.0` se escriben un runner de Dependabot con etiqueta y los análisis con IA activados, de los
+  repositorios y de la organización.
 
 Antes de escribir el fichero, `init` planifica con él. Lo que propondría un cambio se
 quita y se nombra en un comentario.

@@ -5,7 +5,7 @@ description: Complete reviewed disposition of relevant REST operations and Graph
 
 # GitHub API surface disposition register
 
-This page summarizes the register published with Octoform `1.3.2`. The complete
+This page summarizes the register published with Octoform `1.4.0`. The complete
 operation-level data is in [`github-api-surface.json`](github-api-surface.json),
 a copy of the file that `scripts/generate-api-surface.mjs` generates in the
 [application repository](https://github.com/hector-ae21/octoform). The tables
@@ -43,9 +43,9 @@ queries that read those settings are not part of it.
 
 | Status | Operations | Meaning |
 | --- | ---: | --- |
-| Implemented | 286 | A released version sends it |
+| Implemented | 292 | A released version sends it |
 | Planned | 0 | A later release has it as a target |
-| Not planned | 1131 | Reviewed, with the reason in the register. No release promises it |
+| Not planned | 1125 | Reviewed, with the reason in the register. No release promises it |
 | Excluded | 12 | Octoform will never send it |
 
 | Release | Implemented | Planned |
@@ -56,6 +56,7 @@ queries that read those settings are not part of it.
 | `0.7.0` | 62 | 0 |
 | `0.8.0` | 49 | 0 |
 | `1.2.0` | 8 | 0 |
+| `1.4.0` | 6 | 0 |
 
 ## REST families
 
@@ -164,6 +165,8 @@ queries that read those settings are not part of it.
 | `v0.6.0` | PATCH | `/orgs/{org}/actions/variables/{name}` | `actions/update-org-variable` | sensitive-declarative |
 | `v0.6.0` | GET | `/orgs/{org}/actions/variables/{name}/repositories` | `actions/list-selected-repos-for-org-variable` | observational |
 | `v0.6.0` | PUT | `/orgs/{org}/actions/variables/{name}/repositories` | `actions/set-selected-repos-for-org-variable` | sensitive-declarative |
+| `v1.4.0` | GET | `/orgs/{org}/code-scanning/ai-scan` | `code-scanning/get-ai-scan-enablement-for-org` | observational |
+| `v1.4.0` | PATCH | `/orgs/{org}/code-scanning/ai-scan` | `code-scanning/update-ai-scan-enablement-for-org` | sensitive-declarative |
 | `v0.7.0` | GET | `/orgs/{org}/code-security/configurations` | `code-security/get-configurations-for-org` | observational |
 | `v0.7.0` | POST | `/orgs/{org}/code-security/configurations` | `code-security/create-configuration` | sensitive-declarative |
 | `v0.7.0` | DELETE | `/orgs/{org}/code-security/configurations/{configuration_id}` | `code-security/delete-configuration` | sensitive-declarative |
@@ -306,6 +309,8 @@ queries that read those settings are not part of it.
 | `v0.5.0` | DELETE | `/repos/{owner}/{repo}/branches/{branch}/protection/required_signatures` | `repos/delete-commit-signature-protection` | declarative |
 | `v0.5.0` | POST | `/repos/{owner}/{repo}/branches/{branch}/protection/required_signatures` | `repos/create-commit-signature-protection` | declarative |
 | `v0.3.1` | POST | `/repos/{owner}/{repo}/branches/{branch}/rename` | `repos/rename-branch` | declarative |
+| `v1.4.0` | GET | `/repos/{owner}/{repo}/code-scanning/ai-scan` | `code-scanning/get-ai-scan-enablement` | observational |
+| `v1.4.0` | PATCH | `/repos/{owner}/{repo}/code-scanning/ai-scan` | `code-scanning/update-ai-scan-enablement` | sensitive-declarative |
 | `v0.3.1` | GET | `/repos/{owner}/{repo}/code-scanning/default-setup` | `code-scanning/get-default-setup` | observational |
 | `v0.3.1` | PATCH | `/repos/{owner}/{repo}/code-scanning/default-setup` | `code-scanning/update-default-setup` | sensitive-declarative |
 | `v0.8.0` | GET | `/repos/{owner}/{repo}/codespaces/secrets` | `codespaces/list-repo-secrets` | observational |
@@ -319,6 +324,8 @@ queries that read those settings are not part of it.
 | `v0.3.1` | PUT | `/repos/{owner}/{repo}/contents/{path}` | `repos/create-or-update-file-contents` | declarative |
 | `v0.8.0` | GET | `/repos/{owner}/{repo}/copilot/code-review/settings` | `copilot/get-repository-code-review-settings` | observational |
 | `v0.8.0` | PATCH | `/repos/{owner}/{repo}/copilot/code-review/settings` | `copilot/update-repository-code-review-settings` | sensitive-declarative |
+| `v1.4.0` | GET | `/repos/{owner}/{repo}/dependabot/runner-settings` | `dependabot/get-repository-runner-settings` | observational |
+| `v1.4.0` | PUT | `/repos/{owner}/{repo}/dependabot/runner-settings` | `dependabot/set-repository-runner-settings` | declarative |
 | `v0.7.0` | GET | `/repos/{owner}/{repo}/dependabot/secrets` | `dependabot/list-repo-secrets` | observational |
 | `v0.7.0` | DELETE | `/repos/{owner}/{repo}/dependabot/secrets/{secret_name}` | `dependabot/delete-repo-secret` | sensitive-declarative |
 | `v0.7.0` | PUT | `/repos/{owner}/{repo}/dependabot/secrets/{secret_name}` | `dependabot/create-or-update-repo-secret` | sensitive-declarative |

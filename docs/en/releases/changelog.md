@@ -10,6 +10,26 @@ Each entry names the exact version that introduced a change. For a short view, s
 
 [Changes of `0.x`](changelog-0.x.md) are on a page of their own.
 
+## 1.4.0 — 2026-12-29
+
+**Applies from:** `1.4.0`  
+**Compatibility:** configurations, commands and output from `1.3` need no change.
+
+### Added
+
+- [`security.dependabot_runner`](../configuration/security-settings.md#dependabot-runner) sets where Dependabot runs
+  on a repository: standard runners, or runners with a label and an optional group.
+- [`security.ai_scan`](../configuration/security-settings.md#ai-scans) turns the AI scans of pull requests, of the
+  repository and on a schedule on and off. The scheduled one carries the warning `ai-scan.credits`.
+- [`organization.security.ai_scan`](../configuration/organization-security.md#ai-scans) sets the first two for a whole
+  organization, applied before its repositories.
+- [`init`](../commands/init.md) writes the labeled Dependabot runner and the AI scans that are on.
+
+The [1.4.0 application Release][release-140] contains the package evidence and
+machine-readable references.
+
+[release-140]: https://github.com/hector-ae21/octoform/releases/tag/v1.4.0
+
 ## 1.3.2 — 2026-12-28
 
 **Applies from:** `1.3.2`  

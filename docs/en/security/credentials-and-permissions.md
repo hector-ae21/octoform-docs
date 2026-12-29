@@ -88,6 +88,7 @@ these are the ones Octoform can need:
 | Variables | Variables of a repository |
 | Secrets | Actions secrets of a repository |
 | Dependabot secrets | Dependabot secrets of a repository |
+| Code scanning alerts (read) | Reading the AI scans of a repository. Changing them takes Administration |
 | Environments | Variables and secrets of an environment |
 | Webhooks | Webhooks of a repository |
 | Pages | The GitHub Pages site. Writing also takes Administration |
@@ -95,7 +96,7 @@ these are the ones Octoform can need:
 
 | Organization permission | What takes it |
 | --- | --- |
-| Administration | The profile, member policies, Actions settings, Dependabot access and rulesets. Rulesets take write even to read them |
+| Administration | The profile, member policies, Actions settings, Dependabot access, AI scans and rulesets. Rulesets take write even to read them |
 | Members | Teams, their members, role assignment, team reviewers and the `members` commands |
 | Custom organization roles (read) | Role assignment |
 | Custom properties | Property definitions take admin access |
@@ -118,7 +119,7 @@ environment reviewers that are teams still take Members (read).
 ### The generated permission model
 
 `permissions.json` is attached to every
-[application Release](https://github.com/hector-ae21/octoform/releases/tag/v1.3.2)
+[application Release](https://github.com/hector-ae21/octoform/releases/tag/v1.4.0)
 and states, per route and per capability, which classic scope or fine-grained
 profile it needs, and whether the route is a read or a write. It is not part of
 the npm package.

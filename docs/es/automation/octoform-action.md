@@ -87,7 +87,7 @@ Usa un token de corta duración de [tu GitHub App](github-app.md):
 - `@v1` sigue las correcciones de la Action. Fija un commit si necesitas una
   referencia que nunca se mueva.
 - Cada versión de la Action tiene una versión predeterminada de Octoform. Pon en
-  `version` una exacta para elegirla. La Action `1.1.2` ejecuta Octoform `1.3.1` por defecto.
+  `version` una exacta para elegirla. La Action `1.2.0` ejecuta Octoform `1.4.0` por defecto, y la `1.1.2`, la `1.3.1`.
   Las versiones `1.1.0` y `1.1.1` ejecutan la `1.3.0`, que no tiene su corrección de seguridad.
 
 Antes de ejecutarse, la Action comprueba la firma del registro y la procedencia
