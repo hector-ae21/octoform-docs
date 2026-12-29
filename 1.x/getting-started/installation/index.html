@@ -6577,7 +6577,7 @@
 
 <h1 id="install-octoform">Install Octoform<a class="headerlink" href="#install-octoform" title="Permanent link">&para;</a></h1>
 <p>Choose the <code>MAJOR.MINOR</code> documentation line that matches the package, then pin
-an exact patch. This page currently verifies <code>1.5.1</code>; the
+an exact patch. This page currently verifies <code>1.5.2</code>; the
 <a href="../../releases/changelog/">changelog</a> identifies when patch-specific guidance
 begins to apply.</p>
 <h2 id="choose-an-invocation-model">Choose an invocation model<a class="headerlink" href="#choose-an-invocation-model" title="Permanent link">&para;</a></h2>
@@ -6593,19 +6593,19 @@ local development and automation.</p>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Use this for evaluation, CI jobs, and occasional administration:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">npx --yes @hector21/octoform@1.5.1 --help</span>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">npx --yes @hector21/octoform@1.5.2 --help</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <p>Use this when a repository owns its governance automation and lockfile:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="go">npm install --save-dev --save-exact @hector21/octoform@1.5.1</span>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="go">npm install --save-dev --save-exact @hector21/octoform@1.5.2</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="go">npx octoform --help</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <p>Use this for an administrator-controlled workstation where global package
 updates are deliberate:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="go">npm install --global @hector21/octoform@1.5.1</span>
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="go">npm install --global @hector21/octoform@1.5.2</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="go">octoform --help</span>
 </span></code></pre></div>
 </div>
@@ -6646,18 +6646,18 @@ and processor that you downloaded.</p>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="go">sha256sum --check --ignore-missing SHA256SUMS</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="go">tar -xzf octoform-1.5.1-linux-x64.tar.gz</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="go">tar -xzf octoform-1.5.2-linux-x64.tar.gz</span>
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="go">./octoform --version</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="go">shasum -a 256 --check --ignore-missing SHA256SUMS</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="go">tar -xzf octoform-1.5.1-macos-arm64.tar.gz</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="go">tar -xzf octoform-1.5.2-macos-arm64.tar.gz</span>
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="go">./octoform --version</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nv">$file</span> <span class="p">=</span> <span class="s1">&#39;octoform-1.5.1-windows-x64.zip&#39;</span>
+<div class="highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nv">$file</span> <span class="p">=</span> <span class="s1">&#39;octoform-1.5.2-windows-x64.zip&#39;</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nv">$expected</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">SHA256SUMS</span> <span class="n">-SimpleMatch</span> <span class="nv">$file</span><span class="p">).</span><span class="n">Line</span><span class="p">.</span><span class="n">Split</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)[</span><span class="n">0</span><span class="p">]</span>
 </span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">(</span><span class="nb">Get-FileHash</span> <span class="nv">$file</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span><span class="p">).</span><span class="n">Hash</span> <span class="o">-eq</span> <span class="nv">$expected</span>
 </span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="nb">Expand-Archive</span> <span class="nv">$file</span> <span class="n">-DestinationPath</span> <span class="n">octoform</span>
@@ -6678,15 +6678,15 @@ package.</p>
 <p><em>Available since 1.5.0.</em> The image is for <code>linux/amd64</code> and <code>linux/arm64</code>. It is
 published as <code>ghcr.io/hector-ae21/octoform</code>, and as <code>hectorarrechea/octoform</code> on
 Docker Hub. Run it in the folder of your configuration:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="go">docker run --rm -v &quot;$PWD:/work&quot; -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.5.1 plan</span>
+<div class="highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="go">docker run --rm -v &quot;$PWD:/work&quot; -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.5.2 plan</span>
 </span></code></pre></div>
 <p>The image runs as user 1000. To let <code>init</code>, <code>plan --out</code> or <code>edit</code> write a file in
 your folder on Linux, add <code>--user</code>:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="go">docker run --rm --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD:/work&quot; -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.5.1 plan --out plan.json</span>
+<div class="highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="go">docker run --rm --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD:/work&quot; -e GITHUB_TOKEN ghcr.io/hector-ae21/octoform:1.5.2 plan --out plan.json</span>
 </span></code></pre></div>
 <p>Pass each <code>OCTOFORM_SECRET_</code> variable that a policy names with its own <code>-e</code>.</p>
 <p>The image has no <code>git</code>, so <a href="../../commands/config/#config-migrate"><code>config migrate</code></a>
-cannot check the files for uncommitted changes there.</p>
+cannot check the files for uncommitted changes there, and <code>--write</code> refuses.</p>
 <p>To run it from a workflow, see
 <a href="../../automation/#run-the-container-image-in-a-step">the container image in a step</a>.</p>
 <p>To update, change the tag to the newer version.</p>

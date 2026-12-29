@@ -6612,11 +6612,15 @@ control, it refuses to run when any of them has uncommitted changes in a git
 working tree, so the conversion is always reviewable as a diff. Nothing is
 written unless every file can be, and if a later write fails, the files already
 written are put back.</p>
+<p><em>Since 1.5.2</em> it also refuses when <code>git</code> cannot be run or fails, because it cannot
+check the files then. It writes nothing and exits <code>2</code>. A file that <code>git</code> says is
+outside a working tree is written as before, and the run says that nothing was checked.</p>
 <div class="admonition warning">
 <p class="admonition-title">In the container image</p>
 <p>The <a href="../../getting-started/installation/">image</a> has no <code>git</code>, so there <code>--write</code>
-cannot check for uncommitted changes. It writes over them and prints
-<code>(Not inside a git working tree — nothing checked before writing.)</code>. Commit the files first.</p>
+refuses and writes nothing. Run <code>config migrate</code> without <code>--write</code> and save the
+printed result yourself, or run <code>--write</code> outside the image.</p>
+<p>In 1.5.0 and 1.5.1 it did overwrite the files there, uncommitted changes included.</p>
 </div>
 <p>A file that already declares <code>owners</code> needs no migration and is reported as
 such, with exit code <code>2</code>.</p>

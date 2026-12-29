@@ -6613,14 +6613,19 @@ ejecutarse cuando alguno tiene cambios sin confirmar en un árbol de trabajo de 
 de modo que la conversión siempre se puede revisar como un diff. No se escribe nada
 salvo que se puedan escribir todos los ficheros y, si falla una escritura posterior,
 los ya escritos se restauran.</p>
+<p><em>Desde 1.5.2</em> también se niega cuando <code>git</code> no se puede ejecutar o falla, porque
+entonces no puede comprobar los ficheros. No escribe nada y sale con <code>2</code>. Un fichero
+que <code>git</code> indica que está fuera de un árbol de trabajo se escribe como antes, y la
+ejecución dice que no se ha comprobado nada.</p>
 <p>Un fichero que ya declara <code>owners</code> no necesita migración y se notifica así, con
 código de salida <code>2</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">En la imagen de contenedor</p>
 <p>La <a href="../../getting-started/installation/">imagen</a> no tiene <code>git</code>, así que ahí
-<code>--write</code> no puede comprobar si hay cambios sin confirmar. Escribe sobre ellos e
-imprime <code>(Not inside a git working tree — nothing checked before writing.)</code>.
-Confirma los ficheros antes.</p>
+<code>--write</code> se niega y no escribe nada. Ejecuta <code>config migrate</code> sin <code>--write</code> y
+guarda tú el resultado impreso, o ejecuta <code>--write</code> fuera de la imagen.</p>
+<p>En 1.5.0 y 1.5.1 ahí sí sobrescribía los ficheros, incluidos los cambios sin
+confirmar.</p>
 </div>
 <h3 id="imports-that-bind-bare-repository-names">Importaciones que asocian nombres de repositorio sin cualificar<a class="headerlink" href="#imports-that-bind-bare-repository-names" title="Permanent link">&para;</a></h3>
 <p>Un bloque <code>repos</code> en la raíz de un fichero importado se acepta junto a <code>owner</code>, pero

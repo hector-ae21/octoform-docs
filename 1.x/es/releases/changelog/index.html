@@ -6148,6 +6148,34 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#152-2026-12-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5.2 — 2026-12-29
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.5.2 — 2026-12-29">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed-152" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Corregido
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#151-2026-12-29" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6811,6 +6839,34 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#152-2026-12-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5.2 — 2026-12-29
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.5.2 — 2026-12-29">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed-152" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Corregido
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#151-2026-12-29" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7183,6 +7239,18 @@
 <p>Cada entrada nombra la versión exacta que introdujo un cambio. Para una vista
 resumida, consulta <a href="../#what-each-version-brings">qué aporta cada versión</a>.</p>
 <p>Los <a href="../changelog-0.x/">cambios de <code>0.x</code></a> están en una página aparte.</p>
+<h2 id="152-2026-12-29">1.5.2 — 2026-12-29<a class="headerlink" href="#152-2026-12-29" title="Permanent link">&para;</a></h2>
+<p><strong>Se aplica desde:</strong> <code>1.5.2</code><br />
+<strong>Compatibilidad:</strong> no hace falta cambiar configuraciones ni salida de <code>1.5</code>. <code>config migrate --write</code> ahora se niega
+donde no puede comprobar los ficheros con <code>git</code>.</p>
+<h3 id="fixed-152">Corregido<a class="headerlink" href="#fixed-152" title="Permanent link">&para;</a></h3>
+<ul>
+<li><a href="../../commands/config/#config-migrate"><code>config migrate --write</code></a> sobrescribía los ficheros sin comprobarlos cuando
+  <code>git</code> no se podía ejecutar, como en la imagen de contenedor, o fallaba. Ahora se niega, no escribe nada y sale con
+  estado <code>2</code>. Un fichero que <code>git</code> indica que está fuera de un árbol de trabajo se escribe como antes.</li>
+</ul>
+<p>La <a href="https://github.com/hector-ae21/octoform/releases/tag/v1.5.2">Release 1.5.2 de la aplicación</a> contiene la evidencia del paquete
+y las referencias legibles por máquina.</p>
 <h2 id="151-2026-12-29">1.5.1 — 2026-12-29<a class="headerlink" href="#151-2026-12-29" title="Permanent link">&para;</a></h2>
 <p><strong>Se aplica desde:</strong> <code>1.5.1</code><br />
 <strong>Compatibilidad:</strong> no hace falta cambiar configuraciones, comandos ni salida de <code>1.5</code>.</p>

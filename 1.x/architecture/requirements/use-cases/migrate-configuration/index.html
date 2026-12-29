@@ -6891,7 +6891,8 @@ the files to move by hand.</p>
 control. Defaulting to a preview means the destructive form has to be asked
 for, and the tool refuses <code>--write</code> when any of the files has uncommitted changes in a
 git working tree. All of them are checked before the first one is written.
-Outside a working tree there is nothing to check, and the run says so.</p>
+Outside a working tree there is nothing to check, and the run says so. When <code>git</code>
+cannot be run or fails, the files cannot be checked, and nothing is written.</p>
 <h2 id="why-migration-is-optional">Why migration is optional<a class="headerlink" href="#why-migration-is-optional" title="Permanent link">&para;</a></h2>
 <p>A single-owner file keeps its exact meaning in this release and produces the
 same plans. The conversion is offered because the multi-owner shape is where

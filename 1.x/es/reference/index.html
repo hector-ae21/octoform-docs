@@ -6489,6 +6489,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-changed-in-152" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué cambió en 1.5.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-changed-in-151" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6785,7 +6796,7 @@ generados de las operaciones.</p>
 </table>
 <p>Esa tabla nombra el punto de entrada de cada área, no todas las exportaciones.
 <a href="api/">API de la biblioteca</a> describe todas las funciones, clases y constantes,
-y la <a href="https://github.com/hector-ae21/octoform/releases/download/v1.5.1/api.json">referencia TypeDoc en JSON</a> publicada con cada versión incluye
+y la <a href="https://github.com/hector-ae21/octoform/releases/download/v1.5.2/api.json">referencia TypeDoc en JSON</a> publicada con cada versión incluye
 todos los tipos.</p>
 <p>Usa la CLI salvo que tu integración ya se encargue de la autenticación, de la
 observación completa de los repositorios, de la salida y de los errores. La
@@ -6804,8 +6815,11 @@ configuración, CLI, capacidades, permisos y API con sus sumas de comprobación.
 <li>Transporte GraphQL: se usa para leer y escribir cuatro ajustes de repositorio y
   para escribir <code>features.discussions</code>; solo se pide cuando una política gestiona
   alguno de ellos.</li>
-<li>Edición de la documentación: <code>1.x</code>; comprobada con Octoform <code>1.5.1</code>.</li>
+<li>Edición de la documentación: <code>1.x</code>; comprobada con Octoform <code>1.5.2</code>.</li>
 </ul>
+<h2 id="what-changed-in-152">Qué cambió en <code>1.5.2</code><a class="headerlink" href="#what-changed-in-152" title="Permanent link">&para;</a></h2>
+<p>Con <code>write</code>, <code>migrateConfig</code> lanza ahora <code>ConfigError</code> con <code>run.refused</code>, y no escribe nada, cuando <code>git</code> no se puede
+ejecutar o falla. Consulta <a href="../commands/config/#config-migrate"><code>config migrate</code></a>.</p>
 <h2 id="what-changed-in-151">Qué cambió en <code>1.5.1</code><a class="headerlink" href="#what-changed-in-151" title="Permanent link">&para;</a></h2>
 <p>Solo cambiaron los <a href="../getting-started/installation/#linux-executables">ejecutables</a>: los de Linux ya no necesitan
 <code>libatomic</code>. La biblioteca es la misma.</p>
@@ -6908,7 +6922,7 @@ cubre la línea de comandos.</p>
 <li><strong>Estructura construida a mano.</strong> <code>planRepo</code> bloquea un fichero sin <code>seedFiles</code>
   y un equipo que pierde <code>admin</code> sin <code>teamReach</code>.</li>
 <li><strong>Obsoleto.</strong> Dieciséis exportaciones que servían a las entrañas de un plan.
-  Siguen funcionando, y la <a href="https://github.com/hector-ae21/octoform/releases/download/v1.5.1/api.json">referencia TypeDoc</a> nombra qué sustituye a
+  Siguen funcionando, y la <a href="https://github.com/hector-ae21/octoform/releases/download/v1.5.2/api.json">referencia TypeDoc</a> nombra qué sustituye a
   cada una.</li>
 </ul>
 <h2 id="what-changed-in-052">Qué cambió en <code>0.5.2</code><a class="headerlink" href="#what-changed-in-052" title="Permanent link">&para;</a></h2>
