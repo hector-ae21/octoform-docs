@@ -6700,7 +6700,7 @@
 
 
 <h1 id="github-api-surface-disposition-register">Registro de disposición de la superficie de la API de GitHub<a class="headerlink" href="#github-api-surface-disposition-register" title="Permanent link">&para;</a></h1>
-<p>Esta página resume el registro publicado con Octoform <code>1.3.2</code>. Los datos
+<p>Esta página resume el registro publicado con Octoform <code>1.4.0</code>. Los datos
 completos a nivel de operación están en
 <a href="../../../reference/github-api-surface.json"><code>github-api-surface.json</code></a>, una copia del fichero que
 genera <code>scripts/generate-api-surface.mjs</code> en el
@@ -6790,7 +6790,7 @@ mutaciones; las consultas que leen esos ajustes no forman parte de él.</p>
 <tbody>
 <tr>
 <td>Implementada</td>
-<td style="text-align: right;">286</td>
+<td style="text-align: right;">292</td>
 <td>La envía una versión publicada</td>
 </tr>
 <tr>
@@ -6800,7 +6800,7 @@ mutaciones; las consultas que leen esos ajustes no forman parte de él.</p>
 </tr>
 <tr>
 <td>No planificada</td>
-<td style="text-align: right;">1131</td>
+<td style="text-align: right;">1125</td>
 <td>Revisada, con el motivo en el registro. Ninguna versión la promete</td>
 </tr>
 <tr>
@@ -6847,6 +6847,11 @@ mutaciones; las consultas que leen esos ajustes no forman parte de él.</p>
 <tr>
 <td><code>1.2.0</code></td>
 <td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>1.4.0</code></td>
+<td style="text-align: right;">6</td>
 <td style="text-align: right;">0</td>
 </tr>
 </tbody>
@@ -7628,6 +7633,20 @@ mutaciones; las consultas que leen esos ajustes no forman parte de él.</p>
 <td>PUT</td>
 <td><code>/orgs/{org}/actions/variables/{name}/repositories</code></td>
 <td><code>actions/set-selected-repos-for-org-variable</code></td>
+<td>sensitive-declarative</td>
+</tr>
+<tr>
+<td><code>v1.4.0</code></td>
+<td>GET</td>
+<td><code>/orgs/{org}/code-scanning/ai-scan</code></td>
+<td><code>code-scanning/get-ai-scan-enablement-for-org</code></td>
+<td>observational</td>
+</tr>
+<tr>
+<td><code>v1.4.0</code></td>
+<td>PATCH</td>
+<td><code>/orgs/{org}/code-scanning/ai-scan</code></td>
+<td><code>code-scanning/update-ai-scan-enablement-for-org</code></td>
 <td>sensitive-declarative</td>
 </tr>
 <tr>
@@ -8625,6 +8644,20 @@ mutaciones; las consultas que leen esos ajustes no forman parte de él.</p>
 <td>declarative</td>
 </tr>
 <tr>
+<td><code>v1.4.0</code></td>
+<td>GET</td>
+<td><code>/repos/{owner}/{repo}/code-scanning/ai-scan</code></td>
+<td><code>code-scanning/get-ai-scan-enablement</code></td>
+<td>observational</td>
+</tr>
+<tr>
+<td><code>v1.4.0</code></td>
+<td>PATCH</td>
+<td><code>/repos/{owner}/{repo}/code-scanning/ai-scan</code></td>
+<td><code>code-scanning/update-ai-scan-enablement</code></td>
+<td>sensitive-declarative</td>
+</tr>
+<tr>
 <td><code>v0.3.1</code></td>
 <td>GET</td>
 <td><code>/repos/{owner}/{repo}/code-scanning/default-setup</code></td>
@@ -8714,6 +8747,20 @@ mutaciones; las consultas que leen esos ajustes no forman parte de él.</p>
 <td><code>/repos/{owner}/{repo}/copilot/code-review/settings</code></td>
 <td><code>copilot/update-repository-code-review-settings</code></td>
 <td>sensitive-declarative</td>
+</tr>
+<tr>
+<td><code>v1.4.0</code></td>
+<td>GET</td>
+<td><code>/repos/{owner}/{repo}/dependabot/runner-settings</code></td>
+<td><code>dependabot/get-repository-runner-settings</code></td>
+<td>observational</td>
+</tr>
+<tr>
+<td><code>v1.4.0</code></td>
+<td>PUT</td>
+<td><code>/repos/{owner}/{repo}/dependabot/runner-settings</code></td>
+<td><code>dependabot/set-repository-runner-settings</code></td>
+<td>declarative</td>
 </tr>
 <tr>
 <td><code>v0.7.0</code></td>

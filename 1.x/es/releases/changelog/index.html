@@ -6148,6 +6148,34 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#140-2026-12-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.0 — 2026-12-29
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4.0 — 2026-12-29">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Añadido
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#132-2026-12-28" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6216,7 +6244,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added" class="md-nav__link">
+  <a href="#added_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Añadido
@@ -6244,7 +6272,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_1" class="md-nav__link">
+  <a href="#added_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Añadido
@@ -6272,7 +6300,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_2" class="md-nav__link">
+  <a href="#added_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Añadido
@@ -6361,7 +6389,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#added_3" class="md-nav__link">
+  <a href="#added_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Añadido
@@ -6727,6 +6755,34 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#140-2026-12-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.0 — 2026-12-29
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4.0 — 2026-12-29">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Añadido
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#132-2026-12-28" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6795,7 +6851,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added" class="md-nav__link">
+  <a href="#added_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Añadido
@@ -6823,7 +6879,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_1" class="md-nav__link">
+  <a href="#added_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Añadido
@@ -6851,7 +6907,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_2" class="md-nav__link">
+  <a href="#added_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Añadido
@@ -6940,7 +6996,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#added_3" class="md-nav__link">
+  <a href="#added_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Añadido
@@ -7015,6 +7071,21 @@
 <p>Cada entrada nombra la versión exacta que introdujo un cambio. Para una vista
 resumida, consulta <a href="../#what-each-version-brings">qué aporta cada versión</a>.</p>
 <p>Los <a href="../changelog-0.x/">cambios de <code>0.x</code></a> están en una página aparte.</p>
+<h2 id="140-2026-12-29">1.4.0 — 2026-12-29<a class="headerlink" href="#140-2026-12-29" title="Permanent link">&para;</a></h2>
+<p><strong>Se aplica desde:</strong> <code>1.4.0</code><br />
+<strong>Compatibilidad:</strong> no hace falta cambiar configuraciones, comandos ni salida de <code>1.3</code>.</p>
+<h3 id="added">Añadido<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<ul>
+<li><a href="../../configuration/security-settings/#dependabot-runner"><code>security.dependabot_runner</code></a> fija dónde se ejecuta
+  Dependabot en un repositorio: runners estándar, o runners con una etiqueta y un grupo opcional.</li>
+<li><a href="../../configuration/security-settings/#ai-scans"><code>security.ai_scan</code></a> activa y desactiva los análisis con IA de las
+  pull requests, del repositorio y programado. El programado lleva el aviso <code>ai-scan.credits</code>.</li>
+<li><a href="../../configuration/organization-security/#ai-scans"><code>organization.security.ai_scan</code></a> fija los dos primeros para
+  toda una organización, y se aplica antes que sus repositorios.</li>
+<li><a href="../../commands/init/"><code>init</code></a> escribe el runner de Dependabot con etiqueta y los análisis con IA activados.</li>
+</ul>
+<p>La <a href="https://github.com/hector-ae21/octoform/releases/tag/v1.4.0">Release 1.4.0 de la aplicación</a> contiene la evidencia del paquete
+y las referencias legibles por máquina.</p>
 <h2 id="132-2026-12-28">1.3.2 — 2026-12-28<a class="headerlink" href="#132-2026-12-28" title="Permanent link">&para;</a></h2>
 <p><strong>Se aplica desde:</strong> <code>1.3.2</code><br />
 <strong>Compatibilidad:</strong> no hace falta cambiar configuraciones, comandos ni salida de <code>1.3</code>.</p>
@@ -7048,7 +7119,7 @@ y las referencias legibles por máquina.</p>
 <h2 id="130-2026-12-25">1.3.0 — 2026-12-25<a class="headerlink" href="#130-2026-12-25" title="Permanent link">&para;</a></h2>
 <p><strong>Se aplica desde:</strong> <code>1.3.0</code>
 <strong>Compatibilidad:</strong> las configuraciones, los comandos y la salida de <code>1.2</code> siguen funcionando.</p>
-<h3 id="added">Añadido<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<h3 id="added_1">Añadido<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>La librería exporta
   <a href="../../reference/#what-changed-in-130"><code>savePlan</code> y <code>applySavedPlan</code></a>, que
@@ -7061,7 +7132,7 @@ y las referencias legibles por máquina.</p>
 <h2 id="120-2026-12-25">1.2.0 — 2026-12-25<a class="headerlink" href="#120-2026-12-25" title="Permanent link">&para;</a></h2>
 <p><strong>Se aplica desde:</strong> <code>1.2.0</code>
 <strong>Compatibilidad:</strong> las configuraciones, los comandos y la salida de <code>1.1</code> siguen funcionando.</p>
-<h3 id="added_1">Añadido<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
+<h3 id="added_2">Añadido<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li><a href="../../configuration/actions-policies/"><code>actions_policies</code></a>, para repositorios y
   organizaciones: qué eventos y qué personas pueden ejecutar un workflow, y si
@@ -7072,7 +7143,7 @@ y las referencias legibles por máquina.</p>
 <h2 id="110-2026-12-25">1.1.0 — 2026-12-25<a class="headerlink" href="#110-2026-12-25" title="Permanent link">&para;</a></h2>
 <p><strong>Se aplica desde:</strong> <code>1.1.0</code>
 <strong>Compatibilidad:</strong> las configuraciones, los comandos y la salida de <code>1.0</code> siguen funcionando.</p>
-<h3 id="added_2">Añadido<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
+<h3 id="added_3">Añadido<a class="headerlink" href="#added_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li><a href="../../commands/init/"><code>octoform init</code></a> escribe una configuración que declara lo
   que una cuenta ya tiene. El plan de ese fichero está vacío.</li>
@@ -7150,7 +7221,7 @@ funcionando. Han desaparecido dieciséis exportaciones de la librería.</p>
 <li><strong>Si usas la librería,</strong> comprueba que no importas una función eliminada. La
   <a href="../updating/#updating-to-100">guía de actualización</a> dice qué usar en su lugar.</li>
 </ul>
-<h3 id="added_3">Añadido<a class="headerlink" href="#added_3" title="Permanent link">&para;</a></h3>
+<h3 id="added_4">Añadido<a class="headerlink" href="#added_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li><a href="../compatibility/">Qué se mantiene en <code>1.x</code></a> y durante cuánto tiempo tienen
   soporte las versiones antiguas.</li>

@@ -2249,6 +2249,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#dependabot-runner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runner de Dependabot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-scans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Análisis con IA
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#codeql-setup-boundary" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6588,6 +6610,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#dependabot-runner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runner de Dependabot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-scans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Análisis con IA
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#codeql-setup-boundary" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6818,6 +6862,87 @@ se omite, o <code>exempt</code>. Octoform envía el modo que escribes; la refere
 en qué se diferencian.</p>
 <p>La lista es completa: un revisor que no figure en ella se quita. Un nombre que no existe bloquea
 el cambio. Una cuenta personal no tiene equipos ni roles, así que en ella la lista se bloquea.</p>
+<h2 id="dependabot-runner">Runner de Dependabot<a class="headerlink" href="#dependabot-runner" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">defaults</span><span class="p">:</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">security</span><span class="p">:</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">dependabot_runner</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">labeled</span><span class="p p-Indicator">,</span><span class="nt"> label</span><span class="p">:</span><span class="w"> </span><span class="nv">dependabot</span><span class="p p-Indicator">,</span><span class="nt"> group</span><span class="p">:</span><span class="w"> </span><span class="nv">builders</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span></code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Disponible desde 1.4.0</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td><code>standard</code>, <code>labeled</code></td>
+<td>Runners estándar de GitHub, o runners con una etiqueta</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>Texto</td>
+<td>La etiqueta de los runners. La necesita <code>labeled</code></td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td>Texto</td>
+<td>Su grupo de runners. Solo con <code>labeled</code>. Si se omite, no hay grupo</td>
+</tr>
+</tbody>
+</table>
+<p>El bloque se sustituye entero entre capas. GitHub solo admite runners con etiqueta en repositorios privados e
+internos con GitHub Actions activado. En los demás el cambio se bloquea, con
+<code>unsupported.visibility</code> en un repositorio público y <code>unsupported.value</code> mientras Actions está desactivado.</p>
+<h2 id="ai-scans">Análisis con IA<a class="headerlink" href="#ai-scans" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">defaults</span><span class="p">:</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">security</span><span class="p">:</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">ai_scan</span><span class="p">:</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">      </span><span class="nt">pull_requests</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">      </span><span class="nt">repository</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">      </span><span class="nt">scheduled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span></code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Disponible desde 1.4.0</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Qué activa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pull_requests</code></td>
+<td>El análisis con IA de las pull requests</td>
+</tr>
+<tr>
+<td><code>repository</code></td>
+<td>El análisis con IA del repositorio entero</td>
+</tr>
+<tr>
+<td><code>scheduled</code></td>
+<td>Un análisis con IA semanal de la rama por defecto. Necesita <code>repository</code></td>
+</tr>
+</tbody>
+</table>
+<p>Cada campo se gestiona por separado, y solo se envía lo que difiere.</p>
+<ul>
+<li>Activar el análisis programado lleva el aviso <code>ai-scan.credits</code>: cada análisis usa créditos de IA.</li>
+<li><code>scheduled: true</code> con <code>repository: false</code> se rechaza al cargar la configuración. Con
+  <code>repository</code> omitido y desactivado en GitHub, el cambio se bloquea antes de aplicar nada.</li>
+<li>Donde GitHub responde 403 o 404, un análisis declarado <code>true</code> se bloquea con <code>unsupported.plan</code>, y
+  uno declarado <code>false</code> se acepta tal cual. Un token sin el permiso recibe la misma respuesta.</li>
+<li>Cuando la organización no permite un cambio, este falla con el mensaje de GitHub.</li>
+</ul>
+<p>Una organización establece qué pueden usar sus repositorios en la
+<a href="../organization-security/#ai-scans">seguridad de la organización</a>.</p>
 <h2 id="codeql-setup-boundary">Límite de la configuración de CodeQL<a class="headerlink" href="#codeql-setup-boundary" title="Permanent link">&para;</a></h2>
 <p>La configuración predeterminada de CodeQL es incompatible con un workflow de configuración avanzada
 gestionado en el repositorio. Activar la configuración predeterminada puede desactivar la configuración avanzada. Deja
@@ -6827,7 +6952,7 @@ separado.</p>
 <p>Desde <code>0.5.0</code> el plan lo dice él mismo. Octoform lee los ficheros de workflow del repositorio,
 y una política que activaría la configuración predeterminada donde un workflow sube
 resultados de análisis de código lleva un aviso:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>    security.code_scanning_default_setup: false -&gt; true  [warning: .github/workflows/codeql.yml upload code scanning results, and GitHub refuses those uploads while the default setup is configured]
+<div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>    security.code_scanning_default_setup: false -&gt; true  [warning: .github/workflows/codeql.yml upload code scanning results, and GitHub refuses those uploads while the default setup is configured]
 </span></code></pre></div>
 <p>Es un aviso y no un bloqueo porque la migración es algo legítimo que
 querer. Lo que hacía que mereciera notificarse es que GitHub rechaza la combinación

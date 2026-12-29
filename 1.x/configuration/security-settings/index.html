@@ -2249,6 +2249,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#dependabot-runner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependabot runner
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-scans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI scans
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#codeql-setup-boundary" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6588,6 +6610,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#dependabot-runner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependabot runner
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-scans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI scans
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#codeql-setup-boundary" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6818,6 +6862,87 @@ left out, or <code>exempt</code>. Octoform sends the mode you write; the referen
 how the two differ.</p>
 <p>The list is complete: a reviewer that is not listed is removed. A name that does not exist blocks
 the change. A personal account has no teams or roles, so there the list is blocked.</p>
+<h2 id="dependabot-runner">Dependabot runner<a class="headerlink" href="#dependabot-runner" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">defaults</span><span class="p">:</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">security</span><span class="p">:</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">dependabot_runner</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">labeled</span><span class="p p-Indicator">,</span><span class="nt"> label</span><span class="p">:</span><span class="w"> </span><span class="nv">dependabot</span><span class="p p-Indicator">,</span><span class="nt"> group</span><span class="p">:</span><span class="w"> </span><span class="nv">builders</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span></code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Available since 1.4.0</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td><code>standard</code>, <code>labeled</code></td>
+<td>Standard runners of GitHub, or runners with a label</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>Text</td>
+<td>The label of the runners. Needed by <code>labeled</code></td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td>Text</td>
+<td>Their runner group. Only with <code>labeled</code>. Left out, there is no group</td>
+</tr>
+</tbody>
+</table>
+<p>The block is replaced as a whole between layers. GitHub takes labeled runners only on private and
+internal repositories with GitHub Actions enabled. Elsewhere the change is blocked, with
+<code>unsupported.visibility</code> on a public repository and <code>unsupported.value</code> while Actions is disabled.</p>
+<h2 id="ai-scans">AI scans<a class="headerlink" href="#ai-scans" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">defaults</span><span class="p">:</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">security</span><span class="p">:</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">ai_scan</span><span class="p">:</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">      </span><span class="nt">pull_requests</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">      </span><span class="nt">repository</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">      </span><span class="nt">scheduled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span></code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Available since 1.4.0</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it turns on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pull_requests</code></td>
+<td>The AI scan of pull requests</td>
+</tr>
+<tr>
+<td><code>repository</code></td>
+<td>The AI scan of the whole repository</td>
+</tr>
+<tr>
+<td><code>scheduled</code></td>
+<td>A weekly AI scan of the default branch. Needs <code>repository</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each field is managed on its own, and only what differs is sent.</p>
+<ul>
+<li>Turning on the scheduled scan carries the warning <code>ai-scan.credits</code>: each scan uses AI credits.</li>
+<li><code>scheduled: true</code> with <code>repository: false</code> is refused when the configuration loads. With
+  <code>repository</code> left out and off on GitHub, the change is blocked before anything is applied.</li>
+<li>Where GitHub answers 403 or 404, a scan declared <code>true</code> is blocked with <code>unsupported.plan</code>, and
+  one declared <code>false</code> is accepted as it is. A token without the permission gets the same answer.</li>
+<li>When the organization does not allow a change, it fails with GitHub's message.</li>
+</ul>
+<p>An organization sets what its repositories can use in
+<a href="../organization-security/#ai-scans">organization security</a>.</p>
 <h2 id="codeql-setup-boundary">CodeQL setup boundary<a class="headerlink" href="#codeql-setup-boundary" title="Permanent link">&para;</a></h2>
 <p>CodeQL default setup is incompatible with a repository-managed advanced setup
 workflow. Enabling default setup can disable the advanced configuration. Leave
@@ -6827,7 +6952,7 @@ reviewed.</p>
 <p>Since <code>0.5.0</code> the plan says so itself. Octoform reads the repository's workflow
 files, and a policy that would enable default setup where a workflow uploads
 code-scanning results carries a warning:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>    security.code_scanning_default_setup: false -&gt; true  [warning: .github/workflows/codeql.yml upload code scanning results, and GitHub refuses those uploads while the default setup is configured]
+<div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>    security.code_scanning_default_setup: false -&gt; true  [warning: .github/workflows/codeql.yml upload code scanning results, and GitHub refuses those uploads while the default setup is configured]
 </span></code></pre></div>
 <p>It is a warning rather than a block because the migration is a legitimate thing
 to want. What made it worth reporting is that GitHub refuses the combination

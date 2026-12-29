@@ -2135,6 +2135,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ai-scans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI scans
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#immutable-releases" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6611,6 +6622,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ai-scans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI scans
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#immutable-releases" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6793,6 +6815,8 @@ When it creates one, GitHub gives the settings you left out its own defaults.</p
 </tbody>
 </table>
 <p><code>advanced_security</code> takes <code>enabled</code>, <code>disabled</code>, <code>code_security</code> or <code>secret_protection</code>.</p>
+<p>GitHub's dependency graph is switched on and off through a security configuration of the
+organization, with <code>organization.security.configurations[].settings.dependency_graph</code>.</p>
 <p>Three more hold options:</p>
 <table>
 <thead>
@@ -6833,12 +6857,45 @@ licences for a paid product are missing, GitHub turns on only the free features.
 <p>A configuration that GitHub provides, such as <code>GitHub recommended</code>, can be made a default and have
 repositories attached, but its settings cannot be changed and it cannot be removed. A configuration that the enterprise owns cannot
 be changed at all.</p>
-<h2 id="immutable-releases">Immutable releases<a class="headerlink" href="#immutable-releases" title="Permanent link">&para;</a></h2>
+<h2 id="ai-scans">AI scans<a class="headerlink" href="#ai-scans" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">organization</span><span class="p">:</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">security</span><span class="p">:</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">immutable_releases</span><span class="p">:</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">      </span><span class="nt">enforced_repositories</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">selected</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">      </span><span class="nt">repositories</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">example-service</span><span class="p p-Indicator">]</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">ai_scan</span><span class="p">:</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">      </span><span class="nt">pull_requests</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">      </span><span class="nt">repository</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span></code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Available since 1.4.0</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it allows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pull_requests</code></td>
+<td>The AI scan of pull requests</td>
+</tr>
+<tr>
+<td><code>repository</code></td>
+<td>The AI scan of whole repositories</td>
+</tr>
+</tbody>
+</table>
+<p>Repositories inherit the setting. Turned off, they cannot enable the scan; turned on, each one can
+still opt out. A run applies the organization before its repositories. Each repository sets its own
+<a href="../security-settings/#ai-scans">AI scans</a>, the scheduled one included.</p>
+<p>Where GitHub answers 403 or 404, a scan declared <code>true</code> is blocked with <code>unsupported.plan</code>, and one
+declared <code>false</code> is accepted as it is.</p>
+<h2 id="immutable-releases">Immutable releases<a class="headerlink" href="#immutable-releases" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">organization</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">security</span><span class="p">:</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">immutable_releases</span><span class="p">:</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">      </span><span class="nt">enforced_repositories</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">selected</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">      </span><span class="nt">repositories</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">example-service</span><span class="p p-Indicator">]</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -6864,11 +6921,11 @@ be changed at all.</p>
 <p>A repository inside the policy cannot turn
 <a href="../security-settings/#security">its own setting</a> off.</p>
 <h2 id="patterns-of-push-protection">Patterns of push protection<a class="headerlink" href="#patterns-of-push-protection" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">organization</span><span class="p">:</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">security</span><span class="p">:</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">push_protection_patterns</span><span class="p">:</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">      </span><span class="nt">example_service_token</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">enabled</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">      </span><span class="nt">example_noisy_token</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">disabled</span>
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">organization</span><span class="p">:</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">security</span><span class="p">:</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">push_protection_patterns</span><span class="p">:</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">      </span><span class="nt">example_service_token</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">enabled</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">      </span><span class="nt">example_noisy_token</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">disabled</span>
 </span></code></pre></div>
 <p>Each key is the token type that GitHub gives to a secret pattern, and the value says whether push
 protection blocks it: <code>enabled</code>, <code>disabled</code> or <code>not-set</code>, which returns to GitHub's default. A

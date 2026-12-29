@@ -6788,6 +6788,10 @@ GitHub App, estas son las que Octoform puede necesitar:</p>
 <td>Secretos de Dependabot de un repositorio</td>
 </tr>
 <tr>
+<td>Code scanning alerts (lectura)</td>
+<td>Leer los análisis con IA de un repositorio. Cambiarlos requiere Administration</td>
+</tr>
+<tr>
 <td>Environments</td>
 <td>Variables y secretos de un entorno</td>
 </tr>
@@ -6815,7 +6819,7 @@ GitHub App, estas son las que Octoform puede necesitar:</p>
 <tbody>
 <tr>
 <td>Administration</td>
-<td>El perfil, las políticas de miembros, los ajustes de Actions, el acceso de Dependabot y los conjuntos de reglas. Los conjuntos de reglas exigen escritura incluso para leerlos</td>
+<td>El perfil, las políticas de miembros, los ajustes de Actions, el acceso de Dependabot, los análisis con IA y los conjuntos de reglas. Los conjuntos de reglas exigen escritura incluso para leerlos</td>
 </tr>
 <tr>
 <td>Members</td>
@@ -6861,7 +6865,7 @@ bypass y los revisores de entornos que son equipos siguen requiriendo Members
 (lectura).</p>
 <h3 id="the-generated-permission-model">El modelo de permisos generado<a class="headerlink" href="#the-generated-permission-model" title="Permanent link">&para;</a></h3>
 <p><code>permissions.json</code> se adjunta a cada
-<a href="https://github.com/hector-ae21/octoform/releases/tag/v1.3.2">Release de la aplicación</a>
+<a href="https://github.com/hector-ae21/octoform/releases/tag/v1.4.0">Release de la aplicación</a>
 e indica, por ruta y por capacidad, qué scope clásico o perfil de grano fino
 necesita, y si la ruta es una lectura o una escritura. No forma parte del paquete
 npm.</p>
