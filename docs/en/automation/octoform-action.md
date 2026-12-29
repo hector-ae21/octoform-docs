@@ -83,7 +83,7 @@ jobs:
 ## Choose the versions
 
 - `@v1` follows the fixes of the Action. Pin a commit if you need a reference that never moves.
-- Each version of the Action has a default version of Octoform. Set `version` to an exact one to choose it. Action `1.1.2` runs Octoform `1.3.1` by default. Versions `1.1.0` and `1.1.1` run `1.3.0`, which lacks its security fix.
+- Each version of the Action has a default version of Octoform. Set `version` to an exact one to choose it. Action `1.2.0` runs Octoform `1.4.0` by default, and `1.1.2` runs `1.3.1`. Versions `1.1.0` and `1.1.1` run `1.3.0`, which lacks its security fix.
 
 Before it runs, the Action checks the registry signature and the provenance of the package.
 

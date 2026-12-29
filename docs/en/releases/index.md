@@ -2,7 +2,7 @@
 title: Releases
 description: What each Octoform version brings, which versions are supported, and where the documentation of older versions is.
 application_line: "1.x"
-validated_application_version: "1.3.2"
+validated_application_version: "1.4.0"
 ---
 
 # Releases
@@ -14,6 +14,7 @@ This documentation covers every Octoform `1.x`. A setting or a command that arri
 
 | Version | In one sentence | What is new |
 | --- | --- | --- |
+| [`1.4.0`](changelog.md#140-2026-12-29) | AI scans and Dependabot runners | [AI scans](../configuration/security-settings.md#ai-scans) of repositories and organizations, and the [Dependabot runner](../configuration/security-settings.md#dependabot-runner) |
 | [`1.3.2`](changelog.md#132-2026-12-28) | Safer library calls | Fix. The library refuses a [`concurrency`](../reference/index.md#what-changed-in-132) that is not a positive integer, and exports `StoppedError` and `RateLimitError` |
 | [`1.3.1`](changelog.md#131-2026-12-28) | Safer requests | Security fix. A request that would reach [another address](../configuration/index.md#names-and-paths) is refused |
 | [`1.3.0`](changelog.md#130-2026-12-25) | Automate | The [Octoform Action](../automation/octoform-action.md), and [saved plans](../reference/index.md#what-changed-in-130) from the library |
@@ -110,7 +111,7 @@ at their address, for whoever still runs it:
   records Octoform behavior changes and upgrade notes.
 - [npm package versions](https://www.npmjs.com/package/@hector21/octoform?activeTab=versions)
   identify immutable published application artifacts.
-- The [1.3.2 SHA-256 manifest][checksums] verifies the generated references
+- The [1.4.0 SHA-256 manifest][checksums] verifies the generated references
   attached to the latest application Release.
 
-[checksums]: https://github.com/hector-ae21/octoform/releases/download/v1.3.2/SHA256SUMS
+[checksums]: https://github.com/hector-ae21/octoform/releases/download/v1.4.0/SHA256SUMS

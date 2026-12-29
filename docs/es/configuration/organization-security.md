@@ -64,6 +64,9 @@ Cada ajuste tiene el nombre propio de GitHub, y el valor `enabled`, `disabled` o
 
 `advanced_security` admite `enabled`, `disabled`, `code_security` o `secret_protection`.
 
+El grafo de dependencias de GitHub se activa y desactiva mediante una configuración de seguridad de la
+organización, con `organization.security.configurations[].settings.dependency_graph`.
+
 Otros tres contienen opciones:
 
 | Ajuste | Opciones |
@@ -96,6 +99,30 @@ licencias de un producto de pago, GitHub activa solo las funciones gratuitas.
 Una configuración que proporciona GitHub, como `GitHub recommended`, se puede poner como predeterminada y
 tener repositorios asociados, pero sus ajustes no se pueden cambiar y no se puede eliminar. Una configuración que pertenece a la empresa no
 se puede cambiar en absoluto.
+
+## Análisis con IA {#ai-scans}
+
+```yaml
+organization:
+  security:
+    ai_scan:
+      pull_requests: true
+      repository: true
+```
+
+!!! info "Disponible desde 1.4.0"
+
+| Campo | Qué permite |
+| --- | --- |
+| `pull_requests` | El análisis con IA de las pull requests |
+| `repository` | El análisis con IA de repositorios enteros |
+
+Los repositorios heredan el ajuste. Desactivado, no pueden activar el análisis; activado, cada uno puede
+seguir excluyéndose. Una ejecución aplica la organización antes que sus repositorios. Cada repositorio fija sus
+[análisis con IA](security-settings.md#ai-scans), incluido el programado.
+
+Donde GitHub responde 403 o 404, un análisis declarado `true` se bloquea con `unsupported.plan`, y uno
+declarado `false` se acepta tal cual.
 
 ## Versiones inmutables {#immutable-releases}
 

@@ -64,6 +64,9 @@ Each setting has GitHub's own name, and the value `enabled`, `disabled` or `not_
 
 `advanced_security` takes `enabled`, `disabled`, `code_security` or `secret_protection`.
 
+GitHub's dependency graph is switched on and off through a security configuration of the
+organization, with `organization.security.configurations[].settings.dependency_graph`.
+
 Three more hold options:
 
 | Setting | Options |
@@ -96,6 +99,30 @@ licences for a paid product are missing, GitHub turns on only the free features.
 A configuration that GitHub provides, such as `GitHub recommended`, can be made a default and have
 repositories attached, but its settings cannot be changed and it cannot be removed. A configuration that the enterprise owns cannot
 be changed at all.
+
+## AI scans
+
+```yaml
+organization:
+  security:
+    ai_scan:
+      pull_requests: true
+      repository: true
+```
+
+!!! info "Available since 1.4.0"
+
+| Field | What it allows |
+| --- | --- |
+| `pull_requests` | The AI scan of pull requests |
+| `repository` | The AI scan of whole repositories |
+
+Repositories inherit the setting. Turned off, they cannot enable the scan; turned on, each one can
+still opt out. A run applies the organization before its repositories. Each repository sets its own
+[AI scans](security-settings.md#ai-scans), the scheduled one included.
+
+Where GitHub answers 403 or 404, a scan declared `true` is blocked with `unsupported.plan`, and one
+declared `false` is accepted as it is.
 
 ## Immutable releases
 

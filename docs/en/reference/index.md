@@ -92,7 +92,14 @@ permission, and API manifests.
 - GraphQL transport: used to read and write four repository settings, and to
   write `features.discussions`; requested only when a policy manages one of
   them.
-- Documentation edition: `1.x`; checked with Octoform `1.3.2`.
+- Documentation edition: `1.x`; checked with Octoform `1.4.0`.
+
+## What changed in `1.4.0`
+
+The configuration takes [`security.dependabot_runner`](../configuration/security-settings.md#dependabot-runner),
+[`security.ai_scan`](../configuration/security-settings.md#ai-scans) and
+[`organization.security.ai_scan`](../configuration/organization-security.md#ai-scans). The package exports their
+types, and the warning `ai-scan.credits` is new.
 
 ## What changed in `1.3.2`
 
@@ -268,4 +275,4 @@ The [0.3.1 behavior baseline](v0.3.1-baseline.md) remains the audited
 implementation evidence for the `0.3` line, which stays published. Consult the
 [changelog](../releases/changelog.md) for patch-level availability.
 
-[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v1.3.2/api.json
+[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v1.4.0/api.json

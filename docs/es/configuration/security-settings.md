@@ -125,6 +125,57 @@ en qué se diferencian.
 La lista es completa: un revisor que no figure en ella se quita. Un nombre que no existe bloquea
 el cambio. Una cuenta personal no tiene equipos ni roles, así que en ella la lista se bloquea.
 
+## Runner de Dependabot {#dependabot-runner}
+
+```yaml
+defaults:
+  security:
+    dependabot_runner: { type: labeled, label: dependabot, group: builders }
+```
+
+!!! info "Disponible desde 1.4.0"
+
+| Campo | Valor | Significado |
+| --- | --- | --- |
+| `type` | `standard`, `labeled` | Runners estándar de GitHub, o runners con una etiqueta |
+| `label` | Texto | La etiqueta de los runners. La necesita `labeled` |
+| `group` | Texto | Su grupo de runners. Solo con `labeled`. Si se omite, no hay grupo |
+
+El bloque se sustituye entero entre capas. GitHub solo admite runners con etiqueta en repositorios privados e
+internos con GitHub Actions activado. En los demás el cambio se bloquea, con
+`unsupported.visibility` en un repositorio público y `unsupported.value` mientras Actions está desactivado.
+
+## Análisis con IA {#ai-scans}
+
+```yaml
+defaults:
+  security:
+    ai_scan:
+      pull_requests: true
+      repository: true
+      scheduled: true
+```
+
+!!! info "Disponible desde 1.4.0"
+
+| Campo | Qué activa |
+| --- | --- |
+| `pull_requests` | El análisis con IA de las pull requests |
+| `repository` | El análisis con IA del repositorio entero |
+| `scheduled` | Un análisis con IA semanal de la rama por defecto. Necesita `repository` |
+
+Cada campo se gestiona por separado, y solo se envía lo que difiere.
+
+- Activar el análisis programado lleva el aviso `ai-scan.credits`: cada análisis usa créditos de IA.
+- `scheduled: true` con `repository: false` se rechaza al cargar la configuración. Con
+  `repository` omitido y desactivado en GitHub, el cambio se bloquea antes de aplicar nada.
+- Donde GitHub responde 403 o 404, un análisis declarado `true` se bloquea con `unsupported.plan`, y
+  uno declarado `false` se acepta tal cual. Un token sin el permiso recibe la misma respuesta.
+- Cuando la organización no permite un cambio, este falla con el mensaje de GitHub.
+
+Una organización establece qué pueden usar sus repositorios en la
+[seguridad de la organización](organization-security.md#ai-scans).
+
 ## Límite de la configuración de CodeQL {#codeql-setup-boundary}
 
 La configuración predeterminada de CodeQL es incompatible con un workflow de configuración avanzada

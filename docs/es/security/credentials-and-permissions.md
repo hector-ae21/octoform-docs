@@ -93,6 +93,7 @@ GitHub App, estas son las que Octoform puede necesitar:
 | Variables | Variables de un repositorio |
 | Secrets | Secretos de Actions de un repositorio |
 | Dependabot secrets | Secretos de Dependabot de un repositorio |
+| Code scanning alerts (lectura) | Leer los análisis con IA de un repositorio. Cambiarlos requiere Administration |
 | Environments | Variables y secretos de un entorno |
 | Webhooks | Webhooks de un repositorio |
 | Pages | El sitio de GitHub Pages. Escribir requiere además Administration |
@@ -100,7 +101,7 @@ GitHub App, estas son las que Octoform puede necesitar:
 
 | Permiso de organización | Qué lo requiere |
 | --- | --- |
-| Administration | El perfil, las políticas de miembros, los ajustes de Actions, el acceso de Dependabot y los conjuntos de reglas. Los conjuntos de reglas exigen escritura incluso para leerlos |
+| Administration | El perfil, las políticas de miembros, los ajustes de Actions, el acceso de Dependabot, los análisis con IA y los conjuntos de reglas. Los conjuntos de reglas exigen escritura incluso para leerlos |
 | Members | Equipos, sus miembros, asignación de roles, revisores de equipo y los comandos `members` |
 | Custom organization roles (lectura) | Asignación de roles |
 | Custom properties | Las definiciones de propiedades requieren acceso de administración |
@@ -124,7 +125,7 @@ bypass y los revisores de entornos que son equipos siguen requiriendo Members
 ### El modelo de permisos generado {#the-generated-permission-model}
 
 `permissions.json` se adjunta a cada
-[Release de la aplicación](https://github.com/hector-ae21/octoform/releases/tag/v1.3.2)
+[Release de la aplicación](https://github.com/hector-ae21/octoform/releases/tag/v1.4.0)
 e indica, por ruta y por capacidad, qué scope clásico o perfil de grano fino
 necesita, y si la ruta es una lectura o una escritura. No forma parte del paquete
 npm.

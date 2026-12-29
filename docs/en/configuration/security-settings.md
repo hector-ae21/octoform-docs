@@ -125,6 +125,57 @@ how the two differ.
 The list is complete: a reviewer that is not listed is removed. A name that does not exist blocks
 the change. A personal account has no teams or roles, so there the list is blocked.
 
+## Dependabot runner
+
+```yaml
+defaults:
+  security:
+    dependabot_runner: { type: labeled, label: dependabot, group: builders }
+```
+
+!!! info "Available since 1.4.0"
+
+| Field | Value | Meaning |
+| --- | --- | --- |
+| `type` | `standard`, `labeled` | Standard runners of GitHub, or runners with a label |
+| `label` | Text | The label of the runners. Needed by `labeled` |
+| `group` | Text | Their runner group. Only with `labeled`. Left out, there is no group |
+
+The block is replaced as a whole between layers. GitHub takes labeled runners only on private and
+internal repositories with GitHub Actions enabled. Elsewhere the change is blocked, with
+`unsupported.visibility` on a public repository and `unsupported.value` while Actions is disabled.
+
+## AI scans
+
+```yaml
+defaults:
+  security:
+    ai_scan:
+      pull_requests: true
+      repository: true
+      scheduled: true
+```
+
+!!! info "Available since 1.4.0"
+
+| Field | What it turns on |
+| --- | --- |
+| `pull_requests` | The AI scan of pull requests |
+| `repository` | The AI scan of the whole repository |
+| `scheduled` | A weekly AI scan of the default branch. Needs `repository` |
+
+Each field is managed on its own, and only what differs is sent.
+
+- Turning on the scheduled scan carries the warning `ai-scan.credits`: each scan uses AI credits.
+- `scheduled: true` with `repository: false` is refused when the configuration loads. With
+  `repository` left out and off on GitHub, the change is blocked before anything is applied.
+- Where GitHub answers 403 or 404, a scan declared `true` is blocked with `unsupported.plan`, and
+  one declared `false` is accepted as it is. A token without the permission gets the same answer.
+- When the organization does not allow a change, it fails with GitHub's message.
+
+An organization sets what its repositories can use in
+[organization security](organization-security.md#ai-scans).
+
 ## CodeQL setup boundary
 
 CodeQL default setup is incompatible with a repository-managed advanced setup

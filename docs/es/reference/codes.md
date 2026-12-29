@@ -163,5 +163,6 @@ conviene saber antes. Tiene `warning` y `warningCode`.
 | `pages.may-be-public` | Un sitio de un repositorio que no es público puede ser público. Desde `0.7.0`. |
 | `pages.no-certificate` | No se puede exigir HTTPS hasta que el dominio tenga un certificado. Desde `0.7.0`. |
 | `security-configuration.moves` | La vinculación toma repositorios de otra configuración. Desde `0.7.0`. |
+| `ai-scan.credits` | El análisis con IA programado usa créditos de IA cada vez que se ejecuta. Desde `1.4.0`. |
 | `webhook.plain-http` | Un webhook entrega sin cifrado. Desde `0.7.0`. |
 | `webhook.unverified-tls` | Un webhook entrega sin verificar el certificado del receptor. Desde `0.7.0`. |

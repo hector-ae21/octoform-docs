@@ -10,6 +10,26 @@ resumida, consulta [qué aporta cada versión](index.md#what-each-version-brings
 
 Los [cambios de `0.x`](changelog-0.x.md) están en una página aparte.
 
+## 1.4.0 — 2026-12-29 {#140-2026-12-29}
+
+**Se aplica desde:** `1.4.0`  
+**Compatibilidad:** no hace falta cambiar configuraciones, comandos ni salida de `1.3`.
+
+### Añadido {#added}
+
+- [`security.dependabot_runner`](../configuration/security-settings.md#dependabot-runner) fija dónde se ejecuta
+  Dependabot en un repositorio: runners estándar, o runners con una etiqueta y un grupo opcional.
+- [`security.ai_scan`](../configuration/security-settings.md#ai-scans) activa y desactiva los análisis con IA de las
+  pull requests, del repositorio y programado. El programado lleva el aviso `ai-scan.credits`.
+- [`organization.security.ai_scan`](../configuration/organization-security.md#ai-scans) fija los dos primeros para
+  toda una organización, y se aplica antes que sus repositorios.
+- [`init`](../commands/init.md) escribe el runner de Dependabot con etiqueta y los análisis con IA activados.
+
+La [Release 1.4.0 de la aplicación][release-140] contiene la evidencia del paquete
+y las referencias legibles por máquina.
+
+[release-140]: https://github.com/hector-ae21/octoform/releases/tag/v1.4.0
+
 ## 1.3.2 — 2026-12-28 {#132-2026-12-28}
 
 **Se aplica desde:** `1.3.2`  
@@ -55,7 +75,7 @@ y las referencias legibles por máquina.
 **Se aplica desde:** `1.3.0`
 **Compatibilidad:** las configuraciones, los comandos y la salida de `1.2` siguen funcionando.
 
-### Añadido {#added}
+### Añadido {#added_1}
 
 - La librería exporta
   [`savePlan` y `applySavedPlan`](../reference/index.md#what-changed-in-130), que
@@ -73,7 +93,7 @@ y las referencias legibles por máquina.
 **Se aplica desde:** `1.2.0`
 **Compatibilidad:** las configuraciones, los comandos y la salida de `1.1` siguen funcionando.
 
-### Añadido {#added_1}
+### Añadido {#added_2}
 
 - [`actions_policies`](../configuration/actions-policies.md), para repositorios y
   organizaciones: qué eventos y qué personas pueden ejecutar un workflow, y si
@@ -89,7 +109,7 @@ y las referencias legibles por máquina.
 **Se aplica desde:** `1.1.0`
 **Compatibilidad:** las configuraciones, los comandos y la salida de `1.0` siguen funcionando.
 
-### Añadido {#added_2}
+### Añadido {#added_3}
 
 - [`octoform init`](../commands/init.md) escribe una configuración que declara lo
   que una cuenta ya tiene. El plan de ese fichero está vacío.
@@ -178,7 +198,7 @@ Desde esta versión,
 - **Si usas la librería,** comprueba que no importas una función eliminada. La
   [guía de actualización](updating.md#updating-to-100) dice qué usar en su lugar.
 
-### Añadido {#added_3}
+### Añadido {#added_4}
 
 - [Qué se mantiene en `1.x`](compatibility.md) y durante cuánto tiempo tienen
   soporte las versiones antiguas.
