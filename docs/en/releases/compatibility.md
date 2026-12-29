@@ -56,7 +56,9 @@ Three more changes can arrive without a major version:
 
 | Part | Supported |
 | --- | --- |
-| Node.js | 22 or newer. Versions 22, 24 and 26 are tested |
+| Node.js | For the npm package, 22 or newer. Versions 22, 24 and 26 are tested |
+| [Executables](../getting-started/installation.md) | Since `1.5.0`, without Node.js: Linux, macOS and Windows on x64 and arm64. The Linux ones need [glibc 2.28 or newer and `libstdc++`](../getting-started/installation.md#linux-executables) |
+| [Container image](../getting-started/installation.md) | Since `1.5.0`, `linux/amd64` and `linux/arm64` |
 | GitHub | `github.com`, with REST API version `2026-03-10` |
 | Accounts | Organizations and personal accounts. Some settings exist only in organizations, and each page says so |
 

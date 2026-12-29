@@ -74,7 +74,8 @@ ajustes que puede gestionar aparecen en la
 
 ## Restricciones {#constraints}
 
-- Node.js 22 o posterior. Se prueban las versiones 22, 24 y 26.
+- Node.js 22 o posterior para el paquete de npm. Se prueban las versiones 22, 24 y
+  26. Los ejecutables y la imagen de contenedor incluyen Node.js.
 - Solo GitHub.com: ningún ajuste selecciona otra dirección de API.
 - Lo que una ejecución puede leer y cambiar está limitado por su token y por los
   permisos de GitHub.

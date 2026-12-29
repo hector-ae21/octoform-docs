@@ -5,13 +5,14 @@ description: Dónde se ejecuta Octoform 1.x, con qué máquinas y servicios habl
 
 # Vista de despliegue
 
-Octoform es un paquete de Node.js. Se instala donde se ejecuta, en una estación
-de trabajo o en un runner de CI, y solo se ejecuta mientras dura un comando. No se
+Octoform es un paquete de Node.js, que se compila también como ejecutables únicos
+y como imagen de contenedor. Se instala donde se ejecuta, en una estación de
+trabajo o en un runner de CI, y solo se ejecuta mientras dura un comando. No se
 despliega nada en un servidor.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de despliegue UML desplazable" tabindex="0" markdown>
 
-![Diagrama de despliegue UML de una estación de trabajo y un runner de CI que instalan Octoform desde npm y llaman a las API de GitHub por HTTPS](../../../assets/diagrams/deployment-view.svg){ width="946" height="583" }
+![Diagrama de despliegue UML de una estación de trabajo y un runner de CI que obtienen Octoform de npm, las releases de GitHub o un registro de contenedores y llaman a las API de GitHub por HTTPS](../../../assets/diagrams/deployment-view.svg){ width="909" height="584" }
 
 </div>
 
@@ -21,9 +22,11 @@ despliega nada en un servidor.
 
 | Nodo | Qué se ejecuta o se guarda allí | Lo proporciona |
 | --- | --- | --- |
-| Estación de trabajo del operador | Un proceso de Octoform por comando, en Node.js 22 o posterior | El operador |
+| Estación de trabajo del operador | Un proceso de Octoform por comando: el paquete de npm en Node.js 22 o posterior, un ejecutable o la imagen de contenedor | El operador |
 | Runner de CI | El mismo proceso, lanzado por un workflow. Lo habitual es un runner de GitHub Actions; nada en Octoform depende de ello. | El servicio de CI |
 | Registro de npm | El paquete publicado `@hector21/octoform`, con procedencia | npm |
+| Releases de GitHub | Los ejecutables y sus sumas de comprobación | GitHub |
+| Registros de contenedores | La imagen de contenedor | GitHub Container Registry y Docker Hub |
 | GitHub.com | El estado que se gobierna, detrás de sus API REST y GraphQL | GitHub |
 
 ## Conexiones {#connections}
@@ -31,14 +34,16 @@ despliega nada en un servidor.
 | Origen | Destino | Protocolo | Transporta |
 | --- | --- | --- | --- |
 | Estación de trabajo o runner | Registro de npm | HTTPS, solo durante la instalación | El paquete y sus dependencias |
+| Estación de trabajo o runner | Releases de GitHub | HTTPS, solo durante la instalación | Un ejecutable y `SHA256SUMS` |
+| Estación de trabajo o runner | Registro de contenedores | HTTPS, al descargar la imagen | La imagen |
 | Octoform | `api.github.com` | HTTPS, REST, versión de la API `2026-03-10` | El token, las lecturas y las escrituras aprobadas |
 | Octoform | `api.github.com/graphql` | HTTPS, GraphQL | El token y los ajustes de repositorio que REST no puede leer ni escribir |
 | Octoform | Ficheros locales | Sistema de ficheros | Configuración, importaciones, ficheros semilla, planes guardados |
 
 Octoform no abre ningún puerto ni acepta ninguna conexión. No contacta con ningún
 otro servicio y no envía datos de uso. Cuando se ejecuta
-`config migrate --write`, además lanza el comando local `git` para buscar cambios
-sin confirmar.
+`config migrate --write`, además lanza el comando local `git`, donde lo hay, para
+buscar cambios sin confirmar. La imagen de contenedor no lo tiene.
 
 ## Ficheros y credenciales {#files-and-credentials}
 

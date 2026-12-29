@@ -66,6 +66,12 @@ working tree, so the conversion is always reviewable as a diff. Nothing is
 written unless every file can be, and if a later write fails, the files already
 written are put back.
 
+!!! warning "In the container image"
+
+    The [image](../getting-started/installation.md) has no `git`, so there `--write`
+    cannot check for uncommitted changes. It writes over them and prints
+    `(Not inside a git working tree — nothing checked before writing.)`. Commit the files first.
+
 A file that already declares `owners` needs no migration and is reported as
 such, with exit code `2`.
 

@@ -54,7 +54,7 @@ deterministic plan, and applies only the changes you approve.</p>
 <div class="site-facts" markdown>
 
 <div markdown>**MIT**<span markdown>Open source licence</span></div>
-<div markdown>**Node.js 22+**<span markdown>Required by Octoform `1.x`</span></div>
+<div markdown>**Node.js 22+**<span markdown>Required by the npm package</span></div>
 <div markdown>**npm**<span markdown>Published as [`@hector21/octoform`](https://www.npmjs.com/package/@hector21/octoform)</span></div>
 <div markdown>**1.x**<span markdown>Documented line, with its [stable contract](releases/compatibility.md)</span></div>
 

@@ -92,7 +92,16 @@ permission, and API manifests.
 - GraphQL transport: used to read and write four repository settings, and to
   write `features.discussions`; requested only when a policy manages one of
   them.
-- Documentation edition: `1.x`; checked with Octoform `1.4.0`.
+- Documentation edition: `1.x`; checked with Octoform `1.5.1`.
+
+## What changed in `1.5.1`
+
+Only the [executables](../getting-started/installation.md#linux-executables) changed: the Linux ones no longer need
+`libatomic`. The library is the same.
+
+## What changed in `1.5.0`
+
+The library did not change. Octoform can also be [run without Node.js](../getting-started/installation.md).
 
 ## What changed in `1.4.0`
 
@@ -275,4 +284,4 @@ The [0.3.1 behavior baseline](v0.3.1-baseline.md) remains the audited
 implementation evidence for the `0.3` line, which stays published. Consult the
 [changelog](../releases/changelog.md) for patch-level availability.
 
-[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v1.4.0/api.json
+[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v1.5.1/api.json

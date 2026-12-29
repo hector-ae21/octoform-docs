@@ -2,7 +2,7 @@
 title: Releases
 description: What each Octoform version brings, which versions are supported, and where the documentation of older versions is.
 application_line: "1.x"
-validated_application_version: "1.4.0"
+validated_application_version: "1.5.1"
 ---
 
 # Releases
@@ -14,6 +14,8 @@ This documentation covers every Octoform `1.x`. A setting or a command that arri
 
 | Version | In one sentence | What is new |
 | --- | --- | --- |
+| [`1.5.1`](changelog.md#151-2026-12-29) | Linux executables | Fix. Those of `1.5.0` needed `libatomic`, which many systems do not have, and [did not start there](../getting-started/installation.md#linux-executables) |
+| [`1.5.0`](changelog.md#150-2026-12-29) | Without Node.js | [Executables and a container image](../getting-started/installation.md). The Linux executables needed `libatomic` |
 | [`1.4.0`](changelog.md#140-2026-12-29) | AI scans and Dependabot runners | [AI scans](../configuration/security-settings.md#ai-scans) of repositories and organizations, and the [Dependabot runner](../configuration/security-settings.md#dependabot-runner) |
 | [`1.3.2`](changelog.md#132-2026-12-28) | Safer library calls | Fix. The library refuses a [`concurrency`](../reference/index.md#what-changed-in-132) that is not a positive integer, and exports `StoppedError` and `RateLimitError` |
 | [`1.3.1`](changelog.md#131-2026-12-28) | Safer requests | Security fix. A request that would reach [another address](../configuration/index.md#names-and-paths) is refused |
@@ -111,7 +113,7 @@ at their address, for whoever still runs it:
   records Octoform behavior changes and upgrade notes.
 - [npm package versions](https://www.npmjs.com/package/@hector21/octoform?activeTab=versions)
   identify immutable published application artifacts.
-- The [1.4.0 SHA-256 manifest][checksums] verifies the generated references
+- The [1.5.1 SHA-256 manifest][checksums] verifies the generated references
   attached to the latest application Release.
 
-[checksums]: https://github.com/hector-ae21/octoform/releases/download/v1.4.0/SHA256SUMS
+[checksums]: https://github.com/hector-ae21/octoform/releases/download/v1.5.1/SHA256SUMS
