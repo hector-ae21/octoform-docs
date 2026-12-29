@@ -6536,10 +6536,55 @@
 <h1 id="repository-selection">Repository selection<a class="headerlink" href="#repository-selection" title="Permanent link">&para;</a></h1>
 <p>Selection decides which repositories remain visible and which ones may proceed
 to desired-state observation. It is separate from policy comparison.</p>
+<div class="site-switch">
+<div aria-label="Diagram view" class="site-switch__bar" role="radiogroup">
+<label><input type="radio" name="site-switch-1" value="drawing" checked><span>Diagram</span></label>
+<label><input type="radio" name="site-switch-1" value="source"><span>UML code</span></label>
+</div>
+<div class="site-switch__views">
 <div aria-label="Scrollable UML repository selection activity diagram" class="site-diagram" role="region" tabindex="0">
 <p><img alt="UML activity diagram of owner detection, personal discovery, exclusions, repository and type filters, archives, manage false and observation" height="1123" src="../../../assets/diagrams/repository-selection.svg" width="598" /></p>
 </div>
+<div class="site-switch__source">
+<div aria-label="UML code" class="site-switch__scroll" role="group" tabindex="0">
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>@startuml repository-selection
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>!include _theme.iuml
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>start
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>:Detect whether owner is organization or user;
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>if (Personal owner equals authenticated user?) then (yes)
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>  :List authenticated user&#39;s repositories;
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>else (no)
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>  :List repositories exposed for configured owner;
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>endif
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>:Read recorded types from the\nclassification property;
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>:Remove names in exclude.repos,\nand apply --repo;
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>if (Type needed but unreadable?) then (yes)
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>  :Report as not examined;
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>  stop
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>endif
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>if (--type supplied, and the type differs?) then (yes)
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>  :Leave out of the run;
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>  stop
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>endif
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>if (Archived, and the policy does\nnot unarchive it?) then (yes)
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>  :Name it as skipped;\nsend no further request;
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>  stop
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>endif
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>:Read the repository, its security state\nand the resources the policy names;
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>if (Effective manage is false?) then (yes)
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>  :Plan nothing;
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>else (no)
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>  :Compare with the effective policy;
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>endif
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>stop
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>@enduml
+</span></code></pre></div>
+</div>
 <p><a href="../../../assets/diagrams/sources/repository-selection.puml">Open the PlantUML source</a></p>
+</div>
+</div>
+</div>
 <h2 id="discovery-rules">Discovery rules<a class="headerlink" href="#discovery-rules" title="Permanent link">&para;</a></h2>
 <ul>
 <li>An organization owner uses organization repository discovery exposed to the

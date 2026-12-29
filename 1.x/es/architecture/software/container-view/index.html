@@ -6560,10 +6560,58 @@
 separado, no necesariamente una imagen de Docker. Octoform se ejecuta como un
 único proceso de Node.js, tanto si se invoca por su CLI como si se importa como
 biblioteca ESM.</p>
+<div class="site-switch">
+<div aria-label="Vista del diagrama" class="site-switch__bar" role="radiogroup">
+<label><input type="radio" name="site-switch-1" value="drawing" checked><span>Diagrama</span></label>
+<label><input type="radio" name="site-switch-1" value="source"><span>Código UML</span></label>
+</div>
+<div class="site-switch__views">
 <div aria-label="Diagrama de contenedores UML desplazable" class="site-diagram" role="region" tabindex="0">
 <p><img alt="Diagrama de contenedores UML: el proceso de Octoform, sus políticas, credencial, plan guardado y salida, y los dos transportes hacia las API de GitHub" height="558" src="../../../../assets/diagrams/container-view.svg" width="816" /></p>
 </div>
+<div class="site-switch__source">
+<div aria-label="Código UML" class="site-switch__scroll" role="group" tabindex="0">
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>@startuml container-view
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>!include _theme.iuml
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>top to bottom direction
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>actor &quot;Repository operator&quot; as Operator
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>actor &quot;Automation workflow&quot; as Automation
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>component &quot;Integrating application&quot; as Consumer
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>package &quot;Trusted workstation or CI runner                                                                                     &quot; {
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>  file &quot;Policy files\nroot YAML, imports, seed files&quot; as Config
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>  component &quot;Octoform Node.js process\nCLI adapter and ESM library&quot; as Process
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>  file &quot;Saved plan\nunsigned JSON&quot; as SavedPlan
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>  rectangle &quot;Output\ntext report or JSON&quot; as Console
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>  component &quot;Octokit client\nREST transport&quot; as Octokit
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>  component &quot;GraphQL transport&quot; as GraphQLClient
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>  rectangle &quot;Process environment\nGITHUB_TOKEN or GH_TOKEN&quot; as Token
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>}
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>package &quot;GitHub.com&quot; {
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>  component &quot;REST API&quot; as REST
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>  component &quot;GraphQL API&quot; as GraphQL
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>}
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>Operator --&gt; Process : commands\nand answers
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>Automation --&gt; Process : commands
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>Consumer --&gt; Process : ESM calls
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>Config -&gt; Process : read
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>Process &lt;-&gt; SavedPlan : written, and\nread back
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>Process --&gt; Octokit
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>Process --&gt; GraphQLClient : settings REST\ndoes not expose
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>Process --&gt; Console
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>Token -up-&gt; Process : read into\nmemory
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>Octokit --&gt; REST : HTTPS
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>GraphQLClient --&gt; GraphQL : HTTPS
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>@enduml
+</span></code></pre></div>
+</div>
 <p><a href="../../../../assets/diagrams/sources/container-view.puml">Abrir la fuente PlantUML</a></p>
+</div>
+</div>
+</div>
 <h2 id="runtime-containers-and-stores">Contenedores y almacenes en ejecución<a class="headerlink" href="#runtime-containers-and-stores" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

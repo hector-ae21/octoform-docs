@@ -6702,10 +6702,65 @@ los cuatro, y lo importante es dónde se declara cada uno.</p>
 <p><a aria-label="Descargar YAML — la configuración de equipos y accesos" class="site-example-download" download="octoform.yml" href="../../../examples/files/teams-and-access/octoform.yml"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z"/></svg></span> Descargar YAML</a></p>
 </div>
 <h2 id="the-four-paths">Las cuatro vías<a class="headerlink" href="#the-four-paths" title="Permanent link">&para;</a></h2>
+<div class="site-switch">
+<div aria-label="Vista del diagrama" class="site-switch__bar" role="radiogroup">
+<label><input type="radio" name="site-switch-1" value="drawing" checked><span>Diagrama</span></label>
+<label><input type="radio" name="site-switch-1" value="source"><span>Código UML</span></label>
+</div>
+<div class="site-switch__views">
 <div aria-label="Diagrama UML desplazable de las cuatro formas en que una persona llega a un repositorio" class="site-diagram" role="region" tabindex="0">
 <p><img alt="Diagrama UML de cómo llega una persona a un repositorio: permiso base, rol de organización, concesión a un equipo o como colaborador directo" height="557" src="../../../assets/diagrams/access-reach.svg" width="1211" /></p>
 </div>
+<div class="site-switch__source">
+<div aria-label="Código UML" class="site-switch__scroll" role="group" tabindex="0">
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>@startuml access-reach
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>!include _theme.iuml
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>left to right direction
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>actor &quot;Person&quot; as Person
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>rectangle &quot;Repository&quot; as Repo
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>package &quot;Declared by the organization&quot; {
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>  rectangle &quot;organization.members.base_permission\nA floor under every repository&quot; as Base
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>  rectangle &quot;organization.roles.&lt;name&gt;\nAssignment only&quot; as Role
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>  rectangle &quot;organization.teams.&lt;slug&gt;.membership\nWho is on the team&quot; as Team
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>}
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>package &quot;Declared by the repository&quot; {
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>  rectangle &quot;access.teams.&lt;slug&gt;\nWhat the team may do here&quot; as TeamGrant
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>  rectangle &quot;access.users.&lt;login&gt;\nA direct collaborator&quot; as Direct
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>}
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>Person --&gt; Base : as any member
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>Person --&gt; Team : as member or maintainer
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>Person --&gt; Role : as a holder
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>Person --&gt; Direct : by name
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>Base --&gt; Repo : every repository the\norganization owns
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>Team --&gt; TeamGrant
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>TeamGrant --&gt; Repo : one repository
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>Direct --&gt; Repo : one repository
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>Role --&gt; Repo : every repository the\norganization owns
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>note bottom of Base
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>  &lt;b&gt;The floor is not a grant.&lt;/b&gt; No repository
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>  policy can go below it, so lowering it takes
+</span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a>  access away from people no policy names.
+</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>  Reported as &lt;b&gt;sensitive&lt;/b&gt;.
+</span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>end note
+</span><span id="__span-1-36"><a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a>
+</span><span id="__span-1-37"><a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a>note bottom of Direct
+</span><span id="__span-1-38"><a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a>  Revocation is spelled &lt;b&gt;none&lt;/b&gt;. Deleting the
+</span><span id="__span-1-39"><a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a>  line stops managing the grant; it does not
+</span><span id="__span-1-40"><a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a>  remove it.
+</span><span id="__span-1-41"><a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a>end note
+</span><span id="__span-1-42"><a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a>@enduml
+</span></code></pre></div>
+</div>
 <p><a href="../../../assets/diagrams/sources/access-reach.puml">Abrir el código fuente PlantUML</a></p>
+</div>
+</div>
+</div>
 <table>
 <thead>
 <tr>
@@ -6762,13 +6817,13 @@ y ninguna depende del orden en que esté escrito el fichero:</p>
   rechacen.</li>
 </ul>
 <h2 id="read-the-room-before-applying">Mira el terreno antes de aplicar<a class="headerlink" href="#read-the-room-before-applying" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">octoform inspect members --config octoform.yml</span>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="go">octoform inspect members --config octoform.yml</span>
 </span></code></pre></div>
 <p>Cada login que nombra este fichero se comprueba contra las personas que la
 organización tiene realmente:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>  named by the configuration but not in the organization:
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    example-dev-b: organization.teams.platform-on-call.membership.members
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    example-contractor: repos.example-service.access.users
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>  named by the configuration but not in the organization:
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    example-dev-b: organization.teams.platform-on-call.membership.members
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    example-contractor: repos.example-service.access.users
 </span></code></pre></div>
 <p>Esas son las concesiones que se convertirán en invitaciones. Una invitación que
 nadie acepta es un acceso que nunca llega mientras el fichero sigue afirmando que
@@ -6777,7 +6832,7 @@ sí.</p>
 <em>organización</em>, porque nadie puede estar en uno de sus equipos sin pertenecer a
 ella. Si prefieres invitar a las personas de forma deliberada y antes que nada, hay
 <a href="../../commands/members/">un comando</a> que lo hace persona a persona:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="go">octoform members invite --user example-dev-b --role direct_member</span>
+<div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="go">octoform members invite --user example-dev-b --role direct_member</span>
 </span></code></pre></div>
 <h2 id="removal-is-always-a-word">Quitar siempre es una palabra escrita<a class="headerlink" href="#removal-is-always-a-word" title="Permanent link">&para;</a></h2>
 <p>Nada en este fichero quita a nadie por omisión.</p>

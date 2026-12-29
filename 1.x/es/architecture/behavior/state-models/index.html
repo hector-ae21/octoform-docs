@@ -6560,10 +6560,45 @@
 termina una diferencia respecto al estado deseado y cómo una persona entra en una
 organización y sale de ella.</p>
 <h2 id="configuration-lifecycle">Ciclo de vida de la configuración<a class="headerlink" href="#configuration-lifecycle" title="Permanent link">&para;</a></h2>
+<div class="site-switch">
+<div aria-label="Vista del diagrama" class="site-switch__bar" role="radiogroup">
+<label><input type="radio" name="site-switch-1" value="drawing" checked><span>Diagrama</span></label>
+<label><input type="radio" name="site-switch-1" value="source"><span>Código UML</span></label>
+</div>
+<div class="site-switch__views">
 <div aria-label="Diagrama de estados UML desplazable del ciclo de vida de la configuración" class="site-diagram" role="region" tabindex="0">
 <p><img alt="Diagrama de estados UML de una configuración, desde sin cargar, pasando por la carga, resolución y observación, hasta planificada, omitida o sin examinar" height="1056" src="../../../../assets/diagrams/configuration-lifecycle.svg" width="864" /></p>
 </div>
+<div class="site-switch__source">
+<div aria-label="Código UML" class="site-switch__scroll" role="group" tabindex="0">
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>@startuml configuration-lifecycle
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>!include _theme.iuml
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>hide empty description
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>[*] --&gt; Unloaded
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Unloaded --&gt; Loading : a command or an API call\nsupplies the path
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>Loading --&gt; Invalid : parse, shape, import, owner,\ncredential or seed-file error
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>Loading --&gt; Normalized : composed and valid
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>Invalid --&gt; [*] : ConfigError, exit 2
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>Normalized --&gt; Resolving : repository selected
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>Resolving --&gt; Skipped : archived, unless the\npolicy unarchives it
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>Resolving --&gt; Unresolved : recorded type\ncould not be read
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>Resolving --&gt; Effective : policy resolved
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>Effective --&gt; Observing : read the repository
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>Observing --&gt; Unexamined : the repository itself\ncould not be read
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>Observing --&gt; InventoryOnly : manage is false
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>Observing --&gt; Planned : every value read,\nor marked unreadable
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>Skipped --&gt; [*] : named as skipped
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>Unresolved --&gt; [*] : not examined, exit 4
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>Unexamined --&gt; [*] : not examined, exit 4
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>InventoryOnly --&gt; [*] : nothing planned
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>Planned --&gt; [*] : changes returned
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>@enduml
+</span></code></pre></div>
+</div>
 <p><a href="../../../../assets/diagrams/sources/configuration-lifecycle.puml">Abrir la fuente PlantUML</a></p>
+</div>
+</div>
+</div>
 <p>Una configuración solo queda normalizada tras la composición y la validación. La
 resolución se repite para cada repositorio. Un repositorio con <code>manage: false</code> se
 lee y sigue visible, y no se planifica nada para él. Un repositorio archivado se
@@ -6572,10 +6607,50 @@ conservar un valor explícitamente ilegible dentro de un plan válido: eso bloqu
 el cambio al que pertenece. Un repositorio que no se puede leer en absoluto se
 informa como no examinado, y el resto de la ejecución continúa.</p>
 <h2 id="change-lifecycle">Ciclo de vida de un cambio<a class="headerlink" href="#change-lifecycle" title="Permanent link">&para;</a></h2>
+<div class="site-switch">
+<div aria-label="Vista del diagrama" class="site-switch__bar" role="radiogroup">
+<label><input type="radio" name="site-switch-2" value="drawing" checked><span>Diagrama</span></label>
+<label><input type="radio" name="site-switch-2" value="source"><span>Código UML</span></label>
+</div>
+<div class="site-switch__views">
 <div aria-label="Diagrama de estados UML desplazable del ciclo de vida de un cambio" class="site-diagram" role="region" tabindex="0">
 <p><img alt="Diagrama de estados UML de un cambio: candidato, sin desviación, bloqueado, planificado, rechazado, caducado, aceptado, aplicado y fallido" height="705" src="../../../../assets/diagrams/change-lifecycle.svg" width="1292" /></p>
 </div>
+<div class="site-switch__source">
+<div aria-label="Código UML" class="site-switch__scroll" role="group" tabindex="0">
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>@startuml change-lifecycle
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>!include _theme.iuml
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>hide empty description
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>[*] --&gt; Candidate : declared field\nand observed state
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Candidate --&gt; NoDrift : equivalent values
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>Candidate --&gt; Blocked : unreadable,\nunavailable or unsafe
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>Candidate --&gt; Planned : readable drift\nand evidence
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>NoDrift --&gt; [*] : omitted from report
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>Blocked --&gt; [*] : reported with its reason;\nnever passed to the applier
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>Planned --&gt; [*] : plan is read-only
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>Planned --&gt; Declined : declined at\nthe prompt
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>Planned --&gt; Stale : a saved plan fails\na check, or\nGitHub moved
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>Planned --&gt; Accepted : confirmed or --yes
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>Declined --&gt; [*] : nothing written,\nexit 1
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>Stale --&gt; [*] : whole run\nrefused, exit 2
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>Accepted --&gt; OutcomeApplied : request succeeds
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>Accepted --&gt; OutcomeFailed : request fails, or no\noutcome was reported
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>Accepted --&gt; OutcomeBlocked : a prerequisite failed;\nno request is sent
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>OutcomeApplied --&gt; [*]
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>OutcomeFailed --&gt; [*] : exit 5;\nno rollback
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>OutcomeBlocked --&gt; [*] : names what\nit waited for
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>state &quot;outcome: applied&quot; as OutcomeApplied
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>state &quot;outcome: failed&quot; as OutcomeFailed
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>state &quot;outcome: blocked&quot; as OutcomeBlocked
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>@enduml
+</span></code></pre></div>
+</div>
 <p><a href="../../../../assets/diagrams/sources/change-lifecycle.puml">Abrir la fuente PlantUML</a></p>
+</div>
+</div>
+</div>
 <p>Un candidato solo pasa a ser ejecutable cuando el estado actual se puede leer,
 hay desviación y la evidencia de capacidad respalda la operación. Los cambios
 bloqueados terminan como evidencia que solo se informa. Un cambio planificado
@@ -6590,10 +6665,62 @@ envía una petición.</p>
 <p>No existe ninguna transición directa de bloqueado a aceptado. La causa tiene que
 cambiar, y una nueva invocación tiene que observar y planificar de nuevo.</p>
 <h2 id="membership-lifecycle">Ciclo de vida de la pertenencia<a class="headerlink" href="#membership-lifecycle" title="Permanent link">&para;</a></h2>
+<div class="site-switch">
+<div aria-label="Vista del diagrama" class="site-switch__bar" role="radiogroup">
+<label><input type="radio" name="site-switch-3" value="drawing" checked><span>Diagrama</span></label>
+<label><input type="radio" name="site-switch-3" value="source"><span>Código UML</span></label>
+</div>
+<div class="site-switch__views">
 <div aria-label="Diagrama de estados UML desplazable del ciclo de vida de la pertenencia a una organización" class="site-diagram" role="region" tabindex="0">
 <p><img alt="Diagrama de estados UML de cómo una persona pasa de desconocida a invitada, miembro, propietaria o colaboradora externa, y qué comando provoca cada paso" height="619" src="../../../../assets/diagrams/membership-lifecycle.svg" width="1244" /></p>
 </div>
+<div class="site-switch__source">
+<div aria-label="Código UML" class="site-switch__scroll" role="group" tabindex="0">
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>@startuml membership-lifecycle
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>!include _theme.iuml
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>hide empty description
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>state &quot;Not known to the organization&quot; as Unknown
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>state &quot;Invited, waiting&quot; as Invited
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>state &quot;Invitation failed&quot; as Failed
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>state &quot;Member&quot; as Member
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>state &quot;Owner&quot; as Owner
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>state &quot;Outside collaborator&quot; as Outside
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>[*] --&gt; Unknown
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>Unknown --&gt; Invited : members invite
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>Outside --&gt; Invited : members invite
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>Invited --&gt; Failed : GitHub records\na reason
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>Failed --&gt; Invited : members invite
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>Invited --&gt; Unknown : members remove
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>Invited --&gt; Member : the person accepts
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>Member --&gt; Owner : role changed\nin GitHub
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>Owner --&gt; Member : role changed\nin GitHub
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>Member --&gt; Outside : members convert
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>Owner --&gt; Outside : members convert
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>Member --&gt; Unknown : members remove
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>Owner --&gt; Unknown : members remove
+</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
+</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>note right of Owner
+</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>  &lt;b&gt;members remove and members convert refuse&lt;/b&gt;
+</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>  • the only remaining owner
+</span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>  • the account the run uses, owner or not
+</span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>  • any owner, when that account is unknown
+</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>end note
+</span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>
+</span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>note left of Invited
+</span><span id="__span-2-34"><a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>  &lt;b&gt;A command, not a declaration&lt;/b&gt;
+</span><span id="__span-2-35"><a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>  One login at a time, confirmed at the
+</span><span id="__span-2-36"><a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>  prompt or with --yes. An invitation
+</span><span id="__span-2-37"><a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>  sends the person an email.
+</span><span id="__span-2-38"><a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>end note
+</span><span id="__span-2-39"><a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>@enduml
+</span></code></pre></div>
+</div>
 <p><a href="../../../../assets/diagrams/sources/membership-lifecycle.puml">Abrir la fuente PlantUML</a></p>
+</div>
+</div>
+</div>
 <p>Los tres comandos de miembros provocan algunos de estos pasos; los demás los
 provocan la persona o GitHub. Cada comando pregunta antes, salvo que <code>--yes</code>
 sustituya la pregunta. Tras una invitación fallida, <code>members invite</code> puede enviar

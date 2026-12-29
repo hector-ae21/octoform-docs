@@ -375,13 +375,6 @@
   max-width: none;
 }
 
-.site-diagram + p:has(> a[href$=".puml"]:only-child) {
-  display: flex;
-  font-size: 0.68rem;
-  justify-content: flex-end;
-  margin-top: 0;
-}
-
 .site-diagram__open {
   display: none;
 }
@@ -426,6 +419,151 @@
     font-weight: 600;
     line-height: 1.5rem;
     padding-inline: 0.7rem;
+  }
+}
+
+/* A diagram and its source (hooks/diagram_switch.py). Both share one box, sized
+   by the drawing, so switching moves nothing. */
+.site-switch {
+  margin: 1.5rem 0 0.7rem;
+}
+
+.site-switch__bar {
+  background: var(--site-surface-2);
+  border: 1px solid var(--site-line);
+  border-radius: 0.6rem;
+  display: inline-flex;
+  gap: 2px;
+  margin-bottom: 0.6rem;
+  padding: 2px;
+}
+
+.site-switch__bar label {
+  display: flex;
+  position: relative;
+}
+
+.site-switch__bar input {
+  cursor: pointer;
+  height: 100%;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.site-switch__bar span {
+  border-radius: 0.45rem;
+  color: var(--site-muted);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.6rem;
+  padding-inline: 0.75rem;
+}
+
+.site-switch__bar label:hover span {
+  color: var(--site-ink);
+}
+
+.site-switch__bar input:checked + span {
+  background: var(--site-surface);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
+  color: var(--site-accent);
+}
+
+.site-switch__bar input:focus-visible + span {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 1px;
+}
+
+.site-switch__views {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 14rem;
+  position: relative;
+}
+
+.site-switch .site-diagram {
+  margin: 0;
+}
+
+.site-switch__source {
+  background: var(--md-code-bg-color);
+  border: 1px solid var(--site-line);
+  border-radius: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  inset: 0;
+  overflow: hidden;
+  position: absolute;
+  visibility: hidden;
+}
+
+.site-switch__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.site-switch__scroll:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: -2px;
+}
+
+/* The copy button is placed against the pane, so it stays while the code scrolls. */
+.md-typeset .site-switch__scroll :is(.highlight, pre) {
+  margin: 0;
+  position: static;
+}
+
+.md-typeset .site-switch__scroll .highlight pre {
+  border: 0;
+  overflow: visible;
+}
+
+.md-typeset .site-switch__scroll pre > code {
+  background: none;
+  box-sizing: border-box;
+  min-width: 100%;
+  overflow: visible;
+  width: max-content;
+}
+
+.md-typeset .site-switch__source > p {
+  border-top: 1px solid var(--site-line);
+  font-size: 0.68rem;
+  margin: 0;
+  padding: 0.3rem 0.8rem;
+  text-align: right;
+}
+
+.site-switch:has(input[value="source"]:checked) .site-diagram {
+  visibility: hidden;
+}
+
+.site-switch:has(input[value="source"]:checked) .site-switch__source {
+  visibility: visible;
+}
+
+@supports not selector(:has(*)) {
+  .site-switch__bar {
+    display: none;
+  }
+}
+
+@media print {
+  .site-switch__bar,
+  .site-switch__source {
+    display: none;
+  }
+
+  .site-switch .site-diagram {
+    visibility: visible;
+  }
+
+  .site-switch__views {
+    min-height: 0;
   }
 }
 
