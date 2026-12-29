@@ -66,11 +66,17 @@ working tree, so the conversion is always reviewable as a diff. Nothing is
 written unless every file can be, and if a later write fails, the files already
 written are put back.
 
+*Since 1.5.2* it also refuses when `git` cannot be run or fails, because it cannot
+check the files then. It writes nothing and exits `2`. A file that `git` says is
+outside a working tree is written as before, and the run says that nothing was checked.
+
 !!! warning "In the container image"
 
     The [image](../getting-started/installation.md) has no `git`, so there `--write`
-    cannot check for uncommitted changes. It writes over them and prints
-    `(Not inside a git working tree — nothing checked before writing.)`. Commit the files first.
+    refuses and writes nothing. Run `config migrate` without `--write` and save the
+    printed result yourself, or run `--write` outside the image.
+
+    In 1.5.0 and 1.5.1 it did overwrite the files there, uncommitted changes included.
 
 A file that already declares `owners` needs no migration and is reported as
 such, with exit code `2`.

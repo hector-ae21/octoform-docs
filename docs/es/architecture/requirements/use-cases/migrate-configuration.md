@@ -66,7 +66,8 @@ versiones. Que lo predeterminado sea una vista previa significa que la forma des
 hay que pedirla, y la herramienta rechaza `--write` cuando alguno de los ficheros tiene
 cambios sin confirmar en un árbol de trabajo de git. Todos se comprueban antes de
 escribir el primero. Fuera de un árbol de trabajo no hay nada que comprobar, y la
-ejecución lo dice.
+ejecución lo dice. Cuando `git` no se puede ejecutar o falla, los ficheros no se
+pueden comprobar y no se escribe nada.
 
 ## Por qué la migración es opcional {#why-migration-is-optional}
 

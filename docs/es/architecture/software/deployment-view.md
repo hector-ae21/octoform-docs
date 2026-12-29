@@ -42,8 +42,8 @@ despliega nada en un servidor.
 
 Octoform no abre ningún puerto ni acepta ninguna conexión. No contacta con ningún
 otro servicio y no envía datos de uso. Cuando se ejecuta
-`config migrate --write`, además lanza el comando local `git`, donde lo hay, para
-buscar cambios sin confirmar. La imagen de contenedor no lo tiene.
+`config migrate --write`, además lanza el comando local `git` para buscar cambios
+sin confirmar, y no escribe nada si falta o falla. La imagen de contenedor no lo tiene.
 
 ## Ficheros y credenciales {#files-and-credentials}
 

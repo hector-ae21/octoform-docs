@@ -92,7 +92,12 @@ permission, and API manifests.
 - GraphQL transport: used to read and write four repository settings, and to
   write `features.discussions`; requested only when a policy manages one of
   them.
-- Documentation edition: `1.x`; checked with Octoform `1.5.1`.
+- Documentation edition: `1.x`; checked with Octoform `1.5.2`.
+
+## What changed in `1.5.2`
+
+With `write`, `migrateConfig` now throws `ConfigError` with `run.refused`, and writes nothing, when `git` cannot be
+run or fails. See [`config migrate`](../commands/config.md#config-migrate).
 
 ## What changed in `1.5.1`
 
@@ -284,4 +289,4 @@ The [0.3.1 behavior baseline](v0.3.1-baseline.md) remains the audited
 implementation evidence for the `0.3` line, which stays published. Consult the
 [changelog](../releases/changelog.md) for patch-level availability.
 
-[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v1.5.1/api.json
+[typedoc]: https://github.com/hector-ae21/octoform/releases/download/v1.5.2/api.json

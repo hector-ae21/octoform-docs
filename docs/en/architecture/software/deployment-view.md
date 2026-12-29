@@ -41,8 +41,8 @@ and it runs only while a command does. Nothing is deployed on a server.
 
 Octoform opens no port and accepts no connection. It contacts no other service,
 and sends no usage data. When `config migrate --write` runs, it also starts the
-local `git` command, where there is one, to look for uncommitted changes. The
-container image has none.
+local `git` command to look for uncommitted changes, and writes nothing when it is
+missing or fails. The container image has none.
 
 ## Files and credentials
 

@@ -67,15 +67,22 @@ de modo que la conversión siempre se puede revisar como un diff. No se escribe 
 salvo que se puedan escribir todos los ficheros y, si falla una escritura posterior,
 los ya escritos se restauran.
 
+*Desde 1.5.2* también se niega cuando `git` no se puede ejecutar o falla, porque
+entonces no puede comprobar los ficheros. No escribe nada y sale con `2`. Un fichero
+que `git` indica que está fuera de un árbol de trabajo se escribe como antes, y la
+ejecución dice que no se ha comprobado nada.
+
 Un fichero que ya declara `owners` no necesita migración y se notifica así, con
 código de salida `2`.
 
 !!! warning "En la imagen de contenedor"
 
     La [imagen](../getting-started/installation.md) no tiene `git`, así que ahí
-    `--write` no puede comprobar si hay cambios sin confirmar. Escribe sobre ellos e
-    imprime `(Not inside a git working tree — nothing checked before writing.)`.
-    Confirma los ficheros antes.
+    `--write` se niega y no escribe nada. Ejecuta `config migrate` sin `--write` y
+    guarda tú el resultado impreso, o ejecuta `--write` fuera de la imagen.
+
+    En 1.5.0 y 1.5.1 ahí sí sobrescribía los ficheros, incluidos los cambios sin
+    confirmar.
 
 ### Importaciones que asocian nombres de repositorio sin cualificar {#imports-that-bind-bare-repository-names}
 
