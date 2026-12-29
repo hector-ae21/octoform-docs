@@ -10,6 +10,22 @@ resumida, consulta [qué aporta cada versión](index.md#what-each-version-brings
 
 Los [cambios de `0.x`](changelog-0.x.md) están en una página aparte.
 
+## 1.6.0 — 2026-12-29 {#160-2026-12-29}
+
+**Se aplica desde:** `1.6.0`  
+**Compatibilidad:** no hace falta cambiar configuraciones ni salida de `1.5`. Ejecutar sin argumentos termina ahora con
+`0` en lugar de `2`.
+
+### Cambiado {#changed-160}
+
+- Sin argumentos, `octoform` [muestra su ayuda](../commands/execution-contract.md#exit-codes) y sale con estado `0`.
+  Antes salía con `2`, así que un script que dependiera de ese fallo debe comprobar sus argumentos.
+
+La [Release 1.6.0 de la aplicación][release-160] contiene la evidencia del paquete
+y las referencias legibles por máquina.
+
+[release-160]: https://github.com/hector-ae21/octoform/releases/tag/v1.6.0
+
 ## 1.5.2 — 2026-12-29 {#152-2026-12-29}
 
 **Se aplica desde:** `1.5.2`  

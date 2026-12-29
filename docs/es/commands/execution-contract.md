@@ -87,7 +87,9 @@ ellas.
 | `4` | Una o más operaciones quedaron bloqueadas o rechazadas, o no se pudo leer algo que necesitaba la ejecución. No se intentó nada de lo bloqueado. También cambios destructivos que no se autorizaron. |
 | `5` | Una o más operaciones fallaron, o falló la propia ejecución. Aquí entran un límite de peticiones agotado, un token rechazado después de enviar algo para escribir y cualquier error inesperado. |
 
-`--help` termina con `0`; invocar la CLI sin comando imprime el uso y termina con `2`.
+`--help` termina con `0`. Desde `1.6.0`, invocar la CLI sin ningún argumento imprime la
+misma ayuda y termina con `0`; antes terminaba con `2`. Las opciones sin un comando
+siguen siendo un error de uso, con salida `2`.
 
 ### Cuando las cuentas terminan de forma distinta {#when-accounts-end-differently}
 
@@ -121,7 +123,7 @@ personas va a la salida de error estándar, incluidas las preguntas.
 ```json
 {
   "schemaVersion": 2,
-  "octoformVersion": "1.5.2",
+  "octoformVersion": "1.6.0",
   "command": "plan",
   "exitCode": 5,
   "owners": [

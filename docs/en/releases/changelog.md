@@ -10,6 +10,22 @@ Each entry names the exact version that introduced a change. For a short view, s
 
 [Changes of `0.x`](changelog-0.x.md) are on a page of their own.
 
+## 1.6.0 — 2026-12-29
+
+**Applies from:** `1.6.0`  
+**Compatibility:** configurations and output from `1.5` need no change. Running without arguments now exits `0` instead
+of `2`.
+
+### Changed
+
+- Without arguments, `octoform` [prints its help](../commands/execution-contract.md#exit-codes) and exits with status
+  `0`. It exited `2` before, so a script that relied on that failure must check its arguments itself.
+
+The [1.6.0 application Release][release-160] contains the package evidence and
+machine-readable references.
+
+[release-160]: https://github.com/hector-ae21/octoform/releases/tag/v1.6.0
+
 ## 1.5.2 — 2026-12-29
 
 **Applies from:** `1.5.2`  

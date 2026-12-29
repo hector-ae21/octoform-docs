@@ -25,7 +25,7 @@ paquete exacto y observa un alcance acotado antes de permitir modificaciones.
 Instala una versión exacta en una rama revisada o en un espacio de trabajo aislado:
 
 ```console
-npm install --save-exact @hector21/octoform@1.5.2
+npm install --save-exact @hector21/octoform@1.6.0
 ```
 
 Es la versión con la que se comprobó esta documentación.
@@ -64,6 +64,12 @@ Si la versión de destino no es adecuada, restaura el paquete y el fichero de bl
 anteriores y vuelve a planificar. Bajar de versión el ejecutable no revierte los
 valores de GitHub ya aplicados; restáuralos declarando sus valores anteriores y
 revisando otro plan.
+
+## Actualizar a `1.6.0` {#updating-to-160}
+
+Desde `1.5.x`, instálala. No hace falta cambiar configuraciones ni salida. Sin argumentos, `octoform` muestra ahora su
+ayuda y sale con estado `0`; antes salía con `2`, así que un script que dependiera de ese fallo debe comprobar sus
+argumentos.
 
 ## Actualizar a `1.5.2` {#updating-to-152}
 
@@ -130,7 +136,7 @@ junto con los tipos que solo usaban ellas:
 | Eliminada | Usa en su lugar |
 | --- | --- |
 | `APPLICABILITY` | `notApplicable`, que responde para una cuenta |
-| `PRECEDENCE`, `collectionSemantics`, `configModel` | [`config-model.json`](https://github.com/hector-ae21/octoform/releases/download/v1.5.2/config-model.json), adjunto a cada release |
+| `PRECEDENCE`, `collectionSemantics`, `configModel` | [`config-model.json`](https://github.com/hector-ae21/octoform/releases/download/v1.6.0/config-model.json), adjunto a cada release |
 | `findCredentialShapedValue` | `loadConfig`, que rechaza una configuración que contenga una credencial |
 | `parseRepoSelector`, `narrowToQualifiedRepo` | `selectOwners` y `PlanSelector` |
 | `detectLimits` | `inspectCapabilities` |

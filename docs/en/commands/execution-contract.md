@@ -84,8 +84,9 @@ These classes keep their meaning in [every `1.x`](../releases/compatibility.md).
 | `4` | One or more operations were blocked or refused, or something the run needed could not be read. Nothing that was blocked was attempted. Also destructive changes that were not authorized. |
 | `5` | One or more operations failed, or the run itself failed. An exhausted rate limit, a token refused after something was sent to be written, and any unexpected error belong here. |
 
-`--help` exits `0`; invoking the CLI without a command prints usage and exits
-`2`.
+`--help` exits `0`. Since `1.6.0`, invoking the CLI without any argument prints the
+same help and exits `0`; before, it exited `2`. Options without a command are still
+a usage error, exit `2`.
 
 ### When accounts end differently
 
@@ -117,7 +118,7 @@ included.
 ```json
 {
   "schemaVersion": 2,
-  "octoformVersion": "1.5.2",
+  "octoformVersion": "1.6.0",
   "command": "plan",
   "exitCode": 5,
   "owners": [

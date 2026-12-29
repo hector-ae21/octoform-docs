@@ -20,6 +20,9 @@ aquí. Un cambio que lo rompiera espera a la `2.0`.
 Una prueba compara cada cambio con los contratos registrados para la `1.0.0`.
 [ADR-015](../architecture/decisions/adr-015-compare-the-contract.md) explica cómo.
 
+Desde `1.6.0`, ejecutar sin argumentos muestra la ayuda con estado de salida `0`; antes
+era un error de uso, con estado `2`.
+
 ## Qué se puede añadir {#what-can-be-added}
 
 Una versión menor puede añadir claves, comandos, opciones, campos de salida,

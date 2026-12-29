@@ -19,7 +19,7 @@ configurada. Si usas la invocación bajo demanda con versión fijada, coloca el
 comando después del nombre del paquete:
 
 ```console
-npx --yes @hector21/octoform@1.5.2 plan --config octoform.yml --repo sample-repository
+npx --yes @hector21/octoform@1.6.0 plan --config octoform.yml --repo sample-repository
 ```
 
 ## Cuando la configuración nombra varias cuentas {#when-the-configuration-names-several-accounts}
