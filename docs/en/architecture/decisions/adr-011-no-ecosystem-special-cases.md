@@ -10,7 +10,7 @@ description: Why Octoform has no built-in idea of what a library, a plugin or an
 | Status | In force in `1.0.0` |
 | First public evidence | [`CONTRIBUTING.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CONTRIBUTING.md), first in `0.1.0`, 2026-08-09 |
 | Decision date | Not recorded |
-| Reason | Stated in the contribution guide |
+| Documented in | Contribution guide |
 
 ## Context
 

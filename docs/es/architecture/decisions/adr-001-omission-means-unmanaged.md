@@ -12,7 +12,7 @@ description: Por qué un ajuste que una política de Octoform no menciona se dej
 | Estado | En vigor en `1.0.0` |
 | Primera evidencia pública | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.1.0`, 2026-08-09 |
 | Fecha de la decisión | No registrada |
-| Motivo | Expresado en el README y en los comentarios del código |
+| Documentado en | README y comentarios del código |
 
 ## Contexto {#context}
 

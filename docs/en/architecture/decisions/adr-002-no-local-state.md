@@ -10,7 +10,7 @@ description: Why Octoform reads GitHub in every run instead of keeping a record 
 | Status | In force in `1.0.0` |
 | First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.1.0`, 2026-08-09: `plan` compares the configuration with the actual settings |
 | Decision date | Not recorded |
-| Reason | Not recorded in a public source |
+| Documented in | Only here |
 
 ## Context
 

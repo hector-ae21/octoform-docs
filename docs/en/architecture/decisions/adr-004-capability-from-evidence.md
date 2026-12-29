@@ -10,7 +10,7 @@ description: Why Octoform asks GitHub whether a feature is available instead of 
 | Status | In force in `1.0.0` |
 | First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.3.1`, 2026-08-12 |
 | Decision date | Not recorded |
-| Reason | Stated in the changelog and the README |
+| Documented in | Changelog and README |
 
 ## Context
 

@@ -10,7 +10,7 @@ description: Por qué un plan guardado de Octoform registra resúmenes, identida
 | Estado | En vigor en `1.0.0` |
 | Primera evidencia pública | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.4.0`, 2026-08-15 |
 | Fecha de la decisión | No registrada |
-| Motivo | Expresado en los comentarios del código. Por qué no está firmado no está registrado. |
+| Documentado en | Comentarios del código, salvo por qué el plan no está firmado |
 
 ## Contexto {#context}
 

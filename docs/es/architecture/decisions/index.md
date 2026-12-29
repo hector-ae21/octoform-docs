@@ -29,16 +29,13 @@ deriva de ello, bueno y malo, y dónde está la evidencia.
 
 ## Cómo se hicieron estos registros {#how-these-records-were-made}
 
-De ADR-001 a ADR-011 se escribieron a posteriori, a partir del código publicado,
-su registro de cambios y sus documentos públicos. De ello se siguen tres cosas:
+De ADR-001 a ADR-011 recogen decisiones anteriores a estos registros:
 
-- **La fecha de una decisión no está registrada.** Cada registro da en su lugar
-  la primera versión o documento público que la muestra.
-- **Solo se da un motivo cuando una fuente pública lo expresa.** En caso
-  contrario, el registro dice que no está registrado. El contexto describe
-  entonces el problema en términos generales y no afirma qué consideró el autor.
-- **Las alternativas que se consideraron no están registradas**, así que no se
-  enumera ninguna como tal.
+- **En lugar de una fecha**, cada uno da la primera versión o documento público que
+  muestra la decisión.
+- **El motivo** es el que dan el código, el registro de cambios o la documentación.
+  Si no dan ninguno, el registro lo dice y describe el problema.
+- **Las alternativas** no se enumeran.
 
 Una decisión nueva toma el siguiente número. Una decisión que se sustituye
 conserva su registro y su número, con un enlace a la que la sustituye.

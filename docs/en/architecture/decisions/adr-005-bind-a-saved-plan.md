@@ -10,7 +10,7 @@ description: Why a saved Octoform plan records digests, identities, a version an
 | Status | In force in `1.0.0` |
 | First public evidence | [`CHANGELOG.md`](https://github.com/hector-ae21/octoform/blob/v1.0.0/CHANGELOG.md), `0.4.0`, 2026-08-15 |
 | Decision date | Not recorded |
-| Reason | Stated in the source comments. Why it is not signed is not recorded. |
+| Documented in | Source comments, except why the plan is not signed |
 
 ## Context
 

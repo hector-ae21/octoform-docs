@@ -29,16 +29,13 @@ follows from it, good and bad, and where the evidence is.
 
 ## How these records were made
 
-ADR-001 to ADR-011 were written after the fact, from the released code, its changelog
-and its public documents. Three things follow:
+ADR-001 to ADR-011 cover decisions that are older than these records:
 
-- **The date of a decision is not recorded.** Each record gives the first public
-  release or document that shows it instead.
-- **A reason is given only where a public source states it.** Otherwise the
-  record says that it is not recorded. The context then describes the problem in
-  general terms and is not a claim about what the author considered.
-- **Alternatives that were considered are not recorded**, so none are listed as
-  such.
+- **In place of a date**, each one gives the first public release or document that
+  shows the decision.
+- **The reason** is the one that the code, the changelog or the documentation
+  gives. Where they give none, the record says so and describes the problem.
+- **Alternatives** are not listed.
 
 A new decision gets the next number. A decision that is replaced keeps its record
 and its number, with a link to the one that replaces it.
