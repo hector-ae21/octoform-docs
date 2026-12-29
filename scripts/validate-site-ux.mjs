@@ -146,7 +146,7 @@ try {
     const activeSidebarShadow = await page
       .locator('.md-sidebar--primary .md-nav__link--active:visible')
       .first()
-      .evaluate((element) => getComputedStyle(element).boxShadow);
+      .evaluate((element) => getComputedStyle(element.closest('.md-nav__container') ?? element).boxShadow);
     if (!activeSidebarShadow.includes('inset')) {
       throw new Error(`Primary sidebar active state retains an elevated title shadow: ${activeSidebarShadow}`);
     }
@@ -156,7 +156,7 @@ try {
         const style = getComputedStyle(element);
         return { position: style.position, shadow: style.boxShadow };
       });
-    if (currentRow.position !== 'static' || currentRow.shadow !== 'none') {
+    if (currentRow.position !== 'static' || currentRow.shadow !== activeSidebarShadow) {
       throw new Error(`The current section row is pinned or elevated: ${JSON.stringify(currentRow)}`);
     }
     await page.goto(url('/getting-started/first-policy/'), { waitUntil: 'networkidle' });
@@ -654,7 +654,8 @@ console.log(
  * both editions are named and no navigation tabs are rendered; then that no home
  * page has a sidebar, that each edition searches only its own language and that
  * the navigation tree and the docs menu work on its deepest page. The version
- * menu is checked on the home page.
+ * menu is checked on the home page. The highlight of an active section covers
+ * its link and its toggle.
  *
  * @param {import('playwright').BrowserContext} context
  * @returns {Promise<void>}
@@ -697,6 +698,15 @@ async function auditLayout(context) {
     await reader.setViewportSize({ width: 390, height: 844 });
     await reader.goto(`${origin}${deepest}`, { waitUntil: 'networkidle' });
     failures.push(...(await unevenSiblings(reader)).map((list) => `${deepest}: uneven drawer entries: ${list}`));
+    const [section] = pages
+      .filter((path) => path !== home && path.startsWith('/es/') === (home === '/es/'))
+      .filter((path) => pages.some((other) => other !== path && other.startsWith(path)))
+      .sort((one, other) => other.split('/').length - one.split('/').length);
+    for (const viewport of section ? [{ width: 1280, height: 800 }, { width: 390, height: 844 }] : []) {
+      await reader.setViewportSize(viewport);
+      await reader.goto(`${origin}${section}`, { waitUntil: 'networkidle' });
+      failures.push(...(await splitHighlights(reader)).map((problem) => `${section}: ${problem}`));
+    }
     await reader.close();
   }
   if (failures.length) throw new Error(`Layout failures:\n${failures.join('\n')}`);
@@ -736,6 +746,33 @@ function unevenSiblings(page) {
     }))
     .filter((entries) => entries.some(({ left }) => Math.abs(left - entries[0].left) > 0.5))
     .map((entries) => entries.map(({ name, left }) => `${name} ${Math.round(left)}px`).join(', ')));
+}
+
+/**
+ * Finds the active rows of the navigation tree that hold a link and a toggle and
+ * whose highlight does not cover both as one.
+ *
+ * @param {import('playwright').Page} page
+ * @returns {Promise<string[]>}
+ */
+function splitHighlights(page) {
+  return page.evaluate(() => {
+    const rows = [...document.querySelectorAll('.md-nav--primary .md-nav__container')]
+      .filter((row) => row.querySelector(':scope > a.md-nav__link--active') && row.checkVisibility());
+    if (!rows.length) return ['no section row is active'];
+    return rows.flatMap((row) => {
+      const painted = (element) => getComputedStyle(element).backgroundColor !== 'rgba(0, 0, 0, 0)';
+      const outer = row.getBoundingClientRect();
+      const arrow = row.querySelector(':scope > label .md-nav__icon')?.getBoundingClientRect();
+      const problems = [];
+      if (!painted(row)) problems.push('has no highlight');
+      if (arrow && (arrow.left < outer.left || arrow.right > outer.right
+        || arrow.top < outer.top || arrow.bottom > outer.bottom)) problems.push('leaves its arrow outside');
+      if ([...row.querySelectorAll(':scope > .md-nav__link')].some(painted)) problems.push('highlights a part on its own');
+      const name = row.querySelector('.md-ellipsis')?.textContent.trim() ?? '';
+      return problems.map((problem) => `the active row ${name} ${problem}`);
+    });
+  });
 }
 
 /**
